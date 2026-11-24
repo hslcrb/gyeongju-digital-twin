@@ -1,0 +1,19 @@
+:root{font-family:system-ui,sans-serif;color:#ece8d9;background:#172322;color-scheme:dark}*{box-sizing:border-box}body{margin:0}
+#layout{display:grid;grid-template-columns: minmax(230px,300px) minmax(0,1fr);height:100dvh}
+#panel{background:#202a25;padding:clamp(14px,2vw,28px);overflow:auto;border-right:1px solid #ffffff20;z-index:1}
+header p{font-size:.67rem;letter-spacing:.22em;color:#d5b97c;margin:.3rem 0 .6rem}
+h1{font-size:clamp(1.3rem,2.7vw,1.84rem);line-height:1.24;margin:0 0 1.35rem}
+button{display:block;width:100%;text-align:left;padding:.62rem .7rem;border:1px solid #ffffff20;border-radius:.5rem;background:#25342c;color:inherit;font:inherit;font-size:.86rem;cursor:pointer;min-height:38px}
+button:hover,button[aria-current="true"]{border-color:#d5b97c;background:#384437}
+button:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid #e9c883;outline-offset:-2px}
+.primary{color:#182219;background:#d5b97c;font-weight:700}.primary:hover{color:#fff}
+.place-group{font-size:.72rem;margin:1.18rem 0 .42rem;color:#d5b97c;font-weight:650}
+.place-set{display:grid;gap:.3rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+details{margin-top:1.3rem;font-size:.72rem;line-height:1.5;color:#cec9b8}a{color:#e0c491}
+#map{position:relative;min-width:0;min-height:0;background:#172322;overflow:hidden;order:0}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+#badges{position:absolute;top:1rem;left:1rem;right:1rem;display:flex;gap:.4rem;flex-wrap:wrap;pointer-events:none}
+#badges span,#hint{background:#172322e8;border:1px solid #ffffff22;padding:.55rem .7rem;border-radius: .5rem;font-size:.76rem}
+#hint{position:absolute;bottom:.75rem;right:.9rem;margin:0;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:690px){#layout{grid-template-columns:1fr;grid-template-rows:minmax(250px,62dvh) minmax(0,1fr)}#map{order:-1}#panel{border-right:0;border-top:1px solid #ffffff20;padding:.85rem}h1{margin:0 0 .6rem}#hint{font-size:.65rem;right:.55rem;bottom:.45rem}#badges{top:.55rem;left:.55rem}}

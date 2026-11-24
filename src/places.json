@@ -1,0 +1,347 @@
+[
+  {
+    "id": "hwangridan",
+    "name": "황리단길",
+    "group": "역사 도심",
+    "lon": 129.2096472,
+    "lat": 35.8361,
+    "zoom": 650,
+    "detail": "공개 외곽 기반 · 기와 형태 추정",
+    "source": "https://www.gyeongju.go.kr/hwangridan/images/gj_map_kor.pdf",
+    "osm": "https://www.openstreetmap.org/way/1000945164",
+    "elevation": 39.6,
+    "xy": [
+      -122.1,
+      455.6
+    ]
+  },
+  {
+    "id": "daereungwon",
+    "name": "대릉원",
+    "group": "역사 도심",
+    "lon": 129.213439,
+    "lat": 35.8372498,
+    "zoom": 300,
+    "detail": "고분군 개념 모델",
+    "source": "https://www.openstreetmap.org/way/42435919",
+    "osm": "https://www.openstreetmap.org/way/42435919",
+    "elevation": 44.5,
+    "xy": [
+      220.1,
+      583.4
+    ]
+  },
+  {
+    "id": "cheomseongdae",
+    "name": "첨성대",
+    "group": "역사 도심",
+    "lon": 129.2189836,
+    "lat": 35.8347025,
+    "zoom": 38,
+    "detail": "병형 외관 개념 모델",
+    "source": "https://www.openstreetmap.org/way/382132601",
+    "osm": "https://www.openstreetmap.org/way/382132601",
+    "elevation": 44.2,
+    "xy": [
+      720.5,
+      300.3
+    ]
+  },
+  {
+    "id": "woljeonggyo",
+    "name": "월정교",
+    "group": "역사 도심",
+    "lon": 129.2181238,
+    "lat": 35.8292581,
+    "zoom": 150,
+    "detail": "누각 교량 개념 모델",
+    "source": "https://www.openstreetmap.org/way/712570832",
+    "osm": "https://www.openstreetmap.org/way/712570832",
+    "elevation": 48.4,
+    "xy": [
+      642.9,
+      -304.7
+    ]
+  },
+  {
+    "id": "donggung",
+    "name": "동궁과 월지",
+    "group": "역사 도심",
+    "lon": 129.2266488,
+    "lat": 35.8345847,
+    "zoom": 320,
+    "detail": "누각 개념 모델 · 단지 전체가 아님",
+    "source": "https://gyeongju.go.kr/tour/page.do?mnu_uid=4729",
+    "osm": "https://www.openstreetmap.org/way/477417220",
+    "elevation": 52.8,
+    "xy": [
+      1412.3,
+      287.2
+    ]
+  },
+  {
+    "id": "museum",
+    "name": "국립경주박물관",
+    "group": "역사 도심",
+    "lon": 129.2282857,
+    "lat": 35.8293752,
+    "zoom": 300,
+    "detail": "위치 표시만",
+    "source": "https://gyeongju.museum.go.kr/",
+    "osm": "https://www.openstreetmap.org/way/573218888",
+    "elevation": 53.4,
+    "xy": [
+      1560.1,
+      -291.7
+    ]
+  },
+  {
+    "id": "bunhwangsa",
+    "name": "분황사",
+    "group": "역사 도심",
+    "lon": 129.2336021,
+    "lat": 35.8407325,
+    "zoom": 280,
+    "detail": "유적 위치 표시만",
+    "source": "https://www.openstreetmap.org/way/479216009",
+    "elevation": 58.2,
+    "xy": [
+      2039.9,
+      970.5
+    ]
+  },
+  {
+    "id": "toll",
+    "name": "경주 요금소",
+    "group": "교통·생활",
+    "lon": 129.1904247,
+    "lat": 35.8101234,
+    "bearing": -61.0,
+    "zoom": 92,
+    "detail": "기와 관문 개념 모델",
+    "source": "https://ex.co.kr/portal/biz/bbs/layout8/selectBoardList.do?bbsId=BBSMSTR_000000000691",
+    "osm": "https://www.openstreetmap.org/node/4627984705",
+    "elevation": 40.1,
+    "xy": [
+      -1856.9,
+      -2431.2
+    ]
+  },
+  {
+    "id": "station",
+    "name": "경주역",
+    "group": "교통·생활",
+    "lon": 129.1389632,
+    "lat": 35.7982689,
+    "zoom": 260,
+    "detail": "KTX 경주역 외관 개념 모델",
+    "source": "https://www.letskorail.com/",
+    "osm": "https://www.openstreetmap.org/node/4092335459",
+    "elevation": 120.8,
+    "xy": [
+      -6501.4,
+      -3748.6
+    ]
+  },
+  {
+    "id": "cityhall",
+    "name": "경주시청",
+    "group": "교통·생활",
+    "lon": 129.2250363,
+    "lat": 35.856114,
+    "zoom": 460,
+    "detail": "위치 표시만",
+    "source": "https://www.openstreetmap.org/way/1138401440",
+    "elevation": 48.2,
+    "xy": [
+      1266.8,
+      2679.8
+    ]
+  },
+  {
+    "id": "busterminal",
+    "name": "경주 버스터미널",
+    "group": "교통·생활",
+    "lon": 129.2035983,
+    "lat": 35.8386932,
+    "zoom": 370,
+    "detail": "고속·시외터미널 일대 위치 표시만",
+    "source": "https://www.openstreetmap.org/node/903866811",
+    "elevation": 33.9,
+    "xy": [
+      -668.0,
+      743.8
+    ]
+  },
+  {
+    "id": "seo-toll",
+    "name": "서경주 요금소",
+    "group": "교통·생활",
+    "lon": 129.0833122,
+    "lat": 35.8406504,
+    "zoom": 550,
+    "detail": "건천 방면 지도상 요금소 위치",
+    "source": "https://www.openstreetmap.org/node/8502199786",
+    "elevation": 116.7,
+    "xy": [
+      -11524.0,
+      961.3
+    ]
+  },
+  {
+    "id": "dong-toll",
+    "name": "동경주 요금소",
+    "group": "교통·생활",
+    "lon": 129.4353895,
+    "lat": 35.7782524,
+    "zoom": 550,
+    "detail": "동해고속도로 지도상 요금소 위치",
+    "source": "https://www.openstreetmap.org/way/862107433",
+    "elevation": 65.5,
+    "xy": [
+      20251.4,
+      -5973.1
+    ]
+  },
+  {
+    "id": "nam-toll",
+    "name": "남경주 나들목",
+    "group": "교통·생활",
+    "lon": 129.3141469,
+    "lat": 35.7389382,
+    "zoom": 550,
+    "detail": "나들목 위치 표시만",
+    "source": "https://www.openstreetmap.org/node/10689844416",
+    "elevation": 92.3,
+    "xy": [
+      9309.1,
+      -10342.1
+    ]
+  },
+  {
+    "id": "bulguksa",
+    "name": "불국사",
+    "group": "보문·토함산",
+    "lon": 129.3320396,
+    "lat": 35.7894072,
+    "zoom": 150,
+    "detail": "기와 전각 개념 모델",
+    "source": "https://www.gyeongju.go.kr/tour_bak/page.do?mnu_uid=2301",
+    "osm": "https://www.openstreetmap.org/way/382655135",
+    "elevation": 243.3,
+    "xy": [
+      10924.0,
+      -4733.4
+    ]
+  },
+  {
+    "id": "seokguram",
+    "name": "석굴암",
+    "group": "보문·토함산",
+    "lon": 129.3492476,
+    "lat": 35.7947946,
+    "zoom": 230,
+    "detail": "위치 표시만",
+    "source": "https://www.heritage.go.kr/",
+    "osm": "https://www.openstreetmap.org/way/372401044",
+    "elevation": 610.6,
+    "xy": [
+      12477.0,
+      -4134.7
+    ]
+  },
+  {
+    "id": "bomun",
+    "name": "보문호",
+    "group": "보문·토함산",
+    "lon": 129.2757382,
+    "lat": 35.8468609,
+    "zoom": 1600,
+    "detail": "공개 지도 수역 외곽과 위치 표시",
+    "source": "https://www.gyeongju.go.kr/tour_bak/page.do?mnu_uid=2301",
+    "osm": "https://www.openstreetmap.org/way/28419792",
+    "elevation": 97.0,
+    "xy": [
+      5842.7,
+      1651.5
+    ]
+  },
+  {
+    "id": "world",
+    "name": "경주월드",
+    "group": "보문·토함산",
+    "lon": 129.2823912,
+    "lat": 35.8367636,
+    "zoom": 570,
+    "detail": "위치 표시만",
+    "source": "https://www.gyeongju.go.kr/tour_bak/page.do?mnu_uid=2301",
+    "osm": "https://www.openstreetmap.org/way/132713406",
+    "elevation": 102.8,
+    "xy": [
+      6443.1,
+      529.4
+    ]
+  },
+  {
+    "id": "yangdong",
+    "name": "양동마을",
+    "group": "북부·동해안",
+    "lon": 129.2540725,
+    "lat": 35.9957664,
+    "zoom": 585,
+    "detail": "위치 표시만",
+    "source": "https://www.gyeongju.go.kr/tour_bak/page.do?mnu_uid=2273",
+    "osm": "https://www.openstreetmap.org/node/5388533525",
+    "elevation": 20.2,
+    "xy": [
+      3887.3,
+      18199.7
+    ]
+  },
+  {
+    "id": "gampo",
+    "name": "감포항",
+    "group": "북부·동해안",
+    "lon": 129.5032,
+    "lat": 35.8058,
+    "zoom": 880,
+    "detail": "해안 표고와 위치 표시 · 항만 건물 미구현",
+    "source": "https://search.gyeongju.go.kr/tour/page.do?mnu_uid=4836&wifiType=c",
+    "elevation": 4.8,
+    "xy": [
+      26371.4,
+      -2911.7
+    ]
+  },
+  {
+    "id": "munmu",
+    "name": "문무대왕릉",
+    "group": "북부·동해안",
+    "lon": 129.4868756,
+    "lat": 35.7381286,
+    "zoom": 630,
+    "detail": "해안 경관과 위치 표시 · 암초 형상 미검증",
+    "source": "https://www.gyeongju.go.kr/tour_bak/page.do?mnu_uid=2273",
+    "osm": "https://www.openstreetmap.org/node/1503595843",
+    "elevation": 0.0,
+    "xy": [
+      24898.1,
+      -10432.1
+    ]
+  },
+  {
+    "id": "gam-eun",
+    "name": "감은사지",
+    "group": "북부·동해안",
+    "lon": 129.4767702,
+    "lat": 35.7481212,
+    "zoom": 260,
+    "detail": "유적 위치 표시만",
+    "source": "https://www.openstreetmap.org/way/137066472",
+    "elevation": 19.2,
+    "xy": [
+      23986.1,
+      -9321.6
+    ]
+  }
+]
