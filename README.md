@@ -1,2 +1,14 @@
-# gyeongju-digital-twin
-대한민국 신라 천년고도(古都) 경주시의 디지털 트윈
+# 경주 디지털 트윈
+
+경주시 행정 경계의 산지·도심·동해안을 한 Blender 장면에서 탐색하는 비공식 디지털 트윈. 황리단길은 공개 지도에 있는 건물 윤곽과 골목부터, 경주 요금소는 기와를 얹은 관문 외관부터 시작했다.
+
+| 경주시 전역 | 황리단길 · 대릉원 | 경주 요금소 |
+| --- | --- | --- |
+| ![경주시 전역 Blender 조감](docs/renders/gyeongju-overview.jpg) | ![황리단길 Blender 조감](docs/renders/gyeongju-hwangridan.jpg) | ![경주 요금소 Blender 조감](docs/renders/gyeongju-toll.jpg) |
+
+- [상세 개발기](docs/DEVLOG.ko.md) · [작업 계획](docs/PLAN.ko.md) · [출처와 재생성](docs/SOURCES.ko.md)
+- 편집 원본: `models/gyeongju.blend`. 웹이 읽는 자산: `assets/gyeongju.glb`.
+- `npm ci && npm test && npm run build` 후 `npm run dev`로 로컬에서 볼 수 있다. 별도의 런타임 지도 서버나 외부 폰트·지도 API는 없다.
+- 운영 주소는 `twin.gyeongju.rhee.life`. 공개 배포가 아닌 Cloudflare Access 제한 운영을 기준으로 한다.
+
+범위: 시 전체의 표고와 경계, 공개 자료 기반 주요 도로·철도, 황리단길 주변 외곽, 일부 대표 시설의 개념 모델 및 위치. 실제 건물 및 실내 전수 재현, 측량, 교통 안내, 시설 운영 정보, 실제 지붕·표지·도로 폭의 실측을 뜻하지 않는다.
