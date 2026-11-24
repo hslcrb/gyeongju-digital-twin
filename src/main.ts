@@ -81,16 +81,32 @@ for(const p of places){
 reset.disabled=true;
 reset.addEventListener('click',frame);
 fit();frame();
+declare const __MODEL_REVISION__: string;
 const modelUrl=new URL('./gyeongju.glb',document.baseURI);
-new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(modelUrl.href,({scene:model})=>{
-  scene.add(model);
-  sphere=new Box3().setFromObject(model).getBoundingSphere(new Sphere());
-  for(const b of buttons.values())b.disabled=false;
-  reset.disabled=false;
-  status.textContent='경주시 전역 · 초기 모델';
-  frame();
-},undefined,()=>{
-  status.textContent='3D 모델을 읽지 못했어요. 같은 페이지를 새로고침해 주세요.';
-});
+modelUrl.searchParams.set('v',__MODEL_REVISION__);
+async function openModel(){
+  try{
+    const response=await fetch(modelUrl,{credentials:'same-origin',redirect:'manual'});
+    if(response.type==='opaqueredirect'||response.status===401||response.status===403||response.status>=300&&response.status<400){
+      status.textContent='인증이 끝났거나 만료됐어요. 현재 페이지를 새로고침해 주세요.';
+      return;
+    }
+    if(!response.ok||response.status===206||response.headers.get('content-type')?.includes('text/html')){
+      throw new Error('Unexpected model response');
+    }
+    const data=await response.arrayBuffer();
+    if(data.byteLength<20||new DataView(data).getUint32(8,true)!==data.byteLength)throw new Error('Incomplete GLB');
+    const {scene:model}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,modelUrl.href);
+    scene.add(model);
+    sphere=new Box3().setFromObject(model).getBoundingSphere(new Sphere());
+    for(const b of buttons.values())b.disabled=false;
+    reset.disabled=false;
+    status.textContent='경주시 전역 · 초기 모델';
+    frame();
+  }catch{
+    status.textContent='3D 모델을 읽지 못했어요. 같은 페이지를 새로고침해 주세요.';
+  }
+}
+void openModel();
 canvas.addEventListener('webglcontextlost',(event)=>{event.preventDefault();status.textContent='그래픽 연결이 끊겼어요.';});
 canvas.addEventListener('webglcontextrestored',()=>{status.textContent=sphere?'경주시 전역 · 초기 모델':'3D 모델을 불러오는 중';draw();});
