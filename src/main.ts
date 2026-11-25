@@ -10,11 +10,11 @@ type Place = (typeof regionalPlaces)[number];
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, LayerSpec>;
 declare const __EXTRA_PLACES__: Place[];
-const frontageId = 'hwangnamgwan-frontage';
+const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center']);
 const places: Place[] = regionalPlaces.flatMap(place => place.id === 'hwangridan'
-  ? [place, ...__EXTRA_PLACES__.filter(detail => detail.id === frontageId)]
+  ? [place, ...__EXTRA_PLACES__.filter(detail => frontageIds.has(detail.id))]
   : [place]);
-places.push(...__EXTRA_PLACES__.filter(place => place.id !== frontageId));
+places.push(...__EXTRA_PLACES__.filter(place => !frontageIds.has(place.id)));
 
 const canvas=document.querySelector<HTMLCanvasElement>('#scene')!;
 const map=document.querySelector<HTMLElement>('#map')!;
@@ -145,14 +145,16 @@ function frame(){
   for(const b of buttons.values())b.removeAttribute('aria-current');
 }
 function show(p:Place){
-  void layers.select(__DETAIL_LAYERS__[p.id]);
+  const detail = __DETAIL_LAYERS__[p.id];
+  void layers.select(detail);
   const x=p.xy[0]/1000,z=-p.xy[1]/1000,y=p.elevation*2/1000;
   const radius=p.zoom/1000;
   const target=new Vector3(x,y,z);
   controls.target.copy(target);
   camera.position.copy(target).add(new Vector3(.55,.8,1.05).multiplyScalar(radius));
   controls.update();draw();
-  active.hidden=false;active.textContent=p.name+' · '+p.detail;
+  active.hidden=false;
+  active.textContent=detail?.frameDirection ? p.name : p.name+' · '+p.detail;
   for(const [id,b] of buttons){if(id===p.id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');}
 }
 let group='';

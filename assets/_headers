@@ -20,3 +20,12 @@
 /hwangnamgwan.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/hwangridan-center.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/cheomseongdae.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/woljeonggyo.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

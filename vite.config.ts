@@ -21,6 +21,8 @@ const corridor = bytes('./src/gampo-corridor-places.json');
 const corridorPlaces = corridor && bytes('./assets/gampo-corridor.glb') ? JSON.parse(corridor.toString('utf8')) : [];
 const frontage = bytes('./src/hwangnamgwan-place.json');
 const frontagePlaces = frontage && bytes('./assets/hwangnamgwan.glb') ? JSON.parse(frontage.toString('utf8')) : [];
+const centers = bytes('./src/hwangridan-center-place.json');
+const centerPlaces = centers && bytes('./assets/hwangridan-center.glb') ? JSON.parse(centers.toString('utf8')) : [];
 const details: Record<string, unknown> = {};
 function detail(ids: string[], asset: string, replacesRegional: boolean, note: string, range?: number, window?: [number,number,number,number], frameAsset?: boolean, frameDirection?: [number,number,number]) {
   if (!/^[a-z-]+\.glb$/.test(asset)) throw new Error('Invalid detail asset name');
@@ -41,11 +43,19 @@ detail(['gampo-corridor'], 'gampo-corridor.glb', false,
 detail(['hwangnamgwan-frontage'], 'hwangnamgwan.glb', true,
   '황남관 정면 · 실사진으로 재구성 · 치수는 근사', .14, undefined, true, [-1,.15,.07]);
 
+detail(['hwangridan-center'], 'hwangridan-center.glb', true,
+  '생활문화센터 · 2026년 외관 사진과 경사로 자료 · 치수 근사', .13, undefined, true, [.35,.24,1]);
+detail(['cheomseongdae'], 'cheomseongdae.glb', true,
+  '첨성대 · 국가유산·공개 실측 자료 기반 · 풍화와 이음은 근사', .10, undefined, true, [.37,.20,.98]);
+
+detail(['woljeonggyo'], 'woljeonggyo.glb', true,
+  '월정교 · 경주시 복원 자료와 외관 사진 기반 · 부재 치수 근사', .33, undefined, true, [-.95,.34,.50]);
+
 export default defineConfig({
   base:'./', publicDir:'assets', server:{fs:{strict:true}},
   define:{
     __MODEL_REVISION__:JSON.stringify(revision(model)),
     __DETAIL_LAYERS__:JSON.stringify(details),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces, ...centerPlaces]),
   },
 });

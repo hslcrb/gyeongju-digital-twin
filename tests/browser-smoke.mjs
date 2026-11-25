@@ -119,6 +119,20 @@ try {
       await click('황남관 · 포석로 정면');await waitForDetail('hwangnamgwan.glb');
       assert.equal(req.slice(first).filter(x=>x==='/hwangnamgwan.glb').length,1);
     }
+    for(const [name,file,note] of [
+      ['황리단길 생활문화센터','hwangridan-center.glb','경사로'],
+      ['첨성대','cheomseongdae.glb','국가유산'],
+      ['월정교','woljeonggyo.glb','복원 자료'],
+    ]){
+      if(!hasModel(file))continue;
+      await click(name);await waitForDetail(file);
+      assert.ok((await evalJs("document.querySelector('#status').textContent")).includes(note));
+      assert.equal(req.slice(first).filter(x=>x==='/'+file).length,1);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-'+file.replace('.glb','.jpg')),Buffer.from(shot.data,'base64'));
+      }
+    }
     assert.equal(await evalJs("document.querySelectorAll('canvas').length"),1);
     await evalJs("document.querySelector('#reset').click()");
     assert.equal(await evalJs("document.querySelector('#active').hidden"),true);
