@@ -1,0 +1,65 @@
+[
+  {
+    "id": "bulguk-kindergarten",
+    "name": "불국유치원",
+    "group": "교육시설 · 외부",
+    "lat": 35.85043809,
+    "lon": 129.23918294,
+    "zoom": 110,
+    "detail": "공시 주소의 외부 위치 표식 · 실제 건물과 운영 현황 미확인",
+    "sources": [
+      "https://e-childschoolinfo.moe.go.kr/presch/preschSumry.do?pPresch=R100005897",
+      "https://map.kakao.com/link/map/%EB%B6%88%EA%B5%AD%EC%9C%A0%EC%B9%98%EC%9B%90,35.8504380936575,129.239182939805"
+    ],
+    "locationConfidence": "published-address-map-point",
+    "exteriorConfidence": "site-marker-only",
+    "xy": [
+      2543.5,
+      2049.1
+    ],
+    "elevation": 74.7667
+  },
+  {
+    "id": "hwangseong-elementary",
+    "name": "황성초등학교",
+    "group": "교육시설 · 외부",
+    "lat": 35.85939912,
+    "lon": 129.2233132,
+    "zoom": 135,
+    "detail": "공식 위치와 공개 문서상 본관 3층·후관 2층을 나타낸 다이어그램 · 배치·외장 미확인",
+    "sources": [
+      "https://www.data.go.kr/data/15021148/standard.do",
+      "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=8264b788-fb7d-45d9-819a-f6e5b2b91255",
+      "https://council.gb.go.kr/standing/bill/download?acode_sch=&bill_sch=&edate=&flag=&keyword=&page=1&pcode_proposal=&page=1&uid=656C0937BA06D56747A1AE27706858B0"
+    ],
+    "locationConfidence": "official-point",
+    "exteriorConfidence": "documented-storeys-diagram",
+    "xy": [
+      1111.3,
+      3044.9
+    ],
+    "elevation": 41.3517
+  },
+  {
+    "id": "geunhwa-girls-middle",
+    "name": "근화여자중학교",
+    "group": "교육시설 · 외부",
+    "lat": 35.87144,
+    "lon": 129.22681,
+    "zoom": 120,
+    "detail": "여중·여고 공유 부지의 위치 표식 · 여중 전용 동과 실제 외형 미확인",
+    "sources": [
+      "https://www.gbe.kr/gj/cm/cntnts/cntntsView.do?cntntsId=860&mi=4920",
+      "https://m.catholic.or.kr/web/addr/catholicInfo.asp?code=201004063&gubun=10",
+      "https://www.openstreetmap.org/way/480573276",
+      "https://mapcarta.com/W480573276"
+    ],
+    "locationConfidence": "shared-site-map-point",
+    "exteriorConfidence": "site-marker-only",
+    "xy": [
+      1426.9,
+      4383.0
+    ],
+    "elevation": 45.8052
+  }
+]
