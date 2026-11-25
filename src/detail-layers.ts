@@ -8,6 +8,7 @@ export type LayerSpec = {
   range?: number;
   window?: TerrainWindow;
   frameAsset?: boolean;
+  frameDirection?: [number, number, number];
   note: string;
 };
 export type LayerState<T> =
