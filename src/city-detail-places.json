@@ -1,0 +1,34 @@
+[
+  {
+    "id": "central-blocks",
+    "name": "봉황대·중심상가",
+    "group": "도심 확대",
+    "lon": 129.2106488,
+    "lat": 35.8412894,
+    "zoom": 480,
+    "detail": "고분과 상권 사이의 공개 윤곽",
+    "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol168/html/post/5765.html",
+    "osm": "https://www.openstreetmap.org/way/382249600",
+    "elevation": 47.9,
+    "xy": [
+      -31.7,
+      1032.3
+    ]
+  },
+  {
+    "id": "taejong-axis",
+    "name": "성동시장·황오동",
+    "group": "도심 확대",
+    "lon": 129.2161672,
+    "lat": 35.8452763,
+    "zoom": 510,
+    "detail": "공개 지도 기반 밀집 블록",
+    "source": "https://www.gyeongju.go.kr/webzine/GJstory/vol168/html/post/5765.html",
+    "osm": "https://www.openstreetmap.org/way/477075258",
+    "elevation": 46.6,
+    "xy": [
+      466.4,
+      1475.4
+    ]
+  }
+]
