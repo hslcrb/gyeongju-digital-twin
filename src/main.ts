@@ -5,6 +5,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import regionalPlaces from './places.json';
 import {createLayerController, strictGlb, type LayerSpec} from './detail-layers';
+import {createTerrainWindow} from './terrain-window';
 type Place = (typeof regionalPlaces)[number];
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, LayerSpec>;
@@ -32,6 +33,7 @@ catch{
   reset.disabled=true;
   throw new Error('WebGL 2 unavailable');
 }
+renderer.localClippingEnabled=true;
 const controls=new OrbitControls(camera,canvas);
 controls.minDistance=.011;
 controls.maxDistance=132;
@@ -55,6 +57,7 @@ controls.addEventListener('change',draw);
 let sphere:Sphere|undefined;
 let regionalModel:Group|undefined;
 let visibleDetail:Group|undefined;
+let terrainWindow:ReturnType<typeof createTerrainWindow>|undefined;
 const initialStatus='경주시 전역 · 초기 모델';
 class AccessExpired extends Error {}
 async function modelData(asset:string, revision:string): Promise<Group> {
@@ -79,6 +82,7 @@ const layers = createLayerController(
       visibleDetail = undefined;
     }
     if (regionalModel) regionalModel.visible = true;
+    terrainWindow?.select();
     camera.near=.0008;
     camera.far=300;
     controls.maxDistance=132;
@@ -93,12 +97,22 @@ const layers = createLayerController(
       visibleDetail=state.model;
       if (!visibleDetail.parent) scene.add(visibleDetail);
       visibleDetail.visible=true;
-      if (regionalModel) regionalModel.visible=!state.spec.replacesRegional;
+      if (regionalModel) regionalModel.visible=!state.spec.replacesRegional || !!state.spec.window;
+      terrainWindow?.select(state.spec.window);
       if (state.spec.replacesRegional) {
         // Depth precision close to thin road patches improves with a smaller range.
         camera.near=.0025;
         camera.far=22;
         controls.maxDistance=state.spec.range ?? 3.8;
+        controls.update();
+      }
+      if(state.spec.frameAsset){
+        const extent=new Box3().setFromObject(visibleDetail).getBoundingSphere(new Sphere());
+        const halfV=camera.fov*Math.PI/360;
+        const halfH=Math.atan(Math.tan(halfV)*camera.aspect);
+        const distance=extent.radius*1.10/Math.sin(Math.min(halfV,halfH));
+        controls.target.copy(extent.center);
+        camera.position.copy(extent.center).add(new Vector3(.07,.90,.65).normalize().multiplyScalar(distance));
         controls.update();
       }
       status.textContent=state.spec.note;
@@ -148,6 +162,7 @@ async function openModel(){
   try{
     regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__);
     scene.add(regionalModel);
+    terrainWindow=createTerrainWindow(regionalModel);
     sphere=new Box3().setFromObject(regionalModel).getBoundingSphere(new Sphere());
     for(const b of buttons.values())b.disabled=false;
     reset.disabled=false;

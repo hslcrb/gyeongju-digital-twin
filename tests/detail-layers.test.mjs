@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {createLayerController, strictGlb} from '../src/detail-layers.ts';
+import {loadSource} from './load-source.mjs';
+const {createLayerController, strictGlb}=await loadSource('../src/detail-layers.ts');
 
 const gampo={asset:'gampo.glb',revision:'x',replacesRegional:true,note:'감포'};
 const education={asset:'education-exteriors.glb',revision:'y',replacesRegional:false,note:'학교'};

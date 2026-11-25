@@ -14,3 +14,6 @@
 /education-exteriors.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/gampo-corridor.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
