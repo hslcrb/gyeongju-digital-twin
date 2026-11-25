@@ -5,3 +5,12 @@
 /gyeongju.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/city-detail.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/gampo.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/education-exteriors.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

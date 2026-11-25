@@ -1,9 +1,15 @@
 import './style.css';
-import {AmbientLight,Color,DirectionalLight,PerspectiveCamera,Scene,Sphere,Vector3,WebGLRenderer,Box3} from 'three';
+import {AmbientLight,Color,DirectionalLight,PerspectiveCamera,Scene,Sphere,Vector3,WebGLRenderer,Box3, type Group} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import places from './places.json';
+import regionalPlaces from './places.json';
+import {createLayerController, strictGlb, type LayerSpec} from './detail-layers';
+type Place = (typeof regionalPlaces)[number];
+declare const __MODEL_REVISION__: string;
+declare const __DETAIL_LAYERS__: Record<string, LayerSpec>;
+declare const __EXTRA_PLACES__: Place[];
+const places: Place[] = [...regionalPlaces, ...__EXTRA_PLACES__];
 
 const canvas=document.querySelector<HTMLCanvasElement>('#scene')!;
 const map=document.querySelector<HTMLElement>('#map')!;
@@ -12,7 +18,7 @@ const status=document.querySelector<HTMLElement>('#status')!;
 const active=document.querySelector<HTMLElement>('#active')!;
 const reset=document.querySelector<HTMLButtonElement>('#reset')!;
 const buttons=new Map<string,HTMLButtonElement>();
-// Same origin and a single Blender GLB. Rendering runs only when camera/viewport changes.
+// Same-origin Blender GLBs. Details load only after selection; rendering is demand-driven.
 const scene=new Scene();
 scene.background=new Color(0x182b31);
 scene.add(new AmbientLight(0xecf3ff,1.55));
@@ -47,7 +53,63 @@ function fit(){
 new ResizeObserver(fit).observe(map);
 controls.addEventListener('change',draw);
 let sphere:Sphere|undefined;
+let regionalModel:Group|undefined;
+let visibleDetail:Group|undefined;
+const initialStatus='경주시 전역 · 초기 모델';
+class AccessExpired extends Error {}
+async function modelData(asset:string, revision:string): Promise<Group> {
+  const url = new URL('./' + asset, document.baseURI);
+  if (url.origin !== location.origin) throw new Error('Unexpected model origin');
+  url.searchParams.set('v', revision);
+  const response = await fetch(url, {credentials:'same-origin', redirect:'manual'});
+  if (response.type === 'opaqueredirect' || response.status === 401 || response.status === 403 ||
+      response.status >= 300 && response.status < 400) throw new AccessExpired();
+  if (!response.ok || response.status === 206 || response.headers.get('content-type')?.includes('text/html')) {
+    throw new Error('Unexpected model response');
+  }
+  const data=await response.arrayBuffer();
+  strictGlb(data);
+  return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,url.href)).scene;
+}
+const layers = createLayerController(
+  spec => modelData(spec.asset, spec.revision),
+  state => {
+    if (visibleDetail) {
+      visibleDetail.visible = false;
+      visibleDetail = undefined;
+    }
+    if (regionalModel) regionalModel.visible = true;
+    camera.near=.0008;
+    camera.far=300;
+    controls.maxDistance=132;
+    if (state.phase === 'regional' && regionalModel) status.textContent = initialStatus;
+    if (state.phase === 'loading') status.textContent = '확대 모델을 불러오는 중 · 전역 모델 표시';
+    if (state.phase === 'error') {
+      status.textContent = state.reason instanceof AccessExpired
+        ? '인증이 만료되어 전역 모델만 표시해요. 새로고침해 주세요.'
+        : '확대 모델을 읽지 못해 전역 모델만 표시해요. 장소를 눌러 재시도할 수 있어요.';
+    }
+    if (state.phase === 'ready') {
+      visibleDetail=state.model;
+      if (!visibleDetail.parent) scene.add(visibleDetail);
+      visibleDetail.visible=true;
+      if (regionalModel) regionalModel.visible=!state.spec.replacesRegional;
+      if (state.spec.replacesRegional) {
+        // Depth precision close to thin road patches improves with a smaller range.
+        camera.near=.0025;
+        camera.far=22;
+        controls.maxDistance=state.spec.range ?? 3.8;
+        controls.update();
+      }
+      status.textContent=state.spec.note;
+    }
+    map.dataset.detail=state.phase === 'ready' ? state.spec.asset : state.phase;
+    camera.updateProjectionMatrix();
+    draw();
+  },
+);
 function frame(){
+  void layers.select();
   const center=sphere?.center??new Vector3(2,0,-3);
   const distance=sphere?.radius??34;
   const fitScale=Math.max(1,.85/camera.aspect);
@@ -57,7 +119,8 @@ function frame(){
   controls.update();draw();active.hidden=true;
   for(const b of buttons.values())b.removeAttribute('aria-current');
 }
-function show(p:(typeof places)[number]){
+function show(p:Place){
+  void layers.select(__DETAIL_LAYERS__[p.id]);
   const x=p.xy[0]/1000,z=-p.xy[1]/1000,y=p.elevation*2/1000;
   const radius=p.zoom/1000;
   const target=new Vector3(x,y,z);
@@ -81,32 +144,20 @@ for(const p of places){
 reset.disabled=true;
 reset.addEventListener('click',frame);
 fit();frame();
-declare const __MODEL_REVISION__: string;
-const modelUrl=new URL('./gyeongju.glb',document.baseURI);
-modelUrl.searchParams.set('v',__MODEL_REVISION__);
 async function openModel(){
   try{
-    const response=await fetch(modelUrl,{credentials:'same-origin',redirect:'manual'});
-    if(response.type==='opaqueredirect'||response.status===401||response.status===403||response.status>=300&&response.status<400){
-      status.textContent='인증이 끝났거나 만료됐어요. 현재 페이지를 새로고침해 주세요.';
-      return;
-    }
-    if(!response.ok||response.status===206||response.headers.get('content-type')?.includes('text/html')){
-      throw new Error('Unexpected model response');
-    }
-    const data=await response.arrayBuffer();
-    if(data.byteLength<20||new DataView(data).getUint32(8,true)!==data.byteLength)throw new Error('Incomplete GLB');
-    const {scene:model}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,modelUrl.href);
-    scene.add(model);
-    sphere=new Box3().setFromObject(model).getBoundingSphere(new Sphere());
+    regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__);
+    scene.add(regionalModel);
+    sphere=new Box3().setFromObject(regionalModel).getBoundingSphere(new Sphere());
     for(const b of buttons.values())b.disabled=false;
     reset.disabled=false;
-    status.textContent='경주시 전역 · 초기 모델';
     frame();
-  }catch{
-    status.textContent='3D 모델을 읽지 못했어요. 같은 페이지를 새로고침해 주세요.';
+  }catch(reason){
+    status.textContent=reason instanceof AccessExpired
+      ? '인증이 끝났거나 만료됐어요. 현재 페이지를 새로고침해 주세요.'
+      : '3D 모델을 읽지 못했어요. 같은 페이지를 새로고침해 주세요.';
   }
 }
 void openModel();
 canvas.addEventListener('webglcontextlost',(event)=>{event.preventDefault();status.textContent='그래픽 연결이 끊겼어요.';});
-canvas.addEventListener('webglcontextrestored',()=>{status.textContent=sphere?'경주시 전역 · 초기 모델':'3D 모델을 불러오는 중';draw();});
+canvas.addEventListener('webglcontextrestored',()=>{if(sphere) frame(); else status.textContent='3D 모델을 불러오는 중';draw();});
