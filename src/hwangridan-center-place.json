@@ -1,0 +1,15 @@
+[
+  {
+    "id": "hwangridan-center",
+    "name": "황리단길 생활문화센터",
+    "group": "역사 도심",
+    "lon": 129.21049445192082,
+    "lat": 35.835251738531674,
+    "zoom": 20,
+    "detail": "유리 난간·한옥 처마·출입 경사로",
+    "source": "https://access.visitkorea.or.kr/ms/detail.do?cotId=f8e4ee7a-a2b3-44a9-bc5f-d3bb5583e68e",
+    "osm": "https://www.openstreetmap.org/way/1481128675",
+    "elevation": 39.975009,
+    "xy": [-48.0975, 361.915]
+  }
+]
