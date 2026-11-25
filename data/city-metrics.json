@@ -1,0 +1,17 @@
+{
+  "bounds": [
+    -850,
+    -330,
+    1120,
+    2390
+  ],
+  "road_ways": 1116,
+  "greens": 62,
+  "mapped_walls": 34,
+  "buildings": 4000,
+  "tomb_footprints": 59,
+  "pitch": 508,
+  "mapped_trees": 43,
+  "mesh_batches": 27,
+  "faces": 82828
+}
