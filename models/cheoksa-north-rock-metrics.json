@@ -1,0 +1,31 @@
+{
+  "anchor": [
+    27280.535190017727,
+    -1780.6151779758527,
+    6.363800048828125
+  ],
+  "eyeNaturalElevation": [
+    3.1819000244140625,
+    2.9255218505859375
+  ],
+  "rock": {
+    "upper": {
+      "topFaces": 1978,
+      "closedFaces": 4120,
+      "vertexCount": 2144,
+      "maxDisplayRelief": 0.5652137808158351
+    },
+    "seaward": {
+      "topFaces": 1380,
+      "closedFaces": 2938,
+      "vertexCount": 1560,
+      "maxDisplayRelief": 0.7305188602998332
+    },
+    "south": {
+      "topFaces": 927,
+      "closedFaces": 2005,
+      "vertexCount": 1080,
+      "maxDisplayRelief": 0.5360422358838619
+    }
+  }
+}
