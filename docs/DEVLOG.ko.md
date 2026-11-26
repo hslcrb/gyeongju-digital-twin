@@ -165,3 +165,20 @@ blender -b models/gyeongju-world.blend --python-exit-code 1 \
 
 - 노선 BLOB, 역의 주행 선택, 첫 출발 전 요청 수, 무궁화호 복귀·캐시, 산천의 바퀴 높이·차체 길이, 도착 후 차종 해제를 구분해 테스트했다. Chromium의 1,280/390px에서 본 결과는 로컬 프로덕션 빌드 확인이며 운영 세션으로 입장해 본 것은 아니다.
 - 실서비스 루트와 신설 GLB 주소의 비로그인 HTTP 요청은 둘 다 기존 Cloudflare Access 로그인으로 이동했다. Access 정책과 Pages 설정은 변경하지 않았다.
+
+## KTX-산천 후속 기록: 첫 낙하와 원본 보존
+
+### 왜 4량으로 줄였나
+
+[코레일](https://github.com/hslcrb/Korail-digital-twin_Mugunghwaho/blob/e2e8e8c64a04e2866dd17d24e633d7e58d301701/docs/DEVLOG.ko.md)에서는 공식 제원을 참고한 10량(201m)으로 원형을 보여 준다. 드라켄은 기존 짧은 승강장과 연속 뱅크에 맞추는 **가상 장면**이라 앞 동력차 → 객차 2량 → 뒤집은 뒤 동력차를 38% 크기로 사용했다. [티익스프레스](https://github.com/hslcrb/everland-resort-digital-twin/blob/955a71ebd4301314c77622aa96a2d606d703fb91/docs/DEVLOG.md)는 목조 순환 장면에 맞춘 44%·2량이다. 같은 차체의 비율과 재질은 공유하되 차량 수와 카메라, 정차 규칙은 각 노선이 따로 관리한다. 두 차체의 Git blob은 세 저장소에서 서로 일치한다. 동력차 **461,860바이트** (`509e57e…`), 객차 **447,112바이트** (`a96dbff…`), 합계 **908,972바이트**다. 이 합계는 모델 파일만의 크기이며 gzip·브라우저 전송량이나 전체 장면 크기가 아니다.
+
+| 확인 지점 | 기대 결과 | 근거 |
+| --- | --- | --- |
+| 정차 중 변경 | 기존 무궁화호를 유지한 채 산천 파일을 요청하고, 로드가 완료된 뒤 교체 | 로컬 Chromium 데스크톱·390px; 자산과 상태 검사 |
+| 상승·첫 낙하 | 뱅크를 따라 차량이 각기 기울고 차량 끝의 연결부가 벌어져 보이지 않는지 확인 | [첫 낙하 Blender 렌더](renders/gyeongju-ktx-draken.jpg), 첫 낙하의 스틸 |
+| 완주 후 정차 | 편성의 출발·도착 위치와 방향이 맞고, 정차 뒤 다시 차종을 고를 수 있음 | Blender 1,075프레임 시작·끝 변환 대조, 별도의 웹 주행 검수 |
+
+### 편집 파일과 운영은 별개
+
+- [경주 전역 원본](../models/gyeongju-world.blend)은 그대로다. [장면 조립 스크립트](../scripts/assemble-draken-ktx.py)가 원본의 카메라·컬렉션 가시성과 무궁화호 장면을 보존하면서 산천 장면이 든 **별도 파일**을 저장한다. 이 기능 릴리스에 전역 원본을 바꾼 새 통합 `.blend`는 포함되지 않는다.
+- [PR #19](https://github.com/hslcrb/gyeongju-digital-twin/pull/19)의 기능 버전 `fe454201829fabfea1176458ee77fca9286484a9` [Cloudflare Pages 체크](https://github.com/hslcrb/gyeongju-digital-twin/commit/fe454201829fabfea1176458ee77fca9286484a9/checks)는 **2026-11-26 20:43:21 KST 성공**이었다. 브라우저의 조작 확인은 당시 로컬 프로덕션 빌드였고, 운영에서는 비로그인 루트·모델 주소가 기존 Access로 이동하는 것을 확인했다. 로그인 운영 세션의 완주와 기기별 성능은 별도 확인 사항이다.
