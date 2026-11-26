@@ -88,3 +88,14 @@ test('platform and grade-aware rail frame follow the ordered pinned XY trace',as
   assert.ok(peak<.71,'XY corner smoothing stays within declared budget');
   assert.ok(bestVertical>.98,'near vertical geometry visible');
 });
+test('photographic exterior details are actual independently addressable geometry',async()=>{
+  const scene=await load();
+  for(const [prefix,min] of Object.entries({
+    Park_DrakenTrackTies:7000,Park_DrakenCollars:1000,
+    Park_DrakenLiftAccess:4000,Park_DrakenPortal:5000,Park_DrakenDragon:8500,
+  })){
+    let vertices=0;
+    scene.traverse(mesh=>{if(mesh.isMesh&&mesh.name.startsWith(prefix))vertices+=mesh.geometry.attributes.position.count});
+    assert.ok(vertices>=min,prefix+' mesh vertices: '+vertices);
+  }
+});

@@ -18,6 +18,7 @@ parser.add_argument("out",type=Path)
 parser.add_argument("--source",type=Path,default=root/'data/gyeongju-world-park-source.json')
 parser.add_argument("--layout",type=Path,default=root/'data/gyeongju-world-park-layout.json')
 parser.add_argument("--render",action="store_true")
+parser.add_argument("--details-only",action="store_true")
 args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
 out=args.out.resolve()
 out.mkdir(parents=True,exist_ok=True)
@@ -41,6 +42,8 @@ pal={
     "Gold":(.80,.50,.138),"GoldShadow":(.45,.243,.073),"NameRed":(.47,.026,.050),
     "Patina":(.27,.411,.395),"PatinaDark":(.164,.259,.264),"AquaPlaza":(.252,.546,.609),"UmbrellaOrange":(.76,.224,.064),"NightBlue":(.009,.035,.082),"Glass":(.056,.118,.153),"Black":(.013,.019,.025),
     "TrackAmber":(.745,.319,.030),"TrackSteel":(.64,.234,.014),"TrackHighlight":(.91,.442,.034),
+    "DragonHide":(.235,.051,.032),"DragonShade":(.103,.023,.019),"DragonBelly":(.414,.143,.052),"DragonHorn":(.177,.157,.123),"DragonEye":(.61,.31,.022),
+    "BrickRust":(.27,.073,.036),"BrickLight":(.39,.135,.066),"SteelGrate":(.143,.177,.195),"DarkBolt":(.08,.063,.052),
     "TrackSupport":(.327,.121,.037),"TrackIron":(.058,.076,.091),"Concrete":(.39,.405,.395),
     "RockUmber":(.247,.163,.112),"RockOchre":(.383,.263,.162),"RockAsh":(.303,.265,.214),
     "RailFence":(.115,.170,.172),"QueueRed":(.543,.052,.032),"Pine":(.043,.115,.061),"PineLight":(.071,.173,.084),
@@ -405,6 +408,116 @@ def draken_station():
         B('TrackIron',x,-12.3,.63,.075,.075,1.18)
         if x<7:tube(group,'QueueRed',t((x,-12.3,1.01)),t((x+3,-12.3,1.01)),.026,n=5)
 
+def valley_portal():
+    # The photographed Draken Valley portal is separate from the loading shed.
+    t=transform((6489.1,667.8),142)
+    name='Park_DrakenPortal'
+    B=lambda m,x,y,z,w,d,h:box(name,m,(x,y,z),(w,d,h),t)
+    for side in (-1,1):
+        x=side*4.25
+        B('BrickRust',x,0,3.25,2.9,2.65,6.5)
+        for row in range(24):
+            for col in range(7):
+                dx=(col-3)*.399+(.16 if row%2 else 0)
+                B(('BrickRust','BrickLight','RockUmber')[(row*5+col)%3],x+dx,-1.35,(row+.5)*.27,.376,.10,.244)
+        for z in (.35,3.45,6.24):
+            B('Sandstone',x,-1.46,z,3.16,.53,.31)
+        for dz in range(8):
+            z=1.22+dz*.60
+            B('SandstoneDark',x-side*1.42,-1.41,z,.36,.20,.54)
+        B('Sandstone',x,-1.52,2.29,1.25,.19,2.63)
+        B('Black',x,-1.65,2.29,.92,.08,1.98)
+        for offset in (-.30,0,.30):
+            B('TrackIron',x+offset,-1.72,2.30,.067,.09,1.94)
+        for z in (1.58,2.02,2.47,2.90):
+            B('TrackIron',x,-1.73,z,.93,.12,.06)
+    # Segmented ashlar voussoirs leave a real opening, not a texture-darkened box.
+    arche(name,'RockOchre',t,0,-1.40,1.26,3.68,2.80,.70,parts=17)
+    arche(name,'Sandstone',t,0,-1.58,-1.28,3.68,3.48,.20,parts=34)
+    for i in range(17):
+        a,b=(i+.07)*math.pi/17,(i+.93)*math.pi/17
+        arche(name,('Sandstone','SandstoneDark','RockOchre')[i%3],t,0,-1.69,-1.45,3.68,2.80,.63,a,b,1)
+    B('WallWood',0,-1.67,7.52,11.52,.36,.82)
+    B('RockUmber',0,-1.45,7.91,11.96,.50,.21)
+    label(name,'Gold','DRAKEN',(0,-1.93,7.48),5.42,.59,t)
+    # The reference's asymmetric tower and slender pointed Gothic openings.
+    for x,h in ((-4.65,11.55),(4.58,9.48)):
+        B('BrickRust',x,.36,(h+6.5)/2,2.64,2.47,h-6.5)
+        for z in (6.71,h-.28,h):
+            B('Sandstone',x,.25,z,2.86,2.67,.22)
+        B('Black',x,-.91,h-2.03,.59,.16,1.56)
+        arche(name,'Sandstone',t,x,-1.10,-.82,h-1.29,.31,.17,parts=12)
+        tube(name,'RoofGreen',t((x,.36,h+.07)),t((x,.36,h+1.64)),1.84,.20,n=8)
+        tube(name,'DarkBolt',t((x,.36,h+1.60)),t((x,.36,h+2.26)),.104,.02,n=8)
+
+    group='Park_DrakenDragon'
+    # Sculpted open-jawed sculpture: continuous, tapering neck; no stacked primitives.
+    def sweep(rings,material,n=26,detail=False):
+        # The spine curve is in the façade's coordinate system.
+        pts=[Vector(q[:3]) for q in rings]
+        rows=[]
+        for i,(x,y,z,a,b) in enumerate(rings):
+            tangent=(pts[min(i+1,len(pts)-1)]-pts[max(0,i-1)]).normalized()
+            right=tangent.cross(Vector((0,1,0))).normalized()
+            side=tangent.cross(right)
+            rows.append([pts[i]+right*(math.cos(j*math.tau/n)*a)+side*(math.sin(j*math.tau/n)*b) for j in range(n)])
+        for i,(a,b) in enumerate(zip(rows,rows[1:])):
+            for j in range(n):
+                k=(j+1)%n
+                m='DragonBelly' if detail and n*.59<j<n*.87 else material
+                face(group,m,[t(a[j]),t(a[k]),t(b[k]),t(b[j])])
+                if detail and (j+i)%2==0 and m==material:
+                    center=(a[j]+a[k]+b[j]+b[k])*.25
+                    normal=center-(pts[i]+pts[i+1])*.5
+                    tip=center+normal.normalized()*.049
+                    for p,q in ((a[j],a[k]),(a[k],b[k]),(b[k],b[j]),(b[j],a[j])):
+                        face(group,'DragonHide' if (i+j)%5 else 'DragonShade',
+                             [t(p.lerp(center,.31)),t(q.lerp(center,.31)),t(tip)])
+        face(group,material,[t(v) for v in rows[0][::-1]])
+        face(group,material,[t(v) for v in rows[-1]])
+    spine=[(-6.34,-3.15,.43,1.13,.82),(-6.51,-3.06,1.02,1.17,.85),(-6.83,-2.95,1.64,1.08,.79),
+           (-7.11,-2.88,2.30,1.0,.71),(-7.31,-2.79,2.99,.87,.65),(-7.34,-2.75,3.64,.80,.59),
+           (-7.18,-2.79,4.27,.70,.54),(-6.82,-2.94,4.83,.64,.48),(-6.31,-3.14,5.19,.55,.44),
+           (-5.78,-3.37,5.31,.54,.46),(-5.22,-3.51,5.28,.56,.51),(-4.80,-3.63,5.20,.51,.49),
+           (-4.43,-3.75,5.08,.32,.38),(-3.92,-3.88,5.15,.28,.28),(-3.56,-3.93,5.25,.13,.21)]
+    # Subdivide the sculpted silhouette with a local cubic; retain its deliberate hook.
+    dense=[]
+    for i in range(len(spine)-1):
+        a,b,c,d=spine[max(0,i-1)],spine[i],spine[i+1],spine[min(len(spine)-1,i+2)]
+        for j in range(4):
+            f=j/4
+            dense.append(tuple(.5*((2*v)+(-u+w)*f+(2*u-5*v+4*w-x)*f*f+(-u+3*v-3*w+x)*f*f*f)
+                               for u,v,w,x in zip(a,b,c,d)))
+    sweep([*dense,spine[-1]],'DragonHide',56,True)
+    sweep([(-5.22,-3.55,4.91,.41,.44),(-4.88,-3.71,4.59,.25,.34),(-4.40,-3.81,4.52,.17,.26),(-3.88,-3.89,4.63,.11,.16),(-3.66,-3.96,4.79,.06,.10)],'DragonShade',24)
+    for i,(x,y,z,a,b) in enumerate(spine[3:12]):
+        sign=-1 if i<4 else 1
+        sweep([(x-a*.6,y+.28,z+a*.51,.17,.17),(x-.27,y+.41,z+a+.52,.10,.10),
+               (x-.50*sign,y+.48,z+a+.70,.025,.025)],'DragonHorn',12)
+    for side in (-1,1):
+        x,z=-5.13,5.43
+        y=-3.59+side*.40
+        tube(group,'DragonShade',t((x,y,z)),t((x,y+side*.082,z)),.23,n=18)
+        tube(group,'DragonEye',t((x,y+side*.080,z)),t((x,y+side*.110,z)),.138,n=18)
+        tube(group,'Black',t((x+.056,y+side*.108,z-.038)),t((x+.056,y+side*.126,z+.038)),.025,n=10)
+        for q in range(8):
+            x=-4.84+.145*q;y=-3.63+side*.27-.032*q;z=4.95+.012*q
+            tube(group,'Ivory',t((x,y,z)),t((x+.037,y-.019,z-.24+.012*q)),.055,.012,n=9)
+    # Folded wing membrane uses curved spans between the prominent finger bones.
+    base=Vector((-7.05,-2.64,2.76))
+    tip=Vector((-11.4,-1.67,7.82))
+    perimeter=[tip,Vector((-10.87,-1.31,6.63)),Vector((-10.2,-1.35,5.31)),
+               Vector((-9.20,-1.24,4.17)),Vector((-8.33,-1.62,3.57)),base]
+    for i,(p,q) in enumerate(zip(perimeter,perimeter[1:])):
+        rows=[]
+        for j in range(12):
+            f=(j+1)/12
+            rows.append([base+(p.lerp(q,k/10)-base)*f+Vector((0,-.32*math.sin(math.pi*k/10)*math.sin(math.pi*f),0)) for k in range(11)])
+        for a,b in zip(rows,rows[1:]):
+            for k in range(10): face(group,'DragonShade' if i%2 else 'DragonHide',[t(a[k]),t(b[k]),t(b[k+1]),t(a[k+1])])
+        tube(group,'DragonBelly',t(base),t(p),.093,.028,n=11)
+        tube(group,'DragonHorn',t(p),t(p+(p-base).normalized()*.22),.063,.008,n=10)
+
 def arc_profile(keys, s):
     # Monotone Hermite profile: smooth without inventing overshoot at elevation keys.
     for i in range(len(keys)-1):
@@ -474,17 +587,47 @@ def ride():
                 k=(j+1)%Nv
                 face(group,mat,[prev[j],prev[k],nxt[k],nxt[j]])
     group='Park_DrakenRails'
-    continuous(group,'TrackAmber',(.137,.137),-1.12,0)
-    continuous(group,'TrackHighlight',(.137,.137),1.12,0)
-    continuous(group,'TrackSteel',(.475,.235),0,-.73,6)
+    continuous(group,'TrackAmber',(.137,.137),-1.12,0,14)
+    continuous(group,'TrackHighlight',(.137,.137),1.12,0,14)
+    continuous(group,'TrackSteel',(.495,.242),0,-.73,10)
+    def support(p0,p1,r0,r1):
+        name='Park_DrakenColumns'
+        collar='Park_DrakenCollars'
+        a,b=Vector(p0),Vector(p1)
+        d=(b-a).normalized()
+        ell=(b-a).length
+        tube(name,'TrackSupport',a,b,r0,r1,n=14)
+        foot=a+d*.23
+        tube(collar,'TrackIron',foot-d*.13,foot+d*.09,r0*1.48,n=14)
+        ups=d.cross(Z if abs(d.z)<.94 else Vector((1,0,0))).normalized()
+        right=d.cross(ups)
+        for j in range(6):
+            theta=j*math.tau/6
+            k=foot+(ups*math.cos(theta)+right*math.sin(theta))*r0*1.19
+            tube(collar,'DarkBolt',k+d*.08,k+d*.19,.054,n=6)
+        if ell>5:
+            joint=a+d*(ell*.69)
+            r=r0*.31+r1*.69
+            tube(collar,'TrackSupport',joint-d*.055,joint+d*.12,r*1.14,n=14)
+        tube(collar,'TrackIron',b-d*.33,b-d*.13,r1*1.28,n=12)
+
     next_tie=0;next_foot=14.0
     for i,p in enumerate(centers):
         u,v=frames[i]
         if lengths[i]>=next_tie:
             next_tie=lengths[i]+2.8
-            tube(group,'TrackSteel',p-u*1.12,p+u*1.12,.077,n=5)
-            tube(group,'TrackSteel',p-u*1.05,p-v*.65,.091,n=5)
-            tube(group,'TrackSteel',p+u*1.05,p-v*.65,.091,n=5)
+            f=u.cross(v).normalized()
+            ties='Park_DrakenTrackTies'
+            def beam(q,w,d,h,m):
+                corners=[q+u*w*a+f*d*b+v*h*c for a,b,c in ((-.5,-.5,-.5),(.5,-.5,-.5),(.5,.5,-.5),(-.5,.5,-.5),(-.5,-.5,.5),(.5,-.5,.5),(.5,.5,.5),(-.5,.5,.5))]
+                cell(ties,m,corners)
+            beam(p-v*.17,2.38,.23,.19,'TrackSteel')
+            for side in (-1,1):
+                mount=p+u*(side*1.11)-v*.15
+                beam(mount,.29,.38,.16,'TrackAmber')
+                for j in (-1,1):
+                    tube(ties,'DarkBolt',mount+f*(j*.13)+v*.05,mount+f*(j*.13)+v*.095,.041,n=6)
+                tube(ties,'TrackSteel',p+u*(side*1.03)-v*.22,p-v*.66,.101,n=8)
         if lengths[i]<next_foot or 0<lengths[i]<14:continue
         next_foot=lengths[i]+13.5
         x,y,z=p
@@ -497,10 +640,10 @@ def ride():
                 foot=p+u*side*min(8.4,2+h*.12)
                 zz=terrain(foot.x,foot.y)
                 b=(foot.x,foot.y,zz+.32)
-                tube('Park_DrakenColumns','TrackSupport',b,p-v*.72,.43+h*.007,.32+h*.004,n=9)
+                support(b,p-v*.72,.43+h*.007,.32+h*.004)
                 box('Park_DrakenColumns','Concrete',(foot.x,foot.y,zz+.18),(2.8,2.8,.40))
         else:
-            tube('Park_DrakenColumns','TrackSupport',(x,y,ground),p-v*.64,.36,.28,n=7)
+            support((x,y,ground),p-v*.64,.36,.28)
     round6=lambda p:[round(p.x*S,8),round(p.z*S,8),round(-p.y*S,8)]
     # Visible maintenance platform and guard rails emphasize the hold before the drop.
     previous=None
@@ -514,11 +657,63 @@ def ride():
             tube('Park_DrakenAccess','TrackIron',c,outer+v*.96,.038,n=6)
         if i%3==0:tube('Park_DrakenAccess','TrackIron',outer,outer+v*.96,.041,n=6)
         previous=(inner,outer,outer+v*.96)
+    # Photo-visible lift walkway, handrails and one galvanized zigzag access stair.
+    # Scenic geometry is intentionally not a real maintenance design or a map of access.
+    def access_run(start,end,side,step_mode=False):
+        mesh='Park_DrakenLiftAccess'
+        indices=[i for i,f in enumerate(fractions) if start<=f<=end]
+        if len(indices)<2:return
+        last=None
+        next_bar=0
+        for n,i in enumerate(indices):
+            p=centers[i];u,v=frames[i]
+            a=p+u*(side*1.64)-v*.36
+            b=p+u*(side*2.69)-v*.36
+            c=b+v*1.05
+            if lengths[i]>=next_bar or last is None or i==indices[-1]:
+                if last:
+                    aa,bb,cc,last_v=last
+                    face(mesh,'SteelGrate',[aa,a,b,bb])
+                    for h in (.48,1.05):
+                        tube(mesh,'TrackIron',bb+last_v*h,b+v*h,.036,n=7)
+                    for j in range(1,6):
+                        w=j/6
+                        l=aa.lerp(a,w);r=bb.lerp(b,w)
+                        if step_mode:
+                            face(mesh,'SteelGrate',[l,r,r-v*.087,l-v*.087])
+                        tube(mesh,'TrackIron',l,r,.025,n=6)
+                tube(mesh,'TrackIron',b,c,.049,n=8)
+                last=(a,b,c,v)
+                next_bar=lengths[i]+1.55
+    access_run(.026,.087,-1,True)
+    access_run(.087,.109,-1)
+    access_run(.393,.421,1)
+    i=min(range(N),key=lambda i:abs(fractions[i]-.400))
+    p=centers[i]+frames[i][0]*5.3
+    x,y,z=p;ground=terrain(x,y)
+    steps='Park_DrakenLiftAccess'
+    floors=max(3,round((z-ground-1.0)/4))
+    floor_height=(z-ground-1.)/floors
+    for dx in (-1.55,1.55):
+        for dy in (-1.23,1.23):
+            tube(steps,'SteelGrate',(x+dx,y+dy,ground),(x+dx,y+dy,z-.75),.105,n=9)
+    for k in range(floors):
+        z0=ground+(k+1)*floor_height
+        box(steps,'SteelGrate',(x,y,z0),(3.30,2.72,.11))
+        sign=1 if k%2==0 else -1
+        for j in range(15):
+            t=j/15
+            box(steps,'SteelGrate',(x+sign*(t-.5)*2.98,y-.57,t*floor_height+z0-floor_height),( .24,1.12,.082))
+        for dy in (-1.18,.06):
+            tube(steps,'SteelGrate',(x-sign*1.49,y+dy,z0-floor_height+1.04),(x+sign*1.49,y+dy,z0+1.04),.032,n=7)
+        for dx in (-1.61,1.61):
+            tube(steps,'TrackIron',(x+dx,y-1.23,z0),(x+dx,y+1.23,z0+floor_height),.056,n=7)
     return {'version':1,'closed':True,'stationIndex':0,'points':[round6(p) for p in centers],
             'ups':[[round(v.x,6),round(v.z,6),round(-v.y,6)] for _,v in frames]}
 
 main_gate()
 draken_station()
+valley_portal()
 track=ride()
 
 # Small outdoor furniture and key attraction silhouettes complement map footprints.
@@ -614,7 +809,15 @@ for p in data.get('points',[]):
 for (group,mat),(verts,faces) in sorted(batches.items()):
     name=group+'_'+mat
     mesh=bpy.data.meshes.new(name)
+    smooth=(group=='Park_DrakenRails' or group=='Park_DrakenDragon')
+    if smooth:
+        unique={}
+        index=[unique.setdefault(tuple(round(x,6) for x in v),len(unique)) for v in verts]
+        faces=[tuple(index[i] for i in f) for f in faces]
+        verts=list(unique)
     mesh.from_pydata([tuple(S*x for x in v) for v in verts],[],faces)
+    if smooth:
+        for p in mesh.polygons:p.use_smooth=True
     mesh.update()
     obj=bpy.data.objects.new(name,mesh)
     scene.collection.objects.link(obj)
@@ -658,7 +861,10 @@ if args.render:
     for name,pos,focus,lens in (
       ('gyeongju-world-gate',(lx,ly,zz),(tx,ty,tz),48),
       ('gyeongju-world-draken',(target[0]+186,target[1]-186,terrain(*target)+58),(target[0],target[1],terrain(*target)+24),38),
+      ('draken-portal-detail',(6464.8,698.1,terrain(6464.8,698.1)+3.7),(6487,667.8,terrain(6487,667.8)+6.8),51),
+      ('draken-structure-detail',(6624,636,terrain(6624,636)+43),(6529,610,terrain(6529,610)+34),56),
     ):
+        if args.details_only and not name.startswith('draken-'):continue
         obj.location=Vector(pos)*S
         obj.rotation_euler=(Vector(focus)*S-obj.location).to_track_quat('-Z','Y').to_euler()
         cam.lens=lens;scene.render.filepath=str(out/(name+'.jpg'));bpy.ops.render.render(write_still=True)
