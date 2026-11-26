@@ -50,11 +50,12 @@ const gates:Rect=[.63247,.26099,.65345,.34856];
 const kindergarten:Rect=[2.516,-2.081,2.575,-2.017];
 const sila:Rect=[.0712116449,-.9446195560,.0952116449,-.9186195560];
 const wolji:Rect=[1.225,-.455,1.556,-.162];
+const centralMarket:Rect=[-.46113,-1.40388,-.39811,-1.39560];
 const museum:Rect=[1.393,.218,1.651,.417];
 const bulguksa:Rect=[10.792,4.522,11.026,4.746];
 const school:Rect=[1.333,-4.424,1.517,-4.295];
-// Three legacy district cuts + eight storefront footprints, with headroom.
-const maxCuts=12;
+// Three legacy district cuts + eight storefronts + bell + market.
+const maxCuts=16;
 const cityRoad=/^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|footway|service|pedestrian|living_street)/;
 const cityBuildings=/^(building-facades|flat-roofs|mapped-or-inferred-pitch)/;
 const coarsePark=/^대릉원_고분_개념/;
@@ -113,6 +114,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
       if(has('woljeonggyo'))cuts.push(gates);
       if(has('hwangridan-streetfronts'))cuts.push(...shopCuts);
       if(has('silla-great-bell-city'))cuts.push(sila);
+      if(has('gyeongju-central-market-city'))cuts.push(centralMarket);
     }
     if(has('woljeonggyo')&&/^terrain/.test(name))cuts.push(bridgeJoin);
     if(has('silla-great-bell-city')&&/^terrain/.test(name))cuts.push(sila);

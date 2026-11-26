@@ -42,7 +42,7 @@ test('regional and detailed ground survive, with local cuts and only duplicate l
   const schema={vertexShader:'#include <common>\n#include <worldpos_vertex>',fragmentShader:'#include <common>\n#include <clipping_planes_fragment>',uniforms:{}};
   base.children[0].material.onBeforeCompile(schema);
   assert.match(schema.fragmentShader,/discard/);
-  assert.equal(schema.uniforms.cityWindows.value.length,12);
+  assert.equal(schema.uniforms.cityWindows.value.length,16);
   assert.deepEqual(base.children[4].material.userData.cityCutWindows,[]);
 });
 test('camera framing neither switches worlds nor cuts off the distant city',()=>{
@@ -202,4 +202,24 @@ test('the sloped kindergarten site patch preserves roadway and the surrounding D
  applyWorldComposition(m);
  assert.deepEqual(base.children[0].material.userData.cityCutWindows,[[2.516,-2.081,2.575,-2.017]]);
  assert.deepEqual(base.children[1].material.userData.cityCutWindows,[]);
+});
+
+test('night exterior substitutions retire only their explicit proxies and use every required cut',()=>{
+ const base=groupWith('Copernicus_DSM','동궁과_월지_하부','경주역_역동_개념','경주역_지붕_개념','수역_28419792','primary');
+ const city=groupWith('building-facadesfacade_grey','terrainland','streetsasphalt','flat-roofsroof_red');
+ const m=new Map([['gyeongju.glb',base],['city-detail.glb',city]]);
+ const shops=Array.from({length:8},(_,i)=>[i,i,i+.4,i+.4]);
+ for(const name of ['hwangnamgwan','hwangridan-center','woljeonggyo','hwangridan-streetfronts','silla-great-bell-city'])m.set(name+'.glb',groupWith('detail'));
+ applyWorldComposition(m,shops);
+ assert.ok(base.children.slice(1).every(o=>o.visible));
+ assert.equal(city.children[0].material.userData.cityCutWindows.length,12);
+ const prior=city.children.slice(1,3).map(o=>o.material.userData.cityCutWindows);
+ for(const name of ['gyeongju-station-exterior','donggung-wolji','gyeongju-central-market-city'])m.set(name+'.glb',groupWith('detail'));
+ applyWorldComposition(m,shops);
+ assert.deepEqual(base.children.slice(1).map(n=>n.visible),[false,false,false,true,true]);
+ assert.ok(base.children[0].material.userData.cityCutWindows.some(r=>r[0]===1.225));
+ assert.equal(city.children[0].material.userData.cityCutWindows.length,13);
+ assert.deepEqual(city.children[0].material.userData.cityCutWindows.at(-1),[-.46113,-1.40388,-.39811,-1.39560]);
+ assert.deepEqual(city.children.slice(1,3).map(o=>o.material.userData.cityCutWindows),prior);
+ assert.equal(city.children[3].material.userData.cityCutWindows.length,13);
 });
