@@ -169,6 +169,10 @@ for path in paths:
                 obj.name.startswith('BomunWoodlandPineFar_') or obj.data.name in {'BomunWoodlandPine_0.001','BomunWoodlandPine_1.001'}):
             obj.hide_set(True)
             obj.hide_render=True
+        if path.stem=='bomun-north-verge' and obj.type=='MESH' and (
+                obj.name.startswith('BomunNorthCanopyFar_') or obj.data.name in {'BomunNorthCanopy_0.001','BomunNorthCanopy_1.001'}):
+            obj.hide_set(True)
+            obj.hide_render=True
         if path.stem=='gwanseong-pine-edge' and obj.type=='MESH' and (
                 obj.name.startswith('GwanseongPineFar_') or obj.data.name in {'GwanseongPine_0.001','GwanseongPine_1.001'}):
             obj.hide_set(True)
