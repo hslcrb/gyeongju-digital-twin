@@ -12,9 +12,17 @@ function revision(data: Buffer) {
 
 const model = bytes('./assets/gyeongju.glb');
 if (!model) throw new Error('Missing regional model assets/gyeongju.glb');
+const schoolFacade='./assets/geunhwa-middle-exterior.glb';
 const education = bytes('./src/education-exteriors.json');
 const additions = education && bytes('./assets/education-exteriors.glb')
-  ? JSON.parse(education.toString('utf8')) : [];
+  ? JSON.parse(education.toString('utf8')) as {id:string; detail:string; exteriorConfidence:string}[] : [];
+if (!bytes(schoolFacade)) {
+  const place=additions.find(p=>p.id==='geunhwa-girls-middle');
+  if (place) {
+    place.detail='여중·여고 공유 부지의 위치 표식 · 본관 외관 파일 없음';
+    place.exteriorConfidence='site-marker-only';
+  }
+}
 const city = bytes('./src/city-detail-places.json');
 const cityPlaces = city && bytes('./assets/city-detail.glb') ? JSON.parse(city.toString('utf8')) : [];
 const corridor = bytes('./src/gampo-corridor-places.json');
@@ -36,6 +44,9 @@ detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', true,
 detail(['gampo'], 'gampo.glb', true, '감포항 확대 · 공개 지도 해안·방파제 · 시설은 근사', 3.4);
 detail(['bulguk-kindergarten','hwangseong-elementary','geunhwa-girls-middle'],
   'education-exteriors.glb', false, '교육시설 · 위치 표기와 공개 자료 기반 외관 도식');
+// Keep the shared schematic as the build fallback if the optional facade is absent.
+detail(['geunhwa-girls-middle'], 'geunhwa-middle-exterior.glb', true,
+  '근화여중 본관 외관 · 2023년 실사진 기준 · 치수와 후면은 근사', .27, undefined, true, [-.20,.16,1]);
 
 detail(['gampo-corridor'], 'gampo-corridor.glb', false,
   '경주 도심–감포항 개관 · 국도4호선 기반 · 통행 안내 아님', undefined, undefined, true);
