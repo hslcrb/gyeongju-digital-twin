@@ -113,3 +113,6 @@
 /premium-dance-building.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/silla-great-bell-city.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

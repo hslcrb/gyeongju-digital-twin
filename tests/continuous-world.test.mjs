@@ -183,3 +183,13 @@ test('the academy replacement switches only the studio storefront object',()=>{
  m.set('premium-dance-building.glb',groupWith('Premium_Dance_Address'));applyWorldComposition(m);
  assert.deepEqual(base.children.map(n=>n.visible),[false,true]);
 });
+
+test('Silla Bell replaces only the 24 by 26 metre city terrain and building window',()=>{
+ const city=groupWith('terrainland','building-facades','streetsasphalt');
+ const m=new Map([['city-detail.glb',city]]);
+ applyWorldComposition(m);
+ assert.ok(city.children.every(o=>!o.material.userData.cityCutWindows.length));
+ m.set('silla-great-bell-city.glb',groupWith('pavilion'));applyWorldComposition(m);
+ for(const o of city.children.slice(0,2))assert.deepEqual(o.material.userData.cityCutWindows,[[.0712116449,-.944619556,.0952116449,-.918619556]]);
+ assert.deepEqual(city.children[2].material.userData.cityCutWindows,[]);
+});

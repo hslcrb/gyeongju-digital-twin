@@ -47,6 +47,7 @@ const bridgeJoin:Rect=[.586,.251,.700,.356];
 const hwangnam:Rect=[-.14352,-.22921,-.10429,-.17219];
 const culture:Rect=[-.06918,-.37873,-.02801,-.33918];
 const gates:Rect=[.63247,.26099,.65345,.34856];
+const sila:Rect=[.0712116449,-.9446195560,.0952116449,-.9186195560];
 const museum:Rect=[1.393,.218,1.651,.417];
 const bulguksa:Rect=[10.792,4.522,11.026,4.746];
 const school:Rect=[1.333,-4.424,1.517,-4.295];
@@ -105,8 +106,10 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
       if(has('hwangridan-center'))cuts.push(culture);
       if(has('woljeonggyo'))cuts.push(gates);
       if(has('hwangridan-streetfronts'))cuts.push(...shopCuts);
+      if(has('silla-great-bell-city'))cuts.push(sila);
     }
     if(has('woljeonggyo')&&/^terrain/.test(name))cuts.push(bridgeJoin);
+    if(has('silla-great-bell-city')&&/^terrain/.test(name))cuts.push(sila);
     if(has('woljeonggyo')&&/^(mapped-green|street)/.test(name))cuts.push(namcheon);
     return {visible:!(haveRoadNetwork&&/^(streets|street-joints)/.test(name)),cuts};
   });
