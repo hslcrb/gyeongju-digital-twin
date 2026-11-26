@@ -3,7 +3,7 @@ import math,subprocess
 from PIL import Image,ImageDraw
 from pathlib import Path
 p=Path('raw');base='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile'
-z=18;lon=129.1786194;lat=35.8607178
+z=18;lon=129.22025;lat=35.83400
 ell=lambda x,y:((x+180)/360*2**z,(1-math.asinh(math.tan(math.radians(y)))/math.pi)/2*2**z)
 a,b=ell(lon,lat);X,Y=int(a)-1,int(b)-1
 o=Image.new('RGB',(768,768))

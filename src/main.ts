@@ -130,6 +130,8 @@ const reducedSeaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 reducedSeaMotion.addEventListener('change',draw);
 document.addEventListener('visibilitychange',draw);
 let pending=0;
+let eastGardenBatches:{near?:Mesh;far?:Mesh;center:Vector3;threshold:number;detailed:boolean}[]=[];
+const eastGardenLastEye=new Vector3(Infinity,Infinity,Infinity);
 function draw(){
   if(pending)return;
   pending=requestAnimationFrame((now)=>{pending=0;sky.update(renderer.getPixelRatio());forest?.update(camera);
@@ -141,6 +143,21 @@ function draw(){
       camera.updateMatrixWorld();
       const seaMoving=eastSea.frame(now,camera,document.hidden,reducedSeaMotion.matches);
       if(map.dataset.seaWaves!==(seaMoving?'moving':'still'))map.dataset.seaWaves=seaMoving?'moving':'still';
+      if(eastGardenBatches.length&&!eastGardenLastEye.equals(camera.position)){
+        eastGardenLastEye.copy(camera.position);
+        let active=0,silhouettes=0;
+        for(const batch of eastGardenBatches){
+          const distance=batch.center.distanceToSquared(camera.position);
+          const boundary=batch.threshold+(batch.detailed?.005:-.005);
+          batch.detailed=distance<boundary*boundary;
+          if(batch.near)batch.near.visible=batch.detailed;
+          if(batch.far)batch.far.visible=!batch.detailed&&distance<.65**2;
+          active+=Number(batch.detailed);
+          silhouettes+=Number(batch.far?.visible??false);
+        }
+        if(map.dataset.flowerBatches!==String(active))map.dataset.flowerBatches=String(active);
+        if(map.dataset.flowerSilhouettes!==String(silhouettes))map.dataset.flowerSilhouettes=String(silhouettes);
+      }
       renderer.render(scene,camera);
       if(seaMoving)draw();});
 }
@@ -381,6 +398,25 @@ const world=createContinuousWorld(cityRoot,
         model.traverse(node=>{if(node instanceof Mesh){
           node.receiveShadow=true;node.castShadow=!/^Gyerim_walkway/.test(node.name);
         }});
+      }
+      if(spec.asset==='east-historic-garden.glb'){
+        const byKey=new Map<string,typeof eastGardenBatches[number]>();
+        model.traverse(node=>{
+          if(!(node instanceof Mesh)||!('isInstancedMesh' in node))return;
+          const far=node.name.startsWith('GardenFar_');
+          const key=node.name.replace(/^(?:GardenFar_|초화묶음_)/,'');
+          if(key===node.name)return;
+          let batch=byKey.get(key);
+          if(!batch){
+            let hash=0;
+            for(let i=0;i<key.length;i++)hash=(Math.imul(31,hash)+key.charCodeAt(i))|0;
+            batch={center:node.getWorldPosition(new Vector3()),threshold:.056+((hash>>>0)%34)*.001,detailed:false};
+            byKey.set(key,batch);
+          }
+          if(far)batch.far=node;else batch.near=node;
+        });
+        eastGardenBatches=[...byKey.values()];
+        eastGardenLastEye.set(Infinity,Infinity,Infinity);
       }
       mounted.set(spec.asset,model);
       renderer.shadowMap.needsUpdate=true;
