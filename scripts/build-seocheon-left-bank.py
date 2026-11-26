@@ -22,7 +22,7 @@ def mix(a,b,t):return a+(b-a)*t
 def unit(x):return max(0,min(1,x))
 def ease(v):v=unit(v);return v*v*(3-2*v)
 def include(r):return Polygon(r['outer'],r['holes'])
-VBOX=box(*D['rectM']);WATER=unary_union([include(q) for q in D['water']]);SAND=unary_union([include(q) for q in D['sand']])
+VBOX=box(*D['rectM']);OLDWATER=unary_union([include(q) for q in D['water']]);SOUTH=unary_union([include(q) for q in D['extensionWater']]);WATER=unary_union([OLDWATER,SOUTH]);SAND=unary_union([include(q) for q in D['sand']])
 LAND=unary_union([include(q) for q in D['land']]);DRY=VBOX.difference(WATER.union(SAND))
 X,Y=D['targets']['grass'];Z=src(X,Y);W=56.48  # arbitrary scene-display seam aligner, not a real gauge height
 xmin,ymin,xmax,ymax=D['rectM']
@@ -131,8 +131,9 @@ def surface_cap(x,y,h):return mix(src(x,y),h,cap_blend(x,y))
 def cap_tint(color,x,y,z):
  old=sourceColor(x,y,xyz(x,y)[1])
  return tuple(mix(b,a,cap_blend(x,y)) for a,b in zip(color,old))
-surface('Seocheon_Local_Water_Visible_Only',WATER,lambda x,y:surface_cap(x,y,W+opt(x,y)),
- lambda x,y,z:cap_tint(tint(tuple(mix(u,v,ease(riverside.distance(Point(x,y))/12)) for u,v in zip((.077,.152,.123),(.060,.145,.164))),x,y,z,.082),x,y,z),1,wetmat,3,False,True)
+def color_water(x,y,z):return cap_tint(tint(tuple(mix(u,v,ease(riverside.distance(Point(x,y))/12)) for u,v in zip((.077,.152,.123),(.060,.145,.164))),x,y,z,.082),x,y,z)
+for name,SLOT in [('Seocheon_Local_Water_Visible_Only',OLDWATER),('Seocheon_Local_Water_Visible_Only_SouthJoin',SOUTH)]:
+ surface(name,SLOT,lambda x,y:surface_cap(x,y,W+opt(x,y)),color_water,1,wetmat,3,False,True)
 surface('Seocheon_Local_ExposedSand_Airphoto_Only',SAND,lambda x,y:surface_cap(x,y,W+.055+ease(SAND.boundary.distance(Point(x,y))/5)*(.29+.075*math.sin(x*.113+y*.061))),lambda x,y,z:cap_tint(pebbles(x,y,z),x,y,z),1,sandmat,2.7,False,True)
 PLOTS=[include(k['rings']) for k in D['vegetation']]
 for i,g in enumerate(PLOTS):
@@ -256,9 +257,9 @@ def cam(n,eye,target,lens):
  d=bpy.data.cameras.new(n);d.clip_start=.00015;d.clip_end=4;d.lens=lens;o=bpy.data.objects.new(n,d);C[3].objects.link(o)
  o.location=Vector(eye)*.001;o.rotation_euler=(Vector(target)*.001-o.location).to_track_quat('-Z','Y').to_euler();return o
 cams=[
- ('transect',cam('둔치와 하천 가시 면',(-1236,1437,W+26),(-1184,1482,W+.72),43)),
+ ('transect',cam('둔치와 하천 가시 면',(-1245,1523,W+100),(-1105,1418,W+2.9),38)),
  ('reeds',cam('억새 잎과 은빛 이삭',(-1213,1491,terrain(-1213,1491)+1.85),(-1179,1496,W+1.15),50)),
- ('willows',cam('수변 잔가지와 빠지지 않은 모래톱',(-1216,1450,terrain(-1216,1450)+6.0),(-1167,1464,W+2.2),41))]
+ ('willows',cam('양쪽 수면과 이어지는 연결선',(-1224,1475,W+26),(-1122,1358,W+.9),41))]
 S.camera=cams[0][1]
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'seocheon-left-bank.blend'),compress=True)
 if '--render' in sys.argv:

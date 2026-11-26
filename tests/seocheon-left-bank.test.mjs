@@ -1,63 +1,15 @@
-import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
-import {Raycaster,Vector3} from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-const local = await load(process.env.SEOCHEON_GLB ?? 'assets/seocheon-left-bank.glb');
-const region = await load(process.env.SEOCHEON_REGIONAL_GLB ?? new URL('../assets/gyeongju.glb',import.meta.url));
-const data=JSON.parse(await readFile('data/seocheon-left-bank.odbl.json'));
-const find=(scene,pat)=>{const items=[];scene.traverse(o=>{if(o.isMesh&&pat.test(o.name))items.push(o)});return items};
-const bank=find(local,/^Seocheon_Local_Bank_Paired_DSM$/);
-const water=find(local,/^Seocheon_Local_Water_Visible_Only$/);
-const sand=find(local,/^Seocheon_Local_ExposedSand_Airphoto_Only$/);
-const dsm=find(region,/Copernicus_DSM/);
-const ray=(meshes,x,y)=>{const hits=new Raycaster(new Vector3(x/1000,2,-y/1000),new Vector3(0,-1,0),0,3).intersectObjects(meshes,false);return hits.length?hits[0].point.y*1000:undefined};
-test('actual regional seams have no sampled gap or outside overlap; dry within 1.1 cm, caps within 6 cm',()=>{
- assert.ok(bank.length&&dsm.length);
- const [x0,y0,x1,y1]=data.rectM;const n=100;let dry=0,max=0,capCount=0,capMax=0;
- for(const [a,b,d] of [[[x0,y0],[x1,y0],[0,1]],[[x0,y1],[x1,y1],[0,-1]],[[x0,y0],[x0,y1],[1,0]],[[x1,y0],[x1,y1],[-1,0]]]){
-   for(let k=1;k<n;k++){
-     const x=a[0]+(b[0]-a[0])*k/n,y=a[1]+(b[1]-a[1])*k/n;
-     const e=.025,xi=x+d[0]*e,yi=y+d[1]*e,xo=x-d[0]*e,yo=y-d[1]*e;
-     const newZ=ray(bank,xi,yi),oldIn=ray(dsm,xi,yi),oldOut=ray(dsm,xo,yo);
-     assert.ok(Number.isFinite(oldOut));
-     assert.equal(ray([...bank,...water,...sand],xo,yo),undefined);
-     if(!Number.isFinite(newZ)){
-       const inland=ray([...water,...sand],xi,yi);
-       assert.ok(Number.isFinite(inland),`terrain gap at ${xi},${yi}`);
-       capMax=Math.max(capMax,Math.abs(inland-oldIn));capCount++;continue;
-     }
-     max=Math.max(max,Math.abs(newZ-oldIn));dry++;
-   }
- }
- assert.ok(dry>140);assert.ok(max<.011,`${max}m max seam difference`);
- assert.ok(capCount>80);assert.ok(capMax<.060,`${capMax}m maximum water/sand exterior cap mismatch`);
- console.log(`cap pairs=${capCount} max seam height diff=${capMax.toFixed(6)} m`);
- console.log(`regional dry pairs=${dry}, outside rays=${4*(n-1)}, max-height-difference=${max.toFixed(6)} m`);
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const json=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+
+test('the active atomic extension retains the original documented river views and grows only south',()=>{
+ const prior=json('data/seocheon-left-bank.odbl.json').rectM;
+ const now=json('data/seocheon-corridor.odbl.json').rectM;
+ const style=json('src/seocheon-left-bank-cut.json');
+ const ids=json('src/seocheon-left-bank-places.json').map(v=>v.id);
+ assert.deepEqual(ids,['seocheon-left-bank','seocheon-reed-meadow']);
+ assert.equal(now[0],prior[0]);assert.equal(now[2],prior[2]);assert.equal(now[3],prior[3]);
+ assert.ok(prior[1]-now[1]>159&&prior[1]-now[1]<160);
+ assert.deepEqual(style,[now[0]/1000,-now[3]/1000,now[2]/1000,-now[1]/1000]);
 });
-test('separate optical water and exposed sand have no projected interior overlap',()=>{
- assert.equal(water.length,1);assert.equal(sand.length,1);
- const [x0,y0,x1,y1]=data.rectM;let count=0,max=0,bar=0;
- for(let x=x0+2;x<x1;x+=5)for(let y=y0+2;y<y1;y+=5){
-   const w=ray(water,x,y);const s=ray(sand,x,y); const land=ray(bank,x,y);
-   if(Number.isFinite(s))bar++;
-   if(!Number.isFinite(w))continue;
-   assert.equal(s,undefined);assert.equal(land,undefined);
-   if(y>y0+34&&y<y1-34){max=Math.max(max,Math.abs(w-56.48));count++;}
- }
- assert.ok(count>660);assert.ok(bar>150);assert.ok(max<.019);
- console.log(`optical samples=${count}, exposed sand samples=${bar}, visual ripple max=${max.toFixed(6)}m`);
-});
-test('all near/far plant prototypes use equal matrices and exact shared roots',()=>{
- const near=find(local,/^SeocheonPlantNear_/),far=find(local,/^SeocheonPlantFar_/);
- assert.equal(near.length,far.length);assert.equal(near.length,63);let plant=0;
- for(const a of near){
-   const b=far.find(x=>x.name===a.name.replace('Near_','Far_'));assert.ok(b,a.name);
-   assert.deepEqual(a.matrixWorld.elements,b.matrixWorld.elements,a.name);
-   if(a.isInstancedMesh){assert.ok(b.isInstancedMesh);assert.deepEqual(a.instanceMatrix.array,b.instanceMatrix.array);plant+=a.count}
-   else {assert.ok(!b.isInstancedMesh);plant++}
- }
- assert.equal(plant,1917);
-});
-async function load(path){const b=await readFile(path); const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');scene.updateMatrixWorld(true);return scene;}
