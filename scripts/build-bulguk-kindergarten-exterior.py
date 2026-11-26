@@ -20,7 +20,7 @@ root=bpy.data.objects.new('bulguk-kindergarten-exterior-focus',None)
 bpy.context.scene.collection.objects.link(root);root.location=(.001*east,.001*north,.001*base)
 root['evidence']=row['exteriorConfidence']
 root['scope']=row['scope']
-P={'brick':(.35,.119,.074),'joint':(.235,.108,.077),'tile':(.121,.236,.121),'cement':(.62,.585,.48),'glass':(.045,.145,.141),'glassLight':(.10,.245,.21),'frame':(.055,.063,.060),'roadmin':(.23,.082,.064),'sap':(.21,.27,.145)}
+P={'brick':(.35,.119,.074),'joint':(.235,.108,.077),'tile':(.121,.236,.121),'cement':(.62,.585,.48),'glass':(.045,.145,.141),'glassLight':(.10,.245,.21),'frame':(.055,.063,.060),'roadmin':(.23,.082,.064),'sap':(.21,.27,.145),'curved-glass':(.032,.105,.102),'curved-glass-alt':(.046,.129,.133),'curved-glass-shadow':(.024,.079,.080),'curve-mullion':(.192,.264,.246),'curve-pale-coping':(.597,.648,.604)}
 mats={}
 for k,v in P.items():
  m=bpy.data.materials.new(k);m.diffuse_color=(*v,1);m.use_nodes=True
@@ -78,9 +78,50 @@ box('Large dark roadside window','glass',s,2.42,5.23,1.82)
 for i in (-.82,0,.82):box('Dark window grid · near road','frame',s+i,.085,5.23,1.91,.12,.055)
 box('Cream roadside canopy lintel','cement',s,3.11,3.03,.24,.81,.37)
 box('Glazed outer face below lintel','glass',s,2.83,1.53,2.47)
+# The official website shows the other (west-facing) elevation, not a
+# repaint of the separately sourced 2018 roadside facade. Stay on the single
+# rounded corner (the traced footprint's points 13..9); lower portions are
+# hidden in the photograph and intentionally remain as they were.
+# These panes are opaque, receive real shadows and cannot depict an interior.
+arc=[Vector(((row['footprintLonLat'][i][0]-ln)*M,
+             (row['footprintLonLat'][i][1]-lt)*111132)) for i in range(13,8,-1)]
+T=[(right-left).normalized() for left,right in zip(arc,arc[1:])]
+normal=[Vector((d.y,-d.x)) for d in T]
+corners=[normal[0],*[(left+right).normalized()/max(.85,(left+right).normalized().dot(right))
+                     for left,right in zip(normal,normal[1:])],normal[-1]]
+arcNames=('Historic_SW_Curved_Teal_Upper_Panes','Historic_SW_Curved_Teal_Mullions','Historic_SW_Curved_Pale_Upper_Edge')
+def arc_strip(label,mat,i,l,r,z0,z1,offset):
+    A=(arc[i]+corners[i]*offset).lerp(arc[i+1]+corners[i+1]*offset,l)
+    B=(arc[i]+corners[i]*offset).lerp(arc[i+1]+corners[i+1]*offset,r)
+    geom(label,mat,[(A.x,A.y,z0),(B.x,B.y,z0),(B.x,B.y,z1),(A.x,A.y,z1)],[(0,1,2,3)])
+styles=('curved-glass','curved-glass-alt','curved-glass-shadow')
+for i,d in enumerate(T):
+    # Panel widths are inferred from photographed bay rhythm; the official
+    # photo is not a survey and the current 2026 colour is not verified.
+    count=2 if (arc[i+1]-arc[i]).length>2.92 else 1
+    for j in range(count):
+        l=j/count;r=(j+1)/count
+        for k,(z0,z1) in enumerate(((4.14,5.73),(5.73,7.96))):
+            mat=styles[(i+2*j+k)%3]
+            arc_strip(arcNames[0],mat,i,l,r,z0,z1,.029)
+        if j:arc_strip(arcNames[1],'curve-mullion',i,l-.011,l+.011,4.11,8.04,.063)
+    for l,r in ((0.,.013),(.987,1.)):
+        arc_strip(arcNames[1],'curve-mullion',i,l,r,4.11,8.04,.063)
+    for za,zb in ((4.104,4.16),(5.701,5.748),(7.928,7.987)):
+        arc_strip(arcNames[1],'curve-mullion',i,0,1,za,zb,.064)
+    arc_strip(arcNames[2],'curve-pale-coping',i,0,1,8.005,8.235,.079)
 for label,mat in meshbank:
  name=f'{label} [{mat}]';mesh=bpy.data.meshes.new(name);mesh.from_pydata(*[meshbank[label,mat][0],[],meshbank[label,mat][1]]);mesh.update();mesh.materials.append(mats[mat])
- ob=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(ob);ob.parent=root
+ ob=bpy.data.objects.new(name,mesh)
+ if label in arcNames:
+  collection=bpy.data.collections.get('공식 대표 이미지로 확인한 서남 곡면')
+  if collection is None:
+   collection=bpy.data.collections.new('공식 대표 이미지로 확인한 서남 곡면')
+   bpy.context.scene.collection.children.link(collection)
+  collection.objects.link(ob)
+  ob['evidence']='School website representative image: server modified 2023-11-07 (capture date unknown); roof geometry cross-checked with 2024-02-10 aerial. Historic visible facade, not verified present-day colour.'
+ else:bpy.context.scene.collection.objects.link(ob)
+ ob.parent=root
 # The regional grid cannot resolve the street-side pad. One surface joins
 # exactly to the rendered DSM at the window edge and keeps the lintel exposed.
 rect=[2516.,2017.,2575.,2081.]; nx,ny=40,44
