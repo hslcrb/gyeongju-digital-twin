@@ -110,3 +110,6 @@
 /gyeongju-museum-exterior.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/premium-dance-building.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

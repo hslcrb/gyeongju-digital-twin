@@ -1,0 +1,51 @@
+{
+  "osm": 1479834501,
+  "osmVersion": 1,
+  "license": "ODbL 1.0 · © OpenStreetMap contributors",
+  "osmSource": "https://www.openstreetmap.org/way/1479834501",
+  "osmResponseSha256": "0e537648079c17297f0b1eb1bf349e0c9f470a2cdd4fece34e448900daa52d29",
+  "coverage": [
+    129.2108,
+    35.8422,
+    129.2124,
+    35.8431
+  ],
+  "footprint": [
+    [
+      52.3006,
+      1178.1103
+    ],
+    [
+      30.9201,
+      1178.2548
+    ],
+    [
+      30.9833,
+      1187.9011
+    ],
+    [
+      29.4309,
+      1187.9122
+    ],
+    [
+      29.5031,
+      1197.2028
+    ],
+    [
+      52.4269,
+      1197.0472
+    ],
+    [
+      52.3006,
+      1178.1103
+    ]
+  ],
+  "tenant": {
+    "name": "프리미엄댄스학원",
+    "floor": 2,
+    "address": "경주시 중앙로29번길 4",
+    "source": "https://www.youtube.com/channel/UCBatunD4YgAwzy8Xrd1ucOw"
+  },
+  "exteriorPhotoVerified": false,
+  "scope": "Mapped building mass and schematic 2F occupancy layer. Unknown storefront, height, colors, sign and interior."
+}

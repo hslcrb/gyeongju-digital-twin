@@ -115,6 +115,9 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   for(const tile of roadTiles)set(tile.slice(0,-4),name=>({
     visible:true,cuts:has('gampo')&&/^Surface_/.test(name)?[gampo]:[]
   }));
+  const storefront=layers.get('hwangridan-streetfronts.glb');
+  const dance=storefront?.getObjectByName('shop_premium-dance-studio');
+  if(dance)dance.visible=!has('premium-dance-building');
   set('gampo',name=>({visible:!(haveRoadNetwork&&/^간선_중심선/.test(name)),cuts:[]}));
   const education=layers.get('education-exteriors.glb');
   const schoolMarker=education?.getObjectByName('Education_geunhwa-girls-middle');

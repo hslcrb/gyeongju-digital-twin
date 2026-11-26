@@ -270,7 +270,8 @@ try {
     if(hasModel('hwangridan-streetfronts.glb')){
       const shops=['황남쫀드기 · 포석로 1078','경주 황금십원빵 · 포석로 1083','가배향주 · 포석로 1063','올리브 · 사정로57번길 7-6','노워즈 · 태종로 744','황남주택 · 포석로1050번길 45-8','황남 두꺼비식당 · 포석로1050번길 16','프리미엄댄스학원 · 중앙로29번길 4'];
       for(const [i,name] of shops.entries()){
-        await click(name);await waitForDetail('hwangridan-streetfronts.glb');
+        await click(name);await waitForDetail(name.startsWith('프리미엄댄스학원')&&hasModel('premium-dance-building.glb')
+          ?'premium-dance-building.glb':'hwangridan-streetfronts.glb');
         assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
         if(process.env.SHOT_DIR){
           const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});

@@ -156,6 +156,9 @@ for(const place of storefronts){
   detail([place.id],'hwangridan-streetfronts.glb',4,place.detail,true,place.frameDirection,place.modelNode);
 }
 
+detail(['premium-dance-studio'],'premium-dance-building.glb',4,
+  '공식 주소와 2층 확인 · 건물 윤곽 OSM · 창호와 간판은 도식, 실사진 미확인',true,[.27,.22,1]);
+
 export default defineConfig({
   base:'./', publicDir:'assets', server:{fs:{strict:true}},
   plugins:[{name:'draken-authoring-route',

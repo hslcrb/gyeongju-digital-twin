@@ -174,3 +174,12 @@ test('museum footprint switches just its courtyard terrain after the real mesh l
  assert.deepEqual(base.getObjectByName('primary').material.userData.cityCutWindows,[]);
  assert.deepEqual(base.getObjectByName('동해_수평면').material.userData.cityCutWindows,[]);
 });
+
+test('the academy replacement switches only the studio storefront object',()=>{
+ const base=groupWith('shop_premium-dance-studio','shop_hwangnam-toad');
+ const m=new Map([['hwangridan-streetfronts.glb',base]]);
+ applyWorldComposition(m);
+ assert.ok(base.children.every(n=>n.visible));
+ m.set('premium-dance-building.glb',groupWith('Premium_Dance_Address'));applyWorldComposition(m);
+ assert.deepEqual(base.children.map(n=>n.visible),[false,true]);
+});
