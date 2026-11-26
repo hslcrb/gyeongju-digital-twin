@@ -1,3 +1,4 @@
+import wonseongMoundFootprint from '../data/wonseong-forest-footprint.json';
 import sportsRoofFootprint from '../data/sports-center-forest-footprint.json';
 import {createBomunNorthCanopyLod} from './bomun-north-canopy-lod';
 import bomunNorthForestFootprints from './bomun-north-forest-footprints.json';
@@ -38,7 +39,7 @@ import {chooseWeatherPreset,sampleForecast,readForecast} from './street-weather'
 import {createDrakenScene} from './draken-scene';
 import type {CircuitSource} from './draken-ride';
 import {applyWorldComposition,bomunPavilion,nawonClearing,muyeolSteleClearing,createContinuousWorld,detailCameraNear,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
-type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,number];modelNode?:string;frameFovDegrees?:number;frameNearMetres?:number; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
+type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,number];modelNode?:string;frameFovDegrees?:number;minHorizontalFovDegrees?:number;frameNearMetres?:number; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
@@ -244,7 +245,10 @@ function draw(){
 function fit(){
   const w=map.clientWidth,h=map.clientHeight;
   if(!w||!h)return;
-  camera.aspect=w/h;if(!flight.active&&selected?.facadeFrame)camera.fov=streetFov(selected.facadeFrame[0],selected.facadeFrame[2]);camera.updateProjectionMatrix();
+  camera.aspect=w/h;
+  if(!flight.active&&selected?.facadeFrame)camera.fov=streetFov(selected.facadeFrame[0],selected.facadeFrame[2]);
+  if(!flight.active&&selected?.minHorizontalFovDegrees)camera.fov=authoredFov(selected);
+  camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));
   renderer.setSize(w,h,false);
   draw();
@@ -286,6 +290,14 @@ function redrapeAdministrative(){
 boundaryToggle.addEventListener('click',()=>void administrative.show(!administrative.requested));
 reportAdministrative('off');
 
+// Preserve the authored eye and avoid backing through other geometry on phones.
+function authoredFov(p:Place){
+  const base=p.frameFovDegrees??51;
+  const horizontal=p.minHorizontalFovDegrees;
+  if(!horizontal)return base;
+  const vertical=2*Math.atan(Math.tan(horizontal*Math.PI/360)/camera.aspect)*180/Math.PI;
+  return Math.max(base,Math.min(108,vertical));
+}
 function streetFov(width:number,distance:number){
   return Math.min(92, Math.max(56,2*Math.atan(width*.60/(Math.max(.5,camera.aspect)*distance))*180/Math.PI));
 }
@@ -543,6 +555,10 @@ const world=createContinuousWorld(cityRoot,
       if(spec.asset==='samneung-exterior.glb')samneungPines.install(model);
       if(spec.asset==='bomun-woodland.glb')bomunWoodland.install(model);
       mounted.set(spec.asset,model);
+      if(spec.asset==='wonseong-tomb.glb'&&forest){
+        forest.setLocalPlantingPolygons('wonseong-mound',wonseongMoundFootprint);
+        map.dataset.wonseongMoundForest='ready';
+      }
       if(spec.asset==='gyeongju-sports-center-exterior-city.glb'&&forest){
         forest.setLocalPlantingPolygons('sports-center-roof',sportsRoofFootprint);
         map.dataset.sportsRoofForest='ready';
@@ -588,6 +604,10 @@ const world=createContinuousWorld(cityRoot,
         forest?.decorate(layer);
       }
     }else{
+      if(spec.asset==='wonseong-tomb.glb'){
+        forest?.clearLocalPlantingPolygons('wonseong-mound');
+        map.dataset.wonseongMoundForest='fallback';
+      }
       if(spec.asset==='gyeongju-sports-center-exterior-city.glb'){
         forest?.clearLocalPlantingPolygons('sports-center-roof');
         map.dataset.sportsRoofForest='fallback';
@@ -600,6 +620,7 @@ const world=createContinuousWorld(cityRoot,
     }
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
+    if(mounted.has('cheoksa-north-rock.glb'))map.dataset.cheoksaGround=mounted.get('cheoksa-north-rock.glb')?.visible?'ready':'ground-missing';
     draw();
   });
 function setCamera(center:Vector3,direction:Vector3,distance:number,fov=42,nearMetres?:number){
@@ -648,7 +669,7 @@ function show(p:Place){
     const center=new Vector3(p.xy[0]/1000,p.elevation*2/1000,-p.xy[1]/1000);
     if(p.eyeOffsetMetres&&model){
       const delta=new Vector3(...p.eyeOffsetMetres);
-      setCamera(center,delta,delta.length()/1000,p.frameFovDegrees??(p.id==='bulguksa-court'?Math.min(113,2*Math.atan(Math.tan(Math.PI*47/180)/camera.aspect)*180/Math.PI):51),p.frameNearMetres);
+      setCamera(center,delta,delta.length()/1000,p.id==='bulguksa-court'&&!p.frameFovDegrees?Math.min(113,2*Math.atan(Math.tan(Math.PI*47/180)/camera.aspect)*180/Math.PI):authoredFov(p),p.frameNearMetres);
     }else if(spec?.frameNode){
       // Keep the eye inside Poseok-ro's street section, not across it in the next building.
       // Metadata xy lies on the façade edge, unlike the origin used for whole buildings.
@@ -778,6 +799,10 @@ async function openModel(){
         }
         if(mounted.has('nawon-five-story-pagoda.glb'))forest.setLocalPlanting(nawonClearing);
         if(mounted.has('muyeol-royal-tomb-exterior.glb'))forest.setLocalPlanting(muyeolSteleClearing);
+        if(mounted.has('wonseong-tomb.glb')){
+          forest.setLocalPlantingPolygons('wonseong-mound',wonseongMoundFootprint);
+          map.dataset.wonseongMoundForest='ready';
+        }
         if(mounted.has('gyeongju-sports-center-exterior-city.glb')){
           forest.setLocalPlantingPolygons('sports-center-roof',sportsRoofFootprint);
           map.dataset.sportsRoofForest='ready';

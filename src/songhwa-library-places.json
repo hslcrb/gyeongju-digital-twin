@@ -22,7 +22,8 @@
       1.3915650056680724,
       -32.89527032358785
     ],
-    "frameFovDegrees": 48
+    "frameFovDegrees": 48,
+    "minHorizontalFovDegrees": 56
   },
   {
     "id": "songhwa-library-curve",
@@ -47,6 +48,7 @@
       0.8605801357224108,
       -20.31138472412808
     ],
-    "frameFovDegrees": 48
+    "frameFovDegrees": 48,
+    "minHorizontalFovDegrees": 51
   }
 ]

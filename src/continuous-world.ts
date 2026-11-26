@@ -187,6 +187,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   for(const tile of roadTiles)set(tile.slice(0,-4),name=>({
     visible:true,cuts:has('gampo')&&/^Surface_/.test(name)?[gampo]:[]
   }));
+  const ryomi=layers.get('ryomi-hanok-front.glb');
+  if(ryomi)ryomi.visible=has('city-detail');
   const hwangnamSand=layers.get('hwangnam-sand-storefront.glb');
   if(hwangnamSand)hwangnamSand.visible=has('city-detail');
   const seongdongMarket=layers.get('seongdong-market-entrance.glb');
@@ -204,6 +206,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   if(oryuPines)oryuPines.visible=has('gampo-nature-coast');
   const gampoMarket=layers.get('gampo-public-market-exterior-city.glb');
   if(gampoMarket)gampoMarket.visible=has('gampo');
+  const cheoksa=layers.get('cheoksa-north-rock.glb');
+  if(cheoksa)cheoksa.visible=has('gampo');
   const songdaemal=layers.get('songdaemal-lighthouse-exterior.glb');
   const songdaemalReady=!!songdaemal&&has('gampo');
   if(songdaemal)songdaemal.visible=songdaemalReady;
