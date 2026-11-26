@@ -1,0 +1,76 @@
+{
+  "name": "전촌 용굴 외부 암반",
+  "baseAsset": "gampo-nature-coast.glb",
+  "legacyHideOnlyWhenReady": [
+    "RockGrotto_Saryong",
+    "RockGrotto_Danyong"
+  ],
+  "cutTerrainOnlyNode": "Terrain_GampoNature_암벽",
+  "terrainCutWorldXZ": [
+    25.84474766300386,
+    4.403522798400221,
+    25.952747663003862,
+    4.482522798400221
+  ],
+  "widthLengthM": [
+    108,
+    79
+  ],
+  "noCuts": [
+    "existing beach",
+    "existing coast sea surface",
+    "existing roads"
+  ],
+  "seaOpticalNode": "동해_수평면_전촌용굴_입구경관",
+  "saryong": {
+    "osmNode": 13763695160,
+    "wgs84": [
+      35.7920788,
+      129.4976747
+    ],
+    "approxMouthSpanM": 7.7,
+    "approxTopOfOpeningM": 4.02,
+    "openingAxisDeg": -18.334649444186343,
+    "anchorWorld": [
+      25.872747663003864,
+      0.0,
+      4.436522798400222
+    ],
+    "cameraExampleWorld": [
+      25.860447663003864,
+      0.0036000000000000003,
+      4.432222798400221
+    ],
+    "focusWorld": [
+      25.873547663003862,
+      0.00456,
+      4.436922798400221
+    ]
+  },
+  "danyong": {
+    "osmNode": 13763695163,
+    "wgs84": [
+      35.7921328,
+      129.4978475
+    ],
+    "approxMouthSpanM": 5.8,
+    "approxTopOfOpeningM": 2.82,
+    "openingAxisDeg": -11.459155902616466,
+    "anchorWorld": [
+      25.888343077584235,
+      0.0,
+      4.430521670400221
+    ],
+    "cameraExampleWorld": [
+      25.902947663003864,
+      0.0034,
+      4.4346227984002216
+    ],
+    "focusWorld": [
+      25.890147663003862,
+      0.00363,
+      4.430652798400222
+    ]
+  },
+  "intent": "공식 경주시 공개 사진 기반 외부 윤곽. 실측, 조석·수심, 경로 및 출입 안전 정보 아님."
+}

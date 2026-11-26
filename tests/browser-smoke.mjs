@@ -35,6 +35,9 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const port=server.address().port;
 const bin=process.env.CHROMIUM??'chromium';
 const p=spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:['ignore','ignore','pipe']});
+// SwiftShader can emit a lot of driver diagnostics while layers stream.
+let recentBrowserError='';
+p.stderr.setEncoding('utf8').on('data',s=>{recentBrowserError=(recentBrowserError+s).slice(-4500);});
 const nap=(ms)=>new Promise(r=>setTimeout(r,ms));
 let ws;
 const pending=new Map(); let seq=0;
@@ -56,14 +59,20 @@ try {
       }
       return;
     }
-    const cb=pending.get(m.id);if(!cb)return;pending.delete(m.id);m.error?cb.reject(new Error(m.error.message)):cb.resolve(m.result);
+    const cb=pending.get(m.id);if(!cb)return;pending.delete(m.id);clearTimeout(cb.timer);m.error?cb.reject(new Error(m.error.message)):cb.resolve(m.result);
   });
   function call(method,params={}){
     const id=++seq;
-    return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});ws.send(JSON.stringify({method,params,id}));});
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>{
+        pending.delete(id);
+        reject(new Error('Chromium CDP timeout: '+method+'\n'+recentBrowserError));
+      },23000);
+      pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({method,params,id}));
+    });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -75,9 +84,12 @@ try {
     }
     assert.fail('Detail state not reached: '+which);
   }
-  for(const [width,height] of [[1280,850],[390,844]]){
+  const sizeFilter=Number(process.env.GYEONGJU_SMOKE_WIDTH)||0;
+  const scenarios=[[1280,850],[390,844]].filter(([w])=>!sizeFilter||sizeFilter===w);
+  assert.ok(scenarios.length,'requested size is a real smoke configuration');
+  for(const [width,height] of scenarios){
     const first=req.length;
-    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1';
+    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_CIVIC_ONLY!=='1';
     const before=req.filter(x=>x==='/gyeongju.glb').length;
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
     await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/?date=2026-11-26&light=day&size='+width});
@@ -202,6 +214,31 @@ try {
       assert.equal(await seaWaves(),'still');
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five coast/heritage models and Daewangam motion toggle in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'){
+      const visits=[
+        ['경주예술의전당','gyeongju-arts-center-exterior.glb','arts'],
+        ['경주시청','gyeongju-cityhall-exterior.glb','cityhall'],
+        ['감은사지','gameunsa-pagodas.glb','pagodas'],
+        ['화랑마을 · 화랑전시관 외관','hwarang-village-hall.glb','hwarang'],
+        ['전촌 용굴 해안','gampo-yonggul-exterior-city.glb','yonggul'],
+        ['전촌 단용굴 · 바다 쪽','gampo-yonggul-exterior-city.glb','danyong'],
+      ];
+      for(const [spot,asset,id] of visits){
+        assert.ok(mountedBefore.includes(asset));
+        await click(spot); await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(process.env.SHOT_DIR){
+          await nap(550);
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-night-civic-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: civic exteriors, paired pagodas and both grotto heads share a verified canvas; OK');
       continue;
     }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){

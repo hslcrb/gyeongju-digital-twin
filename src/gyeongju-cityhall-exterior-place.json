@@ -1,0 +1,22 @@
+[
+  {
+    "id": "cityhall",
+    "name": "경주시청",
+    "group": "교통·생활",
+    "lon": 129.224843773,
+    "lat": 35.85623395,
+    "xy": [
+      1249.4177,
+      2693.1673
+    ],
+    "elevation": 48.121675,
+    "zoom": 86,
+    "source": "https://www.openstreetmap.org/way/1138401440",
+    "detail": "경주시청 공개 본관 · 격자형 정면 유리와 태양광 지붕 · 사진/OSM 기반 근사",
+    "eyeOffsetMetres": [
+      9,
+      13,
+      83
+    ]
+  }
+]
