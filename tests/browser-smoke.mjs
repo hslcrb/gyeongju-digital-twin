@@ -63,6 +63,8 @@ try {
     return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});ws.send(JSON.stringify({method,params,id}));});
   }
   await call('Runtime.enable');
+  if(process.env.GYEONGJU_NATURE_ONLY==='1')
+    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
   const hasModel=file=>existsSync(resolve(root,file));
@@ -121,6 +123,38 @@ try {
         writeFileSync(resolve(process.env.SHOT_DIR,width+'-'+file+'.jpg'),Buffer.from(shot.data,'base64'));
       }
     }
+    await evalJs("document.querySelector('#reset').click()");
+    const pressBoundary=()=>evalJs("document.querySelector('#boundary-toggle').click()");
+    const boundaryState=()=>evalJs("document.querySelector('#map').dataset.administrative");
+    assert.equal(await boundaryState(),'off');
+    assert.equal(await evalJs("document.querySelector('#boundary-toggle').getAttribute('aria-pressed')"),'false');
+    await pressBoundary();
+    for(let i=0;i<110&&await boundaryState()!=='ready';i++)await nap(85);
+    assert.equal(await boundaryState(),'ready');
+    assert.equal(await evalJs("document.querySelector('#map').dataset.administrativeUnits"),'22');
+    assert.equal(await evalJs("document.querySelector('#map').dataset.administrativeRings"),'2');
+    assert.equal(await evalJs("document.querySelector('#boundary-toggle').getAttribute('aria-pressed')"),'true');
+    await nap(320);
+    if(process.env.SHOT_DIR){
+      const image=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+      writeFileSync(resolve(process.env.SHOT_DIR,width+'-admin-boundaries.jpg'),Buffer.from(image.data,'base64'));
+    }
+    await pressBoundary();
+    assert.equal(await boundaryState(),'off');
+    assert.equal(await evalJs("document.querySelector('#boundary-legend').hidden"),true);
+    if(hasModel('gampo-nature-coast.glb')){
+      for(const [spot,id] of [['오류고아라해변','oryu'],['전촌솔밭해변','jeonchon'],['나정고운모래해변','najeong'],['전촌 용굴 해안','yonggul'],['송대말 갯바위','songdaemal']]){
+        await click(spot);await waitForDetail('gampo-nature-coast.glb');
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        await nap(180);
+        if(process.env.SHOT_DIR){
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-gampo-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      assert.equal(req.slice(first).filter(x=>x==='/gampo-nature-coast.glb').length,1);
+    }
     if(hasModel('bulguksa.glb')){
       for(const [spot,file] of [['불국사','bulguksa-overview'],['불국사 · 전면 석축과 석계','bulguksa-gates'],
         ['불국사 · 대웅전과 두 석탑','bulguksa-court'],['불국사 · 무설전과 상단 전각','bulguksa-upper']]){
@@ -134,6 +168,11 @@ try {
         }
       }
       assert.equal(req.slice(first).filter(x=>x==='/bulguksa.glb').length,1);
+    }
+    if(process.env.GYEONGJU_NATURE_ONLY==='1'){
+      assert.deepEqual(graphicsErrors,[],'boundary/coast/temple WebGL programs');
+      console.log(width+'px: boundary on/off, five Gampo views, four Bulguksa views, one loaded asset per scene; OK');
+      continue;
     }
     if(hasModel('city-detail.glb')){
       await click('성동시장·황오동');await waitForDetail('city-detail.glb');

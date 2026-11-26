@@ -41,6 +41,7 @@ export function createContinuousWorld<T extends Group>(
 export type Rect=readonly [x0:number,z0:number,x1:number,z1:number];
 const city:Rect=[-.850,-2.390,1.120,.330];
 const gampo:Rect=[25,1.75,27.375,4];
+export const gampoNature:readonly Rect[]=[[25.20,4.60,25.75,5.65],[26.78,.70,27.38,1.65],[25.82,4.33,26.15,4.54]];
 const namcheon:Rect=[.60460,.27142,.68118,.33798];
 const bridgeJoin:Rect=[.586,.251,.700,.356];
 const hwangnam:Rect=[-.14352,-.22921,-.10429,-.17219];
@@ -86,6 +87,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     const coarse=/^황리단길_묶음/.test(name),terrain=/Copernicus_DSM|^terrain$/.test(name);
     if(has('city-detail')&&(terrain||coarse||coarsePark.test(name)||cityRoad.test(name)))cuts.push(city);
     if(has('gampo')&&(terrain||cityRoad.test(name)||/^동해_수평면/.test(name)))cuts.push(gampo);
+    // Nature replaces only ground and water where that slice actually loaded.
+    if(has('gampo-nature-coast')&&(terrain||/^동해[ _]수평면/.test(name)))cuts.push(...gampoNature);
     if(has('geunhwa-middle-exterior')&&terrain)cuts.push(school);
     if(has('woljeonggyo')&&terrain)cuts.push(bridgeJoin);
     if(has('bulguksa')&&terrain)cuts.push(bulguksa);

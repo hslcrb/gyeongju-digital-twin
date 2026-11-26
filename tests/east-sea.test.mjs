@@ -17,7 +17,7 @@ test('only genuine water GLB nodes receive the shader; no second shoreline mesh 
  const sea=createEastSea();sea.install(g);sea.install(g);
  assert.equal(g.children.length,2);
  assert.equal(water.geometry,original);
- assert.match(water.material.customProgramCacheKey(),/east-sea-waves-v1$/);
+ assert.match(water.material.customProgramCacheKey(),/east-sea-waves-v2$/);
  assert.doesNotMatch(terrain.material.customProgramCacheKey(),/east-sea/);
 });
 
@@ -28,7 +28,7 @@ test('regional cut shader and water waves coexist after material replacement',()
  clipped.customProgramCacheKey=()=> 'regional-cut';
  clipped.onBeforeCompile=shader=>{shader.uniforms.cityWindows={value:[]};};
  mesh.material=clipped;sea.install(g);
- assert.equal(clipped.customProgramCacheKey(),'regional-cut|east-sea-waves-v1');
+ assert.equal(clipped.customProgramCacheKey(),'regional-cut|east-sea-waves-v2');
  const shader={uniforms:{},vertexShader:'#include <common>\n#include <begin_vertex>',fragmentShader:'#include <common>\n#include <normal_fragment_maps>'};
  clipped.onBeforeCompile(shader,{});
  assert.ok('cityWindows' in shader.uniforms&&'seaClock' in shader.uniforms);
@@ -45,4 +45,16 @@ test('wave rendering is demand based with frustum, distance, tab and reduced-mot
  assert.equal(shouldAnimateEastSea(true,true,1,false,false),true);
  for(const args of [[false,true,1,false,false],[true,false,1,false,false],[true,true,7,false,false],[true,true,1,true,false],[true,true,1,false,true]])
   assert.equal(shouldAnimateEastSea(...args),false);
+});
+
+test('Blender optical shoreline vertex colours activate only the shallow-water wave variant',()=>{
+ const group=new Group();
+ const m=new MeshStandardMaterial();m.name='Sea_GampoNature_ShoreDepth';
+ const coast=new Mesh(new PlaneGeometry(1,1),m);coast.name='동해_수평면_자연해안_남부';group.add(coast);
+ const sea=createEastSea();sea.install(group);
+ const shader={vertexShader:'#include <common>\n#include <begin_vertex>',fragmentShader:'#include <common>\n#include <normal_fragment_maps>',uniforms:{}};
+ m.onBeforeCompile(shader);
+ assert.match(m.customProgramCacheKey(),/east-sea-shoal-v2/);
+ assert.match(shader.fragmentShader,/smoothstep\(\.122,\.196,vColor\.g\)/);
+ assert.match(shader.fragmentShader,/breakers/);
 });

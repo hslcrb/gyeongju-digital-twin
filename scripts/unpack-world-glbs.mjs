@@ -15,7 +15,7 @@ globalThis.FileReader ??= class {
 const source=fileURLToPath(new URL('../assets/',import.meta.url));
 const dest=resolve(process.argv[2]??'out/world-editable');
 await mkdir(dest,{recursive:true});
-const files=(await readdir(source)).filter(n=>/^[a-z-]+\.glb$/.test(n)).sort();
+const files=(await readdir(source)).filter(n=>/^[a-z-]+\.glb$/.test(n)&&!n.startsWith('forest-')).sort();
 if(!files.includes('gyeongju.glb'))throw Error('Missing regional model');
 for(const file of files){
   const binary=await readFile(resolve(source,file));
@@ -27,3 +27,4 @@ for(const file of files){
   await writeFile(resolve(dest,file),new Uint8Array(decoded));
   console.log(file,binary.length,'→',decoded.byteLength);
 }
+

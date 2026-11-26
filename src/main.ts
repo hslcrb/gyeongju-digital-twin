@@ -1,3 +1,4 @@
+import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-data';
 import {createEastSea} from './east-sea';
 import './style.css';
 import './free-flight.css';
@@ -42,6 +43,8 @@ const menu=document.querySelector<HTMLElement>('#places')!;
 const status=document.querySelector<HTMLElement>('#status')!;
 const active=document.querySelector<HTMLElement>('#active')!;
 const reset=document.querySelector<HTMLButtonElement>('#reset')!;
+const boundaryToggle=document.querySelector<HTMLButtonElement>('#boundary-toggle')!;
+const boundaryLegend=document.querySelector<HTMLElement>('#boundary-legend')!;
 const buttons=new Map<string,HTMLButtonElement>();
 const lightSwitch=document.querySelector<HTMLButtonElement>('#street-light')!;
 const lightStatus=document.querySelector<HTMLElement>('#street-light-status')!;
@@ -156,6 +159,33 @@ const queue=[...new Map([...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAY
   .sort((a,b)=>a.priority-b.priority);
 let selected:Place|undefined;
 let selectionVersion=0;
+type AdminLayer=ReturnType<typeof import('./admin-boundary').createAdminBoundary>;
+let adminLayer:AdminLayer|undefined,adminReframe=0;
+function reportAdministrative(state:BoundaryStatus){
+  const on=state==='loading'||state==='ready';
+  map.dataset.administrative=state;
+  boundaryToggle.setAttribute('aria-pressed',String(on));
+  boundaryLegend.hidden=state==='off';
+  boundaryLegend.textContent=state==='ready'
+    ? '흰 점선: 경주시 외곽 · 하늘색 실선: 읍·면·동 '+adminLayer!.unitCount+'곳의 경계'
+    : state==='loading'?'행정 경계를 불러오는 중…'
+    : state==='error'?'경계를 불러오지 못했습니다. 다시 눌러 시도하세요.':'';
+}
+const administrative=createBoundaryVisibility(async()=>{
+  const {createAdminBoundary}=await import('./admin-boundary');
+  const admin=createAdminBoundary(flightTerrain.height);
+  adminLayer=admin;cityRoot.add(admin.root);
+  map.dataset.administrativeUnits=String(admin.unitCount);
+  map.dataset.administrativeRings=String(admin.cityCount);
+  return admin;
+},(layer,on)=>{layer.root.visible=on;if(on)redrapeAdministrative();draw();},reportAdministrative);
+function redrapeAdministrative(){
+  if(adminReframe||!adminLayer?.root.visible)return;
+  adminReframe=requestAnimationFrame(()=>{adminReframe=0;if(adminLayer?.root.visible){adminLayer.rebuild();draw();}});
+}
+boundaryToggle.addEventListener('click',()=>void administrative.show(!administrative.requested));
+reportAdministrative('off');
+
 function streetFov(width:number,distance:number){
   return Math.min(92, Math.max(56,2*Math.atan(width*.60/(Math.max(.5,camera.aspect)*distance))*180/Math.PI));
 }
@@ -302,6 +332,7 @@ const world=createContinuousWorld(cityRoot,
         flightTerrain.add(mesh);
       }
       flightTerrain.add(model);
+      redrapeAdministrative();
       flight.sync();
       if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
       if(spec.asset==='bulguksa.glb')model.traverse(node=>{if(node instanceof Mesh){
@@ -318,7 +349,7 @@ const world=createContinuousWorld(cityRoot,
       renderer.shadowMap.needsUpdate=true;
       failures.delete(spec.asset);
       applyWorldComposition(mounted,__SHOP_CUTS__);
-      for(const name of ['gyeongju.glb','gampo.glb']){const shore=mounted.get(name);if(shore)eastSea.install(shore);}
+      for(const name of ['gyeongju.glb','gampo.glb','gampo-nature-coast.glb']){const shore=mounted.get(name);if(shore)eastSea.install(shore);}
       if(forest)for(const layer of mounted.values())forest.decorate(layer);
     }else failures.set(spec.asset,error);
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
@@ -478,6 +509,8 @@ async function openModel(){
     sphere=new Box3().setFromObject(regionalModel).getBoundingSphere(new Sphere());
     for(const b of buttons.values())b.disabled=false;
     reset.disabled=false;
+    boundaryToggle.disabled=false;
+    if(entry.get('boundary')==='1')void administrative.show(true);
     const place=[...places,...mountainPlaces].find(p=>p.id===entry.get('place'));
     if(place)show(place);else frame();
     // Forest demand is independent: an absent or Access-expired optional layer

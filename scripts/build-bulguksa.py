@@ -5,11 +5,12 @@ Source footprints are ODbL; detailed architectural meshes are original approxima
 import argparse, gzip, json, math, random, sys
 from pathlib import Path
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 args=argparse.ArgumentParser()
 args.add_argument('out',type=Path)
 args.add_argument('--render',action='store_true')
+args.add_argument('--stock',type=Path,help='Stock directory from prepare-forest-blender-stock.mjs; packed in Blender only')
 cfg=args.parse_args(sys.argv[sys.argv.index('--')+1:])
 out=cfg.out.resolve();out.mkdir(parents=True,exist_ok=True)
 repo=Path(__file__).resolve().parent.parent
@@ -147,10 +148,10 @@ def tile_roof(g,k,x,y,z,W,D,R,style='hip',dense=True):
                 poly=[p(q,u0,j0),p(q,u1,j0),p(q,u1,j1),p(q,u0,j1)]
                 if q in (2,3):poly.reverse()
                 if math.dist(poly[0],poly[1])<1e-6 and math.dist(poly[2],poly[3])<1e-6:continue
-                polygon(g,k+' tiles',rng.choices(('tile','tile-light','tile-dark'),(12,2,2))[0],poly)
+                polygon(g,k+' tiles','tile',poly)
             mid=(u0+u1)*.5
             path=[p(q,mid,j/nseg*stop) for j in range(nseg+1)]
-            path=[(a,b,c+.042) for a,b,c in path]
+            path=[(a,b,c+.052) for a,b,c in path]
             # Continuous tile rolls with real profiles and only two end caps.
             if math.dist(path[0],path[-1])>.20:tube(g,k+' tile rolls','slate',path,.056 if dense else .075,4)
         for i in range(14):
@@ -411,9 +412,9 @@ for el,wlo,whi,y in [(main,-15,44,43.35),(west,-53.1,-13.7,42.87),(rear,-24.6,44
         stone('StoneTerraces','top copings',x,y,el-.27,.94,1.17,.27)
 
 group('TemplePaving','05 · 회랑과 경내 배경')
-paving('TemplePaving','main central path',13.88,17.54,43.22,74.3,main+.016,1.07)
-paving('TemplePaving','west central path',-32.62,-28.98,43.0,63.6,west+.015,.96)
-paving('TemplePaving','rear stepped courtyard',-6.8,32.5,100.0,105.9,rear+.014,1.19)
+paving('TemplePaving','main central path',13.88,17.54,43.22,74.3,main+.086,1.07)
+paving('TemplePaving','west central path',-32.62,-28.98,43.0,63.6,west+.085,.96)
+paving('TemplePaving','rear stepped courtyard',-6.8,32.5,100.0,105.9,rear+.083,1.19)
 for i in range(19):
     stone('TemplePaving','forecourt landing edges',-44.0+i*4.62,26.0,front-.14,1.55,.59,.28)
 
@@ -436,62 +437,89 @@ def gh(x,y):
             h=h*(1-w)+target*w
     return h
 
-group('Ground','06 · 지역 DSM 접합과 조경')
-# The local mesh has a rectangular world-space boundary with a DSM-exact edge.
+group('Ground','06 · 경내 지형 접합')
+# A single contiguous shell: no visually coincident flat court plates.
 x0,y0,x1,y1=rect; nx=196;ny=186
+plates=[(-13.7,43,43.29,95,main),(-52.6,-15,43.12,94.5,west),
+        (-43,43,100.35,131.8,rear),(-46,43,133.15,162.9,upper)]
+def signed_rect(x,y,l,r,b,t):return min(x-l,r-x,y-b,t-y)
+def grounds(x,y):
+    X,Y=xy(x,y)
+    wz=ease(min(X-x0,x1-X,Y-y0,y1-Y)/18)
+    coarse=dsm(X,Y)-base
+    z=gh(x,y)
+    for l,r,b,t,e in plates:
+        a=ease((signed_rect(x,y,l,r,b,t)+1.55)/1.55)
+        z=(1-a)*z+a*e
+    return coarse*(1-wz)+z*wz
+
 def meshground():
-    v=[]; faces=[]; qualities=[]
+    v=[];f=[];colors=[]
     for j in range(ny+1):
         Y=y0+(y1-y0)*j/ny
         for i in range(nx+1):
             X=x0+(x1-x0)*i/nx;x,y=local(X,Y)
-            w=ease(min(i,j,nx-i,ny-j)/19)
-            z=(dsm(X,Y)-base)*(1-w)+gh(x,y)*w
-            # A courtyard slab must not nearly coincide with the DSM mesh.
-            for l,r,b,t,e in ((-13.7,43,43.29,95,main),(-52.6,-15,43.12,94.5,west),
-                 (-43,43,100.35,131.8,rear),(-46,43,133.15,162.9,upper)):
-                if l+.06<x<r-.06 and b+.06<y<t-.06:
-                    z=min(z,e-.126)
-            v.append((x,y,z+.012))
-            sand=(((x>=-56 and x<=43) and (27<y<92)) or (-46<x<42 and 101<y<130))
-            variations=(.6+.28*math.sin(x*.108+y*.077)+.14*math.cos(x*.151-y*.102))
-            qualities.append(('sand' if variations>.29 else 'earth') if sand else ('grass' if variations>.50 else 'soil'))
+            dsm_h=dsm(X,Y);z=grounds(x,y)
+            v.append((x,y,z))
+            t=max(0,min(1,(max(0,dsm_h/2)/920)**.64))
+            # Same regional DSM vertex palette on the entire exact outside edge.
+            regional=(.25-.12*t,.37-.16*t,.20-.05*t)
+            estate=max(ease((signed_rect(x,y,l,r,b,t)+6)/7) for l,r,b,t,_ in plates)
+            entry=band(x,y,-72,54,7,49,7)
+            estate=max(estate,entry*.78)
+            fade=ease(min(X-x0,x1-X,Y-y0,y1-Y)/24)
+            nd=(rng.random()-.5)*.026
+            clay=(.211+nd,.184+nd,.121+nd)
+            garden=(.134+nd,.196+nd,.090+nd)
+            local_col=[(1-estate)*a+estate*b for a,b in zip(garden,clay)]
+            colors.append(tuple((1-fade)*a+fade*b for a,b in zip(regional,local_col))+(1.0,))
     for j in range(ny):
         for i in range(nx):
-            h=j*(nx+1)+i;b=h+nx+1
-            faces.append(((h,h+1,b+1,b),qualities[h]))
-    me=bpy.data.meshes.new('Bulguksa terrain samples');me.from_pydata(v,[],[q[0] for q in faces]);me.update()
-    ob=bpy.data.objects.new('Terrain_Bulguksa_apron',me);colls['06 · 지역 DSM 접합과 조경'].objects.link(ob);ob.parent=roots['Ground']
-    nm=['sand','earth','grass','soil']
-    for m in nm:me.materials.append(mats[m])
-    for f,(_,q) in zip(me.polygons,faces):f.material_index=nm.index(q);f.use_smooth=True
+            a=j*(nx+1)+i;b=a+nx+1
+            f.extend(((a,a+1,b+1),(a,b+1,b)))
+    me=bpy.data.meshes.new('Bulguksa connected terrain surface');me.from_pydata(v,[],f);me.update()
+    ob=bpy.data.objects.new('Terrain_Bulguksa_apron',me);colls['06 · 경내 지형 접합'].objects.link(ob);ob.parent=roots['Ground']
+    layer=me.color_attributes.new(name='GroundedColor',type='FLOAT_COLOR',domain='POINT')
+    for elt,color in zip(layer.data,colors):elt.color=color
+    mat=bpy.data.materials.new('Bulguksa terrain · regional slope and compacted-earth court')
+    mat.use_nodes=True;nt=mat.node_tree
+    mat.diffuse_color=(.2,.2,.13,1)
+    col=nt.nodes.new('ShaderNodeVertexColor');col.layer_name=layer.name
+    bs=nt.nodes.get('Principled BSDF');bs.inputs['Roughness'].default_value=.94
+    nt.links.new(col.outputs['Color'],bs.inputs['Base Color']);me.materials.append(mat)
+    for face in me.polygons:face.use_smooth=True
 meshground()
-def groundplate(g,n,x0,x1,y0,y1,h):
-    box(g,n,'sand',.5*(x0+x1),.5*(y0+y1),h-.19,x1-x0,y1-y0,.207)
-group('Courtyard','06 · 지역 DSM 접합과 조경')
-groundplate('Courtyard','Terrain_Bulguksa_courts_main',-13.7,43.0,43.29,95,main)
-groundplate('Courtyard','Terrain_Bulguksa_courts_west',-52.6,-15,43.12,94.5,west)
-groundplate('Courtyard','Terrain_Bulguksa_courts_rear',-43,43,100.35,131.8,rear)
-groundplate('Courtyard','Terrain_Bulguksa_courts_upper',-46,43,133.15,162.9,upper)
 
-# A few purposeful courtyard boundary trees; surrounding WorldCover woodland remains separate.
-g='OutlineTrees';group(g,'06 · 지역 DSM 접합과 조경')
-def ellipsoid(g,k,m,x,y,z,sx,sy,sz,segs=9,rings=6):
-    rr=[]
-    for j in range(rings+1):
-        t=-math.pi/2+j*math.pi/rings
-        rr.append([(x+sx*math.cos(t)*math.cos(i*math.tau/segs),y+sy*math.cos(t)*math.sin(i*math.tau/segs),
-                    z+sz*math.sin(t)) for i in range(segs)])
-    loft(g,k,m,rr)
-for i,(x,y) in enumerate([(-63,43),(-63,56),(-57,94),(-54,119),(-52,151),(-38,172),(-19,177),(1,171),(25,173),(43,163),(51,141),(53,118),(51,101),(55,85),(50,63),(51,48),(-69,27),(-55,16),(-34,14),(-12,11),(39,16),(59,21)]):
-    z=gh(x,y);h=rng.uniform(5.8,13.1);dx=rng.uniform(-.9,.9);dy=rng.uniform(-.9,.9)
-    beam(g,'branching trunks','pine-bark',(x,y,z-.14),(x+dx,y+dy,z+h*.85),.24,8,.085)
-    for j in range(7):
-        u=rng.random();angle=rng.uniform(0,math.tau);d=rng.uniform(.55,2.91)
-        xx=x+dx*.65+math.cos(angle)*d;yy=y+dy*.65+math.sin(angle)*d;zz=z+h*(.57+.43*u)
-        beam(g,'branching trunks','pine-bark',(x+dx*.40,y+dy*.40,z+h*.51),(xx,yy,zz),.09,6,.029)
-        ellipsoid(g,'layered boundary foliage',rng.choice(('pine-light','pine-deep','foliage','foliage-deep')),xx,yy,zz,
-                  rng.uniform(1.0,2.25),rng.uniform(1.06,2.34),rng.uniform(.46,1.38))
+# For standalone Blender inspections only, dress the perimeter with the same
+# attributed leaf-bearing mesh stock as the city. Avoid duplicate web trees.
+if cfg.stock:
+    stock=cfg.stock.resolve()
+    collection=bpy.data.collections.new('08 · 원본 CC0 잎 메시 경계 수목')
+    scene.collection.children.link(collection)
+    library={}
+    for species in ('pine','oak'):
+        before=set(scene.objects)
+        bpy.ops.import_scene.gltf(filepath=str(stock/(species+'.gltf')))
+        imported=set(scene.objects)-before
+        pieces=[ob for ob in imported if ob.type=='MESH']
+        if not pieces:raise ValueError('Empty stock: '+species)
+        bounds=[ob.matrix_world@Vector(v) for ob in pieces for v in ob.bound_box]
+        cx_tree=(min(v.x for v in bounds)+max(v.x for v in bounds))/2
+        cy_tree=(min(v.y for v in bounds)+max(v.y for v in bounds))/2
+        z_tree=min(v.z for v in bounds)
+        h_tree=max(v.z for v in bounds)-z_tree
+        normalization=Matrix.Scale(1/h_tree,4)@Matrix.Translation((-cx_tree,-cy_tree,-z_tree))
+        library[species]=[(ob.data,normalization@ob.matrix_world) for ob in pieces]
+        for ob in imported:bpy.data.objects.remove(ob,do_unlink=True)
+    for i,(x,y) in enumerate([(-65,26),(-64,47),(-62,64),(-60,89),(-57,111),(-56,125),
+           (-58,151),(-41,173),(-34,179),(-24,171),(-10,176),(12,172),(22,172),(37,168),
+           (48,157),(52,140),(52,126),(54,108),(50,83),(52,65),(52,47),(52,21),(45,16),(-52,9),(-36,8)]):
+        species='pine' if i%5 in (0,1,2) else 'oak'
+        st=bpy.data.objects.new(f'경계 수목 {i+1:02d} · {species}',None);collection.objects.link(st)
+        st.location=(x,y,grounds(x,y)-.07);st.rotation_euler.z=rng.uniform(0,math.tau)
+        st.scale=(h:=rng.uniform(9.3,16.0),h,rng.uniform(.92,1.23)*h)
+        for n,(mesh,relative) in enumerate(library[species]):
+            ob=bpy.data.objects.new(f'{species} mesh {i+1:02d}/{n+1}',mesh);collection.objects.link(ob);ob.parent=st;ob.matrix_local=relative
 
 for (g,k,m),(verts,facets) in batch.items():
     me=bpy.data.meshes.new(g+'_'+k)
@@ -507,6 +535,8 @@ for (g,k,m),(verts,facets) in batch.items():
         q=tuple(dict.fromkeys(remap[i] for i in face))
         if len(q)>2:stitched.append(q)
     me.from_pydata(unique,[],stitched);me.update()
+    if 'tiles' in k or 'tile rolls' in k:
+        for face in me.polygons:face.use_smooth=True
     # Keep the first 57 characters free from Blender name truncation clashes.
     name=k if k.startswith('Terrain_Bulguksa_') else g+' '+k
     ob=bpy.data.objects.new(name,me)
@@ -540,6 +570,7 @@ scene['scope']='Modern exterior approximation; not survey or interior.'
 scene['display_z_anchor_m']=base
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':area.spaces.active.region_3d.view_perspective='CAMERA'
+if cfg.stock:bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'bulguksa.blend'),compress=True)
 
 # Authoring file remains local and in physical metres. Only the separate web export
@@ -552,14 +583,18 @@ for name,mat in mats.items():
     for i in ('Base Color','Normal'):
         for link in tuple(bs.inputs[i].links):nt.links.remove(link)
     bs.inputs['Base Color'].default_value=(*pal[name],1)
-subj=[ob for ob in scene.objects if ob.type=='MESH']
+subj=[ob for ob in scene.objects if ob.type=='MESH' and ob.parent in roots.values()]
+anchor=bpy.data.objects.new('Bulguksa web · keep projected origin',None)
+scene.collection.objects.link(anchor)
+anchor.location=(cx*.001,cy*.001,base*.001)
+anchor.rotation_euler.z=a
+for part in roots.values():part.parent=anchor
 for obj in subj:
-    for v in obj.data.vertices:
-        x,y,z=v.co
-        X,Y=xy(x,y)
-        v.co=(X*.001,Y*.001,(base+z)*.001)
+    for v in obj.data.vertices:v.co*=.001
+# The georeference must live on the named root; packing world-scale floats in
+# every small roof/glyph vertex collapses details onto a coarse precision grid.
 bpy.ops.object.select_all(action='DESELECT')
-for obj in list(roots.values())+subj:obj.select_set(True)
+for obj in [anchor,*roots.values(),*subj]:obj.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/'bulguksa.raw.glb'),export_format='GLB',
     use_selection=True,export_apply=True,export_attributes=False)
 (out/'bulguksa.integration.json').write_text(json.dumps({'bounds':[x0*.001,-y1*.001,x1*.001,-y0*.001],'displayBaseM':base,'meshes':len(subj),'groups':len(roots),'polygons':sum(len(ob.data.polygons) for ob in subj)},indent=2))
