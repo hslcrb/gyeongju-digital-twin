@@ -1,0 +1,14 @@
+{
+ "originLonLat":[129.211,35.832],
+ "moundCenterLonLat":[129.1909762,35.8457494],
+ "osmCenterNode":4706090139,
+ "osmSiteWay":525069070,
+ "nrichMoundDiameterM":15.8,
+ "publicBroadDiameterM":30,
+ "nrichMoundHeightM":5.32,
+ "retainingWallRadiusM":8.23,
+ "stoneFenceRadiusM":9.69,
+ "visibleGradeInlayHalfExtentM":11.35,
+ "zodiacCount":12,
+ "railPostCount":38
+}
