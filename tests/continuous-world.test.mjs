@@ -223,3 +223,13 @@ test('night exterior substitutions retire only their explicit proxies and use ev
  assert.deepEqual(city.children.slice(1,3).map(o=>o.material.userData.cityCutWindows),prior);
  assert.equal(city.children[3].material.userData.cityCutWindows.length,13);
 });
+
+test('the lighthouse does not hang above water unless its real Gampo breakwater is present',()=>{
+ const model=groupWith('tower');
+ const m=new Map([['gampo-south-breakwater-lighthouse-city.glb',model]]);
+ applyWorldComposition(m);
+ assert.equal(model.visible,false);
+ m.set('gampo.glb',groupWith('감포·척사 방파제'));
+ applyWorldComposition(m);
+ assert.equal(model.visible,true);
+});

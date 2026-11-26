@@ -133,6 +133,10 @@ const yangdongData=bytes('./src/yangdong-gwangajeong-place.json');
 const yangdongPlaces=yangdongData&&bytes('./assets/yangdong-gwangajeong.glb')
   ? JSON.parse(yangdongData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of yangdongPlaces)detail([place.id],'yangdong-gwangajeong.glb',5,place.detail,false,place.frameDirection);
+const lighthouseData=bytes('./src/gampo-lighthouse-place.json');
+const lighthousePlaces=lighthouseData&&bytes('./assets/gampo-south-breakwater-lighthouse-city.glb')&&bytes('./assets/gampo.glb')
+  ? JSON.parse(lighthouseData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of lighthousePlaces)detail([place.id],'gampo-south-breakwater-lighthouse-city.glb',5,place.detail,false,[-1,.22,.5]);
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
@@ -221,7 +225,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

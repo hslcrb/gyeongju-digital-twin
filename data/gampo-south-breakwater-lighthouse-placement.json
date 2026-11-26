@@ -1,0 +1,68 @@
+{
+  "name": "감포항 남방파제등대",
+  "wgs84": [
+    35.8040522,
+    129.5092362
+  ],
+  "osmLighthouseNode": 13739109729,
+  "osmBreakwaterWay": 1500640502,
+  "osmApproachWay": 1500640503,
+  "publicDocumentTowerHeightM": 16,
+  "modelHeightAboveDeckM": 16,
+  "deckHeightWorld": 0.0032,
+  "glTFWorldAnchor": [
+    26.916187394887437,
+    0.0032,
+    3.1058949095999715
+  ],
+  "glTFWorldFocus": [
+    26.916187394887437,
+    0.0108,
+    3.1058949095999715
+  ],
+  "cameraWorldExample": [
+    26.8934,
+    0.0079,
+    3.1184
+  ],
+  "yawInBlenderDegrees": -65.0,
+  "clearanceVettedDeckPointsLocalM": [
+    [
+      0,
+      0,
+      3.1999
+    ],
+    [
+      -4.6,
+      -4.6,
+      3.2
+    ],
+    [
+      -4.6,
+      4.6,
+      3.2
+    ],
+    [
+      4.6,
+      -4.6,
+      3.1999
+    ],
+    [
+      4.6,
+      4.6,
+      3.1999
+    ],
+    [
+      0,
+      -10,
+      3.2
+    ],
+    [
+      0,
+      5,
+      3.2
+    ]
+  ],
+  "cuts": [],
+  "limits": "외관 경관용. 등대 높이 외 세부 비례·단차·방향은 사진 및 OSM으로 근사. 기능/항해 데이터는 모델링하지 않음."
+}
