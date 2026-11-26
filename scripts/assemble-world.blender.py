@@ -88,6 +88,9 @@ if 'nawon-five-story-pagoda' in names:
 if 'kim-yusin-tomb-exterior' in names:
     x0,z0,x1,z1=json.loads((root/'data/kim-yusin-tomb-exterior-metrics.json').read_text())['inlayRect']
     join_rects['kim-yusin-tomb-exterior']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
+if 'wise-centennial-exterior-city' in names:
+    x0,z0,x1,z1=json.loads((root/'src/wise-centennial-inset.json').read_text())
+    join_rects['wise-centennial-exterior-city']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:
