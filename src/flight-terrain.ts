@@ -23,6 +23,7 @@ export function createFlightTerrain(){
   const seen=new WeakSet<Object3D>();
   let regional=false;
   function add(layer:Object3D){
+    let added=false;
     layer.updateWorldMatrix(true,true);
     const a=new Vector3(),b=new Vector3(),c=new Vector3();
     layer.traverse(node=>{
@@ -41,6 +42,7 @@ export function createFlightTerrain(){
         c.fromBufferAttribute(pos,index?.getX(i+2)??i+2).applyMatrix4(mesh.matrixWorld);
         const det=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
         if(Math.abs(det)<1e-12)continue;
+        added=true;
         const face:Face=[a.x,a.z,a.y,b.x,b.z,b.y,c.x,c.z,c.y,1/det,priority];
         const x0=idx(Math.min(a.x,b.x,c.x)),x1=idx(Math.max(a.x,b.x,c.x));
         const z0=idx(Math.min(a.z,b.z,c.z)),z1=idx(Math.max(a.z,b.z,c.z));
@@ -52,6 +54,7 @@ export function createFlightTerrain(){
         }
       }
     });
+    return added;
   }
   function height(x:number,z:number){
     let high=-Infinity,best=-Infinity;

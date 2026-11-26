@@ -330,15 +330,17 @@ const world=createContinuousWorld(cityRoot,
   spec=>modelData(spec.asset,spec.revision,true),
   (spec,model,error)=>{
     if(model){
+      let addedGround=false;
       const join=terrainJoins.find(item=>item.asset===spec.asset);
       if(join){
         const mesh=makeTerrainJoin(join);
         cityRoot.add(mesh);
-        flightTerrain.add(mesh);
+        addedGround=flightTerrain.add(mesh);
       }
-      flightTerrain.add(model);
-      redrapeAdministrative();
-      flight.sync();
+      if(flightTerrain.add(model)||addedGround){
+        redrapeAdministrative();
+        flight.sync();
+      }
       if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
       if(/^gyeongju-(?:seo-|dong-|nam-)?toll\.glb$/.test(spec.asset))model.traverse(node=>{
         if(node instanceof Mesh){node.receiveShadow=true;node.castShadow=!/asphalt|paving|surface|stripe/i.test(node.name);}
