@@ -30,6 +30,7 @@ const p=spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--
 const nap=(ms)=>new Promise(r=>setTimeout(r,ms));
 let ws;
 const pending=new Map(); let seq=0;
+const graphicsErrors=[];
 try {
   let dev;
   for(let i=0;i<50&&!dev;i++){
@@ -40,13 +41,20 @@ try {
   ws=new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
   ws.addEventListener('message',e=>{
-    const m=JSON.parse(e.data);if(!m.id)return;
+    const m=JSON.parse(e.data);if(!m.id){
+      if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error'){
+        const message=m.params.args.map(x=>x.value??x.description??'').join(' ');
+        if(/WebGLProgram|VALIDATE_STATUS|shader error/i.test(message))graphicsErrors.push(message);
+      }
+      return;
+    }
     const cb=pending.get(m.id);if(!cb)return;pending.delete(m.id);m.error?cb.reject(new Error(m.error.message)):cb.resolve(m.result);
   });
   function call(method,params={}){
     const id=++seq;
     return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});ws.send(JSON.stringify({method,params,id}));});
   }
+  await call('Runtime.enable');
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
   const hasModel=file=>existsSync(resolve(root,file));
@@ -59,17 +67,31 @@ try {
   }
   for(const [width,height] of [[1280,850],[390,844]]){
     const first=req.length;
+    denyGampo=hasModel('gampo.glb');
     const before=req.filter(x=>x==='/gyeongju.glb').length;
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
     await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/?size='+width});
     let ok=false;
     for(let k=0;k<120&&!ok;k++){
-      ok=await evalJs("document.querySelector('#status')?.textContent === '경주시 전역 · 초기 모델'");
+      ok=await evalJs("document.querySelector('#status')?.textContent === '경주시 전역 · 한 장면'");
       if(!ok)await nap(250);
     }
     assert.ok(ok,'real GLB did not render at '+width);
     assert.equal(req.filter(x=>x==='/gyeongju.glb').length-before,1);
-    assert.deepEqual(req.slice(first).filter(x=>x.endsWith('.glb')),['/gyeongju.glb']);
+    assert.equal(req.slice(first).find(x=>x.endsWith('.glb')),'/gyeongju.glb');
+    const modelList=()=>evalJs("document.querySelector('#map').dataset.worldLayers.split(' ')");
+    let streamed=false;
+    for(let i=0;i<120&&!streamed;i++){
+      streamed=await evalJs("document.querySelector('#map').dataset.worldStream==='settled'");
+      if(!streamed)await nap(125);
+    }
+    assert.ok(streamed,'passive loading must finish without clicks');
+    const mountedBefore=await modelList();
+    for(const m of ['gyeongju.glb','city-detail.glb','geunhwa-middle-exterior.glb','cheomseongdae.glb','woljeonggyo.glb','hwangnamgwan.glb','hwangridan-center.glb','education-exteriors.glb','gampo-corridor.glb']){
+      if(hasModel(m))assert.ok(mountedBefore.includes(m),m+' must be present before place click');
+    }
+    const originalCanvas=await evalJs("(window.originalCanvas=document.querySelector('canvas'),window.originalCanvas.isConnected)");
+    assert.equal(originalCanvas,true);
     const cameraCanv=await evalJs("document.querySelector('canvas').getBoundingClientRect().width");
     assert.ok(cameraCanv>250&&cameraCanv<=width);
     for(const [spot,file] of [['황리단길','district'],['경주 요금소','toll']]){
@@ -88,9 +110,8 @@ try {
       assert.equal(req.slice(first).filter(x=>x==='/city-detail.glb').length,1);
     }
     if(hasModel('gampo.glb')){
-      denyGampo=true;
-      await click('감포항');await waitForDetail('error');
-      assert.match(await evalJs("document.querySelector('#status').textContent"),/인증이 만료/);
+      assert.match(await evalJs("document.querySelector('#map').dataset.worldFailures"),/gampo[.]glb/);
+      assert.deepEqual(await modelList(),mountedBefore,'a failed layer cannot remove another layer');
       await click('감포항');await waitForDetail('gampo.glb');
       assert.equal(req.slice(first).filter(x=>x==='/gampo.glb').length,2);
     }
@@ -103,7 +124,7 @@ try {
     }
     if(hasModel('geunhwa-middle-exterior.glb')){
       const facade='geunhwa-middle-exterior.glb';
-      assert.equal(req.slice(first).filter(x=>x==='/'+facade).length,0);
+      assert.equal(req.slice(first).filter(x=>x==='/'+facade).length,1);
       await click('근화여자중학교');await waitForDetail(facade);
       assert.match(await evalJs("document.querySelector('#status').textContent"),/2023년 실사진/);
       if(process.env.SHOT_DIR){
@@ -152,7 +173,12 @@ try {
     await evalJs("document.querySelector('#reset').click()");
     assert.equal(await evalJs("document.querySelector('#active').hidden"),true);
     await waitForDetail('regional');
-    console.log(width+'px: initial regional load, optional detail cache and Access retry, reset; OK');
+    const after=await modelList();
+    assert.deepEqual(after.filter(x=>x!=='gampo.glb'),mountedBefore);
+    if(hasModel('gampo.glb'))assert.ok(after.includes('gampo.glb'));
+    assert.equal(await evalJs("window.originalCanvas===document.querySelector('canvas')"),true);
+    assert.deepEqual(graphicsErrors,[],'no shader compilation errors');
+    console.log(width+'px: one canvas, passive world assembly, persistent detail layers and Access retry; OK');
   }
 }finally{
   ws?.close();p.kill('SIGTERM');server.close();await Promise.race([new Promise(r=>p.once('exit',r)),nap(500)]);

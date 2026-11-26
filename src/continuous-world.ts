@@ -1,0 +1,184 @@
+import {BufferGeometry,Float32BufferAttribute,Mesh,MeshStandardMaterial,Vector4, type Group, type Material, type Vector3} from 'three';
+
+export type WorldLayer = {
+  asset:string;
+  revision:string;
+  priority:number;
+  frameAsset?:boolean;
+  frameDirection?:[number,number,number];
+  note:string;
+};
+type Loader<T> = (spec:WorldLayer)=>Promise<T>;
+
+export function createContinuousWorld<T extends Group>(
+  root:Group, load:Loader<T>,
+  changed:(spec:WorldLayer,model?:T,error?:unknown)=>void,
+) {
+  const active=new Map<string,T>();
+  const pending=new Map<string,Promise<T|undefined>>();
+  const key=(spec:WorldLayer)=>spec.asset+'@'+spec.revision;
+  return {
+    get(spec:WorldLayer) { return active.get(key(spec)); },
+    ensure(spec:WorldLayer):Promise<T|undefined> {
+      const id=key(spec),cached=active.get(id), inFlight=pending.get(id);
+      if(cached)return Promise.resolve(cached);
+      if(inFlight)return inFlight;
+      const task=Promise.resolve().then(()=>load(spec)).then(model=>{
+        root.add(model);
+        active.set(id,model);
+        return model;
+      }).then(model=>{changed(spec,model);return model;},error=>{
+        changed(spec,undefined,error);
+        return undefined;
+      }).finally(()=>pending.delete(id));
+      pending.set(id,task);
+      return task;
+    },
+  };
+}
+
+type Rect=readonly [x0:number,z0:number,x1:number,z1:number];
+const city:Rect=[-.850,-2.390,1.120,.330];
+const gampo:Rect=[25,1.75,27.375,4];
+const namcheon:Rect=[.60460,.27142,.68118,.33798];
+const bridgeJoin:Rect=[.586,.251,.700,.356];
+const hwangnam:Rect=[-.14352,-.22921,-.10429,-.17219];
+const culture:Rect=[-.06918,-.37873,-.02801,-.33918];
+const gates:Rect=[.63247,.26099,.65345,.34856];
+const school:Rect=[1.333,-4.424,1.517,-4.295];
+const maxCuts=4;
+const cityRoad=/^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|footway|service|pedestrian|living_street)/;
+const cityBuildings=/^(building-facades|flat-roofs|mapped-or-inferred-pitch)/;
+const coarsePark=/^대릉원_고분_개념/;
+
+/**
+ * Local ground data replaces only the matching square. Facade footprints
+ * remove proxy walls/roofs without removing the rest of the road network.
+ */
+export function applyWorldComposition(layers:ReadonlyMap<string,Group>) {
+  const has=(f:string)=>layers.has(f+'.glb');
+  const set=(asset:string,rule:(name:string)=>{visible:boolean;cuts:Rect[]})=>{
+    const model=layers.get(asset+'.glb');if(!model)return;
+    for(const child of model.children) {
+      child.traverse(node=>{
+        const mesh=node as Mesh;
+        if(!mesh.isMesh)return;
+        const {visible,cuts}=rule(node.name);
+        mesh.visible=visible;
+        updateCuts(mesh,cuts);
+      });
+    }
+  };
+  set('gyeongju',name=>{
+    const cuts:Rect[]=[];
+    const coarse=/^황리단길_묶음/.test(name),terrain=/Copernicus_DSM|^terrain$/.test(name);
+    if(has('city-detail')&&(terrain||coarse||coarsePark.test(name)||cityRoad.test(name)))cuts.push(city);
+    if(has('gampo')&&(terrain||cityRoad.test(name)||/^동해_수평면/.test(name)))cuts.push(gampo);
+    if(has('geunhwa-middle-exterior')&&terrain)cuts.push(school);
+    if(has('woljeonggyo')&&terrain)cuts.push(bridgeJoin);
+    return {cuts,visible:!(has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_'))};
+  });
+  set('city-detail',name=>{
+    const cuts:Rect[]=[];
+    if(cityBuildings.test(name)){
+      if(has('hwangnamgwan'))cuts.push(hwangnam);
+      if(has('hwangridan-center'))cuts.push(culture);
+      if(has('woljeonggyo'))cuts.push(gates);
+    }
+    if(has('woljeonggyo')&&/^terrain/.test(name))cuts.push(bridgeJoin);
+    if(has('woljeonggyo')&&/^(mapped-green|street)/.test(name))cuts.push(namcheon);
+    return {visible:true,cuts};
+  });
+  const education=layers.get('education-exteriors.glb');
+  const schoolMarker=education?.getObjectByName('Education_geunhwa-girls-middle');
+  if(schoolMarker)schoolMarker.visible=!has('geunhwa-middle-exterior');
+  set('gampo-corridor',name=>{
+    const cuts:Rect[]=[];
+    if(/표면_링크|접속_링크|교량_태그/.test(name)){
+      if(has('city-detail'))cuts.push(city);
+      if(has('gampo'))cuts.push(gampo);
+    }
+    return {visible:true,cuts};
+  });
+}
+
+const materialStates=new WeakMap<Mesh, {vectors:Vector4[]; materials:Material[]; key:string}|null>();
+function updateCuts(mesh:Mesh,cuts:Rect[]) {
+  let state=materialStates.get(mesh);
+  const key=cuts.map(r=>r.join(',')).join(';');
+  if(!state&&!key){
+    if(!materialStates.has(mesh)){
+      const listed=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+      // Keep test/inspection metadata separate from the shader cache.
+      for(const m of listed)m.userData.cityCutWindows=[];
+      materialStates.set(mesh,null);
+    }
+    return;
+  }
+  if(!state){
+    const array=Array.isArray(mesh.material);
+    const original=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+    const vectors=Array.from({length:maxCuts},()=>new Vector4(1,1,-1,-1));
+    const materials=original.map(m=>{
+      const material=m.clone();
+      material.onBeforeCompile=shader=>{
+        shader.uniforms.cityWindows={value:vectors};
+        shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vCityXZ;')
+          .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvCityXZ = (modelMatrix * vec4(transformed, 1.0)).xz;');
+        shader.fragmentShader=shader.fragmentShader
+          .replace('#include <common>','#include <common>\nvarying vec2 vCityXZ;\nuniform vec4 cityWindows['+maxCuts+'];')
+          .replace('#include <clipping_planes_fragment>',
+            '#include <clipping_planes_fragment>\nfor (int i = 0; i < '+maxCuts+'; i++) { vec4 w = cityWindows[i]; if (all(greaterThan(vCityXZ, w.xy)) && all(lessThan(vCityXZ, w.zw))) discard; }');
+      };
+      material.customProgramCacheKey=()=> 'city-local-overlay-v1';
+      return material;
+    });
+    mesh.material=array?materials:materials[0];
+    state={vectors,materials,key:''};
+    materialStates.set(mesh,state);
+  }
+  if(key===state.key)return;
+  state.key=key;
+  for(let i=0;i<maxCuts;i++){
+    const rect=cuts[i];
+    if(rect)state.vectors[i].set(...rect);
+    else state.vectors[i].set(1,1,-1,-1);
+  }
+  for(const m of state.materials)m.userData.cityCutWindows=cuts;
+}
+
+/** This low grid blends each exterior apron into the coarse district relief. */
+export function makeTerrainJoin(
+  {rect,nx,nz,heights,color}:{rect:readonly number[];nx:number;nz:number;heights:readonly number[];color:string},
+){
+  const [x0,z0,x1,z1]=rect;
+  if(heights.length!==(nx+1)*(nz+1))throw new Error('Invalid terrain join grid');
+  const verts:number[]=[], indices:number[]=[];
+  for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
+    verts.push(x0+(x1-x0)*i/nx,heights[j*(nx+1)+i],z0+(z1-z0)*j/nz);
+    if(i<nx&&j<nz){
+      const a=j*(nx+1)+i,b=a+nx+1;
+      indices.push(a,b,b+1,a,b+1,a+1);
+    }
+  }
+  const g=new BufferGeometry();
+  g.setAttribute('position',new Float32BufferAttribute(verts,3));
+  g.setIndex(indices);g.computeVertexNormals();
+  // color matches adjacent land approximately; the grade is not a survey.
+  const part=new Mesh(g,new MeshStandardMaterial({color,roughness:1,polygonOffset:true,polygonOffsetFactor:1}));
+  part.name='Blended terrain join';
+  return part;
+}
+
+export function presentationFor(
+  target:{center:Vector3;radius:number;direction:readonly [number,number,number]},
+  fov:number,aspect:number,
+) {
+  const halfV=fov*Math.PI/360,halfH=Math.atan(Math.tan(halfV)*Math.max(.1,aspect));
+  return {
+    ...target,
+    distance:Math.max(.011,target.radius*1.17/Math.sin(Math.min(halfV,halfH))),
+    near:.00025,
+    far:300,
+  };
+}
