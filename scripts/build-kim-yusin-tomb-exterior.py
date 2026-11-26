@@ -10,7 +10,35 @@ params=p.parse_args(sys.argv[sys.argv.index('--')+1:]);params.out.mkdir(parents=
 d=json.loads((Path(__file__).resolve().parents[1]/'data'/f'{A}.json').read_text())
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sp=importlib.util.spec_from_file_location('ground',params.ground_script);ref=importlib.util.module_from_spec(sp);sp.loader.exec_module(ref)
-base=ref.from_asset(params.terrain,lambda n:'DSM' in n)
+# Preserve the already shipped terrain colours, in linear RGB, on the small patch rim.
+before=set(bpy.data.objects)
+bpy.ops.import_scene.gltf(filepath=str(params.terrain.resolve()))
+added=set(bpy.data.objects)-before
+verts=[]; faces=[]; face_colors=[]
+for ob in sorted(added,key=lambda item:item.name):
+ if ob.type!='MESH' or 'DSM' not in ob.name:continue
+ mesh=ob.data; attr=mesh.color_attributes.active_color
+ if attr is None and len(mesh.color_attributes):attr=mesh.color_attributes[0]
+ if attr is None or attr.domain not in {'CORNER','POINT'}:raise ValueError('Regional DSM lacks its vertex colour')
+ offset=len(verts);verts.extend((ob.matrix_world@v.co)*1000 for v in mesh.vertices)
+ mesh.calc_loop_triangles()
+ for tri in mesh.loop_triangles:
+  faces.append(tuple(offset+i for i in tri.vertices))
+  ids=tri.loops if attr.domain=='CORNER' else tri.vertices
+  face_colors.append(tuple(tuple(attr.data[i].color[:3]) for i in ids))
+for ob in added:bpy.data.objects.remove(ob,do_unlink=True)
+if not faces:raise ValueError('No regional DSM faces')
+base=ref.tree(verts,faces)
+def dsm_tint(x,y):
+ hit,_,face,_=base.ray_cast((x,y,2500),(0,0,-1),4000)
+ if hit is None:raise ValueError((x,y))
+ a,b,c=(verts[i] for i in faces[face])
+ det=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y)
+ if abs(det)<1e-10:return face_colors[face][0]
+ u=((b.y-c.y)*(hit.x-c.x)+(c.x-b.x)*(hit.y-c.y))/det
+ v=((c.y-a.y)*(hit.x-c.x)+(a.x-c.x)*(hit.y-c.y))/det
+ return tuple(sum(w*k[i] for w,k in zip((u,v,1-u-v),face_colors[face])) for i in range(3))
+
 f=111194.926644559;mlon,mlat=d['originLonLat']
 def xy(lon,lat):return ((lon-mlon)*f*math.cos(math.radians(mlat)),(lat-mlat)*f)
 X,Y=xy(*d['moundCenterLonLat'])
@@ -25,7 +53,7 @@ mat={}
 spec={'grass':(.199,.229,.082),'granite':(.355,.345,.302),'capstone':(.388,.381,.341),'paving':(.285,.273,.229),'inlay':(.202,.226,.093),'smallsoil':(.319,.289,.219),'darkstone':(.294,.287,.242),'railgranite':(.417,.411,.369)}
 for n,c in spec.items():
  m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True
- bs=m.node_tree.nodes['Principled BSDF'];bs.inputs['Base Color'].default_value=(*c,1);bs.inputs['Roughness'].default_value=.88
+ bs=m.node_tree.nodes['Principled BSDF'];bs.inputs['Base Color'].default_value=(*c,1);bs.inputs['Roughness'].default_value=.87 if n=='inlay' else .88
  attr=m.node_tree.nodes.new('ShaderNodeVertexColor');attr.layer_name='COLOR_0';m.node_tree.links.new(attr.outputs['Color'],bs.inputs['Base Color'])
  mat[n]=m
 class Batch:
@@ -51,7 +79,12 @@ class Batch:
      r=math.hypot(x,y);s=max(abs(x),abs(y))
      a=ease((r-9.70)/.35)*(1-ease((r-10.15-.37*v)/.78))*(1-ease((s-10.75)/.60))
      c=tuple(a*b+(1-a)*w for w,b in zip(c,spec['smallsoil']))
-    col.data[i].color=(*(min(1,p*q0) for p in c),1)
+    tint=tuple(min(1,p*q0) for p in c)
+    if name=='Yusin_DSM_PhysicalInset':
+     edge=ease((max(abs(x),abs(y))-8.90)/(Rcut-8.90))
+     rgb=dsm_tint(x0+x*cs-y*sn,y0+x*sn+y*cs)
+     tint=tuple((1-edge)*p+edge*b for p,b in zip(tint,rgb))
+    col.data[i].color=(*tint,1)
   for k,v in ex.items():o[k]=v
   return o
 def clamp(x,lo=0,hi=1):return min(hi,max(lo,x))

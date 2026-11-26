@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {Box3,Vector3,Raycaster} from 'three';
+import {Box3,Vector3,Triangle,Raycaster} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const A='kim-yusin-tomb-exterior',get=p=>readFile(new URL('../'+p,import.meta.url));
@@ -73,4 +73,23 @@ test('Inset meets actual packed regional DSM at 16 boundaries, no accidental bro
  assert.ok(Math.abs((apex.point.y-pad.point.y)*1000-d.nrichMoundHeightM)<.02);
  const R=d.visibleGradeInlayHalfExtentM;
  for(const [e,n] of [[x+R+.02,y],[x-R-.02,y],[x,y-R-.02],[x,y+R+.02]])assert.equal(ray(geo,e,n).length,0);
+});
+
+test('the inset rim inherits original DSM vertex tint instead of leaving a colored rectangle',async()=>{
+ const original=await parse(await get('assets/gyeongju.glb'));
+ const terrain=original.getObjectByName('경주시_전역_·_Copernicus_DSM');assert(terrain?.isMesh);
+ const [cx,cy]=m.centerXYM;
+ const sampler=(mesh,e,n)=>{
+  const h=ray(mesh,e,n)[0];assert(h);
+  const p=h.object.worldToLocal(h.point.clone()),g=h.object.geometry,a=g.attributes.position,c=g.attributes.color;assert(c);
+  const ids=[h.face.a,h.face.b,h.face.c],v=ids.map(i=>new Vector3().fromBufferAttribute(a,i)),w=Triangle.getBarycoord(p,...v,new Vector3());assert(w);
+  return [0,1,2].reduce((out,i)=>out.addScaledVector(new Vector3().fromBufferAttribute(c,ids[i]),w.getComponent(i)),new Vector3());
+ };
+ let max=0;
+ for(const [e,n] of m.dsmBoundaryProbeM){
+  const x=cx+(e-cx)*.991,y=cy+(n-cy)*.991;
+  max=Math.max(max,sampler(terrain,x,y).distanceTo(sampler(geo,x,y)));
+ }
+ console.log('max linear RGB difference at four sides and corners:',max);
+ assert.ok(max<.035,'local inset tint must meet the actual clipped regional DSM at its rim: '+max);
 });
