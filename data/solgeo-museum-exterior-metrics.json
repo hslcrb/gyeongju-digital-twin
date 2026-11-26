@@ -1,0 +1,94 @@
+{
+  "focusNode": "solgeo-museum-focus",
+  "centerXYM": [
+    7055.846,
+    -350.276
+  ],
+  "visualBaseM": 276.619,
+  "roofSections": [
+    {
+      "id": "upper-bar",
+      "baseM": 272.41,
+      "crestM": 278.469,
+      "centroidXYM": [
+        7029.521,
+        -309.795
+      ]
+    },
+    {
+      "id": "west-terraced-bar",
+      "baseM": 276.875,
+      "crestM": 283.963,
+      "centroidXYM": [
+        7042.985,
+        -357.254
+      ]
+    },
+    {
+      "id": "center-north",
+      "baseM": 276.136,
+      "crestM": 283.369,
+      "centroidXYM": [
+        7047.676,
+        -346.137
+      ]
+    },
+    {
+      "id": "middle-long",
+      "baseM": 276.457,
+      "crestM": 283.637,
+      "centroidXYM": [
+        7057.177,
+        -345.533
+      ]
+    },
+    {
+      "id": "east-pond-edge",
+      "baseM": 277.102,
+      "crestM": 284.33,
+      "centroidXYM": [
+        7072.791,
+        -345.956
+      ]
+    },
+    {
+      "id": "north-small",
+      "baseM": 275.98,
+      "crestM": 282.49,
+      "centroidXYM": [
+        7063.078,
+        -337.014
+      ]
+    },
+    {
+      "id": "east-terraced-bar",
+      "baseM": 277.917,
+      "crestM": 284.584,
+      "centroidXYM": [
+        7069.069,
+        -357.526
+      ]
+    },
+    {
+      "id": "south-square",
+      "baseM": 278.77,
+      "crestM": 286.663,
+      "centroidXYM": [
+        7059.325,
+        -372.389
+      ]
+    },
+    {
+      "id": "south-west-infill",
+      "baseM": 277.958,
+      "crestM": 283.658,
+      "centroidXYM": [
+        7051.821,
+        -366.135
+      ]
+    }
+  ],
+  "meshCount": 35,
+  "pathCount": 3,
+  "pondWay": 1009742242
+}
