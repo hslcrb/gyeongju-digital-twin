@@ -1,0 +1,85 @@
+{
+  "address": "경주시 내남면 용장리 산1-1",
+  "osmNode": 6478262287,
+  "osmVersion": 4,
+  "latitudeLongitude": [
+    35.7811597,
+    129.2228455
+  ],
+  "projectedCenter": [
+    1069.0710845495964,
+    -5649.984219599698
+  ],
+  "orientationDegrees": 8,
+  "imagery": {
+    "z": 18,
+    "tile": [
+      225169,
+      103136
+    ],
+    "namedNodePixel": [
+      52.34542364627123,
+      232.31364473700523
+    ],
+    "interpretation": "The light exposed outcrop confirms vicinity, not a direct aerial tower centroid or footprint. Keep the named monument node."
+  },
+  "rockRing": [
+    [
+      -4.2,
+      -1.4
+    ],
+    [
+      -3.8,
+      -2.8
+    ],
+    [
+      -1.6,
+      -3.53
+    ],
+    [
+      0.44,
+      -3.41
+    ],
+    [
+      2.66,
+      -2.77
+    ],
+    [
+      3.52,
+      -2.02
+    ],
+    [
+      3.85,
+      -0.78
+    ],
+    [
+      3.38,
+      0.84
+    ],
+    [
+      2.68,
+      2.47
+    ],
+    [
+      0.74,
+      3.07
+    ],
+    [
+      -1.65,
+      2.83
+    ],
+    [
+      -3.48,
+      2.21
+    ],
+    [
+      -4.11,
+      0.62
+    ]
+  ],
+  "visibleHeight": 4.42,
+  "baseShim": 0.06,
+  "stepCount": 4,
+  "storyCount": 3,
+  "basePanelWidth": 2.57
+}
