@@ -6,6 +6,8 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import regionalPlaces from './places.json';
 import terrainJoins from './world-ground.json';
 import {strictGlb} from './detail-layers';
+import {createDrakenScene} from './draken-scene';
+import type {CircuitSource} from './draken-ride';
 import {applyWorldComposition,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
 type Place = (typeof regionalPlaces)[number];
 declare const __MODEL_REVISION__: string;
@@ -13,6 +15,7 @@ declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: (Place & {modelNode?:string})[];
 declare const __BACKGROUND_LAYERS__:WorldLayer[];
 declare const __SHOP_CUTS__:Rect[];
+declare const __DRAKEN_RIDE__:{routeRevision:string;revision:string}|null;
 const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center',...__EXTRA_PLACES__.filter(p=>p.modelNode).map(p=>p.id)]);
 const places: Place[] = regionalPlaces.flatMap(place => place.id === 'hwangridan'
   ? [place, ...__EXTRA_PLACES__.filter(detail => frontageIds.has(detail.id))]
@@ -74,7 +77,7 @@ let selected:Place|undefined;
 let selectionVersion=0;
 
 class AccessExpired extends Error {}
-async function modelData(asset:string, revision:string): Promise<Group> {
+async function modelResponse(asset:string, revision:string) {
   const url = new URL('./' + asset, document.baseURI);
   if (url.origin !== location.origin) throw new Error('Unexpected model origin');
   url.searchParams.set('v', revision);
@@ -84,6 +87,10 @@ async function modelData(asset:string, revision:string): Promise<Group> {
   if (!response.ok || response.status === 206 || response.headers.get('content-type')?.includes('text/html')) {
     throw new Error('Unexpected model response');
   }
+  return {response,url};
+}
+async function modelData(asset:string,revision:string):Promise<Group>{
+  const {response,url}=await modelResponse(asset,revision);
   const data=await response.arrayBuffer();
   strictGlb(data);
   return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,url.href)).scene;
@@ -115,6 +122,7 @@ function setCamera(center:Vector3,direction:Vector3,distance:number,fov=42){
 }
 function frame(){
   ++selectionVersion;
+  ride?.select(false);
   selected=undefined;
   map.dataset.detail='regional';
   if(sphere)status.textContent=initialStatus;
@@ -131,6 +139,7 @@ function frame(){
 }
 function show(p:Place){
   selected=p;
+  ride?.select(p.id==='draken-station');
   const token=++selectionVersion;
   const spec=__DETAIL_LAYERS__[p.id];
   const preferred=spec?.frameDirection??[.55,.80,1.05];
@@ -178,6 +187,20 @@ function show(p:Place){
       status.textContent='상세 모델을 읽지 못했어요. 장소를 눌러 재시도할 수 있어요.';
   });
 }
+const ride=__DRAKEN_RIDE__?createDrakenScene({
+  root:cityRoot,camera,panel:document.querySelector<HTMLElement>('#draken-ride')!,draw,
+  freeCamera:free=>{controls.enabled=free;},
+  returnCamera:()=>{if(selected)show(selected);else frame();},
+  load:async()=>{
+    const cfg=__DRAKEN_RIDE__!;
+    const park=__DETAIL_LAYERS__['draken-station'];
+    if(!park||!await world.ensure(park))throw Error('Draken rails unavailable');
+    return Promise.all([
+      modelResponse('draken-track.json',cfg.routeRevision).then(({response})=>response.json() as Promise<CircuitSource>),
+      modelData('draken-mugunghwaho.glb',cfg.revision),
+    ]);
+  }
+}):null;
 let group='';
 let groupEl:HTMLElement=menu;
 for(const p of places){
