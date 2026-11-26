@@ -26,3 +26,25 @@ npm run build
 ![맑음 12종과 매직아워 12종의 실제 Blender 렌더 비교표](renders/sky-atlas-clear-golden.jpg)
 
 ![구름 조금, 흐림, 안개, 비, 눈, 밤 각 12종의 실제 Blender 렌더 비교표](renders/sky-atlas-weather.jpg)
+
+## 같은 밤의 안개·비·눈을 구분하기
+
+밤의 천체 계산과 야간 프리셋은 유지한다. 예전에는 밤 계열을 선택한 뒤 강수와 가시거리와 무관하게 하늘을 거의 같은 밝기로 그렸다. 이제 같은 구름량이어도 WMO 코드, 강수, 가시거리가 밤의 지평선 산란·별빛 감쇠·선택 장소의 공기 깊이를 바꾼다. 천체 방향과 시각, 96개 프리셋, 구름 회전, 기존 지형은 유지한다. 얇은 영향은 황혼에 서서히 들어오며 전역 카메라의 근거리 안개에는 기존 상한이 있다. 관측 시정이나 실시간 별 가림을 검증한 모델은 아니다. 비·눈 알갱이나 적설도 추가하지 않는다.
+
+같은 11월 26일 22:00 KST, 같은 카메라, 같은 야간 11번으로 고정해 구름량 4%에 맑음 / 짙은 안개 / 강한 비 / 눈 예보 응답을 각각 넣었다. 900·390px 실제 Chromium에서 별 투과 계수는 **1.000 / 0.037 / 0.240 / 0.747**로 나타났으며 표면 주변 안개 값도 달랐다. 변경 전후 맑은 밤의 900px 검수 영역(600×650)은 **달라진 픽셀 0개**였다. 짙은 안개·비·눈은 각각 다른 새 픽셀을 만들었다. 아래는 라이브 날씨 관측이 아니라 회귀용 입력이다.
+
+![같은 카메라·날짜의 네 예보 샘플에서 본 실제 Chromium 밤하늘](renders/night-weather-browser-comparison.jpg)
+
+[Blender 광학 비교 원본](../models/gyeongju-night-optical-lab.blend)도 야간 11번 프리셋을 복사한 편집 장면 네 개로 만들었다. 네 월드의 광학 계수는 웹 코드에서 내보낸 동일 예제다. Cycles 비교본은 하늘 재질을 검토한다. 웹에서 실시간 계산하는 실제 천체 위치와 장소 안개는 이 별도 비교 파일의 기능이 아니다. 기존 96개 프리셋 원본은 수정하지 않았다.
+
+![Blender 실제 Cycles 네 장면의 밤빛 비교](renders/night-weather-blender-comparison.jpg)
+
+```sh
+mkdir -p out
+node scripts/export-night-optics.mjs > out/night-optics.json
+blender -b --python-exit-code 1 -P scripts/build-night-optical-lab.blender.py -- models/gyeongju-weather-worlds.blend out/night-optics.json out/gyeongju-night-optical-lab.blend --render
+node --test tests/night-weather-optics.test.mjs tests/street-weather.test.mjs tests/street-astronomy.test.mjs
+npm run build
+# Playwright와 Chromium이 설치된 환경의 실제 렌더 검수
+node tests/browser-night-weather.cjs
+```
