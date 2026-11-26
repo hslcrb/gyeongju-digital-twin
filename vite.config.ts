@@ -14,6 +14,7 @@ const model = bytes('./assets/gyeongju.glb');
 if (!model) throw new Error('Missing regional model assets/gyeongju.glb');
 const schoolFacade='./assets/geunhwa-middle-exterior.glb';
 const hwangseongFacade=bytes('./assets/hwangseong-elementary-exterior.glb');
+const bulgukKindFacade=bytes('./assets/bulguk-kindergarten-exterior.glb');
 const education = bytes('./src/education-exteriors.json');
 const additions = education && bytes('./assets/education-exteriors.glb')
   ? JSON.parse(education.toString('utf8')) as {id:string; detail:string; exteriorConfidence:string}[] : [];
@@ -29,6 +30,13 @@ if(hwangseongFacade){
   if(place){
     place.detail='황성초등학교 본관 외관 · 황토빛 벽돌과 녹청색 수직창 · 공개 사진·OSM 외곽 기준';
     place.exteriorConfidence='photo-and-osm-main-exterior';
+  }
+}
+if(bulgukKindFacade){
+  const place=additions.find(p=>p.id==='bulguk-kindergarten');
+  if(place){
+    place.detail='불국유치원 · 2018년 공개 외관·항공영상 기반 모델 · 현재 상태 미확인';
+    place.exteriorConfidence='historical-photo-and-aerial-outline';
   }
 }
 const city = bytes('./src/city-detail-places.json');
@@ -100,6 +108,9 @@ detail(['geunhwa-girls-middle'], 'geunhwa-middle-exterior.glb', 6,
 
 detail(['hwangseong-elementary'], 'hwangseong-elementary-exterior.glb', 6,
   '황성초등학교 본관 외관 · 사진과 OSM 외곽에 맞춘 근사', true, [-.12,.19,1]);
+
+detail(['bulguk-kindergarten'],'bulguk-kindergarten-exterior.glb',6,
+  '불국유치원 · 2018년 공개 사진과 항공영상 기반 외관 근사 · 현재 상태 미확인',true,[1,.32,.53]);
 
 detail(['gampo-corridor'], 'gampo-corridor.glb', 8,
   '경주 도심–감포항 개관 · 국도4호선 기반 · 통행 안내 아님', true);

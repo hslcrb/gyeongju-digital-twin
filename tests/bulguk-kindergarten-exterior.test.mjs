@@ -1,0 +1,25 @@
+import {readFile} from 'node:fs/promises';
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {Box3,Vector3} from 'three';
+const file=async p=>readFile(new URL('../'+p,import.meta.url));
+test('Bulguk Kindergarten exterior is at the public address with traced roof, no imagery or interiors',async()=>{
+ const m=JSON.parse(await file('data/bulguk-kindergarten-metrics.json'));
+ const source=JSON.parse(await file('data/bulguk-kindergarten-exterior.json'));
+ const bytes=await file('assets/bulguk-kindergarten-exterior.glb');
+ const gltf=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
+ assert.ok(!gltf.images?.length);
+ const {scene}=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'');
+ scene.updateMatrixWorld(true);
+ const node=scene.getObjectByName(m.viewNode);
+ assert.ok(node);assert.equal(node.userData.evidence,source.exteriorConfidence);
+ assert.equal(m.footprintCorners,20);assert.deepEqual(source.footprintLonLat.at(0),source.footprintLonLat.at(-1));
+ const w=node.getWorldPosition(new Vector3());
+ assert.ok(Math.abs(w.x*1000-m.centerXYM[0])<.01 && Math.abs(-w.z*1000-m.centerXYM[1])<.01);
+ assert.ok(Math.abs(w.y*1000-m.visualBaseM)<.01);
+ assert.equal(node.children.filter(n=>n.isMesh).length,m.meshCount);
+ const b=new Box3().setFromObject(node);assert.ok(b.max.y-b.min.y>.008);
+ assert.ok(node.children.some(n=>n.name.startsWith('Tall_green_glazing')));
+ assert.ok(node.children.some(n=>n.name.startsWith('Green_roof')));
+});

@@ -119,6 +119,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   if(schoolMarker)schoolMarker.visible=!has('geunhwa-middle-exterior');
   const elementaryMarker=education?.getObjectByName('Education_hwangseong-elementary');
   if(elementaryMarker)elementaryMarker.visible=!has('hwangseong-elementary-exterior');
+  const kindergartenMarker=education?.getObjectByName('Education_bulguk-kindergarten');
+  if(kindergartenMarker)kindergartenMarker.visible=!has('bulguk-kindergarten-exterior');
   set('gampo-corridor',name=>{
     const cuts:Rect[]=[];
     if(/표면_링크|접속_링크|교량_태그|^(?:국도4호선_포장|감포연결_포장|OSM_교량_데크)_메시$/.test(name)){
