@@ -233,3 +233,15 @@ test('the lighthouse does not hang above water unless its real Gampo breakwater 
  applyWorldComposition(m);
  assert.equal(model.visible,true);
 });
+
+test('verified Yonggul exterior replaces only the two proxies and its local cliff heightfield',()=>{
+ const coast=groupWith('Terrain_GampoNature_암벽','Terrain_GampoNature_남부','RockGrotto_Saryong','RockGrotto_Danyong','동해_수평면_자연해안_암벽');
+ const model=groupWith('exterior');
+ const m=new Map([['gampo-yonggul-exterior-city.glb',model]]);
+ applyWorldComposition(m);assert.equal(model.visible,false);
+ m.set('gampo-nature-coast.glb',coast);applyWorldComposition(m);
+ assert.equal(model.visible,true);
+ assert.deepEqual(coast.children.map(i=>i.visible),[true,true,false,false,true]);
+ assert.equal(coast.children[0].material.userData.cityCutWindows.length,1);
+ assert.equal(coast.children.at(-1).material.userData.cityCutWindows.length,0);
+});

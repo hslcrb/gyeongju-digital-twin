@@ -363,7 +363,7 @@ const world=createContinuousWorld(cityRoot,
       renderer.shadowMap.needsUpdate=true;
       failures.delete(spec.asset);
       applyWorldComposition(mounted,__SHOP_CUTS__);
-      for(const name of ['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb']){const shore=mounted.get(name);if(shore)eastSea.install(shore);}
+      for(const name of ['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb','gampo-yonggul-exterior-city.glb']){const shore=mounted.get(name);if(shore)eastSea.install(shore);}
       if(forest)for(const layer of mounted.values())forest.decorate(layer);
     }else failures.set(spec.asset,error);
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');

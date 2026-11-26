@@ -161,6 +161,20 @@ const hwarangData=bytes('./src/hwarang-village-place.json');
 const hwarangPlaces=hwarangData&&bytes('./assets/hwarang-village-hall.glb')
   ? JSON.parse(hwarangData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of hwarangPlaces)detail([place.id],'hwarang-village-hall.glb',5,place.detail,false,place.frameDirection);
+const yonggulBytes=bytes('./data/gampo-yonggul-exterior-placement.json');
+type CaveView={wgs84:[number,number];focusWorld:[number,number,number];cameraExampleWorld:[number,number,number];};
+const caves=yonggulBytes&&bytes('./assets/gampo-yonggul-exterior-city.glb')&&bytes('./assets/gampo-nature-coast.glb')
+  ? JSON.parse(yonggulBytes.toString('utf8')) as Record<'saryong'|'danyong',CaveView>:undefined;
+const yonggulPlaces=caves?([
+  ['gampo-jeonchon-yonggul','전촌 용굴 해안',caves.saryong],
+  ['gampo-jeonchon-danyong','전촌 단용굴 · 바다 쪽',caves.danyong],
+] as const).map(([id,name,p])=>({
+  id,name,group:'감포 · 해변과 자연',lat:p.wgs84[0],lon:p.wgs84[1],
+  xy:[p.focusWorld[0]*1000,-p.focusWorld[2]*1000],elevation:p.focusWorld[1]*500,zoom:17,
+  detail:'저작된 실제 입구 바깥 암벽 · 공개 사진과 OSM 기준, 내부와 통행 정보 제외',
+  eyeOffsetMetres:p.cameraExampleWorld.map((point,i)=>(point-p.focusWorld[i])*1000),
+})):[];
+for(const p of yonggulPlaces)detail([p.id],'gampo-yonggul-exterior-city.glb',6,p.detail,false,[-1,.18,.2]);
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
@@ -249,7 +263,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...artsPlaces,...hwarangPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...artsPlaces,...hwarangPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

@@ -58,6 +58,7 @@ if 'gyeongju-museum-exterior' in names:join_rects['gyeongju-museum-exterior']=(1
 if 'donggung-wolji' in names:join_rects['donggung-wolji']=(1225,162,1556,455)
 if 'yangdong-gwangajeong' in names:join_rects['yangdong-gwangajeong']=(3657,18575,3740,18655)
 if 'gameunsa-pagodas' in names:join_rects['gameunsa-pagodas']=(23940,-9390,24075,-9255)
+if 'hwarang-village-hall' in names:join_rects['hwarang-village-hall']=(-2981,3143,-2863,3248)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:
@@ -108,7 +109,14 @@ for path in paths:
         if path.stem=='education-exteriors' and obj.name=='Education_geunhwa-girls-middle' and 'geunhwa-middle-exterior' in names:
             obj.hide_set(True)
             obj.hide_render=True
+        if path.stem=='gampo-nature-coast' and 'gampo-yonggul-exterior-city' in names and re.match(r'^RockGrotto_(Saryong|Danyong)$',obj.name):
+            obj.hide_set(True)
+            obj.hide_render=True
 bpy.context.view_layer.update()
+if {'gampo-yonggul-exterior-city','gampo-nature-coast'} <= names:
+    for obj in bpy.data.collections['City · gampo-nature-coast'].objects:
+        if obj.type=='MESH' and obj.name=='Terrain_GampoNature_암벽':
+            clip_ground(obj,(25844.747663,-4482.5227984,25952.747663,-4403.5227984))
 if 'gampo' in names:
     for tile in road_tiles & names:
         for obj in bpy.data.collections['City · '+tile].objects:

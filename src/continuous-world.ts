@@ -42,6 +42,7 @@ export type Rect=readonly [x0:number,z0:number,x1:number,z1:number];
 const city:Rect=[-.850,-2.390,1.120,.330];
 const gampo:Rect=[25,1.75,27.375,4];
 export const gampoNature:readonly Rect[]=[[25.20,4.60,25.75,5.65],[26.78,.70,27.38,1.65],[25.82,4.33,26.15,4.54]];
+const yonggul:Rect=[25.8447476630,4.4035227984,25.9527476630,4.4825227984];
 const namcheon:Rect=[.60460,.27142,.68118,.33798];
 const bridgeJoin:Rect=[.586,.251,.700,.356];
 const hwangnam:Rect=[-.14352,-.22921,-.10429,-.17219];
@@ -51,6 +52,7 @@ const kindergarten:Rect=[2.516,-2.081,2.575,-2.017];
 const sila:Rect=[.0712116449,-.9446195560,.0952116449,-.9186195560];
 const wolji:Rect=[1.225,-.455,1.556,-.162];
 const gwangajeong:Rect=[3.657,-18.655,3.740,-18.575];
+const hwarang:Rect=[-2.981,-3.248,-2.863,-3.143];
 const gameunsa:Rect=[23.940,9.255,24.075,9.390];
 const centralMarket:Rect=[-.46113,-1.40388,-.39811,-1.39560];
 const museum:Rect=[1.393,.218,1.651,.417];
@@ -103,6 +105,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('gyeongju-museum-exterior')&&terrain)cuts.push(museum);
     const proxyToll=has('gyeongju-toll')&&/^(?:요금소|경주[ _]요금소)[ _]/.test(name);
     if(has('yangdong-gwangajeong')&&terrain)cuts.push(gwangajeong);
+    if(has('hwarang-village-hall')&&terrain)cuts.push(hwarang);
     if(has('gameunsa-pagodas')&&terrain)cuts.push(gameunsa);
     if(has('donggung-wolji')&&terrain)cuts.push(wolji);
     const proxyDaereungwon=has('daereungwon-exterior')&&/^대릉원[ _]고분[ _]개념/.test(name);
@@ -136,6 +139,12 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   if(dance)dance.visible=!has('premium-dance-building');
   const lighthouse=layers.get('gampo-south-breakwater-lighthouse-city.glb');
   if(lighthouse)lighthouse.visible=has('gampo');
+  const gorge=layers.get('gampo-yonggul-exterior-city.glb');
+  if(gorge)gorge.visible=has('gampo-nature-coast');
+  set('gampo-nature-coast',name=>({
+    visible:!gorge?.visible||!/^RockGrotto_(?:Saryong|Danyong)$/.test(name),
+    cuts:gorge?.visible&&/^Terrain_GampoNature_암벽$/.test(name)?[yonggul]:[],
+  }));
   set('gampo',name=>({visible:!(haveRoadNetwork&&/^간선_중심선/.test(name)),cuts:[]}));
   const education=layers.get('education-exteriors.glb');
   const schoolMarker=education?.getObjectByName('Education_geunhwa-girls-middle');
