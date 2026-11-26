@@ -391,10 +391,13 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
     }));
     refreshLocalPlanting();
   }
+  function clearLocalPlantingPolygons(key:string){
+    if(localWoodPolygons.delete(key))refreshLocalPlanting();
+  }
   function refreshLocalPlanting(){
     farTrees=gyerimReady||localPlanting.size||localWoodPolygons.size?allFarTrees.filter(keep):allFarTrees;
     clearInstances(low);silhouettes(low,farTrees,lowMat,'far');stats.far=farTrees.length;
     if(camera)refresh(camera,true);
   }
-  return {update:refresh,decorate,setLocalWoodland,setLocalPlanting,setLocalPlantingPolygons,coverage:field.coverage,stats};
+  return {update:refresh,decorate,setLocalWoodland,setLocalPlanting,setLocalPlantingPolygons,clearLocalPlantingPolygons,coverage:field.coverage,stats};
 }

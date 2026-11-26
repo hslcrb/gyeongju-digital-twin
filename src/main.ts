@@ -1,3 +1,5 @@
+import {JEONCHON_COAST,JEONCHON_GROVE,syncJeonchonPines} from './jeonchon-readiness';
+import jeonchonPolygons from './jeonchon-pine-grove-footprints.json';
 import {createSeocheonPlantLod} from './seocheon-plant-lod';
 import {createHwangseongParkLod} from './hwangseong-park-lod';
 import hwangseongParkWoodland from './hwangseong-park-forest-footprints.json';
@@ -461,6 +463,9 @@ const world=createContinuousWorld(cityRoot,
       }
       if(spec.asset==='seocheon-left-bank.glb')seocheonPlants.install(model);
       mounted.set(spec.asset,model);
+      if(spec.asset===JEONCHON_COAST||spec.asset===JEONCHON_GROVE){
+        map.dataset.jeonchonGrove=syncJeonchonPines(mounted,forest,jeonchonPolygons)?'ready':'fallback';
+      }
       if(spec.asset==='city-detail.glb'||Object.hasOwn(__CITY_PROXY_OWNERS__,spec.asset)){
         const city=mounted.get('city-detail.glb'),mask=city?cityMasks.get(city):undefined;
         const ready=cityProxyAssets.filter(asset=>mounted.has(asset));
@@ -658,6 +663,7 @@ async function openModel(){
         if(mounted.has('bomun-pavilion-exterior.glb'))forest.setLocalPlanting(bomunPavilion);
         if(mounted.has('oreung-exterior.glb'))forest.setLocalPlantingPolygons('oreung',oreungForestFootprints);
         if(mounted.has('hwangseong-park-woodland.glb'))forest.setLocalPlantingPolygons('hwangseong-woodland',hwangseongParkWoodland);
+        if(mounted.has(JEONCHON_GROVE))syncJeonchonPines(mounted,forest,jeonchonPolygons);
         for(const layer of mounted.values())forest.decorate(layer);
         map.dataset.forestCells=String(forest.coverage);
         draw();
