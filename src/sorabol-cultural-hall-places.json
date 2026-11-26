@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sorabol-cultural-hall",
+    "name": "서라벌문화회관 · 금성로 외관",
+    "group": "시내 · 공공문화시설",
+    "lon": 129.20777595,
+    "lat": 35.838806175,
+    "xy": [
+      -290.64759226081037,
+      756.81212985517
+    ],
+    "elevation": 41.4580078125,
+    "zoom": 60,
+    "detail": "금성로 236 · 현존 본동 외관의 벽돌과 유리 차양 · 기존 도로 유지",
+    "modelNode": "sorabol-cultural-hall-focus",
+    "eyeOffsetMetres": [
+      -67.41758854361974,
+      20,
+      9.373833525468132
+    ],
+    "frameFovDegrees": 52
+  }
+]

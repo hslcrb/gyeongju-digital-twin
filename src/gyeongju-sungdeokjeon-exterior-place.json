@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sungdeokjeon",
+    "name": "경주 오릉 · 숭덕전 본전",
+    "group": "탑동 · 공개 문화유산",
+    "lon": 129.209501875,
+    "lat": 35.822049425,
+    "xy": [
+      -135.20764159846178,
+      -1105.8273008999463
+    ],
+    "elevation": 42.17041199935785,
+    "zoom": 23,
+    "detail": "탑동 77 · 박혁거세를 기리는 숭덕전 본전의 세 칸과 맞배지붕",
+    "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=3413702540000&pageNo=1_1_1_1",
+    "eyeOffsetMetres": [
+      20,
+      5,
+      7.5
+    ]
+  }
+]

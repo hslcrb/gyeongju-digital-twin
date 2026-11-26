@@ -56,6 +56,25 @@ let forest:Awaited<ReturnType<typeof import('./gyeongju-forest').createGyeongjuF
 const canvas=document.querySelector<HTMLCanvasElement>('#scene')!;
 const map=document.querySelector<HTMLElement>('#map')!;
 const menu=document.querySelector<HTMLElement>('#places')!;
+const layout=document.querySelector<HTMLElement>('#layout')!;
+const quietView=document.querySelector<HTMLButtonElement>('#quiet-view')!;
+function setQuietView(on:boolean){
+  layout.toggleAttribute('data-quiet-view',on);
+  quietView.setAttribute('aria-pressed',String(on));
+  quietView.setAttribute('aria-label',on?'장소와 안내 다시 보기':'장면만 보기');
+  quietView.title=on?'장소와 안내 다시 보기 (I)':'장면만 보기 (I)';
+}
+const toggleQuietView=()=>setQuietView(!layout.hasAttribute('data-quiet-view'));
+quietView.addEventListener('click',toggleQuietView);
+document.addEventListener('keydown',event=>{
+  if(event.defaultPrevented||event.isComposing||event.repeat||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.key.toLowerCase()!=='i')return;
+  if(event.target instanceof Element&&event.target.closest('input,select,textarea,[contenteditable]:not([contenteditable="false"])'))return;
+  event.preventDefault();
+  const focusWouldHide=event.target instanceof Element&&!!event.target.closest('#panel');
+  toggleQuietView();
+  if(focusWouldHide&&layout.hasAttribute('data-quiet-view'))canvas.focus({preventScroll:true});
+});
+
 const status=document.querySelector<HTMLElement>('#status')!;
 const active=document.querySelector<HTMLElement>('#active')!;
 const reset=document.querySelector<HTMLButtonElement>('#reset')!;
@@ -388,6 +407,7 @@ const proxyDataset:Record<string,string>={
   'gyochon-choi-exterior.glb':'gyochonProxy',
   'gyeongju-bus-terminals-exterior.glb':'busTerminalProxy',
   'gyeongju-eupseong-exterior.glb':'eupseongProxy',
+  'sorabol-cultural-hall-exterior.glb':'sorabolProxy',
 };
 async function modelData(asset:string,revision:string,rigid=false):Promise<Group>{
   const {response,url}=await modelResponse(asset,revision);

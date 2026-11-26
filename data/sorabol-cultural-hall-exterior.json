@@ -1,0 +1,55 @@
+{
+  "originLonLat": [
+    129.211,
+    35.832
+  ],
+  "centerLonLat": [
+    129.20777594999998,
+    35.838806175
+  ],
+  "osmPoi": "368874490",
+  "mainBuildingWay": "1167498411",
+  "mainOutlineLonLat": [
+    [
+      129.2077378,
+      35.8385567
+    ],
+    [
+      129.2075648,
+      35.8389867
+    ],
+    [
+      129.2078152,
+      35.8390529
+    ],
+    [
+      129.207986,
+      35.8386284
+    ],
+    [
+      129.2078643,
+      35.8385962
+    ],
+    [
+      129.2078848,
+      35.8385452
+    ],
+    [
+      129.2077681,
+      35.8385143
+    ],
+    [
+      129.2077497,
+      35.8385599
+    ],
+    [
+      129.2077378,
+      35.8385567
+    ]
+  ],
+  "frontAxisDegreesFromEast": 198.07,
+  "longAxisDegreesFromEast": 108.07,
+  "wallLengthM": 50.4,
+  "mainDepthM": 23.8,
+  "scope": "public west-facing front of main hall; not the neighboring wing, public operations or interior"
+}

@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {existsSync, readFileSync} from 'node:fs';
 import {defineConfig} from 'vite';
 import regionalPlaces from './src/places.json';
+import {deriveSorabolCurrentProxy} from './scripts/derive-sorabol-current-proxy.mjs';
 import {deriveBusCurrentProxy,deriveEupseongCurrentProxy,deriveGyochonCurrentProxy} from './scripts/derive-gyochon-proxy-triangles.mjs';
 
 function bytes(path: string) {
@@ -250,6 +251,10 @@ const hwangnyongRuinsData=bytes('./src/hwangnyong-ruins-place.json');
 const hwangnyongRuinsPlaces=hwangnyongRuinsData&&bytes('./assets/hwangnyong-ruins-exterior.glb')
   ? JSON.parse(hwangnyongRuinsData.toString('utf8')) as {id:string;detail:string}[]:[];
 for(const place of hwangnyongRuinsPlaces)detail([place.id],'hwangnyong-ruins-exterior.glb',5,place.detail,false,[.73,.56,.88]);
+const bonggilLandwardData=bytes('./src/bonggil-landward-places.json');
+const bonggilLandwardPlaces=bonggilLandwardData&&bytes('./assets/bonggil-landward-sandscape.glb')
+  ? JSON.parse(bonggilLandwardData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of bonggilLandwardPlaces)detail([place.id],'bonggil-landward-sandscape.glb',5,place.detail,false,place.frameDirection);
 const najeongData=bytes('./src/najeong-sand-fringe-place.json');
 const najeongFringePlaces=najeongData&&naturePlaces.length&&bytes('./assets/najeong-sand-fringe-city.glb')
   ? JSON.parse(najeongData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
@@ -270,8 +275,16 @@ const eupseongProxy=citySource&&eupseongAsset?await deriveEupseongCurrentProxy(c
 const eupseongPlaces=eupseongData&&eupseongProxy
   ? JSON.parse(eupseongData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of eupseongPlaces)detail([place.id],'gyeongju-eupseong-exterior.glb',5,place.detail,false,place.frameDirection);
+const sorabolData=bytes('./src/sorabol-cultural-hall-places.json');
+const sorabolAsset=sorabolData&&bytes('./assets/sorabol-cultural-hall-exterior.glb');
+const sorabolProxy=citySource&&sorabolAsset?await deriveSorabolCurrentProxy(citySource,[gyochonProxy,transitProxy,eupseongProxy],console.warn):null;
+if(sorabolProxy)console.info('Seorabeol exteriors: 22 owner faces matched the checked-out city.');
+const sorabolPlaces=sorabolData&&sorabolProxy
+  ? JSON.parse(sorabolData.toString('utf8')) as {id:string;detail:string;modelNode:string}[]:[];
+for(const place of sorabolPlaces)detail([place.id],'sorabol-cultural-hall-exterior.glb',5,place.detail,false,[-.9507,.28,.3102]);
 const proxyOwners=Object.fromEntries(Object.entries({
   'gyochon-choi-exterior.glb':gyochonProxy,'gyeongju-bus-terminals-exterior.glb':transitProxy,'gyeongju-eupseong-exterior.glb':eupseongProxy,
+  'sorabol-cultural-hall-exterior.glb':sorabolProxy,
 }).flatMap(([asset,p])=>p?[[asset,{cityDetailSha256:p.cityDetailSha256,meshCounts:p.meshCounts,trianglesByMesh:p.trianglesByMesh}]]:[]));
 const tongiljeonData=bytes('./src/tongiljeon-place.json');
 const tongiljeonPlaces=tongiljeonData&&bytes('./assets/tongiljeon-exterior.glb')
@@ -297,6 +310,10 @@ const jeonchonPineData=bytes('./src/jeonchon-pine-grove-place.json');
 const jeonchonPinePlaces=jeonchonPineData&&naturePlaces.length&&bytes('./assets/jeonchon-pine-grove-city.glb')
   ? JSON.parse(jeonchonPineData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of jeonchonPinePlaces)detail([place.id],'jeonchon-pine-grove-city.glb',5,place.detail,false,place.frameDirection);
+const sungdeokjeonData=bytes('./src/gyeongju-sungdeokjeon-exterior-place.json');
+const sungdeokjeonPlaces=sungdeokjeonData&&bytes('./assets/gyeongju-sungdeokjeon-exterior.glb')
+  ? JSON.parse(sungdeokjeonData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of sungdeokjeonPlaces)detail([place.id],'gyeongju-sungdeokjeon-exterior.glb',5,place.detail,false,[.86,.22,.32]);
 const nawonData=bytes('./src/nawon-five-story-pagoda-place.json');
 const nawonPlaces=nawonData&&bytes('./assets/nawon-five-story-pagoda.glb')
   ? JSON.parse(nawonData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
@@ -321,6 +338,10 @@ const muyeolData=bytes('./src/muyeol-royal-tomb-places.json');
 const muyeolPlaces=muyeolData&&bytes('./assets/muyeol-royal-tomb-exterior.glb')
   ? JSON.parse(muyeolData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of muyeolPlaces)detail([place.id],'muyeol-royal-tomb-exterior.glb',5,place.detail,false,place.frameDirection);
+const sillaScienceData=bytes('./src/silla-science-museum-places.json');
+const sillaSciencePlaces=sillaScienceData&&bytes('./assets/silla-science-museum-exterior-city.glb')
+  ? JSON.parse(sillaScienceData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of sillaSciencePlaces)detail([place.id],'silla-science-museum-exterior-city.glb',5,place.detail,false,place.frameDirection);
 const jungdoTowerData=bytes('./src/gyeongju-jungdo-tower-exterior-place.json');
 const jungdoTowerPlaces=jungdoTowerData&&bytes('./assets/gyeongju-jungdo-tower-exterior.glb')
   ? JSON.parse(jungdoTowerData.toString('utf8')) as {id:string;detail:string}[]:[];
@@ -420,7 +441,7 @@ export default defineConfig({
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
     __CITY_PROXY_OWNERS__:JSON.stringify(proxyOwners),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...najeongFringePlaces,...gyochonPlaces,...oreungPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...hicoPlaces,...gampoMarketPlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...muyeolPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...gyochonPlaces,...oreungPlaces,...sungdeokjeonPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...sorabolPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...sillaSciencePlaces,...hicoPlaces,...gampoMarketPlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...muyeolPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

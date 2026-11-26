@@ -1,0 +1,57 @@
+{
+  "address": "경주시 탑동 77",
+  "wgs84Footprint": [
+    [
+      35.8221075,
+      129.2094643
+    ],
+    [
+      35.8219958,
+      129.2094553
+    ],
+    [
+      35.8219913,
+      129.2095395
+    ],
+    [
+      35.8221031,
+      129.2095484
+    ]
+  ],
+  "osmWay": 1430297522,
+  "osmWayVersion": 1,
+  "complexNameOSMNode": 4393043890,
+  "complexNamePinLatitudeLongitude": [
+    35.8220436,
+    129.2097263
+  ],
+  "pinIsNotHallFootprint": true,
+  "nearbyGateWayExcluded": 1430297524,
+  "rotationDegrees": 86.25624563716858,
+  "projectedCenter": [
+    -135.20764159846178,
+    -1105.8273008999463
+  ],
+  "ring": [
+    [
+      6.218792793373679,
+      3.8053629424053512
+    ],
+    [
+      -6.2211979656727,
+      3.805362942405351
+    ],
+    [
+      -6.224042891015156,
+      -3.8102286905292098
+    ],
+    [
+      6.226448063313949,
+      -3.800497194281507
+    ]
+  ],
+  "frontFacing": "approximately east",
+  "frontBays": 3,
+  "sideBays": 2,
+  "roofShape": "matbae (gable; matched public front view)"
+}

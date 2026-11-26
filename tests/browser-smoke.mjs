@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -415,6 +415,50 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'){
+      const scenes=[
+        ['봉길대왕암해변 · 육지 쪽 모래','bonggil-landward-sandscape.glb','sand'],
+        ['봉길대왕암해변 · 모래와 잔풀','bonggil-landward-sandscape.glb','herbs'],
+        ['경주 오릉 · 숭덕전 본전','gyeongju-sungdeokjeon-exterior.glb','hall'],
+        ['신라역사과학관 · 공개 정면','silla-science-museum-exterior-city.glb','science'],
+        ['신라역사과학관 · 석조 아치','silla-science-museum-exterior-city.glb','arch'],
+        ['서라벌문화회관 · 금성로 외관','sorabol-cultural-hall-exterior.glb','culture'],
+      ];
+      for(const [name,asset,id] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(id==='culture')assert.equal(await evalJs("document.querySelector('#map').dataset.sorabolProxy"),'22');
+        if(process.env.SHOT_DIR&&['sand','science','culture'].includes(id)){
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-night14-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      for(const [name,asset] of [['경주 오릉 · 다섯 봉분','oreung-exterior.glb'],['이견대 · 대왕암 조망','igyeondae-pavilion-exterior-city.glb']]){
+        if(!hasModel(asset))continue;
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: six new civic/coastal views, shared city mask and original Oreung/Iggyeondae preserved');
+      continue;
+    }
+    if(process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'){
+      assert.equal(await evalJs("document.querySelector('#quiet-view')?.getAttribute('aria-pressed')"),'false','quiet view initially off');
+      const before=await evalJs("document.querySelector('#map').clientWidth*document.querySelector('#map').clientHeight");
+      await evalJs("document.querySelector('#quiet-view').click()");
+      assert.deepEqual(await evalJs("[document.querySelector('#quiet-view').getAttribute('aria-pressed'), getComputedStyle(document.querySelector('#panel')).display, document.querySelector('canvas')===window.originalCanvas]"),['true','none',true]);
+      assert.ok(await evalJs("document.querySelector('#map').clientWidth*document.querySelector('#map').clientHeight")>before);
+      await evalJs("document.querySelector('#scene').focus();document.querySelector('#scene').dispatchEvent(new KeyboardEvent('keydown',{key:'i',bubbles:true,cancelable:true}))");
+      assert.deepEqual(await evalJs("[document.querySelector('#quiet-view').getAttribute('aria-pressed'),document.activeElement.id,document.querySelector('canvas')===window.originalCanvas]"),['false','scene',true]);
+      await evalJs("(()=>{const d=document.querySelector('#street-date');d.dispatchEvent(new KeyboardEvent('keydown',{key:'i',bubbles:true,cancelable:true}));})()");
+      assert.equal(await evalJs("document.querySelector('#quiet-view').getAttribute('aria-pressed')"),'false');
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: unobstructed view enters and restores the same canvas, keyboard-safe');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_ROYAL_RIVER_ONLY==='1'){

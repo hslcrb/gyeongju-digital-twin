@@ -189,3 +189,20 @@ Blender 4.3.2에서 5개 편집 장면을 다시 열고, 위치·수면·비행 
 ![중도타워의 구층 처마와 상륜, Blender Cycles](renders/gyeongju-jungdo-tower-exterior-public-angle.jpg)
 
 ![금장대의 열린 기둥 사이에서 형산강 방향으로 본 기존 지세, Blender Cycles](renders/geumjangdae-pavilion-vista.jpg)
+
+## 열네 번째 작업 묶음 · 봉길, 오릉, 하동과 사정동
+
+| 장소 | 바뀐 메시와 제한 | 세부 기록 |
+| --- | --- | --- |
+| 봉길대왕암해변 | 대종천 남쪽 약 83m 구간의 마른 모래 2,308.78m²와 좁은 잔풀 16.04m². 지형·해안선·동해 파도를 복제하지 않았다. | [1,115쌍 접지 광선과 기존 조망](BONGGIL-LANDWARD-SANDSCAPE.ko.md) |
+| 오릉 옆 숭덕전 | 실제 서편 본전 공개 외관만. 375KB 웹, 오릉의 대표 수관과 봉분 유지. | [위치, 본전과 삼문의 구분](GYEONGJU-SUNGDEOKJEON-EXTERIOR.ko.md) |
+| 신라역사과학관 | 현재 공개 석조 정면, 돌 아치, 현판·석등·앞 돌포장. 닫힌 표면이므로 지하나 내부 없음. | [44개 기단 샘플, 앞돌 329쌍](SILLA-SCIENCE-MUSEUM.ko.md) |
+| 서라벌문화회관 | 금성로 236 본동의 벽돌·공개 명판과 유리 차양. 특정 건물 벽 16·지붕 6면만 기존 도시에서 조건부 합성. | [네 소유자와 도시/옆 도로 보존](SORABOL-CULTURAL-HALL-EXTERIOR.ko.md) |
+
+[14회차 네 장면 Blender](../models/gyeongju-night-facilities-14.blend)와 1~14회차의 **62개 장면·메시 17,946개·내장 이미지 9개** 단일 파일을 Blender 4.3.2에서 다시 열었다. 네 개 문화재·교통 시설 등 도시 오버레이의 정확한 합성 면 173개는 로컬 체크아웃의 실제 삼각형 순번에서 중복 없음을 확인했다. 운영 파일도 같은 번호라고 가정하지 않는다.
+
+![봉길의 새 육상 조각에서 검증한 Blender 두 컷](renders/bonggil-cycles-overview.jpg)
+
+관련 Node 119개와 TypeScript/Vite, Chromium 390px 전체 로컬 및 1280px 네 신규 자산 중심 구성에서 여섯 위치를 실제로 선택했다. 네 GLB는 장소 두 개가 공유하더라도 각 한 번씩만 불렀다. 같은 캔버스와 기존 오릉, 이견대 조망을 확인했다. 1280px에서는 빈 노드가 아닌 문화회관 정면으로 수정한 화면을 확인했다. [장면만 보기](QUIET-VIEW.ko.md)는 390px 및 1280px에서 별도 검수했다.
+
+![서라벌문화회관과 기존 도심, 실제 Chromium](renders/sorabol-cultural-hall-browser.jpg)

@@ -3,6 +3,7 @@ import {readdir,readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {applyEditableFaceExclusion,decodeEditableGlb,uniteEditableFaceSpecs} from './world-editable-glb.mjs';
+import {deriveSorabolCurrentProxy} from './derive-sorabol-current-proxy.mjs';
 import {deriveBusCurrentProxy,deriveEupseongCurrentProxy,deriveGyochonCurrentProxy} from './derive-gyochon-proxy-triangles.mjs';
 
 const source=fileURLToPath(new URL('../assets/',import.meta.url));
@@ -16,14 +17,21 @@ const ownerDerivations=[
  ['gyeongju-bus-terminals-exterior',deriveBusCurrentProxy],
  ['gyeongju-eupseong-exterior',deriveEupseongCurrentProxy],
 ].filter(([name])=>files.includes(name+'.glb'));
+const sorabolVerbose=files.includes('sorabol-cultural-hall-exterior.glb');
 await mkdir(dest,{recursive:true});
 for(const file of files){
   const binary=await readFile(resolve(source,file));
   let decoded;
-  if(file==='city-detail.glb'&&ownerDerivations.length){
+  if(file==='city-detail.glb'&&(ownerDerivations.length||sorabolVerbose)){
     const owners=Object.fromEntries(await Promise.all(ownerDerivations.map(async([name,derive])=>[name,await derive(binary)])));
-    const {spec,counts}=uniteEditableFaceSpecs(owners);
-    decoded=await applyEditableFaceExclusion(binary,spec,counts);
+    if(sorabolVerbose){
+      const matched=await deriveSorabolCurrentProxy(binary,Object.values(owners),console.warn);
+      if(matched)owners['sorabol-cultural-hall-exterior']=matched;
+    }
+    if(Object.keys(owners).length){
+      const {spec,counts}=uniteEditableFaceSpecs(owners);
+      decoded=await applyEditableFaceExclusion(binary,spec,counts);
+    }else decoded=await decodeEditableGlb(binary);
   }else decoded=await decodeEditableGlb(binary);
   await writeFile(resolve(dest,file),decoded);
   console.log(file,binary.length,'→',decoded.byteLength);
