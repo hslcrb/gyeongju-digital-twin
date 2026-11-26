@@ -82,6 +82,9 @@ if 'tongiljeon-exterior' in names:
 if 'seocheon-left-bank' in names:
     x0,z0,x1,z1=json.loads((root/'src/seocheon-left-bank-cut.json').read_text())
     join_rects['seocheon-left-bank']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
+if 'nawon-five-story-pagoda' in names:
+    x0,z0,x1,z1=json.loads((root/'data/nawon-five-story-pagoda-metrics.json').read_text())['terrainCutKm']
+    join_rects['nawon-five-story-pagoda']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:
@@ -150,6 +153,10 @@ for path in paths:
             obj.hide_render=True
         if path.stem=='seocheon-left-bank' and obj.type=='MESH' and (
                 obj.name.startswith('SeocheonPlantFar_') or re.fullmatch(r'(?:Reed|Willow)_[01]\.001',obj.data.name)):
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='samneung-exterior' and obj.type=='MESH' and (
+                obj.name.startswith('SamneungPineFar_') or obj.data.name in {'SamneungPine_0.001','SamneungPine_1.001'}):
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='east-historic-garden' and obj.type=='MESH' and obj.data.name.startswith('GardenFarPrototype_'):

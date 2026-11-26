@@ -1,0 +1,20 @@
+{
+  "originLonLat": [129.211,35.832],
+  "centerLonLat": [129.212255,35.893608],
+  "osmMonumentNode": "10690523546",
+  "osmMonumentLonLat": [129.2123178,35.8936438],
+  "anchorEvidence": "Heritage Service Open API location attributed by Bomul Yeojido; matches the pale footprint in Esri imagery. OSM serves as identity and offset check, not model centre.",
+  "visualRotationDegrees": -11,
+  "targetModelHeightM": 10.0,
+  "mainRectWidthM": 5.5,
+  "referenceHeightDisagreement": {"KHSdigital":10.0,"NRICHpublicRecord":13.4,"NationalInstituteOfKoreanLanguage":8.8},
+  "modelTiers": [
+    {"story":1,"bodyBottomM":2.74,"bodyTopM":4.86,"bodyWidthM":2.57,"roofTipWidthM":3.91,"roofTopM":5.60},
+    {"story":2,"bodyBottomM":5.60,"bodyTopM":6.15,"bodyWidthM":1.97,"roofTipWidthM":3.38,"roofTopM":6.87},
+    {"story":3,"bodyBottomM":6.87,"bodyTopM":7.30,"bodyWidthM":1.55,"roofTipWidthM":2.89,"roofTopM":7.98},
+    {"story":4,"bodyBottomM":7.98,"bodyTopM":8.28,"bodyWidthM":1.21,"roofTipWidthM":2.46,"roofTopM":8.85},
+    {"story":5,"bodyBottomM":8.85,"bodyTopM":9.08,"bodyWidthM":1.03,"roofTipWidthM":2.11,"roofTopM":9.55}
+  ],
+  "cutRelativeEastNorthM": [-16,-16,19,13],
+  "excluded": ["missing finial ornaments","historic temple reconstruction","interior","buried structures","routes"]
+}

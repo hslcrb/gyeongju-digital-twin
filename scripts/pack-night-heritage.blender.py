@@ -36,7 +36,11 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'seocheon-south-extension':'서천 좌안과 연결된 남쪽 수면',
         'gyeongju-eupseong-exterior':'경주읍성 향일문·동성벽',
         'gyeongju-city-library-exterior':'경주시립도서관 현존 본관 외관',
-        'jeonchon-pine-grove':'전촌해변 접지한 해송 두 숲'}
+        'jeonchon-pine-grove':'전촌해변 접지한 해송 두 숲',
+        'nawon-five-story-pagoda':'경주 나원리 오층석탑',
+        'gyeongju-post-office-exterior':'경주우체국 현존 황오동 청사 외관',
+        'samneung-exterior':'경주 배동 삼릉 현존 봉분과 솔숲',
+        'igyeondae-pavilion-exterior':'이견정 외관과 대왕암 고정 조망'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]

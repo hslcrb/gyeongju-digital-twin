@@ -82,3 +82,12 @@ test('Seocheon flight height matches the new river surface rather than the forme
  floor.add(triangle('Seocheon_Local_Water_Visible_Only',.02));
  assert.ok(floor.height(.2,.2)<.121);
 });
+
+test('Samneung registers the exterior mound height without modifying the forest floor',()=>{
+ const ground=createFlightTerrain();
+ ground.add(triangle('Copernicus DSM',.44));
+ assert.ok(ground.height(.15,.15)<.52);
+ ground.add(triangle('Samneung_Mound_West',.58));
+ assert.ok(ground.height(.15,.15)>.65);
+ assert.equal(ground.add(triangle('Samneung_Pine_Trunk',.9)),false);
+});

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {Group,Mesh,BoxGeometry,MeshStandardMaterial,Vector3} from 'three';
 import {loadSource} from './load-source.mjs';
-const {createContinuousWorld,presentationFor,applyWorldComposition,makeTerrainJoin}=await loadSource('../src/continuous-world.ts');
+const {createContinuousWorld,presentationFor,applyWorldComposition,makeTerrainJoin,detailCameraNear}=await loadSource('../src/continuous-world.ts');
 const layer=(asset, priority=0)=>({asset,revision:'rev',priority});
 const groupWith=(...names)=>{
   const g=new Group();const m=new MeshStandardMaterial();
@@ -414,4 +414,22 @@ test('late unrelated layers no longer revisit every old forest and sea subtree',
  }
  assert.deepEqual({previousAll,incrementalAll,previousSea,incrementalSea},
                   {previousAll:1890,incrementalAll:62,previousSea:294,incrementalSea:6});
+});
+
+test('Nawon only substitutes the exact 35 × 29 metre grass court after its real base is present',()=>{
+ const base=groupWith('Copernicus_DSM','primary','농로_임시');
+ const m=new Map([['gyeongju.glb',base]]);
+ applyWorldComposition(m);assert.ok(base.children.every(n=>!n.material.userData.cityCutWindows.length));
+ m.set('nawon-five-story-pagoda.glb',groupWith('Nawon_DSM_PhysicalInset'));applyWorldComposition(m);
+ const only=base.children[0].material.userData.cityCutWindows;
+ assert.equal(only.length,1);
+ assert.ok(Math.abs((only[0][2]-only[0][0])*1000-35)<1e-6&&Math.abs((only[0][3]-only[0][1])*1000-29)<1e-6);
+ assert.ok(base.children.slice(1).every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+});
+
+test('far landmark framed from a pavilion keeps nearby columns instead of applying the usual 12m clipping',()=>{
+ assert.equal(detailCameraNear(.735),.012);
+ assert.equal(detailCameraNear(.735,.22),.00022);
+ assert.equal(detailCameraNear(.735,-1),.012);
+ assert.equal(detailCameraNear(.002),.0002);
 });

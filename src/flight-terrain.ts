@@ -8,10 +8,10 @@ const priorityFor=(name:string)=>{
   // Physical dry inset and visible water surface only, never a riverbed.
   if(/^Seocheon_Local_(?:Bank_Paired_DSM|Water_Visible_Only|ExposedSand_Airphoto_Only)/.test(name))return 4;
   if(/^YonggulTerrainPatch/.test(name))return 6;
-  if(/^(?:Oreung_Mound_|봉황대[ _]봉분[ _]382249600|(?:cheonmachong|hwangnamdaechong|michuwangneung|geomchong|tumulus-\d+).*mound)/i.test(name))return 5;
+  if(/^(?:(?:Oreung|Samneung)_Mound_|봉황대[ _]봉분[ _]382249600|(?:cheonmachong|hwangnamdaechong|michuwangneung|geomchong|tumulus-\d+).*mound)/i.test(name))return 5;
   if(/interpretive[ _]apron/i.test(name))return 5;
   if(/^(Gyerim_walkway_gravel|석빙고[ _]잔디[ _]봉토|Terrain_Bulguksa|Terrain_BulgukKindergarten|Terrain_Museum_Courtyard|Terrain_GampoNature|BeachWet_|BeachDry_)/.test(name))return 5;
-  if(/^(?:Blended terrain join|Wolji_Terrain_PhysicalInset|Gwangajeong_DSM_PhysicalInset|Gameunsa_DSM_PhysicalInset|Hwarang_DSM_PhysicalInset|Yangnam_regional_coastline_fitted_DSM_rim|GyeongjuTower_terrain_fitted_pad|Tongiljeon_DSM_PhysicalInset)/.test(name))return 2;
+  if(/^(?:Blended terrain join|Wolji_Terrain_PhysicalInset|Gwangajeong_DSM_PhysicalInset|Gameunsa_DSM_PhysicalInset|Hwarang_DSM_PhysicalInset|Yangnam_regional_coastline_fitted_DSM_rim|GyeongjuTower_terrain_fitted_pad|Tongiljeon_DSM_PhysicalInset|Nawon_DSM_PhysicalInset)/.test(name))return 2;
   if(/^01_Context_(Foreground|Terrace|Sill)/.test(name))return 3;
   if(/^terrain[/_ -]|^감포 일대.*DSM/.test(name))return 4;
   if(/Copernicus.?DSM|^terrain$/.test(name))return 1;

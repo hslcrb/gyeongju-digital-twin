@@ -56,6 +56,8 @@ const gwangajeong:Rect=[3.657,-18.655,3.740,-18.575];
 const hwarang:Rect=[-2.981,-3.248,-2.863,-3.143];
 const yangnamFan:Rect=[23.6812403429,16.0665603792,24.0452403429,16.3585603792];
 const seocheonLocalCut:Rect=[seocheonVisualInset[0],seocheonVisualInset[1],seocheonVisualInset[2],seocheonVisualInset[3]];
+const nawonInset:Rect=[0.09713804943474763,-6.863497040717954,0.13213804943474763,-6.834497040717953];
+export const nawonClearing:Rect=[.103,-6.8605,.123,-6.8405];
 const tongiljeonInset:Rect=[2.4680341767310194,3.6839418409912104,2.572034176731019,3.7679418409912104];
 const expoTowerPad:Rect=[7.0321307242,.0300675980,7.1001307242,.0980675980];
 export const bomunPavilion:Rect=[7.011309504,-1.028374932,7.099309504,-.974374932];
@@ -140,6 +142,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('yangnam-columnar-fan-city')&&terrain)cuts.push(yangnamFan);
     if(has('gyeongju-tower-city')&&terrain)cuts.push(expoTowerPad);
     if(has('tongiljeon-exterior')&&terrain)cuts.push(tongiljeonInset);
+    if(has('nawon-five-story-pagoda')&&terrain)cuts.push(nawonInset);
     if(has('seocheon-left-bank')&&terrain)cuts.push(seocheonLocalCut);
     if(has('bomun-pavilion-exterior')&&terrain)cuts.push(bomunPavilion);
     if(has('gameunsa-pagodas')&&terrain)cuts.push(gameunsa);
@@ -304,3 +307,12 @@ export function presentationFor(
   };
 }
 
+
+
+/** A far view may still be framed through a nearby colonnade. Heights are in view metres. */
+export function detailCameraNear(distanceKm:number,nearMetres?:number){
+  if(nearMetres!==undefined&&Number.isFinite(nearMetres)&&nearMetres>0){
+    return Math.max(.0002,Math.min(.012,nearMetres/1000));
+  }
+  return Math.max(.0002,Math.min(.012,distanceKm*.025));
+}
