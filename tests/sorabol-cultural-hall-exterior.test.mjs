@@ -70,3 +70,13 @@ test('Order-independent ownership rejects overlap, malformed versions, and missi
   assert.deepEqual(alt.check,good.check);
  }
 });
+
+test('the selected camera frames the hall in front of its physical exterior, not the empty anchor',async()=>{
+ const [place]=JSON.parse(await readFile(new URL('../src/sorabol-cultural-hall-places.json',import.meta.url),'utf8'));
+ const metrics=JSON.parse(await readFile(new URL('../data/sorabol-cultural-hall-exterior-metrics.json',import.meta.url),'utf8'));
+ const [fx,fy]=metrics.frontWorldUnit,[x,y,z]=place.eyeOffsetMetres;
+ assert(Math.abs(place.elevation*2-metrics.visualBaseM-5.5)<1e-9);
+ assert(Math.abs(x*fx-z*fy-67)<1e-8);
+ assert.equal(y,20);
+ assert(place.frameFovDegrees>=46&&place.frameFovDegrees<=55);
+});

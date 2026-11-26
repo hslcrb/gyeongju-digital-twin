@@ -281,7 +281,7 @@ const sorabolProxy=citySource&&sorabolAsset?await deriveSorabolCurrentProxy(city
 if(sorabolProxy)console.info('Seorabeol exteriors: 22 owner faces matched the checked-out city.');
 const sorabolPlaces=sorabolData&&sorabolProxy
   ? JSON.parse(sorabolData.toString('utf8')) as {id:string;detail:string;modelNode:string}[]:[];
-for(const place of sorabolPlaces)detail([place.id],'sorabol-cultural-hall-exterior.glb',5,place.detail,true,[-.9507,.28,.3102],place.modelNode);
+for(const place of sorabolPlaces)detail([place.id],'sorabol-cultural-hall-exterior.glb',5,place.detail,false,[-.9507,.28,.3102]);
 const proxyOwners=Object.fromEntries(Object.entries({
   'gyochon-choi-exterior.glb':gyochonProxy,'gyeongju-bus-terminals-exterior.glb':transitProxy,'gyeongju-eupseong-exterior.glb':eupseongProxy,
   'sorabol-cultural-hall-exterior.glb':sorabolProxy,
