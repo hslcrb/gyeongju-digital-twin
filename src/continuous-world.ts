@@ -176,6 +176,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   for(const tile of roadTiles)set(tile.slice(0,-4),name=>({
     visible:true,cuts:has('gampo')&&/^Surface_/.test(name)?[gampo]:[]
   }));
+  const hwangnamCivic=layers.get('hwangnam-civic-exterior-city.glb');
+  if(hwangnamCivic)hwangnamCivic.visible=has('city-detail');
   const storefront=layers.get('hwangridan-streetfronts.glb');
   const dance=storefront?.getObjectByName('shop_premium-dance-studio');
   if(dance)dance.visible=!has('premium-dance-building');
