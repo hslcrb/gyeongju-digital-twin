@@ -30,7 +30,7 @@ import {dressStreetfront,setStreetDampness} from './street-material';
 import {chooseWeatherPreset,sampleForecast,readForecast} from './street-weather';
 import {createDrakenScene} from './draken-scene';
 import type {CircuitSource} from './draken-ride';
-import {applyWorldComposition,bomunPavilion,nawonClearing,createContinuousWorld,detailCameraNear,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
+import {applyWorldComposition,bomunPavilion,nawonClearing,muyeolSteleClearing,createContinuousWorld,detailCameraNear,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
 type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,number];modelNode?:string;frameFovDegrees?:number;frameNearMetres?:number; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
@@ -423,6 +423,7 @@ const world=createContinuousWorld(cityRoot,
         }});
       }
       if(spec.asset==='nawon-five-story-pagoda.glb')forest?.setLocalPlanting(nawonClearing);
+      if(spec.asset==='muyeol-royal-tomb-exterior.glb')forest?.setLocalPlanting(muyeolSteleClearing);
       if(spec.asset==='bomun-pavilion-exterior.glb'){
         forest?.setLocalPlanting(bomunPavilion);
         model.traverse(node=>{if(node instanceof Mesh){
@@ -685,6 +686,7 @@ async function openModel(){
         forest.setLocalWoodland(mounted.has('gyerim-woodland.glb'));
         if(mounted.has('bomun-pavilion-exterior.glb'))forest.setLocalPlanting(bomunPavilion);
         if(mounted.has('nawon-five-story-pagoda.glb'))forest.setLocalPlanting(nawonClearing);
+        if(mounted.has('muyeol-royal-tomb-exterior.glb'))forest.setLocalPlanting(muyeolSteleClearing);
         if(mounted.has('oreung-exterior.glb'))forest.setLocalPlantingPolygons('oreung',oreungForestFootprints);
         if(mounted.has('samneung-exterior.glb')){
           forest.setLocalPlantingPolygons('samneung',samneungForestFootprints);
