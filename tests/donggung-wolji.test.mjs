@@ -36,3 +36,18 @@ test('actual GLB contains independent pond and three mesh pavilions; water does 
  assert.ok(Math.abs(bounds.min.x-1.225)<.0001&&Math.abs(bounds.max.x-1.556)<.0001);
  assert.ok(Math.abs(bounds.min.z+.455)<.0001&&Math.abs(bounds.max.z+.162)<.0001);
 });
+
+test('local terrain colour feathers into the existing DSM instead of a rectangular paint edge',async()=>{
+ const b=await read('assets/donggung-wolji.glb');
+ const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(Uint8Array.from(b).buffer,'');
+ const geom=scene.getObjectByName('Wolji_Terrain_PhysicalInset').geometry;
+ const p=geom.getAttribute('position'),c=geom.getAttribute('color');
+ assert.ok(c&&c.count===p.count);
+ let edge=0,inner=0;
+ for(let i=0;i<p.count;i++){
+   const d=Math.min(p.getX(i)-1.225,1.556-p.getX(i),p.getZ(i)+.455,-.162-p.getZ(i));
+   if(d<.00005){assert.ok(Math.abs(c.getX(i)-.29)<.006&&Math.abs(c.getZ(i)-.22)<.006);edge++;}
+   if(d>.036){assert.ok(Math.abs(c.getX(i)-.22)<.006&&Math.abs(c.getZ(i)-.109)<.006);inner++;}
+ }
+ assert.ok(edge>175&&inner>350);
+});

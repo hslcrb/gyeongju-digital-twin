@@ -63,7 +63,20 @@ def terrain(name,geom,step,height,pal,c):
      if not f.exterior.is_ccw:p.reverse()
      b.add([(a,v,height(a,v)) for a,v in p],[(0,1,2)],pal(a,v) if callable(pal) else pal)
  return b.render(name,c)
-terrain('Wolji_Terrain_PhysicalInset',patch.difference(outer),6,h,'earth',groundC)
+# Use the regional model's downtown vertex colour on the exact stitch line.
+# Only the inner court diverges toward Wolji's own soil colour.
+land=terrain('Wolji_Terrain_PhysicalInset',patch.difference(outer),6,h,'earth',groundC)
+landmat=material('Wolji · colour-joined ground',(1,1,1),.87)
+land.data.materials[0]=landmat
+vd=land.data.color_attributes.new(name='WoljiEarthBlend',type='FLOAT_COLOR',domain='POINT')
+for i,v in enumerate(land.data.vertices):
+ x,y=v.co.x*1000,v.co.y*1000;xo,yo,xn,yn=D['extent']
+ t=sm(min(x-xo,xn-x,y-yo,yn-y)/35)
+ native=(.29,.31,.22);inner=(.22,.28,.109)
+ vd.data[i].color=(*(a+(b-a)*t for a,b in zip(native,inner)),1.)
+n=landmat.node_tree.nodes.new('ShaderNodeVertexColor');n.layer_name=vd.name
+landmat.node_tree.links.new(n.outputs['Color'],landmat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+
 for i,path in enumerate(D['holes']):
  p=Polygon(path);center=p.centroid
  terrain('Wolji_Island_'+str(i+1),p,3,lambda x,y:Z+1.0+min(3.8,p.boundary.distance(Point(x,y))*.39),'grass',groundC)

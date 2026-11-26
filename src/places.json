@@ -69,7 +69,7 @@
     "group": "역사 도심",
     "lon": 129.2266488,
     "lat": 35.8345847,
-    "zoom": 320,
+    "zoom": 185,
     "detail": "누각 개념 모델 · 단지 전체가 아님",
     "source": "https://gyeongju.go.kr/tour/page.do?mnu_uid=4729",
     "osm": "https://www.openstreetmap.org/way/477417220",
@@ -345,3 +345,4 @@
     ]
   }
 ]
+
