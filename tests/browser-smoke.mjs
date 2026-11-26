@@ -63,7 +63,7 @@ try {
     return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});ws.send(JSON.stringify({method,params,id}));});
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -112,6 +112,31 @@ try {
     assert.equal(originalCanvas,true);
     const cameraCanv=await evalJs("document.querySelector('canvas').getBoundingClientRect().width");
     assert.ok(cameraCanv>250&&cameraCanv<=width);
+    if(process.env.GYEONGJU_FACILITIES_ONLY==='1'){
+      const views=[
+        ['황성초등학교','hwangseong-elementary-exterior.glb','hwangseong'],
+        ['불국유치원','bulguk-kindergarten-exterior.glb','bulguk'],
+        ['프리미엄댄스학원 · 중앙로29번길 4','premium-dance-building.glb','premium'],
+        ['국립경주박물관','gyeongju-museum-exterior.glb','museum'],
+        ['신라역사관 · 국립경주박물관','gyeongju-museum-exterior.glb','historic'],
+        ['월지관 · 국립경주박물관','gyeongju-museum-exterior.glb','wolji'],
+        ['신라대종 종각','silla-great-bell-city.glb','bell'],
+        ['오류고아라해변','gampo-nature-coast.glb','oryu'],
+      ];
+      for(const [spot,asset,id] of views){
+        await click(spot);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        if(process.env.SHOT_DIR){
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-facility-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      for(const asset of new Set(views.map(v=>v[1])))assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: independent facilities and coast in one canvas, each GLB fetched once; OK');
+      continue;
+    }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){
       const views=[
         ['경주 요금소','gyeongju-toll.glb','toll'],

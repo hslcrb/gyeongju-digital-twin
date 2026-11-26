@@ -28,3 +28,5 @@ Use Blender 4.3+ and gltfpack 0.25. The build reads NotoSansCJK-Bold (if locally
 ![경주시 자료와 대조해 만든 신라대종 종각 외관](renders/silla-great-bell-exterior.jpg)
 
 ![신라대종의 종과 단청을 확인한 Blender 근접 렌더](renders/silla-great-bell-detail.jpg)
+
+![도시의 기존 도로와 함께 같은 캔버스에서 본 종각 모바일 렌더](renders/silla-great-bell-browser-mobile.jpg)

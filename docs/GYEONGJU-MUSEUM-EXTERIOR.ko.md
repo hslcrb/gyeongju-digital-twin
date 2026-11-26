@@ -16,3 +16,5 @@ OSM 폴리곤 각 현행 버전과 원본 범위·SHA-256은 [재현 자료](../
 ![공식 시설도와 대조해 배치한 네 전시관 Blender 조감](renders/gyeongju-museum-campus.jpg)
 
 ![신라역사관 기둥과 계단의 실제 Blender 근접 렌더](renders/gyeongju-museum-historic.jpg)
+
+![경주 전체 지형과 함께 로드된 국립경주박물관](renders/gyeongju-museum-browser.jpg)
