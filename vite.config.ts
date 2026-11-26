@@ -210,6 +210,22 @@ const bomunPavilionData=bytes('./src/bomun-pavilion-exterior-place.json');
 const bomunPavilionPlaces=bomunPavilionData&&bytes('./assets/bomun-pavilion-exterior.glb')
   ? JSON.parse(bomunPavilionData.toString('utf8')) as {id:string;detail:string}[]:[];
 for(const place of bomunPavilionPlaces)detail([place.id],'bomun-pavilion-exterior.glb',4,place.detail,false,[-.8,.16,.56]);
+const solgeoData=bytes('./src/solgeo-museum-exterior-place.json');
+const solgeoPlaces=solgeoData&&bytes('./assets/solgeo-museum-exterior.glb')
+  ? JSON.parse(solgeoData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of solgeoPlaces)detail([place.id],'solgeo-museum-exterior.glb',5,place.detail,false,[.82,.42,.48]);
+const hwangnyongHistoryData=bytes('./src/hwangnyong-history-center-place.json');
+const hwangnyongHistoryPlaces=hwangnyongHistoryData&&bytes('./assets/hwangnyong-history-center.glb')
+  ? JSON.parse(hwangnyongHistoryData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of hwangnyongHistoryPlaces)detail([place.id],'hwangnyong-history-center.glb',4,place.detail,false,[.62,.24,.85]);
+const seokbinggoData=bytes('./src/wolseong-seokbinggo-place.json');
+const seokbinggoPlaces=seokbinggoData&&bytes('./assets/wolseong-seokbinggo-exterior-city.glb')
+  ? JSON.parse(seokbinggoData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of seokbinggoPlaces)detail([place.id],'wolseong-seokbinggo-exterior-city.glb',4,place.detail,false,place.frameDirection);
+const eastGardenData=bytes('./src/east-historic-garden-places.json');
+const eastGardenPlaces=eastGardenData&&bytes('./assets/east-historic-garden.glb')
+  ? JSON.parse(eastGardenData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of eastGardenPlaces)detail([place.id],'east-historic-garden.glb',7,place.detail,false,place.frameDirection);
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
@@ -300,7 +316,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...seokbinggoPlaces,...eastGardenPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

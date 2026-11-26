@@ -280,6 +280,43 @@ try {
       console.log(width+'px: five Bomun/Expo layers and two stage viewpoints share the compiled WebGL scene; OK');
       continue;
     }
+    if(process.env.GYEONGJU_NIGHT_EAST_BANK_ONLY==='1'){
+      const scenes=[
+        ['솔거미술관 · 아평지 외관','solgeo-museum-exterior.glb'],
+        ['황룡사 역사문화관','hwangnyong-history-center.glb'],
+        ['첨성대 동쪽 야생화정원','east-historic-garden.glb'],
+        ['월성 해자 방향 봄꽃밭','east-historic-garden.glb'],
+        ['월성 석빙고 · 외부','wolseong-seokbinggo-exterior-city.glb'],
+      ];
+      await evalJs("document.querySelector('#boundary-toggle').click()");
+      const boundary=()=>evalJs("document.querySelector('#map').dataset.administrative");
+      for(let i=0;i<110&&await boundary()!=='ready';i++)await nap(85);
+      assert.equal(await boundary(),'ready');
+      assert.equal(await evalJs("document.querySelector('#map').dataset.administrativeUnits"),'22');
+      for(const [name,asset] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(asset==='east-historic-garden.glb'){
+          const readBatches=()=>evalJs("Number(document.querySelector('#map').dataset.flowerBatches||0)");
+          for(let i=0;i<35&&await readBatches()===0;i++)await nap(100);
+          assert.ok(await readBatches()>0,'close view renders the nearby genuine flower geometry');
+          assert.ok(await evalJs("Number(document.querySelector('#map').dataset.flowerSilhouettes||0)")>0,'same view keeps farther silhouettes');
+        }
+      }
+      assert.equal(await boundary(),'ready');
+      await evalJs("document.querySelector('#reset').click()");
+      const details=()=>evalJs("Number(document.querySelector('#map').dataset.flowerBatches||0)+Number(document.querySelector('#map').dataset.flowerSilhouettes||0)");
+      for(let i=0;i<35&&await details()!==0;i++)await nap(100);
+      assert.equal(await details(),0,'whole city does not draw offscreen plant instances');
+      await evalJs("document.querySelector('#boundary-toggle').click()");
+      assert.equal(await boundary(),'off');
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: five eastern/Expo viewpoints, one WebGL canvas and the same administrative layer; OK');
+      continue;
+    }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){
       const views=[
         ['경주 요금소','gyeongju-toll.glb','toll'],

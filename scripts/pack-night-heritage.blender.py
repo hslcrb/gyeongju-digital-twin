@@ -16,7 +16,11 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'bonghwangdae-exterior':'노동리 봉황대','yangnam-columnar-fan':'양남 부채꼴 주상절리',
         'bomun-mulneoul':'보문호 물너울교','bomun-donggungwon-exterior':'경주동궁원 식물원 외관',
         'bomun-stage-exterior':'보문호수상공연장','gyeongju-tower':'경주타워',
-        'bomun-pavilion-exterior':'보문정 봄·가을 편집 원본'}
+        'bomun-pavilion-exterior':'보문정 봄·가을 편집 원본',
+        'solgeo-museum-exterior':'솔거미술관과 아평지 외관',
+        'hwangnyong-history-center':'황룡사 역사문화관 외관',
+        'east-historic-garden':'첨성대 동편 꽃정원',
+        'wolseong-seokbinggo-exterior':'월성 석빙고 외부 석축·봉토'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]

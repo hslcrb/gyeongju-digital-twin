@@ -1,0 +1,47 @@
+{
+  "name": "경주 석빙고 · 월성 현존 공개 외관",
+  "osmNode": 4164260490,
+  "osmHistoricAreaWay": 42437237,
+  "osmReferencePinWgs84": [
+    35.8330832,
+    129.2238452
+  ],
+  "modeledFacadeAnchorWgs84": [
+    35.83306171039845,
+    129.22394874150098
+  ],
+  "modeledFacadeAnchorWorldXYZ": [
+    1.1686400000000001,
+    0.11214166259765625,
+    -0.11799
+  ],
+  "frontageCameraWorld": [
+    1.1667003462825696,
+    0.11522166259765625,
+    -0.10272835711804074
+  ],
+  "frontageFocusWorld": [
+    1.167104283680967,
+    0.11371166259765625,
+    -0.1183139990547136
+  ],
+  "moundCameraWorld": [
+    1.1825370795785324,
+    0.12044166259765625,
+    -0.1056796921570603
+  ],
+  "moundFocusWorld": [
+    1.166411872974997,
+    0.11380166259765626,
+    -0.12376171118130934
+  ],
+  "modelYawDeg": 8.6,
+  "cutWorldXZ": [],
+  "scope": "닫힌 외부 입면과 잔디 봉토, 실내·경로·없어진 궁궐 및 미모델 동쪽 성벽 제외.",
+  "borrowedWolsungParkTerrainUntouched": true,
+  "modeledExteriorDoorFrameM": [
+    2.04,
+    1.74
+  ],
+  "measurements": "OSM historic interpretation pin distinct from approximate visible threshold based on public aerial position. Frame size is approximate, no actual current access indication."
+}

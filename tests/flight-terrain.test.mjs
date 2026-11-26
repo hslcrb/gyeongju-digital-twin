@@ -37,3 +37,30 @@ test('swept flight does not teleport through a raised intermediate ridge',()=>{
   sweepFlight(eye,0,-999,0,island);
   assert.equal(eye.y,flightClearance,'subsequent descend stops above lowland');
 });
+test('only newly indexed nonvertical terrain invalidates a mounted-world overlay',()=>{
+  const floor=createFlightTerrain();
+  const onlyArchitecture=new Group();
+  onlyArchitecture.add(triangle('ordinary-stone-wall',2),triangle('garden_Chrysanthemum',3));
+  assert.equal(floor.add(onlyArchitecture),false);
+  const malformed=new Mesh(new BufferGeometry());
+  malformed.name='terrain/vertical';
+  malformed.geometry.setAttribute('position',new Float32BufferAttribute([0,0,0,0,1,0,0,0,1],3));
+  assert.equal(floor.add(malformed),false);
+  const terrain=new Group();
+  terrain.name='terrain/ceramic-cut';
+  const namedChild=triangle('unnamed-multi-material-primitive',.1);
+  terrain.add(namedChild);
+  assert.equal(floor.add(terrain),true,'a newly indexed inherited terrain mesh invalidates the overlay');
+  assert.equal(floor.add(terrain),false,'a remounted immutable layer changes no indexed faces');
+  assert.equal(floor.ready,false,'an ordinary local layer never unlocks flight on its own');
+  assert.equal(floor.add(triangle('Copernicus DSM',.3)),true);
+  assert.equal(floor.ready,true);
+  assert.ok(Math.abs(floor.height(.2,.2)-.2)<1e-6,'local tier still takes precedence');
+});
+test('the Seokbinggo grass mound is solid ground without marking walls as terrain',()=>{
+  const floor=createFlightTerrain();
+  assert.equal(floor.add(triangle('석빙고_잔디_봉토',.3)),true);
+  assert.ok(Math.abs(floor.height(.2,.2)-.4)<1e-6);
+  assert.equal(floor.add(triangle('석빙고_남측_석축',2)),false);
+  assert.ok(Math.abs(floor.height(.2,.2)-.4)<1e-6);
+});

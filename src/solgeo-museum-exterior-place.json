@@ -1,0 +1,17 @@
+[
+  {
+    "id": "solgeo-museum",
+    "name": "솔거미술관 · 아평지 외관",
+    "group": "보문·토함산",
+    "lon": 129.28918004,
+    "lat": 35.828848112,
+    "xy": [
+      7055.846,
+      -350.276
+    ],
+    "elevation": 138.3095,
+    "zoom": 53,
+    "detail": "아평지 서쪽 솔거미술관 · 단차 있는 낮은 콘크리트 외관과 공개 산책로 · 사진과 지도 기반",
+    "source": "https://www.gjsam.or.kr/programs/page/page.aspx?mnu_uid=83"
+  }
+]

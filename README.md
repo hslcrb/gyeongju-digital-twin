@@ -63,6 +63,8 @@
 
 ### 주요 시설 야간 보강
 
+[야간 Blender 저작 묶음을 한 파일로 여는 방법](docs/NIGHT-BLENDER-MASTER.ko.md)
+
 [황성초 본관](docs/HWANGSEONG-ELEMENTARY-EXTERIOR.ko.md) · [불국유치원](docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md) · [프리미엄댄스학원 건물](docs/PREMIUM-DANCE-BUILDING.ko.md) · [국립경주박물관](docs/GYEONGJU-MUSEUM-EXTERIOR.ko.md) · [신라대종 종각](docs/SILLA-GREAT-BELL.ko.md) · [감포 쇄파 개선](docs/GAMPO-BREAKERS.ko.md)
 
 [야간 진행표와 검증](docs/NIGHT-PROGRESS-20261127.ko.md) · [첫 회차 편집용 Blender](models/gyeongju-night-facilities-01.blend)
@@ -99,3 +101,9 @@
 | 보문정 봄 · Blender Cycles | 물너울교 데크 · Blender Cycles |
 | --- | --- |
 | [![보문정 연못에 닿는 벚나무 가지와 팔각 정자](docs/renders/bomun-pavilion-exterior-spring.jpg)](docs/BOMUN-PAVILION-EXTERIOR.ko.md) | [![곡선 나무 데크, 하얀 아치와 청록 유리 난간](docs/renders/bomun-mulneoul-deck.jpg)](docs/BOMUN-MULNEOUL.ko.md) |
+
+[솔거미술관](docs/SOLGEO-MUSEUM-EXTERIOR.ko.md) · [황룡사 역사문화관](docs/HWANGNYONG-HISTORY-CENTER.ko.md) · [동부사적지 꽃단지](docs/EAST-HISTORIC-GARDEN.ko.md) · [월성 석빙고](docs/WOLSEONG-SEOKBINGGO.ko.md) · [일곱 번째 Blender 원본](models/gyeongju-night-facilities-07.blend) · [밤사이 작업을 한 파일로 열기](docs/NIGHT-BLENDER-MASTER.ko.md)
+
+| 황룡사 역사문화관 · Blender Cycles | 동부사적지 봄꽃 · Blender Cycles |
+| --- | --- |
+| [![낮은 한옥 처마와 청록 유리 외장](docs/renders/hwangnyong-history-center-overview.jpg)](docs/HWANGNYONG-HISTORY-CENTER.ko.md) | [![메시 꽃잎과 곡선 산책로의 봄 정원](docs/renders/east-historic-garden-north.jpg)](docs/EAST-HISTORIC-GARDEN.ko.md) |

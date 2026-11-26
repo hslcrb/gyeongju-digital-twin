@@ -130,6 +130,8 @@ const reducedSeaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 reducedSeaMotion.addEventListener('change',draw);
 document.addEventListener('visibilitychange',draw);
 let pending=0;
+let eastGardenBatches:{near?:Mesh;far?:Mesh;center:Vector3;threshold:number;detailed:boolean}[]=[];
+const eastGardenLastEye=new Vector3(Infinity,Infinity,Infinity);
 function draw(){
   if(pending)return;
   pending=requestAnimationFrame((now)=>{pending=0;sky.update(renderer.getPixelRatio());forest?.update(camera);
@@ -141,6 +143,21 @@ function draw(){
       camera.updateMatrixWorld();
       const seaMoving=eastSea.frame(now,camera,document.hidden,reducedSeaMotion.matches);
       if(map.dataset.seaWaves!==(seaMoving?'moving':'still'))map.dataset.seaWaves=seaMoving?'moving':'still';
+      if(eastGardenBatches.length&&!eastGardenLastEye.equals(camera.position)){
+        eastGardenLastEye.copy(camera.position);
+        let active=0,silhouettes=0;
+        for(const batch of eastGardenBatches){
+          const distance=batch.center.distanceToSquared(camera.position);
+          const boundary=batch.threshold+(batch.detailed?.005:-.005);
+          batch.detailed=distance<boundary*boundary;
+          if(batch.near)batch.near.visible=batch.detailed;
+          if(batch.far)batch.far.visible=!batch.detailed&&distance<.65**2;
+          active+=Number(batch.detailed);
+          silhouettes+=Number(batch.far?.visible??false);
+        }
+        if(map.dataset.flowerBatches!==String(active))map.dataset.flowerBatches=String(active);
+        if(map.dataset.flowerSilhouettes!==String(silhouettes))map.dataset.flowerSilhouettes=String(silhouettes);
+      }
       renderer.render(scene,camera);
       if(seaMoving)draw();});
 }
@@ -195,11 +212,13 @@ function streetFov(width:number,distance:number){
 function setIllumination(){
   const temple=selected?.id.startsWith('bulguksa')&&!!__DETAIL_LAYERS__[selected.id];
   const toll=selected?.id.endsWith('toll')&&!!__DETAIL_LAYERS__[selected.id];
-  const local=(toll||selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'||temple)?selected:undefined;
+  const culturalSite=selected&&__DETAIL_LAYERS__[selected.id]&&
+    (selected.id==='hwangnyong-history-center'||selected.id==='solgeo-museum');
+  const local=(culturalSite||toll||selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'||temple)?selected:undefined;
   const center=local?new Vector3(local.xy[0]/1000,local.elevation*2/1000,-local.xy[1]/1000):new Vector3(0,0,0);
   if(temple&&selected?.id==='bulguksa')center.add(new Vector3(-.010,.018,-.089));
-  const shadowWidth=temple?.130:toll?.076:.022;
-  const shadowDistance=temple?.34:toll?.23:.12;
+  const shadowWidth=temple?.130:culturalSite?.073:toll?.076:.022;
+  const shadowDistance=temple?.34:culturalSite?.205:toll?.23:.12;
   if(sun.shadow.camera.right!==shadowWidth){
     sun.shadow.camera.left=sun.shadow.camera.bottom=-shadowWidth;
     sun.shadow.camera.right=sun.shadow.camera.top=shadowWidth;
@@ -239,9 +258,9 @@ function setIllumination(){
   sun.intensity=degree>-.8?(.43+1.67*astro.day)*(1-cover*.66):0;
   sun.color.setRGB(1,.97-warm*.28,.88-warm*.46);
   sun.target.position.copy(center);
-  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),temple?.155:toll?.114:local?.055:55);
+  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),temple?.155:culturalSite?.136:toll?.114:local?.055:55);
   sun.castShadow=!!local&&degree>.5;
-  lamp.visible=lamp.castShadow=!!local&&!temple&&!toll&&degree<4;
+  lamp.visible=lamp.castShadow=!!local&&!temple&&!toll&&!culturalSite&&degree<4;
   lamp.intensity=.00185*(1-astro.day);
   if(local){
     const v=__DETAIL_LAYERS__[local.id]?.frameDirection??[0,.1,1];
@@ -330,15 +349,17 @@ const world=createContinuousWorld(cityRoot,
   spec=>modelData(spec.asset,spec.revision,true),
   (spec,model,error)=>{
     if(model){
+      let addedGround=false;
       const join=terrainJoins.find(item=>item.asset===spec.asset);
       if(join){
         const mesh=makeTerrainJoin(join);
         cityRoot.add(mesh);
-        flightTerrain.add(mesh);
+        addedGround=flightTerrain.add(mesh);
       }
-      flightTerrain.add(model);
-      redrapeAdministrative();
-      flight.sync();
+      if(flightTerrain.add(model)||addedGround){
+        redrapeAdministrative();
+        flight.sync();
+      }
       if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
       if(/^gyeongju-(?:seo-|dong-|nam-)?toll\.glb$/.test(spec.asset))model.traverse(node=>{
         if(node instanceof Mesh){node.receiveShadow=true;node.castShadow=!/asphalt|paving|surface|stripe/i.test(node.name);}
@@ -366,11 +387,36 @@ const world=createContinuousWorld(cityRoot,
           node.castShadow=/^Mulneoul_single_open_white/.test(node.name);
         }
       });
+      if(spec.asset==='hwangnyong-history-center.glb'||spec.asset==='solgeo-museum-exterior.glb')model.traverse(node=>{
+        if(node instanceof Mesh){
+          node.receiveShadow=true;
+          node.castShadow=!/Immediate_Photographed_Paving|PhotoVisibleTactilePavers|published_pond|existing_public_park_path|apron|water|shore/i.test(node.name);
+        }
+      });
       if(spec.asset==='gyerim-woodland.glb'){
         forest?.setLocalWoodland(true);
         model.traverse(node=>{if(node instanceof Mesh){
           node.receiveShadow=true;node.castShadow=!/^Gyerim_walkway/.test(node.name);
         }});
+      }
+      if(spec.asset==='east-historic-garden.glb'){
+        const byKey=new Map<string,typeof eastGardenBatches[number]>();
+        model.traverse(node=>{
+          if(!(node instanceof Mesh)||!('isInstancedMesh' in node))return;
+          const far=node.name.startsWith('GardenFar_');
+          const key=node.name.replace(/^(?:GardenFar_|초화묶음_)/,'');
+          if(key===node.name)return;
+          let batch=byKey.get(key);
+          if(!batch){
+            let hash=0;
+            for(let i=0;i<key.length;i++)hash=(Math.imul(31,hash)+key.charCodeAt(i))|0;
+            batch={center:node.getWorldPosition(new Vector3()),threshold:.056+((hash>>>0)%34)*.001,detailed:false};
+            byKey.set(key,batch);
+          }
+          if(far)batch.far=node;else batch.near=node;
+        });
+        eastGardenBatches=[...byKey.values()];
+        eastGardenLastEye.set(Infinity,Infinity,Infinity);
       }
       mounted.set(spec.asset,model);
       renderer.shadowMap.needsUpdate=true;
