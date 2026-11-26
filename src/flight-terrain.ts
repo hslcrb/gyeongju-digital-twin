@@ -1,5 +1,6 @@
 import {Vector3,type Mesh,type Object3D} from 'three';
-type Face=[ax:number,az:number,ay:number,bx:number,bz:number,by:number,cx:number,cz:number,cy:number,inv:number,priority:number];
+type Face=[ax:number,az:number,ay:number,bx:number,bz:number,by:number,cx:number,cz:number,cy:number,inv:number,priority:number,active:(()=>boolean)|undefined];
+type GroundSource={asset:string;active?:()=>boolean};
 const span=.125;
 const up=1e-7;
 const idx=(v:number)=>Math.floor(v/span);
@@ -18,13 +19,21 @@ const priorityFor=(name:string)=>{
   if(/^동해/.test(name))return 0;
   return -1;
 };
+// Wonseong exports eight material primitives from one unnamed Meshopt node.
+// Match only its known grass surface; an ordinary green roof is not ground.
+function authoredGround(mesh:Mesh,asset?:string){
+  if(asset==='wonseong-tomb.glb'&&!Array.isArray(mesh.material)&&mesh.material.name==='grass')return 5;
+  if(asset==='cheoksa-north-rock.glb'&&/^CheoksaNorth_Exposed_Rock_/.test(mesh.name))return 5;
+  if(asset==='jeonchon-outer-rock-exposure.glb'&&/^Jeonchon_Outer_Exposed_Rock_/.test(mesh.name))return 5;
+  return -1;
+}
 /** Index actual world-space rendered faces, including later local mesh replacements. */
 export function createFlightTerrain(){
   const buckets=new Map<string,Face[]>();
   const large:Face[]=[];
   const seen=new WeakSet<Object3D>();
   let regional=false;
-  function add(layer:Object3D){
+  function add(layer:Object3D,source?:GroundSource){
     let added=false;
     layer.updateWorldMatrix(true,true);
     const a=new Vector3(),b=new Vector3(),c=new Vector3();
@@ -33,7 +42,7 @@ export function createFlightTerrain(){
       if(!mesh.isMesh||seen.has(mesh))return;
       // glTF loader preserves a named multi-material terrain node as a group.
       // Its actual render Mesh children may only have generated mesh IDs.
-      let priority=priorityFor(mesh.name);
+      let priority=Math.max(priorityFor(mesh.name),authoredGround(mesh,source?.asset));
       for(let p=mesh.parent,depth=0;priority<0&&p&&depth<2;depth++,p=p.parent)priority=priorityFor(p.name);
       const geo=mesh.geometry,pos=geo.getAttribute('position'),index=geo.index;
       if(priority<0||!pos)return;
@@ -45,7 +54,7 @@ export function createFlightTerrain(){
         const det=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
         if(Math.abs(det)<1e-12)continue;
         added=true;
-        const face:Face=[a.x,a.z,a.y,b.x,b.z,b.y,c.x,c.z,c.y,1/det,priority];
+        const face:Face=[a.x,a.z,a.y,b.x,b.z,b.y,c.x,c.z,c.y,1/det,priority,source?.active];
         const x0=idx(Math.min(a.x,b.x,c.x)),x1=idx(Math.max(a.x,b.x,c.x));
         const z0=idx(Math.min(a.z,b.z,c.z)),z1=idx(Math.max(a.z,b.z,c.z));
         if(priority===1)regional=true;
@@ -60,8 +69,8 @@ export function createFlightTerrain(){
   }
   function height(x:number,z:number){
     let high=-Infinity,best=-Infinity;
-    const test=([ax,az,ay,bx,bz,by,cx,cz,cy,inv,priority]:Face)=>{
-      if(priority<best)return;
+    const test=([ax,az,ay,bx,bz,by,cx,cz,cy,inv,priority,active]:Face)=>{
+      if(priority<best||(active&&!active()))return;
       const u=((x-ax)*(cz-az)-(z-az)*(cx-ax))*inv;
       const v=((bx-ax)*(z-az)-(bz-az)*(x-ax))*inv;
       if(u < -up||v < -up||u+v>1+up)return;
