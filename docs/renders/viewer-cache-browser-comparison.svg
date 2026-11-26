@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 464" role="img" aria-labelledby="title description">
+<title id="title">Gyeongju digital twin startup JavaScript transfer</title>
+<desc id="description">First visit unsplit 291201 bytes and split 292033. After a metadata-only update, unsplit 291217 bytes and split 156425.</desc>
+<rect width="930" height="464" rx="24" fill="#101a2c"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="48" y="57" font-size="31" font-weight="700" fill="#e8f0f9">Cache the renderer across releases</text>
+<text x="48" y="93" font-size="17" fill="#a9c2da">Local Chromium · two widths · two routes · three repeats per condition</text>
+<text x="48" y="154" font-size="20" font-weight="700" fill="#e8f0f9">First visit</text>
+<text x="48" y="302" font-size="20" font-weight="700" fill="#e8f0f9">After copy-only update</text>
+<line x1="48" y1="263" x2="882" y2="263" stroke="#344766"/>
+<text x="48" y="425" font-size="17" fill="#54d2c5">46.3% fewer startup JS transfer bytes after a copy-only update</text>
+<text x="254" y="188" fill="#bfcee2" font-size="18" text-anchor="end">Unsplit</text><rect x="278" y="167" width="465.92" height="28" rx="5" fill="#7a9cc0"/><text x="753.92" y="187" fill="#e8f0f9" font-size="17">291,201 B</text><text x="254" y="226" fill="#bfcee2" font-size="18" text-anchor="end">Three split</text><rect x="278" y="205" width="467.25" height="28" rx="5" fill="#54d2c5"/><text x="755.25" y="225" fill="#e8f0f9" font-size="17">292,033 B</text><text x="254" y="339" fill="#bfcee2" font-size="18" text-anchor="end">Unsplit</text><rect x="278" y="318" width="465.95" height="28" rx="5" fill="#7a9cc0"/><text x="753.95" y="338" fill="#e8f0f9" font-size="17">291,217 B</text><text x="254" y="377" fill="#bfcee2" font-size="18" text-anchor="end">Three split</text><rect x="278" y="356" width="250.28" height="28" rx="5" fill="#54d2c5"/><text x="538.28" y="376" fill="#e8f0f9" font-size="17">156,425 B</text></g></svg>
