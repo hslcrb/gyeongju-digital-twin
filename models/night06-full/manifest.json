@@ -1,0 +1,17 @@
+{
+  "output": "gyeongju-night-facilities-06-full.blend",
+  "size": 16854630,
+  "sha256": "926392159cff399cf056c39bf1077d0a53dd9858556b4fe7e12dac61bf24490b",
+  "parts": [
+    {
+      "file": "pack-01.bin",
+      "size": 9200000,
+      "sha256": "68bf98cda7ed6ed1b8f3c17c85d4e434f7ecad53390790642cb71d58b2116459"
+    },
+    {
+      "file": "pack-02.bin",
+      "size": 7654630,
+      "sha256": "14018cf4352bf9212c8b06aaa8411bc7f0369cadae3ce89609bb5fcdb0004241"
+    }
+  ]
+}

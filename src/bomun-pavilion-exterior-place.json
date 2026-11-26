@@ -1,0 +1,22 @@
+[
+  {
+    "id": "bomun-pavilion",
+    "name": "보문정",
+    "group": "보문·토함산",
+    "lon": 129.28941786289215,
+    "lat": 35.84105567191982,
+    "xy": [
+      7066.3095040489525,
+      1003.6749317931693
+    ],
+    "elevation": 115.02028871435743,
+    "zoom": 44,
+    "detail": "팔각 보문정과 바로 옆 연못 · 공개 사진 및 지도 영상 기준 외관 · 봄 풍경",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?area_uid=27&cmd=2&code_uid=1011&listType=thumb&mnu_uid=4715&pageNo=1&sortKwd=&srchKwd=%EB%B3%B4%EB%AC%B8%EC%A0%95",
+    "eyeOffsetMetres": [
+      -26,
+      3.4,
+      16
+    ]
+  }
+]

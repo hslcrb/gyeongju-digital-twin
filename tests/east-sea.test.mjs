@@ -90,3 +90,13 @@ test('detached rock wash blends out instead of replacing the regional sea with a
  assert.match(mat.customProgramCacheKey(),/rock-wash-v1/);
  assert.match(shader.fragmentShader,/diffuseColor\.a\*=smoothstep\(\.015,\.22,shore\)/);
 });
+
+test('water decoration preserves a changing base shader capacity key',()=>{
+ const g=new Group(),mat=new MeshStandardMaterial();
+ let capacity=4;mat.customProgramCacheKey=()=> 'cut/'+capacity;
+ const surface=new Mesh(new PlaneGeometry(),mat);surface.name='동해_수평면';g.add(surface);
+ createEastSea().install(g);
+ assert.equal(mat.customProgramCacheKey(),'cut/4|east-sea-waves-v2');
+ capacity=20;
+ assert.equal(mat.customProgramCacheKey(),'cut/20|east-sea-waves-v2');
+});

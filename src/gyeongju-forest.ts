@@ -183,9 +183,12 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
 
   // A few real-geometry canopies per macroblock mark large stands from regional altitude.
   let gyerimReady=false;
+  const localPlanting=new Map<string,readonly [number,number,number,number]>();
   const outline=woodland.boundary;
   const keep=(tree:TreeSample)=>{
     const {x,y}=tree;
+    for(const [west,south,east,north] of localPlanting.values())
+      if(x>=west&&x<=east&&y>=south&&y<=north)return false;
     if(!gyerimReady||x<487||x>771||y< -103||y>140)return true;
     let inside=false;
     for(let i=1;i<outline.length;i++){
@@ -219,7 +222,7 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
       for(const mat of (Array.isArray(obj.material)?obj.material:[obj.material])){
         if(decorated.has(mat))continue;
         decorated.add(mat);
-        const original=mat.onBeforeCompile, key=mat.customProgramCacheKey();
+        const original=mat.onBeforeCompile, key=mat.customProgramCacheKey.bind(mat);
         mat.onBeforeCompile=function(shader,engine){
           original.call(this,shader,engine);
           shader.uniforms.forestStandMask={value:coverTexture};
@@ -248,7 +251,7 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
                 diffuseColor.rgb=mix(diffuseColor.rgb,canopy,smoothstep(.08,.82,cover));
               }`);
         };
-        mat.customProgramCacheKey=()=>key+'|gyeongju-esa2021-canopy-v3';
+        mat.customProgramCacheKey=()=>key()+'|gyeongju-esa2021-canopy-v3';
         mat.needsUpdate=true;
       }
     });
@@ -360,9 +363,18 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
   function setLocalWoodland(isReady:boolean){
     if(gyerimReady===isReady)return;
     gyerimReady=isReady;
-    farTrees=gyerimReady?allFarTrees.filter(keep):allFarTrees;
+    refreshLocalPlanting();
+  }
+  function setLocalPlanting(rect:readonly [number,number,number,number]){
+    const k=rect.join(',');
+    if(localPlanting.has(k))return;
+    localPlanting.set(k,[rect[0]*1000,-rect[3]*1000,rect[2]*1000,-rect[1]*1000]);
+    refreshLocalPlanting();
+  }
+  function refreshLocalPlanting(){
+    farTrees=gyerimReady||localPlanting.size?allFarTrees.filter(keep):allFarTrees;
     clearInstances(low);silhouettes(low,farTrees,lowMat,'far');stats.far=farTrees.length;
     if(camera)refresh(camera,true);
   }
-  return {update:refresh,decorate,setLocalWoodland,coverage:field.coverage,stats};
+  return {update:refresh,decorate,setLocalWoodland,setLocalPlanting,coverage:field.coverage,stats};
 }
