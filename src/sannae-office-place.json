@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sannae-office",
+    "name": "산내면 · 행정복지센터",
+    "group": "서경주 · 공공시설",
+    "lon": 129.0443572551012,
+    "lat": 35.75577761395989,
+    "xy": [
+      -15039.714661382142,
+      -8470.74620540927
+    ],
+    "elevation": 194.99573851405367,
+    "zoom": 52,
+    "detail": "문복로 1822 · 현 산내면행정복지센터 행정동 공개 정면과 돌 외피, 어두운 지붕",
+    "source": "https://www.gyeongju.go.kr/village/sannae/page.do?mnu_uid=527",
+    "eyeOffsetMetres": [
+      -14,
+      12,
+      62
+    ]
+  }
+]
