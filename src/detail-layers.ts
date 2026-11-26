@@ -1,9 +1,13 @@
+import type {TerrainWindow} from './terrain-window';
+
 /** Shared city coordinates are preserved; only a committed detail model can replace the regional view. */
 export type LayerSpec = {
   asset: string;
   revision: string;
   replacesRegional: boolean;
   range?: number;
+  window?: TerrainWindow;
+  frameAsset?: boolean;
   note: string;
 };
 export type LayerState<T> =

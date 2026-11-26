@@ -99,6 +99,15 @@ try {
       await click('근화여자중학교');await waitForDetail('education-exteriors.glb');
       assert.equal(req.slice(first).filter(x=>x==='/education-exteriors.glb').length,1);
     }
+    if(hasModel('gampo-corridor.glb')){
+      await click('경주 도심–감포항 연결축');await waitForDetail('gampo-corridor.glb');
+      assert.match(await evalJs("document.querySelector('#status').textContent"),/통행 안내 아님/);
+      assert.equal(req.slice(first).filter(x=>x==='/gampo-corridor.glb').length,1);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:86});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-corridor.jpg'),Buffer.from(shot.data,'base64'));
+      }
+    }
     assert.equal(await evalJs("document.querySelectorAll('canvas').length"),1);
     await evalJs("document.querySelector('#reset').click()");
     assert.equal(await evalJs("document.querySelector('#active').hidden"),true);
