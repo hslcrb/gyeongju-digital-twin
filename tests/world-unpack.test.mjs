@@ -32,3 +32,22 @@ test('uncompressed embedded GLBs pass through and a truncated header cannot crea
  equal(await decodeEditableGlb(leaf),leaf);
  await rejects(decodeEditableGlb(leaf.subarray(0,25)),/GLB/);
 });
+
+test('the Blender preparation applies only the 82 verified Gyochon faces while the released city file is untouched',async()=>{
+ const {applyEditableFaceExclusion}=await import('../scripts/world-editable-glb.mjs');
+ const g=JSON.parse(await readFile(new URL('../data/gyochon-choi-proxy-triangles.json',import.meta.url)));
+ const base=await read('city-detail'),u=await decodeEditableGlb(base);
+ const v=await applyEditableFaceExclusion(base,g);
+ const a=json(u),b=json(v);
+ equal(b.extras.gyochonExcludedFaceCount,82);
+ const index=(doc,data,n)=>{
+   const node=doc.nodes.find(x=>x.name?.replaceAll('/','')===n),acc=doc.accessors[doc.meshes[node.mesh].primitives[0].indices];
+   const view=doc.bufferViews[acc.bufferView],idx=acc.componentType===5125?4:2,at=(view.byteOffset??0)+(acc.byteOffset??0);
+   return Array.from({length:acc.count},(_,i)=>data.readUIntLE(at+i*idx,idx));
+ };
+ for(const [k,ids] of Object.entries(g.trianglesByMesh)){
+   const skip=new Set(ids);deepEqual(index(b,bin(v),k),index(a,bin(u),k).filter((_,i)=>!skip.has(Math.floor(i/3))));
+ }
+ deepEqual(index(b,bin(v),'terrainland'),index(a,bin(u),'terrainland'));
+ await rejects(applyEditableFaceExclusion(await read('gyeongju'),g),/SHA/);
+});

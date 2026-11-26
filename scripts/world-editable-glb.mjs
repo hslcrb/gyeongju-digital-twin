@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const EXT='EXT_meshopt_compression',align4=n=>Math.ceil(n/4)*4;
@@ -42,9 +43,51 @@ export async function decodeEditableGlb(glb){
     g[name]=g[name].filter(v=>v!==EXT);
     if(!g[name].length)delete g[name];
   }
+  return serializeGlb(g,chunks,cursor);
+}
+
+function serializeGlb(g,chunks,cursor){
   const json=Buffer.from(JSON.stringify(g)),jlen=align4(json.length),header=Buffer.alloc(20);
   header.writeUInt32LE(0x46546c67);header.writeUInt32LE(2,4);header.writeUInt32LE(28+jlen+cursor,8);
   header.writeUInt32LE(jlen,12);header.writeUInt32LE(0x4e4f534a,16);
   const binHeader=Buffer.alloc(8);binHeader.writeUInt32LE(cursor);binHeader.writeUInt32LE(0x004e4942,4);
   return Buffer.concat([header,json,Buffer.alloc(jlen-json.length,0x20),binHeader,...chunks],28+jlen+cursor);
+}
+
+/** Apply the same digest-bound face list before Blender sees or reorders the triangles. */
+export async function applyEditableFaceExclusion(original,spec){
+  if(createHash('sha256').update(original).digest('hex')!==spec.cityDetailSha256)throw Error('City GLB SHA mismatch');
+  const expanded=await decodeEditableGlb(original),jend=20+expanded.readUInt32LE(12);
+  const g=JSON.parse(expanded.toString('utf8',20,jend)),bin=expanded.subarray(jend+8);
+  const chunks=[bin];
+  let cursor=bin.length,faceCount=0;
+  for(const [name,list] of Object.entries(spec.trianglesByMesh)){
+    const nodes=g.nodes.filter(n=>n.name?.replaceAll('/','')===name),primitives=g.meshes[nodes[0]?.mesh]?.primitives;
+    if(nodes.length!==1||primitives?.length!==1)throw Error('City GLB node mismatch: '+name);
+    const p=primitives[0],accessor=g.accessors[p.indices],v=g.bufferViews[accessor?.bufferView];
+    const expected=spec.meshCounts[name],type=accessor?.componentType,width=type===5125?4:type===5123?2:0;
+    const del=new Set(list),start=(v?.byteOffset??0)+(accessor?.byteOffset??0);
+    if(!width||!v||v.buffer!==0||accessor.sparse||accessor.type!=='SCALAR'||(p.mode??4)!==4||
+       accessor.count!==expected.triangleCount*3||g.accessors[p.attributes.POSITION].count!==expected.vertexCount||
+       (v.byteStride&&v.byteStride!==width)||(accessor.byteOffset??0)+accessor.count*width>v.byteLength||
+       start+accessor.count*width>bin.length||del.size!==list.length||
+       list.some(x=>!Number.isSafeInteger(x)||x<0||x>=expected.triangleCount))throw Error('City GLB index mismatch: '+name);
+    const next=Buffer.alloc((expected.triangleCount-del.size)*3*width);
+    for(let i=0,offset=0;i<expected.triangleCount;i++){
+      if(del.has(i))continue;
+      bin.copy(next,offset,start+i*3*width,start+(i+1)*3*width);
+      offset+=3*width;
+    }
+    const bv={buffer:0,byteOffset:cursor,byteLength:next.length,target:34963};
+    const a={bufferView:g.bufferViews.length,componentType:type,count:next.length/width,type:'SCALAR'};
+    p.indices=g.accessors.length;
+    g.accessors.push(a);g.bufferViews.push(bv);chunks.push(next);
+    const pad=align4(next.length)-next.length;
+    if(pad)chunks.push(Buffer.alloc(pad));
+    cursor+=next.length+pad;
+    faceCount+=del.size;
+  }
+  g.buffers=[{byteLength:cursor}];
+  g.extras={...g.extras,gyochonExcludedFaceCount:faceCount,gyochonOriginalSha256:spec.cityDetailSha256};
+  return serializeGlb(g,chunks,cursor);
 }
