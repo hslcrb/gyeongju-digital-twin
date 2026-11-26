@@ -1,3 +1,5 @@
+import {createGwanseongPineLod} from './gwanseong-pine-lod';
+import gwanseongForestFootprints from './gwanseong-forest-footprints.json';
 import {createBomunWoodlandTreeLod} from './bomun-woodland-tree-lod';
 import bomunWoodlandForest from './bomun-woodland-forest-footprints.json';
 import {createSamneungPineLod} from './samneung-pine-lod';
@@ -160,6 +162,7 @@ const flight=createFreeFlight({
 const eastSea=createEastSea();
 const seaAssets=new Set(['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb','gampo-yonggul-exterior-city.glb']);
 const oreungPines=createOreungPineLod();
+const gwanseongPines=createGwanseongPineLod();
 const samneungPines=createSamneungPineLod();
 const hwangseongPark=createHwangseongParkLod();
 const bomunWoodland=createBomunWoodlandTreeLod();
@@ -195,6 +198,11 @@ function draw(){
         }
         if(map.dataset.flowerBatches!==String(active))map.dataset.flowerBatches=String(active);
         if(map.dataset.flowerSilhouettes!==String(silhouettes))map.dataset.flowerSilhouettes=String(silhouettes);
+      }
+      const gwanseong=gwanseongPines.update(camera);
+      if(gwanseong){
+        const key=gwanseong.join('/');
+        if(map.dataset.gwanseongPines!==key)map.dataset.gwanseongPines=key;
       }
       const oreung=oreungPines.update(camera);
       if(oreung){
@@ -497,6 +505,9 @@ const world=createContinuousWorld(cityRoot,
         eastGardenBatches=[...byKey.values()];
         eastGardenLastEye.set(Infinity,Infinity,Infinity);
       }
+      if(spec.asset==='gwanseong-pine-edge.glb'){
+        gwanseongPines.install(model);
+      }
       if(spec.asset==='oreung-exterior.glb'){
         oreungPines.install(model);
         forest?.setLocalPlantingPolygons('oreung',oreungForestFootprints);
@@ -509,6 +520,10 @@ const world=createContinuousWorld(cityRoot,
       if(spec.asset==='samneung-exterior.glb')samneungPines.install(model);
       if(spec.asset==='bomun-woodland.glb')bomunWoodland.install(model);
       mounted.set(spec.asset,model);
+      if(spec.asset==='gwanseong-pine-edge.glb'&&forest){
+        forest.setLocalPlantingPolygons('gwanseong',gwanseongForestFootprints);
+        map.dataset.gwanseongForest='ready';
+      }
       if(spec.asset==='bomun-woodland.glb'&&forest){
         forest.setLocalPlantingPolygons('bomun-west-lakeside',bomunWoodlandForest);
         map.dataset.bomunLakesideForest='ready';
@@ -542,6 +557,7 @@ const world=createContinuousWorld(cityRoot,
         forest?.decorate(layer);
       }
     }else{
+      if(spec.asset==='gwanseong-pine-edge.glb')map.dataset.gwanseongForest='fallback';
       if(spec.asset==='samneung-exterior.glb')map.dataset.samneungForest='fallback';
       if(spec.asset==='bomun-woodland.glb')map.dataset.bomunLakesideForest='fallback';
       failures.set(spec.asset,error);
@@ -726,6 +742,10 @@ async function openModel(){
         }
         if(mounted.has('nawon-five-story-pagoda.glb'))forest.setLocalPlanting(nawonClearing);
         if(mounted.has('muyeol-royal-tomb-exterior.glb'))forest.setLocalPlanting(muyeolSteleClearing);
+        if(mounted.has('gwanseong-pine-edge.glb')){
+          forest.setLocalPlantingPolygons('gwanseong',gwanseongForestFootprints);
+          map.dataset.gwanseongForest='ready';
+        }
         if(mounted.has('oreung-exterior.glb'))forest.setLocalPlantingPolygons('oreung',oreungForestFootprints);
         if(mounted.has('samneung-exterior.glb')){
           forest.setLocalPlantingPolygons('samneung',samneungForestFootprints);

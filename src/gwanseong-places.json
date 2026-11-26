@@ -1,0 +1,54 @@
+[
+  {
+    "id": "gwanseong-pine-edge",
+    "name": "관성솔밭해변 · 해송과 모래 경계",
+    "group": "동해 · 관성솔밭해변",
+    "xy": [
+      21802.430117605534,
+      -18782.58701900061
+    ],
+    "lat": 35.66298849099269,
+    "lon": 129.45257484912872,
+    "elevation": 4.328299713134766,
+    "zoom": 55,
+    "frameDirection": [
+      37,
+      24,
+      43
+    ],
+    "eyeOffsetMetres": [
+      37,
+      24,
+      43
+    ],
+    "frameFovDegrees": 50,
+    "detail": "사진에서 확인되는 백사장 뒤 관성 해송 일부 · 기존 동해·해안선 유지",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=264&mnu_uid=4715"
+  },
+  {
+    "id": "gwanseong-pine-close",
+    "name": "관성솔밭해변 · 해송 숲 가장자리",
+    "group": "동해 · 관성솔밭해변",
+    "xy": [
+      21788.3899013351,
+      -18771.93121269704
+    ],
+    "lat": 35.663084375223185,
+    "lon": 129.45241928100586,
+    "elevation": 5.5759742736816404,
+    "zoom": 24,
+    "frameDirection": [
+      14,
+      8,
+      15
+    ],
+    "eyeOffsetMetres": [
+      14,
+      8,
+      15
+    ],
+    "frameFovDegrees": 50,
+    "detail": "개별 해송의 위치·높이는 근사 · 현재 시설 출입 안내 아님",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=264&mnu_uid=4715"
+  }
+]
