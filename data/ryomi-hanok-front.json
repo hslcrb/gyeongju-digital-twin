@@ -1,0 +1,11 @@
+{
+ "originLonLat":[129.211,35.832],
+ "officialAddress":"경주시 포석로 1058-1 (황남동)",
+ "officialCityPinLonLat":[129.209754509291,35.8356369904009],
+ "osmPlaceNode":6788063585,
+ "osmMainWay":1481128754,
+ "streetVisibleWingFrontCornersXYM":[[-121.17,403.74],[-106.63,401.29]],
+ "estimatedEaveHeightM":3.11,
+ "estimatedMainRidgeHeightM":5.235,
+ "scope":"single south-facing hanok facade and exterior visible eave/roof slope; no courtyard gate"
+}

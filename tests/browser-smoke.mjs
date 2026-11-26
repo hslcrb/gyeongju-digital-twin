@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'||process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1'||process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'||process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1'||process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1'||process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -89,7 +89,7 @@ try {
   assert.ok(scenarios.length,'requested size is a real smoke configuration');
   for(const [width,height] of scenarios){
     const first=req.length;
-    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_CIVIC_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_BOMUN_ONLY!=='1';
+    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_CIVIC_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_BOMUN_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY!=='1';
     const before=req.filter(x=>x==='/gyeongju.glb').length;
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
     await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/?date=2026-11-26&light=day&size='+width});
@@ -199,7 +199,11 @@ try {
       const seaWaves=()=>evalJs("document.querySelector('#map')?.dataset.seaWaves");
       assert.equal(await seaWaves(),'still');
       await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
-      for(let k=0;k<32&&await seaWaves()!=='moving';k++)await nap(125);
+      // Wait for OS preference propagation plus a newly drawn frame. A paused
+      // SwiftShader frame may take longer than 4s under a busy test host.
+      assert.equal(await evalJs("document.hidden"),false);
+      for(let k=0;k<96&&await seaWaves()!=='moving';k++)await nap(125);
+      assert.equal(await evalJs("matchMedia('(prefers-reduced-motion: reduce)').matches"),false);
       assert.equal(await seaWaves(),'moving');
       const shot1=await call('Page.captureScreenshot',{format:'png'});
       await nap(900);
@@ -415,6 +419,35 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY==='1'){
+      const visits=[
+        ['외동 · 원성왕릉(괘릉)','wonseong-tomb.glb','wonseong'],
+        ['송화도서관 · 충효동 공개 정면','songhwa-library-exterior-city.glb','songhwa'],
+        ['송화도서관 · 충효동 곡면 외장','songhwa-library-exterior-city.glb','songhwa-curve'],
+        ['료미 · 포석로 한옥 정면','ryomi-hanok-front.glb','ryomi'],
+        ['척사마을 북쪽 · 노출 층리 암반','cheoksa-north-rock.glb','cheoksa'],
+        ['척사마을 북쪽 · 암반 결','cheoksa-north-rock.glb','cheoksa-detail']
+      ];
+      for(const [spot,asset,id] of visits){
+        assert.ok(mountedBefore.includes(asset));
+        await click(spot);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(id==='wonseong'&&hasModel('gyeongju-forest.bin'))
+          assert.equal(await evalJs("document.querySelector('#map').dataset.wonseongMoundForest"),'ready');
+        if(id==='cheoksa')assert.equal(await evalJs("document.querySelector('#map').dataset.cheoksaGround"),'ready');
+        if(process.env.SHOT_DIR&&!id.endsWith('-detail')&&!id.endsWith('-curve')){
+          await nap(660);
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-night20-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      assert.ok(mountedBefore.includes('city-detail.glb')&&mountedBefore.includes('gampo.glb'));
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: six public viewpoints, once per GLB, same canvas and original city/Gampo; OK');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1'){
