@@ -74,3 +74,18 @@ blender -b out/gyeongju-everything-24.blend --python-exit-code 1 -P scripts/veri
 ## 39개 지리 레이어를 넣은 첫 편집 도시
 
 24회차 실제 확대 도시를 바탕으로, 불국유치원 GLB는 최신 곡면 창이 들어간 원본으로 다시 읽었다. 우양미술관과 조항산 원본을 추가하고, 천북도 별도 편집 가능한 컬렉션으로 보존했다. 부분 지리 입력에서는 전량 도로 대조가 없어 천북이 기본 렌더에 보이지 않는다. [검수 입력 목록](../data/night-verified-city-layers.txt)과 [활성 장면 검사](../scripts/verify-new-city-layers.blender.py)를 저장소에 둔다. 토함산의 같은 뿌리에서 Blender의 근원 메시 둘을 한꺼번에 그리던 문제는 보완했다. 근경 49개 묶음만 기본 표시하며 원경 49개와 하위 메시를 지우지 않고 숨겼다. 웹에서는 거리별 전환을 계속 사용한다.
+
+### 저장소에서 한 명령으로 선택 도시와 저작 장면을 새 파일로 만들기
+
+Blender 4.3.2와 저장소의 Node.js 의존성이 설치되어 있어야 한다. 저장소 루트에서 실행한다.
+
+```sh
+npm ci
+node scripts/rebuild-verified-blender.mjs out/gyeongju-everything.blend
+```
+
+시스템 PATH에 Blender가 없으면 환경 변수 `BLENDER`에 실행 파일 경로를 지정한다. 이 명령은 선택한 도시 레이어를 미터 단위로 읽고, 1~25회차 Blender의 큰 분할 원본까지 검증해서 한 파일에 합친다. 실제로 재개봉해 구조를 점검한 뒤에야 요청한 출력 이름으로 저장한다. 같은 이름의 기존 파일은 덮어쓰지 않는다. 원 도로가 다 있을 때만 상세 도로 묶음을 함께 쓰며, 알맞은 도로 SHA가 없으면 강변로 도색은 숨긴 편집 컬렉션으로 남긴다. 천북의 편집용 장면도 웹의 전량 도로 검증을 했다는 의미로 자동 활성화하지 않는다.
+
+Blender 4.3.2에서 이 명령 전체를 실제로 실행했다. **107장면, 전체 메시 객체 46,749개, 내장 이미지 14장**으로 재개봉했고, 첫 도시 장면은 이번 39개 지리 레이어의 **19,959개 편집 메시**였다. 확인한 유치원 곡면 창, 우양미술관, 조항산 49쌍의 거리 역할, 기존 원 노면·나정과 천북 보류 범위를 각자 확인했다. 외부 Blender 링크가 없는 출력은 199,898,577바이트였다. 이 수치는 특정 검수 입력의 크기다. 경주 전역 모든 웹 타일, 실시간 파도·예보·승차 애니메이션을 Blender에서 실행한다는 뜻은 아니다.
+
+전체 출력은 [GitHub의 일반 Git 파일 크기 제한](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github#file-size-limits)보다 커서 리포에 별도 바이너리로 올리지 않았다. 필요한 저작 원본·GLB·조립 도구는 리포에 있다. 우선 요청한 다섯 장면은 [작은 .blend 그대로](../models/gyeongju-schools-gampo.blend) 받을 수 있다.
