@@ -1,0 +1,9 @@
+#flight-toggle{position:absolute;top:.9rem;right:.9rem;width:auto;font-size:.75rem;text-align:center;line-height:1.2;padding:.52rem .65rem;background:#172322ed}
+#flight-toggle:disabled{opacity:.55;cursor:default}
+#flight-toggle[aria-pressed=true]{color:#f8dc9c;border-color:#bb9960}
+#badges{padding-right:5.8rem}
+#map[data-flight=active] canvas{cursor:grab}
+#map[data-flight=active] canvas:active{cursor:grabbing}
+#map[data-flight=active] #hint{display:block;max-width:calc(100% - 1.8rem);font-variant-numeric:tabular-nums}
+@media(max-width:690px){#flight-toggle{top:.5rem;right:.5rem}}
+@media(pointer:coarse){#flight-toggle{display:none}#badges{padding-right:0}}

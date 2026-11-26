@@ -32,4 +32,6 @@
 
 [포석로·첨성로 교차로와 도로명판 렌더](docs/ROAD-STREETSCAPE.ko.md) · [전체 개발기](docs/DEVLOG.ko.md)
 
-[![실제 토함산 지형과 위성 수관에 맞춰 네 종류 수목을 심은 Blender 검사 렌더](docs/renders/gyeongju-forest-cycles-toham.jpg)](docs/GYEONGJU-FORESTS.ko.md#보고용-렌더-갤러리)
+[![숲이 이어지는 토함산 서사면을 기존 DSM에서 렌더링한 Blender 검수 이미지](docs/renders/gyeongju-woodland-v2-cycles.jpg)](docs/GYEONGJU-WOODLAND-AND-FLIGHT.ko.md)
+
+[숲 연속성·차선·감포 파도·자유비행 2차 렌더와 설명](docs/GYEONGJU-WOODLAND-AND-FLIGHT.ko.md)

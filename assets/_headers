@@ -73,3 +73,7 @@
   Cache-Control: private, no-cache
 /forest-basis/*
   Cache-Control: private, no-cache
+
+/poseok-lane-markings.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

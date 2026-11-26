@@ -225,3 +225,15 @@ blender -b models/gyeongju-world.blend --python-exit-code 1 \
 ![토함산 DSM과 ESA 피복을 이용한 실제 Blender 렌더](renders/gyeongju-forest-cycles-toham.jpg)
 
 [96시간 예보 처리기](GYEONGJU-SKY-ATLAS.ko.md)는 실제 지역 예보 응답 200·Asia/Seoul·96개 시각으로 별도 확인했다. [산림 출처·편집본·실제 Cycles와 WebGL 렌더](GYEONGJU-FORESTS.ko.md).
+
+## 2026-11-26 · 나무가 바뀌지 않는 산과 자유비행
+
+원경·중경·근경이 각각 다른 나무를 배치하면서 확대할 때 위치와 크기가 바뀌어 보였다. 이제 같은 키로 나무를 묶고, 거리에 따라 주변 수관이나 실제 수종 메시를 추가한다. 사면 경사·능선·피복 가장자리·군락별 변화를 써 일정 간격의 나열을 없앴다. 기존 수관 자료의 경계와 시각화 DEM 높이는 유지했다.
+
+포석로·첨성로 접근 차선의 정점을 실제 도로 메시 높이에 붙였다. 감포항의 기존 물 메시에서는 여섯 파군과 포말을 섞고, 바다가 보이는 동안에만 움직이게 했다. 기존 항구의 커다란 지명 원형 표시는 상세 모델에 들어가면 숨긴다. 자유비행은 WASD와 마우스 시야를 쓰며 렌더된 지면 삼각형과 교차 검사한다. 토함산에서 하강을 계속 눌러도 모형 지표면 위 최소 3.2m에서 멈춤을 확인했다.
+
+![토함산 서사면의 실제 Blender 렌더](renders/gyeongju-woodland-v2-cycles.jpg)
+
+![포석로·첨성로의 노면 차선 실제 Blender 렌더](renders/poseok-lane-markings.jpg)
+
+[숲·도로·감포·비행 렌더와 구현 경계](GYEONGJU-WOODLAND-AND-FLIGHT.ko.md).

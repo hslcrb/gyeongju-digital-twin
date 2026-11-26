@@ -89,3 +89,12 @@ test('all eight mapped addresses retain their proxy cuts with adjacent landmarks
   assert.equal(city.children[1].material.userData.cityCutWindows.length,1);
   assert.ok(!city.children[1].material.userData.cityCutWindows.some(r=>r[0]===7));
 });
+
+test('Gampo actual coastline hides the oversized conceptual harbour symbol, not the sea',()=>{
+  const line=groupWith('감포읍','국도_표면_링크');
+  const coast=groupWith('동해_수심');
+  const map=new Map([['gampo-corridor.glb',line],['gampo.glb',coast]]);
+  applyWorldComposition(map);
+  assert.equal(line.children[0].visible,false);
+  assert.equal(coast.children[0].visible,true);
+});

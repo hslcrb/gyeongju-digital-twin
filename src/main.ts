@@ -1,4 +1,8 @@
+import {createEastSea} from './east-sea';
 import './style.css';
+import './free-flight.css';
+import {createFlightTerrain} from './flight-terrain';
+import {createFreeFlight} from './free-flight';
 import './gyeongju-forest-menu.css';
 import {AmbientLight,Color,DirectionalLight,Group,PerspectiveCamera,Scene,Sphere,Vector3,WebGLRenderer,Box3,SpotLight,PCFShadowMap,Mesh,FogExp2} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -100,20 +104,44 @@ controls.minDistance=.011;
 controls.maxDistance=132;
 controls.maxPolarAngle=Math.PI*.49;
 controls.listenToKeyEvents(canvas);
+const flightTerrain=createFlightTerrain();
+const flight=createFreeFlight({
+  camera,canvas,map,terrain:flightTerrain,draw,
+  button:document.querySelector<HTMLButtonElement>('#flight-toggle')!,
+  hint:document.querySelector<HTMLElement>('#hint')!,
+  orbit:enabled=>{
+    controls.enabled=enabled;
+    if(enabled){
+      const heading=camera.getWorldDirection(new Vector3());
+      controls.maxPolarAngle=Math.PI*.999;
+      controls.target.copy(camera.position).addScaledVector(heading,.05);
+      controls.update();
+    }
+  },
+});
+const eastSea=createEastSea();
+const reducedSeaMotion=matchMedia('(prefers-reduced-motion: reduce)');
+reducedSeaMotion.addEventListener('change',draw);
+document.addEventListener('visibilitychange',draw);
 let pending=0;
 function draw(){
   if(pending)return;
-  pending=requestAnimationFrame(()=>{pending=0;sky.update(renderer.getPixelRatio());forest?.update(camera);
+  pending=requestAnimationFrame((now)=>{pending=0;sky.update(renderer.getPixelRatio());forest?.update(camera);
       if(forest){
         const detail=[forest.stats.far,forest.stats.mid,forest.stats.near].join('/');
         if(map.dataset.forestTrees!==detail)map.dataset.forestTrees=detail;
+        map.dataset.forestUnderstory=String(forest.stats.under);
       }
-      renderer.render(scene,camera);});
+      camera.updateMatrixWorld();
+      const seaMoving=eastSea.frame(now,camera,document.hidden,reducedSeaMotion.matches);
+      if(map.dataset.seaWaves!==(seaMoving?'moving':'still'))map.dataset.seaWaves=seaMoving?'moving':'still';
+      renderer.render(scene,camera);
+      if(seaMoving)draw();});
 }
 function fit(){
   const w=map.clientWidth,h=map.clientHeight;
   if(!w||!h)return;
-  camera.aspect=w/h;if(selected?.facadeFrame)camera.fov=streetFov(selected.facadeFrame[0],selected.facadeFrame[2]);camera.updateProjectionMatrix();
+  camera.aspect=w/h;if(!flight.active&&selected?.facadeFrame)camera.fov=streetFov(selected.facadeFrame[0],selected.facadeFrame[2]);camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));
   renderer.setSize(w,h,false);
   draw();
@@ -144,6 +172,7 @@ function setIllumination(){
   sky.setTime(naturalTime,astro,preset,weather);
   canvas.dataset.skyPreset=preset.variant.id;
   const cover=weather?weather.cover/100:preset.variant.cloud;
+  eastSea.light((astro.day+.15*astro.afterglow)*(1-cover*.32));
   skyFog.color.set(night?0x152337:preset.family==='golden'?0xb49c87:0xa3aeb8);
   const localHaze=preset.family==='fog'?.6+preset.variant.haze:
     preset.family==='rain'||preset.family==='snow'?.16+preset.variant.haze*.11:.008+preset.variant.haze*.033;
@@ -184,7 +213,7 @@ function setIllumination(){
 }
 lightSwitch.addEventListener('click',()=>{
   liveClock=false;applyTime(calendarDay+(night?870:1320)*60000);
-  if(!night&&controls.maxPolarAngle>Math.PI*.5){if(selected)show(selected);else frame();}
+  if(!flight.active&&!night&&controls.maxPolarAngle>Math.PI*.5){if(selected)show(selected);else frame();}
 });
 function applyTime(value:number){
   naturalTime=value;
@@ -221,6 +250,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){
 }});
 void refreshWeather();
 lookUp.addEventListener('click',()=>{
+  flight.exit();
   // Hold this position; rotate the viewing direction upward from the same map.
   const forward=new Vector3();
   camera.getWorldDirection(forward);
@@ -257,7 +287,13 @@ const world=createContinuousWorld(cityRoot,
   (spec,model,error)=>{
     if(model){
       const join=terrainJoins.find(item=>item.asset===spec.asset);
-      if(join)cityRoot.add(makeTerrainJoin(join));
+      if(join){
+        const mesh=makeTerrainJoin(join);
+        cityRoot.add(mesh);
+        flightTerrain.add(mesh);
+      }
+      flightTerrain.add(model);
+      flight.sync();
       if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
       if(spec.asset==='city-detail.glb'||spec.asset.startsWith('road-network-')||spec.asset==='road-detail.glb'||spec.asset==='road-streetscape.glb'){
         model.traverse(node=>{if(node instanceof Mesh){
@@ -269,6 +305,7 @@ const world=createContinuousWorld(cityRoot,
       renderer.shadowMap.needsUpdate=true;
       failures.delete(spec.asset);
       applyWorldComposition(mounted,__SHOP_CUTS__);
+      for(const name of ['gyeongju.glb','gampo.glb']){const shore=mounted.get(name);if(shore)eastSea.install(shore);}
       if(forest)for(const layer of mounted.values())forest.decorate(layer);
     }else failures.set(spec.asset,error);
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
@@ -287,6 +324,7 @@ function setCamera(center:Vector3,direction:Vector3,distance:number,fov=42){
   draw();
 }
 function frame(){
+  flight.exit();
   ++selectionVersion;
   ride?.select(false);
   selected=undefined;
@@ -306,6 +344,7 @@ function frame(){
   for(const b of buttons.values())b.removeAttribute('aria-current');
 }
 function show(p:Place){
+  flight.exit();
   selected=p;
   controls.maxPolarAngle=Math.PI*.49;
   setIllumination();
@@ -353,14 +392,14 @@ function show(p:Place){
   if(!world.get(spec))void world.ensure(spec).then(model=>{
     if(token!==selectionVersion||selected!==p)return;
     annotate();
-    if(model&&spec.frameAsset)view();
+    if(model&&spec.frameAsset&&!flight.active)view();
     else if(!model&&!(failures.get(spec.asset) instanceof AccessExpired))
       status.textContent='상세 모델을 읽지 못했어요. 장소를 눌러 재시도할 수 있어요.';
   });
 }
 const ride=__DRAKEN_RIDE__?createDrakenScene({
   root:cityRoot,camera,panel:document.querySelector<HTMLElement>('#draken-ride')!,draw,
-  freeCamera:free=>{controls.enabled=free;},
+  freeCamera:free=>{flight.ride(!free);controls.enabled=free&&!flight.active;},
   returnCamera:()=>{if(selected)show(selected);else frame();},
   ktxAvailable:!!__DRAKEN_RIDE__.ktx,
   loadRoute:async()=>{
@@ -415,6 +454,9 @@ async function openModel(){
     const regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__);
     cityRoot.add(regionalModel);
     mounted.set('gyeongju.glb',regionalModel);
+    eastSea.install(regionalModel);
+    flightTerrain.add(regionalModel);
+    flight.sync();
     map.dataset.worldLayers='gyeongju.glb';
     sphere=new Box3().setFromObject(regionalModel).getBoundingSphere(new Sphere());
     for(const b of buttons.values())b.disabled=false;

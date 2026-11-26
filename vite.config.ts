@@ -102,6 +102,8 @@ const roadStreetPlace=bytes('./assets/road-streetscape.glb') ? [{"id":"poseok-ch
 detail(roadStreetPlace.map(p=>p.id),'road-streetscape.glb',13,
   '경주 도심 도로명판·신호등·포장 메시 · 공개 위치 기반, 세부 위치 근사',false,[-.54,.27,.80]);
 
+detail([],'poseok-lane-markings.glb',14,'포석로·첨성로 접근 차선 · 노면 도색 위치와 형식은 추정');
+
 for(const place of parkPlaces){
   if(place.id==='draken-station'&&!readyRide)continue;
   detail([place.id],'gyeongju-world-park.glb',10,place.detail,false,place.frameDirection);

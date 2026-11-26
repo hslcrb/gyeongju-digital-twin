@@ -1,0 +1,93 @@
+{
+  "license": "ODbL-1.0",
+  "source": "https://api.openstreetmap.org/api/0.6/map?bbox=129.1980000,35.8270000,129.2260000,35.8450000",
+  "surveySha256": "20e5d372519bde906f231b8c4c46df413cc39ede34d6be17d4c844cc32590bfc",
+  "osmJunctionNode": 436597965,
+  "asphaltCenterM": [
+    -135.305,
+    112.832,
+    76.02
+  ],
+  "inference": "The surveyed tags constrain road, asphalt, traffic signal, listed lane count and direction only. All paint geometry is an approximation.",
+  "meshClearanceM": [
+    0.015,
+    0.025
+  ],
+  "arms": [
+    {
+      "osmWay": 202234976,
+      "name": "포석로",
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "name": "포석로",
+        "name:en": "Poseok-ro",
+        "surface": "asphalt"
+      },
+      "widthModelM": 12.5,
+      "towardJunctionIfOneway": null,
+      "prisms": {
+        "EdgeWhite": 2,
+        "CenterYellow": 1,
+        "StopWhite": 1
+      },
+      "fitSamples": 668
+    },
+    {
+      "osmWay": 1000945164,
+      "name": "포석로",
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "name": "포석로",
+        "name:en": "Poseok-ro",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "widthModelM": 12.5,
+      "towardJunctionIfOneway": true,
+      "prisms": {
+        "EdgeWhite": 2,
+        "CenterYellow": 0,
+        "StopWhite": 1
+      },
+      "fitSamples": 500
+    },
+    {
+      "osmWay": 1435101778,
+      "name": "첨성로",
+      "tags": {
+        "highway": "tertiary",
+        "name": "첨성로",
+        "name:en": "Cheomseong-ro",
+        "surface": "asphalt"
+      },
+      "widthModelM": 7,
+      "towardJunctionIfOneway": null,
+      "prisms": {
+        "EdgeWhite": 2,
+        "CenterYellow": 1,
+        "StopWhite": 1
+      },
+      "fitSamples": 648
+    },
+    {
+      "osmWay": 1472938463,
+      "name": "첨성로",
+      "tags": {
+        "highway": "tertiary",
+        "name": "첨성로",
+        "name:en": "Cheomseong-ro",
+        "surface": "asphalt"
+      },
+      "widthModelM": 7,
+      "towardJunctionIfOneway": null,
+      "prisms": {
+        "EdgeWhite": 2,
+        "CenterYellow": 1,
+        "StopWhite": 1
+      },
+      "fitSamples": 648
+    }
+  ]
+}

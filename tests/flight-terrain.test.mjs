@@ -1,0 +1,39 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Mesh,BufferGeometry,Float32BufferAttribute,Group} from 'three';
+import ts from 'typescript';
+import {readFileSync,rmSync,writeFileSync} from 'node:fs';
+const code=ts.transpileModule(readFileSync(new URL('../src/flight-terrain.ts',import.meta.url),'utf8'),{
+  compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}
+}).outputText;
+const scratch=new URL('../.flight-terrain.test-'+process.pid+'.mjs',import.meta.url);
+writeFileSync(scratch,code);
+let solver;
+try{solver=await import(scratch.href);}finally{rmSync(scratch,{force:true});}
+const {createFlightTerrain,sweepFlight,flightClearance}=solver;
+const triangle=(name,y)=>{
+  const geometry=new BufferGeometry();
+  geometry.setAttribute('position',new Float32BufferAttribute([0,y,0,1,y+.5,0,0,y,1],3));
+  const m=new Mesh(geometry);m.name=name;return m;
+};
+test('triangular DSM surfaces honor transformed world coordinates and local ground replacements',()=>{
+  const floor=createFlightTerrain();
+  const group=new Group();
+  const regional=triangle('경주시 전역 · Copernicus DSM',.6);group.position.set(3,1,-2);group.add(regional);
+  assert.equal(floor.ready,false);
+  floor.add(group);
+  assert.equal(floor.ready,true);
+  assert.ok(Math.abs(floor.height(3.25,-1.75)-1.725)<1e-6);
+  const local=triangle('terrain/land',.05);local.position.set(3,1,-2);floor.add(local);
+  assert.ok(Math.abs(floor.height(3.25,-1.75)-1.175)<1e-6,'rendered local surface wins even when lower');
+  assert.equal(floor.height(99,99),0,'off-map default sea plane');
+});
+test('swept flight does not teleport through a raised intermediate ridge',()=>{
+  const eye={x:0,y:.018,z:0};
+  const island=(x)=>x>=.010&&x<=.022?.15:0;
+  const contacted=sweepFlight(eye,.06,-.10,0,island);
+  assert.equal(contacted,0);
+  assert.ok(eye.y>.07,'a ridge between endpoints altered the trajectory');
+  sweepFlight(eye,0,-999,0,island);
+  assert.equal(eye.y,flightClearance,'subsequent descend stops above lowland');
+});

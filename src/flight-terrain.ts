@@ -1,0 +1,76 @@
+import {Vector3,type Mesh,type Object3D} from 'three';
+type Face=[ax:number,az:number,ay:number,bx:number,bz:number,by:number,cx:number,cz:number,cy:number,inv:number,priority:number];
+const span=.125;
+const up=1e-7;
+const idx=(v:number)=>Math.floor(v/span);
+const key=(x:number,z:number)=>x+':'+z;
+const priorityFor=(name:string)=>{
+  if(/^Blended terrain join/.test(name))return 2;
+  if(/^01_Context_(Foreground|Terrace|Sill)/.test(name))return 3;
+  if(/^terrain[/_ -]|^감포 일대.*DSM/.test(name))return 4;
+  if(/Copernicus.?DSM|^terrain$/.test(name))return 1;
+  if(/^동해/.test(name))return 0;
+  return -1;
+};
+/** Index actual world-space rendered faces, including later local mesh replacements. */
+export function createFlightTerrain(){
+  const buckets=new Map<string,Face[]>();
+  const large:Face[]=[];
+  const seen=new WeakSet<Object3D>();
+  let regional=false;
+  function add(layer:Object3D){
+    layer.updateWorldMatrix(true,true);
+    const a=new Vector3(),b=new Vector3(),c=new Vector3();
+    layer.traverse(node=>{
+      const mesh=node as Mesh;
+      if(!mesh.isMesh||seen.has(mesh))return;
+      const priority=priorityFor(mesh.name);
+      const geo=mesh.geometry,pos=geo.getAttribute('position'),index=geo.index;
+      if(priority<0||!pos)return;
+      seen.add(mesh);
+      for(let i=0,n=index?.count??pos.count;i+2<n;i+=3){
+        a.fromBufferAttribute(pos,index?.getX(i)??i).applyMatrix4(mesh.matrixWorld);
+        b.fromBufferAttribute(pos,index?.getX(i+1)??i+1).applyMatrix4(mesh.matrixWorld);
+        c.fromBufferAttribute(pos,index?.getX(i+2)??i+2).applyMatrix4(mesh.matrixWorld);
+        const det=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
+        if(Math.abs(det)<1e-12)continue;
+        const face:Face=[a.x,a.z,a.y,b.x,b.z,b.y,c.x,c.z,c.y,1/det,priority];
+        const x0=idx(Math.min(a.x,b.x,c.x)),x1=idx(Math.max(a.x,b.x,c.x));
+        const z0=idx(Math.min(a.z,b.z,c.z)),z1=idx(Math.max(a.z,b.z,c.z));
+        if(priority===1)regional=true;
+        if((x1-x0+1)*(z1-z0+1)>180){large.push(face);continue;}
+        for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){
+          const k=key(x,z),items=buckets.get(k);
+          if(items)items.push(face);else buckets.set(k,[face]);
+        }
+      }
+    });
+  }
+  function height(x:number,z:number){
+    let high=-Infinity,best=-Infinity;
+    const test=([ax,az,ay,bx,bz,by,cx,cz,cy,inv,priority]:Face)=>{
+      if(priority<best)return;
+      const u=((x-ax)*(cz-az)-(z-az)*(cx-ax))*inv;
+      const v=((bx-ax)*(z-az)-(bz-az)*(x-ax))*inv;
+      if(u < -up||v < -up||u+v>1+up)return;
+      const y=ay+u*(by-ay)+v*(cy-ay);
+      if(priority>best){best=priority;high=y;} else high=Math.max(high,y);
+    };
+    for(const tri of buckets.get(key(idx(x),idx(z)))??[])test(tri);
+    for(const tri of large)test(tri);
+    return Number.isFinite(high)?Math.max(0,high):0;
+  }
+  return {add,height,get ready(){return regional;}};
+}
+export const flightClearance=.0032;  // 3.2 display metres, including camera near-plane margin
+export function sweepFlight(eye:{x:number;y:number;z:number},dx:number,dy:number,dz:number,height:(x:number,z:number)=>number){
+  const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.004));
+  let y=eye.y;
+  let floor=height(eye.x,eye.z);
+  for(let i=1;i<=steps;i++){
+    floor=height(eye.x+dx*i/steps,eye.z+dz*i/steps);
+    y=Math.max(floor+flightClearance,Math.min(85,y+dy/steps));
+  }
+  eye.x+=dx;eye.z+=dz;eye.y=y;
+  return floor;
+}

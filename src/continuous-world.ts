@@ -112,7 +112,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     }
     // Old enlarged endpoints are diagram symbols, not physical structures.
     // At street scale they used to cover the sky above Poseok-ro.
-    return {visible:!(/^(도심_연결축_시작|감포항_연결축_끝)/.test(name)),cuts};
+    return {visible:!(/^(도심_연결축_시작|감포항_연결축_끝)/.test(name)||has('gampo')&&name==='감포읍'),cuts};
   });
 }
 

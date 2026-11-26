@@ -45,3 +45,5 @@ node --test tests/road-streetscape.test.mjs
 ```
 
 최종 웹 GLB에서 두 공용 틀이 다른 기둥과 위치에 같은 메시 ID로 배치되는지, GLB가 경계와 각 재질을 기대대로 읽는지, 텍스처 항목이 없는지 Node의 Three.js 파서에서 확인했다. 표지·신호·포장 3D를 Blender에서 도심 데이터와 겹쳐 시각 검토했다. 렌더에 들어간 주변 건물은 기존 공개 지도 기반 근사다.
+
+[포석로·첨성로 차선 2차: 지표면에 붙는 가장자리선·중앙선·정지선](POSEOK-LANE-MARKINGS.ko.md)

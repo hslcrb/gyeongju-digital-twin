@@ -3,7 +3,8 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {test} from 'node:test';
 import {loadSource} from './load-source.mjs';
-const {readForest,seed,speciesAt,treeBlock,treeSpecies}=await loadSource('../src/gyeongju-forest-data.ts');
+const forestFunctions=await loadSource('../src/gyeongju-forest-data.ts');
+const {readForest,seed,speciesAt,treeBlock,treeSpecies,understoryCell,woodlandDensity}=forestFunctions;
 const read=n=>readFileSync(new URL('../'+n,import.meta.url));
 const region=read('assets/gyeongju-forest.bin');
 const manifest=JSON.parse(read('data/gyeongju-forest-coverage.json'));
@@ -45,4 +46,36 @@ test('every named species has its own verified CC0 payload stored in the site',(
     assert.equal(asset.license,'CC0-1.0');
     assert.ok(glb.length>60000);
   }
+});
+
+test('understory varies in density and orientation without escaping the observed forest',()=>{
+  const counts=new Set(), local=new Set();
+  let sampled=0;
+  for(let j=32;j<forest.rows;j+=27)for(let i=31;i<forest.cols;i+=23){
+    const cells=understoryCell(forest,i,j);
+    if(!forest.covered(i,j)){assert.equal(cells.length,0);continue;}
+    counts.add(cells.length);
+    for(const t of cells){
+      assert.equal(Math.floor((t.x-forest.x0)/forest.cell),i);
+      assert.equal(Math.floor((t.y-forest.y0)/forest.cell),j);
+      assert.equal(t.h,forest.height(t.x,t.y));
+      local.add(Math.floor(t.x-forest.x0)%24);sampled++;
+    }
+    assert.ok(woodlandDensity(forest,i,j)>=.08);
+  }
+  assert.ok(sampled>500&&local.size>20&&counts.size>5);
+});
+
+test('a distant stand representative uses the exact same canonical crown as the close model',()=>{
+  const {standAnchor,crownKey}=forestFunctions;
+  let matched=0;
+  for(let j=14;j<forest.rows;j+=39)for(let i=17;i<forest.cols;i+=31){
+    const cell=treeBlock(forest,i,j,7),anchor=standAnchor(forest,i,j,7);
+    if(!cell){assert.equal(anchor,null);continue;}
+    const medium=standAnchor(forest,cell.i,cell.j,1);
+    const close=understoryCell(forest,cell.i,cell.j)[0];
+    assert.equal(crownKey(anchor),crownKey(medium));
+    assert.deepEqual(anchor,close);matched++;
+  }
+  assert.ok(matched>400);
 });

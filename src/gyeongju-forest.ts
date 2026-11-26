@@ -1,10 +1,10 @@
-import {Color,CylinderGeometry,DataTexture,Group,IcosahedronGeometry,InstancedMesh,LinearFilter,Matrix4,Mesh,MeshLambertMaterial,RedFormat,
+import {Box3,Color,CylinderGeometry,DataTexture,Group,IcosahedronGeometry,InstancedMesh,LinearFilter,Matrix4,Mesh,MeshLambertMaterial,RedFormat,
   Object3D,Vector2,Vector3,Vector4,type BufferGeometry,type Material,type PerspectiveCamera,type WebGLRenderer} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {readForest,seed,speciesAt,treeBlock,treeSpecies,type Canopy,type Species,type TreeSample} from './gyeongju-forest-data';
+import {readForest,seed,treeSpecies,understoryCell,standAnchor,crownKey,type Canopy,type Species,type TreeSample} from './gyeongju-forest-data';
 type Loader=(file:string)=>Promise<ArrayBuffer>;
 type Slice={geo:BufferGeometry;mat:Material|Material[];local:Matrix4};
 type Stock=Record<Species,Slice[]>;
@@ -13,16 +13,19 @@ type Input={root:Group;renderer:WebGLRenderer;load:Loader;draw:()=>void;report?:
 const nearRadius=660;
 const midRadius=2600;
 const maxNearTrees=510;
-const maxMediumTrees=2600;
+const maxMediumTrees=3600;
+const maxUnderstory=5600;
 const assetName=(s:Species)=>'forest-'+s+'.glb';
 const speciesVisual:Record<Species,{tint:number;metres:number}> = {
-  pine:{tint:0x354d32,metres:13},oak:{tint:0x53663a,metres:11},
+  pine:{tint:0x2d462e,metres:13},oak:{tint:0x3a5433,metres:11},
   cherry:{tint:0xae8c83,metres:8.5},ginkgo:{tint:0x9b8b44,metres:10},
 };
 
 function uncoveredFoliage(source:Group,species:Species):Slice[]{
   source.updateMatrixWorld(true);
   const slices:Slice[]=[];
+  const bounds=new Box3();
+  const nodeBounds=new Box3();
   source.traverse(node=>{
     const mesh=node as Mesh;
     if(!mesh.isMesh)return;
@@ -31,10 +34,21 @@ function uncoveredFoliage(source:Group,species:Species):Slice[]{
     // and packaged soil in the asset, but don't add them to the actual woodland.
     if(species==='ginkgo'&&mats.every(m=>/grate/.test(m.name)))return;
     // Low mip coverage otherwise drops the small needles at forest viewing distances.
-    for(const m of mats)if(m.alphaTest>0)m.alphaTest=Math.min(m.alphaTest,.20);
+    for(const m of mats){
+      if(m.alphaTest>0)m.alphaTest=Math.min(m.alphaTest,.20);
+      if(m.name==='leafMid'&&'color' in m&&m.color instanceof Color)m.color.setRGB(.075,.158,.055);
+    }
+    mesh.geometry.computeBoundingBox();
+    if(mesh.geometry.boundingBox)bounds.union(nodeBounds.copy(mesh.geometry.boundingBox).applyMatrix4(mesh.matrixWorld));
     slices.push({geo:mesh.geometry,mat:mesh.material,local:mesh.matrixWorld.clone()});
   });
   if(!slices.length)throw Error('Empty tree model: '+species);
+  const height=bounds.max.y-bounds.min.y;
+  if(!Number.isFinite(height)||height<.3)throw Error('Invalid tree height: '+species);
+  const center=bounds.getCenter(new Vector3());
+  const normalizer=new Matrix4().makeScale(1/height,1/height,1/height)
+    .multiply(new Matrix4().makeTranslation(-center.x,-bounds.min.y,-center.z));
+  for(const slice of slices)slice.local.premultiply(normalizer);
   return slices;
 }
 
@@ -55,23 +69,19 @@ function pointsAround(field:Canopy,x:number,y:number,r:number,step:number,limit:
   const samples:{tree:TreeSample;distance:number}[]=[];
   for(let j=earliest(y,field.y0);j<last(y,field.y0,field.rows);j+=step)
     for(let i=earliest(x,field.x0);i<last(x,field.x0,field.cols);i+=step){
-      const tree=treeBlock(field,i,j,step);
+      const tree=standAnchor(field,i,j,step);
       if(!tree)continue;
       if(step!==1){
         const distance=(tree.x-x)**2+(tree.y-y)**2;
         if(distance<r*r)samples.push({tree,distance});
         continue;
       }
-      // Three deterministic, jittered crowns inside this measured canopy cell.
-      // These are display positions, not individual trees observed by Sentinel.
-      for(let n=0;n<3;n++){
-        const u=tree.i*3+n,v=tree.j*3+(n+1)%3;
-        const tx=field.x0+(tree.i+(.10+.32*n+.23*seed(u,v,3)))*field.cell;
-        const ty=field.y0+(tree.j+(.10+.32*((n+1)%3)+.23*seed(u,v,8)))*field.cell;
-        if((tx-x)**2+(ty-y)**2<r*r){
-          const h=field.height(tx,ty),species=speciesAt(u,v,h/2);
-          samples.push({tree:{x:tx,y:ty,h,i:u,j:v,species},distance:(tx-x)**2+(ty-y)**2});
-        }
+      // Large foreground trunks come from the same irregular stands as the
+      // low-cost understory rather than a separate regular three-per-cell grid.
+      const crowns=understoryCell(field,i,j);
+      for(const t of crowns.slice(0,Math.max(1,Math.round(crowns.length*.46)))){
+        const distance=(t.x-x)**2+(t.y-y)**2;
+        if(distance<r*r)samples.push({tree:t,distance});
       }
     }
   return samples.sort((a,b)=>a.distance-b.distance).slice(0,limit).map(a=>a.tree);
@@ -106,38 +116,49 @@ function tintCull(material:MeshLambertMaterial,centre:Vector2,hole:{value:number
 
 export async function createGyeongjuForest({root,renderer,load,draw,report}:Input){
   const field=readForest(await load('gyeongju-forest.bin'));
-  const group=new Group(),low=new Group(),mid=new Group(),near=new Group();
+  const group=new Group(),low=new Group(),mid=new Group(),understory=new Group(),near=new Group();
   group.name='Gyeongju · ESA 2021 tree cover';
-  group.add(low,mid,near);
+  group.add(low,mid,understory,near);
   root.add(group);
-  const crest=new IcosahedronGeometry(.58,0).scale(1,.74,1).translate(0,.47,0);
-  const pineCrest=new IcosahedronGeometry(.48,0).scale(.79,.81,.79).translate(0,.69,0);
-  function crownCluster(conifer:boolean){
-    // Low-cost stand silhouettes, with trunk and several offset canopy masses.
-    // Unlike the genuine near stock these are distance-only approximations.
-    const masses=conifer?
-      [[-.21,.60,.12,.37,.58], [.15,.79,-.29,.32,.51], [.22,.51,.22,.30,.48],[-.04,.84,.04,.40,.56]]:
-      [[-.37,.43,.06,.40,.77],[.16,.57,-.25,.39,.78],[.28,.35,.17,.33,.75],[-.07,.63,.15,.38,.82]];
-    const stem=new CylinderGeometry(.017,.036,.57,5,1).toNonIndexed().translate(0,.285,0);
-    return mergeGeometries([stem,...masses.map(([x,y,z,w,h])=>
-      new IcosahedronGeometry(1,1).scale(w,w*h,w).translate(x,y,z))]);
+  function proxy(kind:Species,tier:'far'|'mid'|'under'){
+    const options={
+      pine:{x:.34,top:.83,h:.30},oak:{x:.45,top:.69,h:.32},
+      cherry:{x:.43,top:.65,h:.30},ginkgo:{x:.24,top:.70,h:.41},
+    };
+    const v=options[kind];
+    const bloom=(x:number,y:number,z:number,w:number,h:number)=>
+      new IcosahedronGeometry(1,tier==='far'?0:1).scale(w,h,w*.89).translate(x,y,z).scale(1,1/(v.top+v.h),1);
+    if(tier==='far')return bloom(0,v.top,0,v.x,v.h);
+    const pieces:BufferGeometry[]=[
+      bloom(-v.x*.31,v.top-.06,.02,v.x*.62,v.h*.72),
+      bloom(v.x*.36,v.top-.09,.07,v.x*.57,v.h*.65),
+      bloom(0,v.top,-v.x*.11,v.x*.75,v.h),
+    ];
+    if(tier==='mid')pieces.push(new CylinderGeometry(.016,.032,v.top,5,1).toNonIndexed().translate(0,v.top*.50,0));
+    return mergeGeometries(pieces);
   }
-  const pinePatch=crownCluster(true),oakPatch=crownCluster(false);
+  const proxyStock=Object.fromEntries(['far','mid','under'].map(t=>[t,Object.fromEntries(treeSpecies.map(k=>
+    [k,proxy(k,t as 'far'|'mid'|'under')]))])) as Record<'far'|'mid'|'under',Record<Species,BufferGeometry>>;
+  function treeScale(t:TreeSample){
+    return .001*speciesVisual[t.species].metres*(.65+.68*seed(t.i,t.j,62));
+  }
+  const treeWidth=(t:TreeSample)=>1.03+.34*seed(t.i,t.j,110);
   const focus=new Vector2(), detailFocus=new Vector2(), direction=new Vector3();
   const lowHole={value:0}, midHole={value:0};
   const lowMat=new MeshLambertMaterial(),midMat=new MeshLambertMaterial();
   tintCull(lowMat,focus,lowHole);tintCull(midMat,detailFocus,midHole);
 
-  function silhouettes(group:Group,trees:TreeSample[],material:MeshLambertMaterial,tier:'far'|'mid'){
-    for(const conifer of [true,false]){
-      const batch=trees.filter(t=>(t.species==='pine')===conifer);
+  const underMat=new MeshLambertMaterial();
+  function silhouettes(group:Group,trees:TreeSample[],material:MeshLambertMaterial,tier:'far'|'mid'|'under'){
+
+    for(const kind of treeSpecies){
+      const batch=trees.filter(t=>t.species===kind);
       if(!batch.length)continue;
-      const geometry=tier==='far'?(conifer?pineCrest:crest):(conifer?pinePatch:oakPatch);
+      const geometry=proxyStock[tier][kind];
       const mesh=new InstancedMesh(geometry,material,batch.length);
       for(let k=0;k<batch.length;k++){
         const t=batch[k],n=seed(t.i,t.j,12);
-        const h=tier==='far'?(.022+.018*n):(.013+.009*n);
-        mesh.setMatrixAt(k,put(t,h,tier==='far'?1.35:1.40));
+        mesh.setMatrixAt(k,put(t,treeScale(t),treeWidth(t)));
         mesh.setColorAt(k,color.setHex(speciesVisual[t.species].tint).multiplyScalar(.76+.47*n));
       }
       mesh.computeBoundingSphere();
@@ -148,7 +169,7 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
   // A few real-geometry canopies per macroblock mark large stands from regional altitude.
   const farTrees:TreeSample[]=[];
   for(let j=0;j<field.rows;j+=7)for(let i=0;i<field.cols;i+=7){
-    const sample=treeBlock(field,i,j,7);if(sample)farTrees.push(sample);
+    const sample=standAnchor(field,i,j,7);if(sample)farTrees.push(sample);
   }
   silhouettes(low,farTrees,lowMat,'far');
   const texW=Math.ceil(field.cols/2),texH=Math.ceil(field.rows/2);
@@ -166,7 +187,7 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
   function decorate(terrain:Group){
     terrain.traverse(node=>{
       const obj=node as Mesh;
-      if(!obj.isMesh||!/Copernicus|DSM|^terrain\//i.test(obj.name))return;
+      if(!obj.isMesh||!/Copernicus|DSM|^terrain/i.test(obj.name))return;
       for(const mat of (Array.isArray(obj.material)?obj.material:[obj.material])){
         if(decorated.has(mat))continue;
         decorated.add(mat);
@@ -179,25 +200,33 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
             '#include <common>\nvarying vec2 forestGroundXZ;').replace('#include <project_vertex>',
             '#include <project_vertex>\nforestGroundXZ=(modelMatrix*vec4(transformed,1.0)).xz;');
           shader.fragmentShader=shader.fragmentShader.replace('#include <common>',
-            '#include <common>\nvarying vec2 forestGroundXZ;\nuniform sampler2D forestStandMask;\nuniform vec4 forestStandBounds;')
+            '#include <common>\nvarying vec2 forestGroundXZ;\nuniform sampler2D forestStandMask;\nuniform vec4 forestStandBounds;\nfloat woodlandHash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }\nfloat woodlandNoise(vec2 p){ vec2 a=floor(p); vec2 f=fract(p); f=f*f*(3.-2.*f); return mix(mix(woodlandHash(a),woodlandHash(a+vec2(1,0)),f.x),mix(woodlandHash(a+vec2(0,1)),woodlandHash(a+vec2(1,1)),f.x),f.y); }')
             .replace('#include <color_fragment>',`#include <color_fragment>
               vec2 forestUV=(vec2(forestGroundXZ.x,-forestGroundXZ.y)-forestStandBounds.xy)/forestStandBounds.zw;
               if(all(greaterThan(forestUV,vec2(0.0))) && all(lessThan(forestUV,vec2(1.0)))){
                 float cover=texture2D(forestStandMask,forestUV).r;
-                vec2 a=forestGroundXZ*43.0+vec2(1.3,1.9);
-                float mainWaves=sin(a.x*.79+a.y*1.49)+sin(a.x*1.97-a.y*.47);
-                float smallWaves=sin(a.x*2.79+a.y*3.33)*sin(a.y*4.14-a.x*1.38);
-                float detail=.93+.038*mainWaves+.032*smallWaves;
-                diffuseColor.rgb*=mix(vec3(1.0),vec3(.79,.92,.77)*detail,cover);
+                // Organic, filtered crown mottling at several physical scales.
+                // This remains visible when single tree crowns become subpixel.
+                vec2 a=forestGroundXZ*1000.0;
+                vec2 b=vec2(a.x*.89+a.y*.46,a.y*.89-a.x*.46);
+                float footprint=max(length(dFdx(a)),length(dFdy(a)));
+                float fine=1.0-smoothstep(3.0,24.0,footprint);
+                float middle=1.0-smoothstep(15.0,100.0,footprint);
+                float crowns=2.*woodlandNoise(b*.31+vec2(10.9,19.2))-1.;
+                float belts=2.*woodlandNoise(a*.082+vec2(4.8,11.3))-1.;
+                float basin=2.*woodlandNoise(b*.0067+vec2(3.9,27.7))-1.;
+                float grain=.72+.09*basin+.15*belts*middle+.19*crowns*fine;
+                vec3 canopy=mix(diffuseColor.rgb*.57,vec3(.067,.139,.062)*grain,.76);
+                diffuseColor.rgb=mix(diffuseColor.rgb,canopy,smoothstep(.08,.82,cover));
               }`);
         };
-        mat.customProgramCacheKey=()=>key+'|gyeongju-esa2021-mask';
+        mat.customProgramCacheKey=()=>key+'|gyeongju-esa2021-canopy-v3';
         mat.needsUpdate=true;
       }
     });
   }
   report?.('mapped');
-  const stats={far:farTrees.length,mid:0,near:0};
+  const stats={far:farTrees.length,mid:0,near:0,under:0};
   let nearModels:Stock|undefined, request:Promise<Stock>|undefined;
   let detailAttempted=false;
   let lastX=Infinity,lastY=Infinity,lastH=Infinity,lastLookX=Infinity,lastLookY=Infinity;
@@ -234,32 +263,57 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
       return Math.min(cap,Math.hypot(end.x-cx,end.y-cy)+pad);
     };
     lowHole.value=midHole.value=0;
-    clearInstances(mid);clearInstances(near);
+    clearInstances(mid);clearInstances(near);clearInstances(understory);
+    stats.under=0;
     stats.mid=stats.near=0;
+    let midPicks:TreeSample[]=[];
     if(wantsMid){
-      const picks=pointsAround(field,x,y,midRadius,3,maxMediumTrees);
-      silhouettes(mid,picks,midMat,'mid');
-      stats.mid=picks.length;
-      lowHole.value=coverageRadius(picks,midRadius,maxMediumTrees,38)*.001;
+      const picks=pointsAround(field,x,y,midRadius,2,maxMediumTrees);
+      const cut=coverageRadius(picks,midRadius,maxMediumTrees,0);
+      const keyed=new Map(picks.map(t=>[crownKey(t),t]));
+      for(const anchor of farTrees)
+        if((anchor.x-x)**2+(anchor.y-y)**2<cut**2)keyed.set(crownKey(anchor),anchor);
+      midPicks=[...keyed.values()];
+      silhouettes(mid,midPicks,midMat,'mid');
+      stats.mid=midPicks.length;
+      lowHole.value=cut*.001;
     }
     if(wantsNear&&nearModels){
-      const picks=pointsAround(field,lookX,lookY,nearRadius,1,maxNearTrees);
+      const area=Math.min(740,Math.max(430,altitude*1.25));
+      const under:TreeSample[]=[];
+      const loX=Math.max(0,Math.floor((lookX-area-field.x0)/field.cell));
+      const loY=Math.max(0,Math.floor((lookY-area-field.y0)/field.cell));
+      const hiX=Math.min(field.cols,Math.ceil((lookX+area-field.x0)/field.cell));
+      const hiY=Math.min(field.rows,Math.ceil((lookY+area-field.y0)/field.cell));
+      for(let j=loY;j<hiY;j++)for(let i=loX;i<hiX;i++)
+        for(const t of understoryCell(field,i,j))
+          if((t.x-lookX)**2+(t.y-lookY)**2<area**2)under.push(t);
+      under.sort((a,b)=>(a.x-lookX)**2+(a.y-lookY)**2-(b.x-lookX)**2-(b.y-lookY)**2);
+      const visible=under.slice(0,maxUnderstory);
+      const cut=coverageRadius(visible,area,maxUnderstory,0,lookX,lookY);
+      const keyed=new Map(visible.map(t=>[crownKey(t),t]));
+      for(const anchor of midPicks)
+        if((anchor.x-lookX)**2+(anchor.y-lookY)**2<cut**2)keyed.set(crownKey(anchor),anchor);
+      const picks=pointsAround(field,lookX,lookY,Math.min(nearRadius,cut),1,maxNearTrees);
+      const promoted=new Set(picks.map(crownKey));
+      const groundCrowns=[...keyed.values()].filter(t=>!promoted.has(crownKey(t)));
+      silhouettes(understory,groundCrowns,underMat,'under');
+      stats.under=groundCrowns.length;
       for(const species of treeSpecies){
         const selected=picks.filter(t=>t.species===species);
         if(!selected.length)continue;
         for(const {geo,mat,local:geometryLocal} of nearModels[species]){
           const batch=new InstancedMesh(geo,mat,selected.length);
           for(let i=0;i<selected.length;i++){
-            const t=selected[i],v=.72+.39*seed(t.i,t.j,62);
-            const baseScale=species==='pine'?.00068:species==='oak'?.00065:species==='cherry'?.00092:.00078;
-            batch.setMatrixAt(i,local.multiplyMatrices(put(t,baseScale*v,1),geometryLocal));
+            const t=selected[i];
+            batch.setMatrixAt(i,local.multiplyMatrices(put(t,treeScale(t),treeWidth(t)),geometryLocal));
           }
           batch.computeBoundingSphere();
           near.add(batch);
         }
       }
       stats.near=picks.length;
-      midHole.value=coverageRadius(picks,nearRadius,maxNearTrees,14,lookX,lookY)*.001;
+      midHole.value=cut*.001;
     }
     report?.(wantsNear?'detailed':'mapped');
   }

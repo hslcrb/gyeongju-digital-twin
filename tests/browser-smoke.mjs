@@ -130,6 +130,11 @@ try {
       assert.deepEqual(await modelList(),mountedBefore,'a failed layer cannot remove another layer');
       await click('감포항');await waitForDetail('gampo.glb');
       assert.equal(req.slice(first).filter(x=>x==='/gampo.glb').length,2);
+      if(process.env.SHOT_DIR){
+        await nap(220);
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-gampo-waves.jpg'),Buffer.from(shot.data,'base64'));
+      }
     }
     if(hasModel('education-exteriors.glb')){
       await click('황성초등학교');await waitForDetail('education-exteriors.glb');

@@ -39,6 +39,8 @@ blender -b --python-exit-code 1 --python scripts/gyeongju-forest.blender.py -- -
 
 토지 피복 생성에는 `numpy`, `shapely`, `pyproj`, `rasterio`; 산 위치 추출에는 `osmium`, `shapely`, `pyproj`가 필요하다. 입력 타일과 PBF는 원본 배포처에서 받으며 저장소에 복제하지 않는다. 브라우저용 텍스처는 Blender 가져오기 전에 PNG로 변환하고, 원래의 알파·정규 텍스처와 메쉬를 보존했다.
 
+현재 연결 방식과 더 조밀한 토함산 렌더는 [숲·도로·자유비행 후속 기록](GYEONGJU-WOODLAND-AND-FLIGHT.ko.md)을 참조한다. 아래는 전역 피복을 처음 적용한 시점의 보고 자료다.
+
 ## 보고용 렌더 갤러리
 
 | 토함산 서사면 · Blender Cycles | 소나무·참나무·벚나무·은행나무 · Blender Cycles |
