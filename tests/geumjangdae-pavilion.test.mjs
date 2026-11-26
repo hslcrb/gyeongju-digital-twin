@@ -36,3 +36,12 @@ assert(!p.groundCuts.length&&!p.routeAdded&&!p.replaceShore);
 let count=0,tri=0;scene.traverse(o=>{if(o.isMesh){assert(o.name.startsWith('Geumjangdae_'));count++;tri+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3}});
 assert(count>20&&tri<83000);
 console.log(JSON.stringify({bytes,meshes:count,triangles:tri,footSamples:fits.length,footGapM:[Math.min(...fits),Math.max(...fits)],roofRidgeM:[Math.min(...crownH),Math.max(...crownH)],roofOverhangM:[Math.min(...rimH),Math.max(...rimH)],actualOpenSightRays:openRays.length,existingOsmRiverDirectionTargetM:exact.length()*1000,riverDirectionAngleDeg:sightAngle,overlapOtherHeritage:overlapping,terrainCuts:0,waterRoadChanged:false}));
+// Place elevations are unexaggerated, unlike the fixed camera coordinates in the authored scene.
+const views=JSON.parse(await readFile(root+'src/geumjangdae-pavilion-places.json','utf8'));
+for(const point of p.viewpoints){
+ const place=views.find(v=>v.id==='geumjangdae-'+point.id);
+ assert(place);
+ const target=[place.xy[0]/1000,place.elevation*2/1000,-place.xy[1]/1000];
+ assert(new Vector3(...target).distanceTo(new Vector3(...point.target))<1e-9);
+ assert(new Vector3(...target).add(new Vector3(...place.eyeOffsetMetres).multiplyScalar(.001)).distanceTo(new Vector3(...point.camera))<1e-9);
+}
