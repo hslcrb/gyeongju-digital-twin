@@ -1,0 +1,801 @@
+{
+  "sourceSignals": 38,
+  "signalClusters": 19,
+  "signalAssemblies": [
+    {
+      "nodes": [
+        288218594
+      ],
+      "anchor": [
+        -1093.439,
+        584.354
+      ],
+      "pole": [
+        -1085.406,
+        576.642,
+        61.855
+      ]
+    },
+    {
+      "nodes": [
+        436597965
+      ],
+      "anchor": [
+        -135.305,
+        112.832
+      ],
+      "pole": [
+        -142.275,
+        107.584,
+        75.417
+      ]
+    },
+    {
+      "nodes": [
+        436666869
+      ],
+      "anchor": [
+        229.608,
+        938.776
+      ],
+      "pole": [
+        237.28,
+        934.621,
+        84.501
+      ]
+    },
+    {
+      "nodes": [
+        436737726
+      ],
+      "anchor": [
+        971.022,
+        427.714
+      ],
+      "pole": [
+        967.596,
+        419.69,
+        95.965
+      ]
+    },
+    {
+      "nodes": [
+        529470306,
+        10828161834
+      ],
+      "anchor": [
+        259.851,
+        1389.617
+      ],
+      "pole": [
+        264.959,
+        1396.969,
+        86.774
+      ]
+    },
+    {
+      "nodes": [
+        2122131964,
+        10828161838
+      ],
+      "anchor": [
+        -83.352,
+        1398.774
+      ],
+      "pole": [
+        -87.345,
+        1404.104,
+        84.131
+      ]
+    },
+    {
+      "nodes": [
+        2911126349,
+        10828161845
+      ],
+      "anchor": [
+        58.582,
+        1393.862
+      ],
+      "pole": [
+        63.734,
+        1399.246,
+        84.508
+      ]
+    },
+    {
+      "nodes": [
+        2911126351,
+        10828161849
+      ],
+      "anchor": [
+        392.404,
+        1384.861
+      ],
+      "pole": [
+        396.97,
+        1389.708,
+        92.272
+      ]
+    },
+    {
+      "nodes": [
+        529792245,
+        10828161859
+      ],
+      "anchor": [
+        -723.869,
+        1422.629
+      ],
+      "pole": [
+        -728.993,
+        1418.374,
+        71.659
+      ]
+    },
+    {
+      "nodes": [
+        529778432,
+        10828161873
+      ],
+      "anchor": [
+        -562.387,
+        1417.949
+      ],
+      "pole": [
+        -566.595,
+        1408.858,
+        76.003
+      ]
+    },
+    {
+      "nodes": [
+        529470290,
+        10828161858,
+        10828161885,
+        10828161886
+      ],
+      "anchor": [
+        -931.474,
+        1429.494
+      ],
+      "pole": [
+        -939.727,
+        1427.067,
+        58.042
+      ]
+    },
+    {
+      "nodes": [
+        10828183416,
+        10828183427
+      ],
+      "anchor": [
+        548.958,
+        1973.787
+      ],
+      "pole": [
+        542.794,
+        1969.116,
+        92.989
+      ]
+    },
+    {
+      "nodes": [
+        10831436211,
+        10831436212
+      ],
+      "anchor": [
+        -843.254,
+        -1842.185
+      ],
+      "pole": [
+        -836.996,
+        -1844.467,
+        73.902
+      ]
+    },
+    {
+      "nodes": [
+        529470116,
+        10831436497
+      ],
+      "anchor": [
+        -763.904,
+        110.865
+      ],
+      "pole": [
+        -768.486,
+        116.742,
+        64.248
+      ]
+    },
+    {
+      "nodes": [
+        529458564,
+        10831436509
+      ],
+      "anchor": [
+        -922.512,
+        1146.171
+      ],
+      "pole": [
+        -917.416,
+        1151.277,
+        60.476
+      ]
+    },
+    {
+      "nodes": [
+        529792247,
+        10831436513
+      ],
+      "anchor": [
+        -960.729,
+        1291.565
+      ],
+      "pole": [
+        -969.932,
+        1287.147,
+        58.807
+      ]
+    }
+  ],
+  "roadPlaques": [
+    {
+      "way": 773774681,
+      "name": "태종로",
+      "roman": "Taejong-ro",
+      "junction_nodes": [
+        288218594
+      ],
+      "pole": [
+        -1083.898,
+        577.176,
+        61.846
+      ]
+    },
+    {
+      "way": 202234976,
+      "name": "포석로",
+      "roman": "Poseok-ro",
+      "junction_nodes": [
+        436597965
+      ],
+      "pole": [
+        -142.219,
+        105.985,
+        75.367
+      ]
+    },
+    {
+      "way": 1435101778,
+      "name": "첨성로",
+      "roman": "Cheomseong-ro",
+      "junction_nodes": [
+        436597965
+      ],
+      "pole": [
+        -130.224,
+        108.526,
+        75.541
+      ]
+    },
+    {
+      "way": 202234980,
+      "name": "태종로",
+      "roman": "Taejong-ro",
+      "junction_nodes": [
+        436666869
+      ],
+      "pole": [
+        238.711,
+        935.338,
+        84.538
+      ]
+    },
+    {
+      "way": 42412131,
+      "name": "계림로",
+      "roman": "Gyerim-ro",
+      "junction_nodes": [
+        436666869
+      ],
+      "pole": [
+        226.398,
+        932.94,
+        84.12
+      ]
+    },
+    {
+      "way": 1330086606,
+      "name": "원화로",
+      "roman": "Wonhwa-ro",
+      "junction_nodes": [
+        436737726
+      ],
+      "pole": [
+        971.076,
+        418.989,
+        95.946
+      ]
+    },
+    {
+      "way": 1435311649,
+      "name": "첨성로",
+      "roman": "Cheomseong-ro",
+      "junction_nodes": [
+        436737726
+      ],
+      "pole": [
+        966.258,
+        423.059,
+        96.108
+      ]
+    },
+    {
+      "way": 1164294664,
+      "name": "화랑로",
+      "roman": "Hwarang-ro",
+      "junction_nodes": [
+        529470306,
+        10828161834
+      ],
+      "pole": [
+        266.559,
+        1396.945,
+        86.841
+      ]
+    },
+    {
+      "way": 1050969588,
+      "name": "동문로",
+      "roman": "Dongmun-ro",
+      "junction_nodes": [
+        529470306,
+        10828161834
+      ],
+      "pole": [
+        263.953,
+        1380.477,
+        87.14
+      ]
+    },
+    {
+      "way": 1164294656,
+      "name": "봉황로",
+      "roman": "Bonghwang-ro",
+      "junction_nodes": [
+        2122131964,
+        10828161838
+      ],
+      "pole": [
+        -87.22,
+        1405.699,
+        84.121
+      ]
+    },
+    {
+      "way": 1164294661,
+      "name": "화랑로",
+      "roman": "Hwarang-ro",
+      "junction_nodes": [
+        2122131964,
+        10828161838
+      ],
+      "pole": [
+        -89.705,
+        1403.523,
+        84.107
+      ]
+    },
+    {
+      "way": 42409276,
+      "name": "화랑로",
+      "roman": "Hwarang-ro",
+      "junction_nodes": [
+        529792245,
+        10828161859
+      ],
+      "pole": [
+        -730.593,
+        1418.42,
+        71.607
+      ]
+    },
+    {
+      "way": 1164294675,
+      "name": "화랑로",
+      "roman": "Hwarang-ro",
+      "junction_nodes": [
+        529470290,
+        10828161858,
+        10828161885,
+        10828161886
+      ],
+      "pole": [
+        -940.316,
+        1434.203,
+        57.845
+      ]
+    },
+    {
+      "way": 1164294659,
+      "name": "원화로",
+      "roman": "Wonhwa-ro",
+      "junction_nodes": [
+        10828183416,
+        10828183427
+      ],
+      "pole": [
+        542.707,
+        1967.519,
+        92.99
+      ]
+    },
+    {
+      "way": 1352322518,
+      "name": "첨성로",
+      "roman": "Cheomseong-ro",
+      "junction_nodes": [
+        529470116,
+        10831436497
+      ],
+      "pole": [
+        -770.506,
+        116.063,
+        64.162
+      ]
+    },
+    {
+      "way": 983627968,
+      "name": "원효로",
+      "roman": "Wonhyo-ro",
+      "junction_nodes": [
+        529458564,
+        10831436509
+      ],
+      "pole": [
+        -915.816,
+        1151.247,
+        60.57
+      ]
+    }
+  ],
+  "surfaceSamples": [
+    {
+      "way": 1472938463,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "첨성로",
+      "span": 65.0
+    },
+    {
+      "way": 1472340231,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "첨성로",
+      "span": 65.0
+    },
+    {
+      "way": 1435101778,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "첨성로",
+      "span": 65.0
+    },
+    {
+      "way": 1328473917,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "금성로",
+      "span": 65.0
+    },
+    {
+      "way": 1164614110,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "금성로",
+      "span": 65.0
+    },
+    {
+      "way": 1164614109,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "금성로",
+      "span": 65.0
+    },
+    {
+      "way": 1164614105,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "금성로",
+      "span": 65.0
+    },
+    {
+      "way": 1164614103,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "금성로",
+      "span": 65.0
+    },
+    {
+      "way": 1164614102,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "금성로",
+      "span": 65.0
+    },
+    {
+      "way": 1164614101,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "첨성로",
+      "span": 65.0
+    },
+    {
+      "way": 1164614100,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "금성로",
+      "span": 65.0
+    },
+    {
+      "way": 1164614099,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "금성로",
+      "span": 65.0
+    },
+    {
+      "way": 1164614097,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "금성로",
+      "span": 65.0
+    },
+    {
+      "way": 1164614096,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "태종로",
+      "span": 65.0
+    },
+    {
+      "way": 1164294714,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "태종로",
+      "span": 65.0
+    },
+    {
+      "way": 1164294713,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "태종로",
+      "span": 65.0
+    },
+    {
+      "way": 1164294700,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "태종로",
+      "span": 65.0
+    },
+    {
+      "way": 1164294673,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "화랑로",
+      "span": 65.0
+    },
+    {
+      "way": 1164294670,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "화랑로",
+      "span": 65.0
+    },
+    {
+      "way": 1164294669,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "화랑로",
+      "span": 65.0
+    },
+    {
+      "way": 1164294667,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "화랑로",
+      "span": 65.0
+    },
+    {
+      "way": 1164294665,
+      "surface": "asphalt",
+      "material": "Asphalt",
+      "name": "화랑로",
+      "span": 65.0
+    },
+    {
+      "way": 372148542,
+      "surface": "compacted",
+      "material": "Gravel",
+      "name": null,
+      "span": 34.0
+    },
+    {
+      "way": 277272505,
+      "surface": "compacted",
+      "material": "Gravel",
+      "name": null,
+      "span": 34.0
+    },
+    {
+      "way": 76822322,
+      "surface": "compacted",
+      "material": "Gravel",
+      "name": null,
+      "span": 34.0
+    },
+    {
+      "way": 76822321,
+      "surface": "compacted",
+      "material": "Gravel",
+      "name": null,
+      "span": 34.0
+    },
+    {
+      "way": 76822320,
+      "surface": "compacted",
+      "material": "Gravel",
+      "name": null,
+      "span": 34.0
+    },
+    {
+      "way": 42437239,
+      "surface": "compacted",
+      "material": "Gravel",
+      "name": null,
+      "span": 34.0
+    },
+    {
+      "way": 42437238,
+      "surface": "fine_gravel",
+      "material": "Gravel",
+      "name": null,
+      "span": 34.0
+    },
+    {
+      "way": 983627971,
+      "surface": "paving_stones",
+      "material": "Paving",
+      "name": "봉황로",
+      "span": 35.0
+    },
+    {
+      "way": 539994239,
+      "surface": "paving_stones",
+      "material": "Paving",
+      "name": "경주 역사탐방 자전거길",
+      "span": 35.0
+    },
+    {
+      "way": 487616070,
+      "surface": "paving_stones",
+      "material": "Paving",
+      "name": "포석로1050번길",
+      "span": 35.0
+    },
+    {
+      "way": 277271941,
+      "surface": "paving_stones",
+      "material": "Paving",
+      "name": "경주 역사탐방 자전거길",
+      "span": 35.0
+    },
+    {
+      "way": 76705276,
+      "surface": "paving_stones",
+      "material": "Paving",
+      "name": null,
+      "span": 35.0
+    },
+    {
+      "way": 1382674412,
+      "surface": "paving_stones",
+      "material": "Paving",
+      "name": "봉황로",
+      "span": 35.0
+    },
+    {
+      "way": 76705283,
+      "surface": "paving_stones",
+      "material": "Paving",
+      "name": null,
+      "span": 35.0
+    },
+    {
+      "way": 1157435623,
+      "surface": "paving_stones",
+      "material": "Paving",
+      "name": "신도",
+      "span": 16.36
+    },
+    {
+      "way": 1469086300,
+      "surface": "concrete",
+      "material": "Concrete",
+      "name": null,
+      "span": 35.0
+    },
+    {
+      "way": 1469086299,
+      "surface": "concrete",
+      "material": "Concrete",
+      "name": null,
+      "span": 35.0
+    },
+    {
+      "way": 1044417903,
+      "surface": "concrete",
+      "material": "Concrete",
+      "name": null,
+      "span": 35.0
+    },
+    {
+      "way": 712570831,
+      "surface": "concrete",
+      "material": "Concrete",
+      "name": "교촌안길",
+      "span": 35.0
+    },
+    {
+      "way": 372400420,
+      "surface": "concrete",
+      "material": "Concrete",
+      "name": null,
+      "span": 35.0
+    },
+    {
+      "way": 372398323,
+      "surface": "concrete",
+      "material": "Concrete",
+      "name": "교촌안길",
+      "span": 35.0
+    },
+    {
+      "way": 1382674413,
+      "surface": "rock",
+      "material": "Stone",
+      "name": "봉황로",
+      "span": 25.41
+    }
+  ],
+  "meshCounts": {
+    "surfaces": 44,
+    "Asphalt": 22,
+    "curbBlocks": 990,
+    "aggregate": 13546,
+    "Gravel": 7,
+    "Paving": 8,
+    "pavingBlocks": 4838,
+    "Concrete": 6,
+    "Stone": 1
+  },
+  "groups": {
+    "signs": 48,
+    "lights": 32,
+    "ground": 1
+  },
+  "plate": [
+    0.8,
+    0.2,
+    0.003
+  ],
+  "lights": [
+    1.065,
+    0.355,
+    0.3
+  ]
+}

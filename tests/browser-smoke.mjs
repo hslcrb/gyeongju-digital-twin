@@ -233,6 +233,21 @@ try {
         writeFileSync(resolve(process.env.SHOT_DIR,width+'-magic-hour.jpg'),Buffer.from(shot.data,'base64'));
       }
     }
+    if(hasModel('road-streetscape.glb')){
+      await click('포석로·첨성로 교차로');await waitForDetail('road-streetscape.glb');
+      assert.equal(req.slice(first).filter(x=>x==='/road-streetscape.glb').length,1);
+      assert.match(await evalJs("document.querySelector('#status').textContent"),/도로명판·신호등/);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-poseok-junction.jpg'),Buffer.from(shot.data,'base64'));
+      }
+      await click('포석로1050번길 · 포장 골목');await waitForDetail('road-streetscape.glb');
+      assert.equal(req.slice(first).filter(x=>x==='/road-streetscape.glb').length,1);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-poseok-paving.jpg'),Buffer.from(shot.data,'base64'));
+      }
+    }
     if(hasModel('gyeongju-world-park.glb')&&hasModel('draken-mugunghwaho.glb')){
       assert.ok(mountedBefore.includes('gyeongju-world-park.glb'));
       assert.equal(req.slice(first).filter(x=>x==='/draken-mugunghwaho.glb'||x==='/draken-track.json').length,0);

@@ -20,3 +20,9 @@ blender -b --python-exit-code 1 -P scripts/build-gyeongju-sky-lab.py -- out/sky-
 node --test tests/street-astronomy.test.mjs tests/street-weather.test.mjs
 npm run build
 ```
+
+## 보고용 렌더 모아보기
+
+![맑음 12종과 매직아워 12종의 실제 Blender 렌더 비교표](renders/sky-atlas-clear-golden.jpg)
+
+![구름 조금, 흐림, 안개, 비, 눈, 밤 각 12종의 실제 Blender 렌더 비교표](renders/sky-atlas-weather.jpg)

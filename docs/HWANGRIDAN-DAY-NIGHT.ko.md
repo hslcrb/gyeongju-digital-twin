@@ -35,3 +35,20 @@ npx --no-install gltfpack -i out/street/hwangridan-streetfronts-raw.glb \
 ```
 
 [한 파일로 편집하는 상점·학원 Blender](../models/hwangridan-streetfronts.blend)에 여덟 장소, 개별 창호·간판 메시, 재질과 낮 하늘을 담았다. 경주 전역 원본 `models/gyeongju-world.blend`는 변경하지 않는다.
+
+## 렌더 갤러리
+
+| 올리브 · 골목문과 유리창 | 노워즈 · 초록 창호와 타일 |
+| --- | --- |
+| ![연두색 골목 문과 기와지붕, 실제 Blender 낮 렌더](renders/street-olivee.jpg) | ![태종로 노워즈 초록 창틀과 흰 타일의 실제 Blender 낮 렌더](renders/street-no-words.jpg) |
+
+| 황남주택 · 회벽과 마당 | 황남 두꺼비 · 포털과 전구 |
+| --- | --- |
+| ![흰 회벽과 세로 간판, 자갈 마당이 보이는 실제 Blender 낮 렌더](renders/street-hwangnam-jutaek.jpg) | ![황남 두꺼비 붉은 입구와 전구 메시의 실제 Blender 낮 렌더](renders/street-hwangnam-toad.jpg) |
+| ![황남주택 처마와 좌석, 계산한 별빛이 담긴 실제 Blender 야간 렌더](renders/street-hwangnam-jutaek-night.jpg) | ![두꺼비식당 입구 뒤로 그림자가 지고 주변에 따뜻한 불빛이 도는 실제 Blender 야간 렌더](renders/street-hwangnam-toad-night.jpg) |
+
+| 황남쫀드기 · 붉은 하단과 목재 | 경주 황금십원빵 · 노란 간판과 박공 |
+| --- | --- |
+| ![황남쫀드기 포석로 사진 기반 근사 모델](renders/street-hwangnam-jjondeugi.jpg) | ![경주 황금십원빵의 글자와 주화 장식을 별개로 모델링한 낮 렌더](renders/street-gyeongju-sipwonppang.jpg) |
+
+![프리미엄댄스학원: 공식 주소와 OSM 건물 윤곽을 바탕으로 하되 확인되지 않은 2층 창호·간판을 개념으로 그린 Blender 렌더](renders/street-premium-dance-studio.jpg)

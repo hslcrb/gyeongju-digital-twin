@@ -121,7 +121,7 @@ function streetFov(width:number,distance:number){
   return Math.min(92, Math.max(56,2*Math.atan(width*.60/(Math.max(.5,camera.aspect)*distance))*180/Math.PI));
 }
 function setIllumination(){
-  const local=selected?.modelNode?selected:undefined;
+  const local=selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'?selected:undefined;
   const center=local?new Vector3(local.xy[0]/1000,local.elevation*2/1000,-local.xy[1]/1000):new Vector3(0,0,0);
   const astro=naturalFrame(naturalTime);
   night=astro.altitude < -4.5;
@@ -244,8 +244,11 @@ const world=createContinuousWorld(cityRoot,
       const join=terrainJoins.find(item=>item.asset===spec.asset);
       if(join)cityRoot.add(makeTerrainJoin(join));
       if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
-      if(spec.asset==='city-detail.glb'||spec.asset.startsWith('road-network-')||spec.asset==='road-detail.glb'){
-        model.traverse(node=>{if(node instanceof Mesh)node.receiveShadow=true;});
+      if(spec.asset==='city-detail.glb'||spec.asset.startsWith('road-network-')||spec.asset==='road-detail.glb'||spec.asset==='road-streetscape.glb'){
+        model.traverse(node=>{if(node instanceof Mesh){
+          node.receiveShadow=true;
+          if(spec.asset==='road-streetscape.glb'&&/Kit|glyph|signal|plaque/i.test(node.name))node.castShadow=true;
+        }});
       }
       mounted.set(spec.asset,model);
       renderer.shadowMap.needsUpdate=true;
