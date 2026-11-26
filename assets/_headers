@@ -53,3 +53,9 @@
 /hwangridan-streetfronts.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/ktx-sancheon-power.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/ktx-sancheon-coach.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
