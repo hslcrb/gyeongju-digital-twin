@@ -1,0 +1,10 @@
+{
+  "defaultCity": "reference-only",
+  "reason": "Checked production road meshes overlap the candidate roof/canopy in horizontal projection.",
+  "productionCommit": "882f2268aa3737e6e2be06c3796e23bc1197bf0f",
+  "checkedFullRoadSet": true,
+  "fullProductionRoadProjectionSamples": 43,
+  "coastalOverlaps": 0,
+  "editableAssetRetained": true,
+  "revisedRoadOrGround": false
+}

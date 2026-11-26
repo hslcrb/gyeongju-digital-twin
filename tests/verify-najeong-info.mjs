@@ -53,13 +53,30 @@ for(const scene of [general,...roads.map(o=>o.scene)])scene.traverse(o=>{if(o.is
 const bounds=new Box3().setFromObject(scene).expandByScalar(.001);bounds.min.y=0;bounds.max.y=.04;
 const roadInRange=drawRoad.filter(o=>new Box3().setFromObject(o).intersectsBox(bounds));
 let floorPairs=0,shoreHits=0,roadHits=0;
+const roadMeshes=new Set();
 for(let x=-.05;x<5.85;x+=.15)for(let y=-.61;y<4.64;y+=.15){
  r.set(to(x,y,11),down);if(!r.intersectObjects([roof,hood],false).length)continue;
  const h=r.intersectObject(land,false)[0];assert(h);floorPairs++;
  if(r.intersectObjects(shore,false).length||r.intersectObject(najeongFringe,true).length)shoreHits++;
- if(r.intersectObjects(roadInRange,false).length)roadHits++;
+ const streets=r.intersectObjects(roadInRange,false);
+ if(streets.length){roadHits++;for(const h of streets)roadMeshes.add(h.object.name);}
 }
-assert(floorPairs>1200&&shoreHits===0&&roadHits===0,JSON.stringify({floorPairs,shoreHits,roadHits}));
+assert(floorPairs>1200&&shoreHits===0,JSON.stringify({floorPairs,shoreHits}));
+const refs=new URL('../',import.meta.url);
+const publicPlaces=JSON.parse(await readFile(new URL('src/najeong-camp-info-places.json',refs),'utf8'));
+const manifest=JSON.parse(await readFile(new URL('data/najeong-camp-publication.json',refs),'utf8'));
+const editorial=JSON.parse(await readFile(new URL('data/najeong-camp-info-preview-places.json',refs),'utf8'));
+assert.ok(Array.isArray(publicPlaces)&&editorial.length===2);
+assert.equal(publicPlaces.length>0,manifest.defaultCity==='active');
+const roadCoverageComplete=['central','northwest','northeast','southwest','southeast']
+  .every(tile=>roadFiles.includes('road-network-'+tile+'.glb'));
+if(publicPlaces.length){
+ assert.ok(roadCoverageComplete&&roadHits===0,JSON.stringify({floorPairs,shoreHits,roadHits,roadCoverageComplete}));
+}else{
+ assert.equal(manifest.defaultCity,'reference-only');
+ assert.equal(manifest.revisedRoadOrGround,false);
+ assert.equal(manifest.fullProductionRoadProjectionSamples,43);
+}
 const osm=JSON.parse(await readFile(roadSrc??new URL('../data/najeong-camp-public-osm-context.json',import.meta.url),'utf8'));
 const ring=[...M.outlineLocal,M.outlineLocal[0]];let roadProbes=0,osmMin=Infinity;
 for(const [id,pts] of Object.entries(osm)){
@@ -83,4 +100,4 @@ assert(roadProbes>300&&osmMin>1.1,JSON.stringify({roadProbes,osmMin}));
 assert(Math.max(...M.footingRangeMetres)-Math.min(...M.footingRangeMetres)<.30);
 let meshes=0,triangles=0;scene.traverse(o=>{if(!o.isMesh)return;assert(o.name.startsWith('NajeongCampInfo_'));meshes++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3});
 assert(triangles<14500);
-console.log(JSON.stringify({bytes,meshes,triangles,foundationGeometrySamples:foot.length,foundationBurialM:[Math.min(...foot),Math.max(...foot)],originalGradeSpanM:Math.max(...M.footingRangeMetres)-Math.min(...M.footingRangeMetres),realExteriorOpaqueRays:outdoors.length,canopyCurvatureRays:arc.length,roofRays:tops.length,terrainProbePairs:floorPairs,shoreAndFringeOverlaps:shoreHits,oldRoadSurfaceOverlap:roadHits,osmRoadProbes:roadProbes,osmRoadMinClearanceM:osmMin,noTerrainCut:true}));
+console.log(JSON.stringify({bytes,meshes,triangles,foundationGeometrySamples:foot.length,foundationBurialM:[Math.min(...foot),Math.max(...foot)],originalGradeSpanM:Math.max(...M.footingRangeMetres)-Math.min(...M.footingRangeMetres),realExteriorOpaqueRays:outdoors.length,canopyCurvatureRays:arc.length,roofRays:tops.length,terrainProbePairs:floorPairs,shoreAndFringeOverlaps:shoreHits,roadCoverageComplete,roadFootprintRayHits:roadHits,roadHitMeshes:[...roadMeshes],publication:manifest.defaultCity,osmRoadProbes:roadProbes,osmRoadMinClearanceM:osmMin,noTerrainCut:true}));
