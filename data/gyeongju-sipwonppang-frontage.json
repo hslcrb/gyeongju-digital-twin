@@ -1,0 +1,21 @@
+{
+  "address": "포석로 1083 (황남동 278-1)",
+  "placeId": "gyeongju-sipwonppang",
+  "legacyNode": "shop_gyeongju-sipwonppang",
+  "replacementNode": "gyeongju-sipwonppang-1083-frontage",
+  "placementKind": "reference-matched approximate storefront, not a survey footprint",
+  "originENHMetres": [-120.55, 651.05, 78.9],
+  "localYawDeg": 85,
+  "facadeWidthMetres": 4.82,
+  "bodyDepthMetres": 3.03,
+  "osmAlleyWay": 1480372812,
+  "sources": {
+    "kbsAddress": "https://iaudience.kbs.co.kr/broadcast/10652",
+    "datedStreetFront": "https://m.blog.naver.com/lovim_/224351088737",
+    "businessAddress": "https://jobs.daangn.com/job-posts/%EC%8B%AD%EC%9B%90%EB%B9%B5-%EC%A0%95%EC%A7%81%EC%9B%90-%EC%95%8C%EB%B0%94-%EB%AA%A8%EC%A7%91-%ED%95%A9%EB%8B%88%EB%8B%A4-xa5zvnkykq7t",
+    "privacySafeHistoricalStreetReference": "https://tikntok.tistory.com/1817",
+    "nearbySideLane": "https://www.openstreetmap.org/way/1480372812",
+    "poseokro": "https://www.openstreetmap.org/way/1000945164",
+    "ortho": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+  }
+}
