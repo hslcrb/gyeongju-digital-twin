@@ -152,6 +152,12 @@ for path in paths:
         collection.hide_viewport=True
         collection.hide_render=True
         collection['Missing host layer']=missing_host
+    if path.stem=='najeong-camp-info-exterior-city':
+        public_places=root/'src/najeong-camp-info-places.json'
+        if not public_places.is_file() or not json.loads(public_places.read_text()):
+            collection.hide_viewport=True
+            collection.hide_render=True
+            collection['Note']='Reference only: checked full road topology overlaps the candidate footprint'
     if path.stem in gampo_proxy_expected and path.stem not in gampo_proxy_ready:
         collection.hide_viewport=True
         collection.hide_render=True
