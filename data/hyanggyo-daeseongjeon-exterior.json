@@ -1,0 +1,51 @@
+{
+  "originLonLat": [
+    129.211,
+    35.832
+  ],
+  "centerLonLat": [
+    129.216942375,
+    35.8312562
+  ],
+  "osmMainBuilding": "1157435580",
+  "osmSite": "1157435574",
+  "osmLiteralName": "대상전",
+  "identification": "공식 명칭 경주향교 대성전; by axis and footprint, no other hall modeled",
+  "footprintLonLat": [
+    [
+      129.2168096,
+      35.8312938
+    ],
+    [
+      129.2168599,
+      35.8311638
+    ],
+    [
+      129.2169914,
+      35.8311973
+    ],
+    [
+      129.2170752,
+      35.8312186
+    ],
+    [
+      129.2170248,
+      35.8313486
+    ],
+    [
+      129.2168096,
+      35.8312938
+    ]
+  ],
+  "mainRoofType": "gable",
+  "frontAxisDegreesFromEast": -72.56,
+  "excluded": [
+    "exterior gates",
+    "Dongmu and Seomu",
+    "Myeongnyundang",
+    "interior and tablets",
+    "visitor access routes",
+    "Kyochon adjacent estate",
+    "historic reconstruction"
+  ]
+}

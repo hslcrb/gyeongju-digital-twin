@@ -3,6 +3,7 @@ import {readdir,readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {applyEditableFaceExclusion,decodeEditableGlb,uniteEditableFaceSpecs} from './world-editable-glb.mjs';
+import {deriveHyanggyoCurrentProxy} from './derive-hyanggyo-current-proxy.mjs';
 import {deriveSorabolCurrentProxy} from './derive-sorabol-current-proxy.mjs';
 import {deriveBusCurrentProxy,deriveEupseongCurrentProxy,deriveGyochonCurrentProxy} from './derive-gyochon-proxy-triangles.mjs';
 
@@ -17,16 +18,21 @@ const ownerDerivations=[
  ['gyeongju-bus-terminals-exterior',deriveBusCurrentProxy],
  ['gyeongju-eupseong-exterior',deriveEupseongCurrentProxy],
 ].filter(([name])=>files.includes(name+'.glb'));
-const sorabolVerbose=files.includes('sorabol-cultural-hall-exterior.glb');
+const includeSorabol=files.includes('sorabol-cultural-hall-exterior.glb');
+const includeHyanggyo=files.includes('hyanggyo-daeseongjeon-exterior.glb');
 await mkdir(dest,{recursive:true});
 for(const file of files){
   const binary=await readFile(resolve(source,file));
   let decoded;
-  if(file==='city-detail.glb'&&(ownerDerivations.length||sorabolVerbose)){
+  if(file==='city-detail.glb'&&(ownerDerivations.length||includeSorabol||includeHyanggyo)){
     const owners=Object.fromEntries(await Promise.all(ownerDerivations.map(async([name,derive])=>[name,await derive(binary)])));
-    if(sorabolVerbose){
+    if(includeSorabol){
       const matched=await deriveSorabolCurrentProxy(binary,Object.values(owners),console.warn);
       if(matched)owners['sorabol-cultural-hall-exterior']=matched;
+    }
+    if(includeHyanggyo){
+      const matched=await deriveHyanggyoCurrentProxy(binary,Object.values(owners),console.warn);
+      if(matched)owners['hyanggyo-daeseongjeon-exterior']=matched;
     }
     if(Object.keys(owners).length){
       const {spec,counts}=uniteEditableFaceSpecs(owners);
