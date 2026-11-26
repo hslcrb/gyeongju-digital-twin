@@ -28,7 +28,7 @@ import {dressStreetfront,setStreetDampness} from './street-material';
 import {chooseWeatherPreset,sampleForecast,readForecast} from './street-weather';
 import {createDrakenScene} from './draken-scene';
 import type {CircuitSource} from './draken-ride';
-import {applyWorldComposition,bomunPavilion,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
+import {applyWorldComposition,bomunPavilion,nawonClearing,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
 type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,number];modelNode?:string; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
@@ -414,6 +414,7 @@ const world=createContinuousWorld(cityRoot,
           if(spec.asset==='road-streetscape.glb'&&/Kit|glyph|signal|plaque/i.test(node.name))node.castShadow=true;
         }});
       }
+      if(spec.asset==='nawon-five-story-pagoda.glb')forest?.setLocalPlanting(nawonClearing);
       if(spec.asset==='bomun-pavilion-exterior.glb'){
         forest?.setLocalPlanting(bomunPavilion);
         model.traverse(node=>{if(node instanceof Mesh){
@@ -666,6 +667,7 @@ async function openModel(){
         });
         forest.setLocalWoodland(mounted.has('gyerim-woodland.glb'));
         if(mounted.has('bomun-pavilion-exterior.glb'))forest.setLocalPlanting(bomunPavilion);
+        if(mounted.has('nawon-five-story-pagoda.glb'))forest.setLocalPlanting(nawonClearing);
         if(mounted.has('oreung-exterior.glb'))forest.setLocalPlantingPolygons('oreung',oreungForestFootprints);
         if(mounted.has('hwangseong-park-woodland.glb'))forest.setLocalPlantingPolygons('hwangseong-woodland',hwangseongParkWoodland);
         if(mounted.has(JEONCHON_GROVE))syncJeonchonPines(mounted,forest,jeonchonPolygons);
