@@ -54,7 +54,27 @@ test('Blender optical shoreline vertex colours activate only the shallow-water w
  const sea=createEastSea();sea.install(group);
  const shader={vertexShader:'#include <common>\n#include <begin_vertex>',fragmentShader:'#include <common>\n#include <normal_fragment_maps>',uniforms:{}};
  m.onBeforeCompile(shader);
- assert.match(m.customProgramCacheKey(),/east-sea-shoal-v2/);
- assert.match(shader.fragmentShader,/smoothstep\(\.122,\.196,vColor\.g\)/);
- assert.match(shader.fragmentShader,/breakers/);
+ assert.match(m.customProgramCacheKey(),/east-sea-shoal-v3/);
+ assert.match(shader.fragmentShader,/vColor\.g/);
+ assert.match(shader.fragmentShader,/coastPacket\(event-1\./);
+ assert.doesNotMatch(shader.fragmentShader,/sin\(shoal/);
+});
+
+test('shore packets stay out of regional ocean shader and use a finite wake on the local optical field',()=>{
+ const group=new Group();
+ const o=new Mesh(new PlaneGeometry(),new MeshStandardMaterial());o.name='동해_수평면';
+ const m=new MeshStandardMaterial();m.name='Sea_GampoNature_ShoreDepth';
+ const s=new Mesh(new PlaneGeometry(),m);s.name='동해_수평면_자연해안_남부';
+ group.add(o,s);
+ const sea=createEastSea();sea.install(group);
+ function inject(material){
+   const shader={vertexShader:'#include <common>\n#include <begin_vertex>',fragmentShader:'#include <common>\n#include <normal_fragment_maps>',uniforms:{}};
+   material.onBeforeCompile(shader);return shader.fragmentShader;
+ }
+ assert.doesNotMatch(inject(o.material),/coastPacket|pulseHash/);
+ const source=inject(m);
+ assert.match(source,/present=smoothstep.*1\.-smoothstep/);
+ assert.match(source,/return motionLod\*waterPixels\*present\*breakup/);
+ assert.match(source,/pulseHash\(event\+55\.1\)/);
+ assert.match(source,/fwidth\(shore\)/);
 });

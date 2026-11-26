@@ -53,6 +53,8 @@ join_rects={p['asset'][:-4]:(1000*p['rect'][0],-1000*p['rect'][3],
 if 'bulguksa' in names:
     bounds=json.loads((root/'data/bulguksa-footprints.odbl.json').read_text())['blendBounds']
     join_rects['bulguksa']=tuple(bounds)
+if 'bulguk-kindergarten-exterior' in names:join_rects['bulguk-kindergarten-exterior']=(2516,2017,2575,2081)
+if 'gyeongju-museum-exterior' in names:join_rects['gyeongju-museum-exterior']=(1393,-417,1651,-218)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:
@@ -116,6 +118,8 @@ for label in ('gyeongju','city-detail'):
         if label=='gyeongju' and 'DSM' in obj.name:
             for key,rect in [('city-detail',(-850,-330,1120,2390)),('gampo',(25000,-4000,27375,-1750)),*join_rects.items()]:
                 if key in names:clip_ground(obj,rect)
+        if label=='city-detail' and 'silla-great-bell-city' in names and re.match(r'^(?:terrain|building-facades|flat-roofs|mapped-or-inferred-pitch)',obj.name):
+            clip_ground(obj,(71.2116449,918.6195560,95.2116449,944.6195560))
         if label=='city-detail' and obj.name.startswith('terrain') and 'woljeonggyo' in names:
             clip_ground(obj,join_rects['woljeonggyo'])
 collection=bpy.data.collections.new('City · local terrain joins')

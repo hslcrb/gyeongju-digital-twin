@@ -13,6 +13,8 @@ function revision(data: Buffer) {
 const model = bytes('./assets/gyeongju.glb');
 if (!model) throw new Error('Missing regional model assets/gyeongju.glb');
 const schoolFacade='./assets/geunhwa-middle-exterior.glb';
+const hwangseongFacade=bytes('./assets/hwangseong-elementary-exterior.glb');
+const bulgukKindFacade=bytes('./assets/bulguk-kindergarten-exterior.glb');
 const education = bytes('./src/education-exteriors.json');
 const additions = education && bytes('./assets/education-exteriors.glb')
   ? JSON.parse(education.toString('utf8')) as {id:string; detail:string; exteriorConfidence:string}[] : [];
@@ -23,11 +25,30 @@ if (!bytes(schoolFacade)) {
     place.exteriorConfidence='site-marker-only';
   }
 }
+if(hwangseongFacade){
+  const place=additions.find(p=>p.id==='hwangseong-elementary');
+  if(place){
+    place.detail='황성초등학교 본관 외관 · 황토빛 벽돌과 녹청색 수직창 · 공개 사진·OSM 외곽 기준';
+    place.exteriorConfidence='photo-and-osm-main-exterior';
+  }
+}
+if(bulgukKindFacade){
+  const place=additions.find(p=>p.id==='bulguk-kindergarten');
+  if(place){
+    place.detail='불국유치원 · 2018년 공개 외관·항공영상 기반 모델 · 현재 상태 미확인';
+    place.exteriorConfidence='historical-photo-and-aerial-outline';
+  }
+}
 const city = bytes('./src/city-detail-places.json');
 const cityPlaces = city && bytes('./assets/city-detail.glb') ? JSON.parse(city.toString('utf8')) : [];
 type ExpressPlace = {id:string;detail:string;asset:string;frameDirection:[number,number,number]};
 const expressData=bytes('./src/gyeongju-express-places.json');
 const expressPlaces=expressData?(JSON.parse(expressData.toString('utf8')) as ExpressPlace[]).filter(p=>bytes('./assets/'+p.asset)):[];
+const civic=bytes('./src/silla-great-bell-place.json');
+const civicPlaces=civic&&bytes('./assets/silla-great-bell-city.glb')?JSON.parse(civic.toString('utf8')):[];
+const museumData=bytes('./src/gyeongju-museum-places.json');
+const museumPlaces=museumData&&bytes('./assets/gyeongju-museum-exterior.glb')
+  ?JSON.parse(museumData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[] : [];
 const nature=bytes('./src/gampo-nature-places.json');
 const naturePlaces=nature&&bytes('./assets/gampo-nature-coast.glb')?JSON.parse(nature.toString('utf8')) as {
   id:string; detail:string; frameDirection:[number,number,number]
@@ -83,12 +104,23 @@ detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', 0,
   '도심 확대 · 공개 지도 윤곽 · 건물 높이와 재질은 근사');
 detail(['gampo'], 'gampo.glb', 1, '감포항 확대 · 공개 지도 해안·방파제 · 시설은 근사');
 for(const place of expressPlaces)detail([place.id],place.asset,6,place.detail,place.id.endsWith('toll'),place.frameDirection);
+detail(['silla-great-bell'],'silla-great-bell-city.glb',5,
+  '경주시 사진·OSM 기반 신라대종 종각과 공원 지면 · 단청과 부조는 근사',true,[.46,.40,1]);
+detail(['museum'],'gyeongju-museum-exterior.glb',6,'국립경주박물관 전시관 네 곳 · 공개 사진 외관 재구성',true,[.55,.53,.95]);
+for(const p of museumPlaces)detail([p.id],'gyeongju-museum-exterior.glb',6,p.detail,false,p.frameDirection);
 for(const place of naturePlaces)detail([place.id],'gampo-nature-coast.glb',2,place.detail,false,place.frameDirection);
+detail([],'education-exteriors.glb',7,'교육시설 · 선택 외관이 없을 때 기존 위치 표기');
 detail(['bulguk-kindergarten','hwangseong-elementary','geunhwa-girls-middle'],
   'education-exteriors.glb', 7, '교육시설 · 위치 표기와 공개 자료 기반 외관 도식');
 // Keep the shared schematic as the build fallback if the optional facade is absent.
 detail(['geunhwa-girls-middle'], 'geunhwa-middle-exterior.glb', 6,
   '근화여중 본관 외관 · 창호·시계부·벽돌턱 상세 · 공개 사진 기준', true, [-.20,.45,1]);
+
+detail(['hwangseong-elementary'], 'hwangseong-elementary-exterior.glb', 6,
+  '황성초등학교 본관 외관 · 사진과 OSM 외곽에 맞춘 근사', true, [-.12,.19,1]);
+
+detail(['bulguk-kindergarten'],'bulguk-kindergarten-exterior.glb',6,
+  '불국유치원 · 2018년 공개 사진과 항공영상 기반 외관 근사 · 현재 상태 미확인',true,[1,.32,.53]);
 
 detail(['gampo-corridor'], 'gampo-corridor.glb', 8,
   '경주 도심–감포항 개관 · 국도4호선 기반 · 통행 안내 아님', true);
@@ -129,6 +161,9 @@ for(const place of storefronts){
   detail([place.id],'hwangridan-streetfronts.glb',4,place.detail,true,place.frameDirection,place.modelNode);
 }
 
+detail(['premium-dance-studio'],'premium-dance-building.glb',4,
+  '공식 주소와 2층 확인 · 건물 윤곽 OSM · 창호와 간판은 도식, 실사진 미확인',true,[.27,.22,1]);
+
 export default defineConfig({
   base:'./', publicDir:'assets', server:{fs:{strict:true}},
   plugins:[{name:'draken-authoring-route',
@@ -148,7 +183,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

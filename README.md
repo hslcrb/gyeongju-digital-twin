@@ -60,3 +60,12 @@
 
 [![네 나들목의 Blender 실제 메시 비교](docs/renders/gyeongju-express-interchanges.jpg)](docs/GYEONGJU-EXPRESSWAYS.ko.md)
 [![경주 요금소 개통 자료 기반 외관의 Blender 렌더](docs/renders/toll-exterior.jpg)](docs/GYEONGJU-TOLLS.ko.md)
+
+### 주요 시설 야간 보강
+
+[황성초 본관](docs/HWANGSEONG-ELEMENTARY-EXTERIOR.ko.md) · [불국유치원](docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md) · [프리미엄댄스학원 건물](docs/PREMIUM-DANCE-BUILDING.ko.md) · [국립경주박물관](docs/GYEONGJU-MUSEUM-EXTERIOR.ko.md) · [신라대종 종각](docs/SILLA-GREAT-BELL.ko.md) · [감포 쇄파 개선](docs/GAMPO-BREAKERS.ko.md)
+
+[야간 진행표와 검증](docs/NIGHT-PROGRESS-20261127.ko.md) · [첫 회차 편집용 Blender](models/gyeongju-night-facilities-01.blend)
+
+[![신라대종 종각 Blender 외관](docs/renders/silla-great-bell-exterior.jpg)](docs/SILLA-GREAT-BELL.ko.md)
+[![Blender에서 본 국립경주박물관 외부](docs/renders/gyeongju-museum-campus.jpg)](docs/GYEONGJU-MUSEUM-EXTERIOR.ko.md)

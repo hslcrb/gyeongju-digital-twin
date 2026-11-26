@@ -164,3 +164,42 @@ test('loaded highway and Gyeongju gate replace exclusively their own regional sy
  m.set('gyeongju-toll.glb',groupWith('Roof'));applyWorldComposition(m);
  assert.deepEqual(sample.children.map(c=>c.visible),[false,false,true,true,false,false,true]);
 });
+
+test('museum footprint switches just its courtyard terrain after the real mesh loads',()=>{
+ const base=groupWith('Copernicus_DSM','primary','동해_수평면');
+ const m=new Map([['gyeongju.glb',base]]);
+ applyWorldComposition(m);assert.ok(base.children.every(n=>n.visible));
+ m.set('gyeongju-museum-exterior.glb',groupWith('Terrain_Museum_Courtyard'));applyWorldComposition(m);
+ assert.deepEqual(base.getObjectByName('Copernicus_DSM').material.userData.cityCutWindows,[[1.393,.218,1.651,.417]]);
+ assert.deepEqual(base.getObjectByName('primary').material.userData.cityCutWindows,[]);
+ assert.deepEqual(base.getObjectByName('동해_수평면').material.userData.cityCutWindows,[]);
+});
+
+test('the academy replacement switches only the studio storefront object',()=>{
+ const base=groupWith('shop_premium-dance-studio','shop_hwangnam-toad');
+ const m=new Map([['hwangridan-streetfronts.glb',base]]);
+ applyWorldComposition(m);
+ assert.ok(base.children.every(n=>n.visible));
+ m.set('premium-dance-building.glb',groupWith('Premium_Dance_Address'));applyWorldComposition(m);
+ assert.deepEqual(base.children.map(n=>n.visible),[false,true]);
+});
+
+test('Silla Bell replaces only the 24 by 26 metre city terrain and building window',()=>{
+ const city=groupWith('terrainland','building-facades','streetsasphalt');
+ const m=new Map([['city-detail.glb',city]]);
+ applyWorldComposition(m);
+ assert.ok(city.children.every(o=>!o.material.userData.cityCutWindows.length));
+ m.set('silla-great-bell-city.glb',groupWith('pavilion'));applyWorldComposition(m);
+ for(const o of city.children.slice(0,2))assert.deepEqual(o.material.userData.cityCutWindows,[[.0712116449,-.944619556,.0952116449,-.918619556]]);
+ assert.deepEqual(city.children[2].material.userData.cityCutWindows,[]);
+});
+
+test('the sloped kindergarten site patch preserves roadway and the surrounding DSM',()=>{
+ const base=groupWith('Copernicus_DSM','primary');
+ const m=new Map([['gyeongju.glb',base]]);
+ applyWorldComposition(m);assert.deepEqual(base.children[0].material.userData.cityCutWindows,[]);
+ m.set('bulguk-kindergarten-exterior.glb',groupWith('Terrain_BulgukKindergarten_Apron'));
+ applyWorldComposition(m);
+ assert.deepEqual(base.children[0].material.userData.cityCutWindows,[[2.516,-2.081,2.575,-2.017]]);
+ assert.deepEqual(base.children[1].material.userData.cityCutWindows,[]);
+});

@@ -5,7 +5,8 @@ const up=1e-7;
 const idx=(v:number)=>Math.floor(v/span);
 const key=(x:number,z:number)=>x+':'+z;
 const priorityFor=(name:string)=>{
-  if(/^(Terrain_Bulguksa|Terrain_GampoNature|BeachWet_|BeachDry_)/.test(name))return 5;
+  if(/interpretive[ _]apron/i.test(name))return 5;
+  if(/^(Terrain_Bulguksa|Terrain_BulgukKindergarten|Terrain_Museum_Courtyard|Terrain_GampoNature|BeachWet_|BeachDry_)/.test(name))return 5;
   if(/^Blended terrain join/.test(name))return 2;
   if(/^01_Context_(Foreground|Terrace|Sill)/.test(name))return 3;
   if(/^terrain[/_ -]|^감포 일대.*DSM/.test(name))return 4;
@@ -25,7 +26,10 @@ export function createFlightTerrain(){
     layer.traverse(node=>{
       const mesh=node as Mesh;
       if(!mesh.isMesh||seen.has(mesh))return;
-      const priority=priorityFor(mesh.name);
+      // glTF loader preserves a named multi-material terrain node as a group.
+      // Its actual render Mesh children may only have generated mesh IDs.
+      let priority=priorityFor(mesh.name);
+      for(let p=mesh.parent,depth=0;priority<0&&p&&depth<2;depth++,p=p.parent)priority=priorityFor(p.name);
       const geo=mesh.geometry,pos=geo.getAttribute('position'),index=geo.index;
       if(priority<0||!pos)return;
       seen.add(mesh);

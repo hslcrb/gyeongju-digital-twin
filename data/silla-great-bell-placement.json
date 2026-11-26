@@ -1,0 +1,29 @@
+{
+  "referencePin": [
+    35.8403891,
+    129.2119365
+  ],
+  "proxyBuildingWay": 712570851,
+  "placeCenter": [
+    35.840383,
+    129.211922
+  ],
+  "worldGLTFCenter": [
+    0.08321164492236721,
+    0.08890020847320557,
+    -0.9316195560002254
+  ],
+  "yawDegrees": -1.91,
+  "terrainAndProxyCutWorldXZ": [
+    0.07121164492236721,
+    -0.9446195560002253,
+    0.09521164492236722,
+    -0.9186195560002254
+  ],
+  "sourceTerrainVsApronEdgeErrorMaxMeters": 0.0,
+  "gradeRelativeToCenterRangeMeters": [
+    -1.929640769958496,
+    1.9295215606689453
+  ],
+  "interpretation": "Pavilion details from public exterior reference; relief simplified, support gallery not modeled."
+}

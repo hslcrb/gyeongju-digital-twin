@@ -28,6 +28,31 @@ float seaNoise(vec2 p){
   return mix(mix(a.x,a.y,f.x),mix(a.z,a.w,f.x),f.y);
 }
 `;
+// Distances are encoded optically by the Blender coastal mesh; they are not bathymetry.
+const shoreSource=`
+float pulseHash(float x) { return fract(sin(x*11.9831+8.2957)*4371.2751); }
+float coastPacket(float event, float shore, float group, float strands, float motionLod) {
+  const float slot=7.4;
+  float seed=pulseHash(event+19.7);
+  float onset=event*slot+(.27+seed*.41)*slot+(group-.5)*2.1;
+  float span=3.4+pulseHash(event+55.1)*2.45;
+  float age=(seaClock-onset)/span;
+  float present=smoothstep(-.05,.20,age)*(1.-smoothstep(.73,1.17,age));
+  float travel=clamp(age,0.,1.);
+  // One front that slows as it nears land; its crest and residual foam are finite.
+  float head=mix(.16,.92,1.-pow(1.-travel,1.62));
+  head+=(group-.5)*.23+strands*.038;
+  float relative=shore-head;
+  float sigma=(relative+.006)/(.018+seed*.014);
+  float crest=exp(-sigma*sigma);
+  float wake=exp(-abs(relative+.045)*16.)*(1.-smoothstep(-.020,.023,relative));
+  float deposit=(1.-smoothstep(.85,1.08,age))*smoothstep(.43,.75,age);
+  float breakup=smoothstep(.30,.66,group*.48+strands*.46+seed*.12);
+  float waterPixels=1.-smoothstep(.024,.14,fwidth(shore));
+  return motionLod*waterPixels*present*breakup*(crest*.78+wake*(.15+deposit*.30));
+}
+`;
+
 export function isEastSeaSurface(name:string){
   return /^동해(?:[ _]+수평면|[ _]*·[ _]*수심|_수심)/u.test(name);
 }
@@ -56,16 +81,17 @@ export function createEastSea(){
             .replace('#include <common>','#include <common>\nvarying vec3 vSeaWorld;')
             .replace('#include <begin_vertex>','#include <begin_vertex>\nvSeaWorld=(modelMatrix*vec4(position,1.)).xyz;');
           shader.fragmentShader=shader.fragmentShader
-            .replace('#include <common>','#include <common>\n'+source)
+            .replace('#include <common>','#include <common>\n'+source+(shoreDepth?shoreSource:''))
             .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 vec2 p=(vSeaWorld.xz-vec2(25.,2.))*1000.;
 float grain=seaNoise(p*.019+vec2(seaClock*.03,-seaClock*.045));
 vec3 field=vec3(0.); float crest=0.;
 ${phaseCode}
-float shoal=0.;
+float shore=0.;
 ${shoreDepth?`#if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)
-  shoal=smoothstep(.122,.196,vColor.g);
+  shore=clamp((vColor.g-.116)/.081,0.,1.);
 #endif`:''}
+float shoal=smoothstep(.04,.98,shore);
 float visibleDetail=1.-smoothstep(.35,5.8,length(cameraPosition-vSeaWorld));
 field*=visibleDetail;
 crest*=visibleDetail;
@@ -79,15 +105,24 @@ vec3 fres=mix(vec3(.025,.046,.083),vec3(.173,.325,.411),bright);
 float streak=seaNoise(p*.36+vec2(-seaClock*.47,seaClock*.18));
 float foam=smoothstep(.79,1.14,crest)*(1.-smoothstep(.055,.17,max(fwidth(p.x),fwidth(p.y))*.01));
 foam*=smoothstep(.39,.73,grain*.73+streak*.27)*seaDay;
-deep=mix(deep,vec3(.035,.225,.216)*bright,shoal*.84);
-float irregular=seaNoise(p*.079+vec2(seaClock*.11,-seaClock*.076));
-float breakers=pow(max(0.,sin(shoal*17.8-seaClock*2.35+irregular*3.15+grain*1.1)),4.);
-foam=max(foam,visibleDetail*shoal*breakers*smoothstep(.32,.81,irregular*.55+grain*.40+streak*.21)*.44*seaDay);
+// Preserve the mapped coastal hue without claiming metre-depth values.
+deep=mix(deep,mix(vec3(.009,.039,.040),vec3(.048,.207,.166),bright),shoal*.79);
+${shoreDepth?`
+float roughGroup=seaNoise(p*.039+vec2(9.2,-4.7));
+float group=mix(roughGroup,.5,smoothstep(.17,.75,max(fwidth(p.x),fwidth(p.y))*.039));
+float strandFine=seaNoise(p*.19+vec2(seaClock*.093,-seaClock*.071));
+float strands=mix(strandFine,.5,smoothstep(.26,1.15,max(fwidth(p.x),fwidth(p.y))*.19));
+float event=floor(seaClock/7.4);
+float packets=coastPacket(event,shore,group,strands,visibleDetail)+coastPacket(event-1.,shore,group,strands,visibleDetail);
+// Low fading wash at the immediate edge with intermittent gaps, not a bright outline.
+float film=smoothstep(.855,.975,shore)*smoothstep(.39,.74,group*.53+strands*.41+.08*grain);
+foam=max(foam,(packets*.57+film*.13)*smoothstep(.045,.19,shoal)*seaDay);
+`:''}
 diffuseColor.rgb=mix(mix(deep*(.99+visibleDetail*grain*.069+field.x*.072),fres,fresnel),vec3(.72,.82,.81),foam*.82);
 roughnessFactor=clamp(.26+visibleDetail*grain*.22+foam*.4,.2,.82);
 `);
         };
-        material.customProgramCacheKey=()=>key+(shoreDepth?'|east-sea-shoal-v2':'|east-sea-waves-v2');
+        material.customProgramCacheKey=()=>key+(shoreDepth?'|east-sea-shoal-v3':'|east-sea-waves-v2');
         material.needsUpdate=true;
       }
     });
@@ -106,7 +141,7 @@ roughnessFactor=clamp(.26+visibleDetail*grain*.22+foam*.4,.2,.82);
         }
       }
       // Do not jump by elapsed wall time when the scene was idle or the tab resumes.
-      if(animate&&last!==undefined)phase+=Math.min(.065,(now-last)/1000);
+      if(animate&&last!==undefined)phase+=Math.min(.18,(now-last)/1000);
       last=animate?now:undefined;
       clock.value=phase;
       return animate;

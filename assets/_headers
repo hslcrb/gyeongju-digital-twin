@@ -101,3 +101,18 @@
 /gyeongju-nam-toll.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/hwangseong-elementary-exterior.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/bulguk-kindergarten-exterior.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/gyeongju-museum-exterior.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/premium-dance-building.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/silla-great-bell-city.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

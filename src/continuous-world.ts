@@ -47,6 +47,9 @@ const bridgeJoin:Rect=[.586,.251,.700,.356];
 const hwangnam:Rect=[-.14352,-.22921,-.10429,-.17219];
 const culture:Rect=[-.06918,-.37873,-.02801,-.33918];
 const gates:Rect=[.63247,.26099,.65345,.34856];
+const kindergarten:Rect=[2.516,-2.081,2.575,-2.017];
+const sila:Rect=[.0712116449,-.9446195560,.0952116449,-.9186195560];
+const museum:Rect=[1.393,.218,1.651,.417];
 const bulguksa:Rect=[10.792,4.522,11.026,4.746];
 const school:Rect=[1.333,-4.424,1.517,-4.295];
 // Three legacy district cuts + eight storefront footprints, with headroom.
@@ -90,8 +93,10 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     // Nature replaces only ground and water where that slice actually loaded.
     if(has('gampo-nature-coast')&&(terrain||/^동해[ _]수평면/.test(name)))cuts.push(...gampoNature);
     if(has('geunhwa-middle-exterior')&&terrain)cuts.push(school);
+    if(has('bulguk-kindergarten-exterior')&&terrain)cuts.push(kindergarten);
     if(has('woljeonggyo')&&terrain)cuts.push(bridgeJoin);
     if(has('bulguksa')&&terrain)cuts.push(bulguksa);
+    if(has('gyeongju-museum-exterior')&&terrain)cuts.push(museum);
     const proxyToll=has('gyeongju-toll')&&/^(?:요금소|경주[ _]요금소)[ _]/.test(name);
     const proxyExpress=has('gyeongju-expressways')&&/^motorway(?:_link)?$/.test(name);
     return {cuts,visible:!(proxyToll||proxyExpress||haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_')||has('bulguksa')&&/^불국사[ _]/.test(name))};
@@ -103,8 +108,10 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
       if(has('hwangridan-center'))cuts.push(culture);
       if(has('woljeonggyo'))cuts.push(gates);
       if(has('hwangridan-streetfronts'))cuts.push(...shopCuts);
+      if(has('silla-great-bell-city'))cuts.push(sila);
     }
     if(has('woljeonggyo')&&/^terrain/.test(name))cuts.push(bridgeJoin);
+    if(has('silla-great-bell-city')&&/^terrain/.test(name))cuts.push(sila);
     if(has('woljeonggyo')&&/^(mapped-green|street)/.test(name))cuts.push(namcheon);
     return {visible:!(haveRoadNetwork&&/^(streets|street-joints)/.test(name)),cuts};
   });
@@ -113,10 +120,17 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   for(const tile of roadTiles)set(tile.slice(0,-4),name=>({
     visible:true,cuts:has('gampo')&&/^Surface_/.test(name)?[gampo]:[]
   }));
+  const storefront=layers.get('hwangridan-streetfronts.glb');
+  const dance=storefront?.getObjectByName('shop_premium-dance-studio');
+  if(dance)dance.visible=!has('premium-dance-building');
   set('gampo',name=>({visible:!(haveRoadNetwork&&/^간선_중심선/.test(name)),cuts:[]}));
   const education=layers.get('education-exteriors.glb');
   const schoolMarker=education?.getObjectByName('Education_geunhwa-girls-middle');
   if(schoolMarker)schoolMarker.visible=!has('geunhwa-middle-exterior');
+  const elementaryMarker=education?.getObjectByName('Education_hwangseong-elementary');
+  if(elementaryMarker)elementaryMarker.visible=!has('hwangseong-elementary-exterior');
+  const kindergartenMarker=education?.getObjectByName('Education_bulguk-kindergarten');
+  if(kindergartenMarker)kindergartenMarker.visible=!has('bulguk-kindergarten-exterior');
   set('gampo-corridor',name=>{
     const cuts:Rect[]=[];
     if(/표면_링크|접속_링크|교량_태그|^(?:국도4호선_포장|감포연결_포장|OSM_교량_데크)_메시$/.test(name)){

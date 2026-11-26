@@ -1,0 +1,102 @@
+{
+  "id": "bulguk-kindergarten",
+  "name": "불국유치원",
+  "anchorLonLat": [
+    129.23918294,
+    35.85043809
+  ],
+  "footprintLonLat": [
+    [
+      129.23911303,
+      35.85064746
+    ],
+    [
+      129.23916399,
+      35.85064021
+    ],
+    [
+      129.23915327,
+      35.85058731
+    ],
+    [
+      129.23920244,
+      35.85057934
+    ],
+    [
+      129.23919439,
+      35.8505489
+    ],
+    [
+      129.23926681,
+      35.85053948
+    ],
+    [
+      129.23923284,
+      35.85038874
+    ],
+    [
+      129.23916936,
+      35.85038657
+    ],
+    [
+      129.23917025,
+      35.85037135
+    ],
+    [
+      129.23911661,
+      35.85035686
+    ],
+    [
+      129.23909426,
+      35.85037208
+    ],
+    [
+      129.23907459,
+      35.85039599
+    ],
+    [
+      129.23906744,
+      35.85041411
+    ],
+    [
+      129.23907191,
+      35.8504402
+    ],
+    [
+      129.23909068,
+      35.85046846
+    ],
+    [
+      129.2390871,
+      35.85049745
+    ],
+    [
+      129.23909515,
+      35.85053731
+    ],
+    [
+      129.23911124,
+      35.85053658
+    ],
+    [
+      129.23911661,
+      35.85055542
+    ],
+    [
+      129.23909336,
+      35.85055905
+    ],
+    [
+      129.23911303,
+      35.85064746
+    ]
+  ],
+  "exteriorConfidence": "public-photo-roadside-face-and-aerial-roof-trace",
+  "sources": {
+    "school": "https://school.gyo6.net/bulgukkids",
+    "moe": "https://e-childschoolinfo.moe.go.kr/presch/preschSumry.do?pPresch=R100005897",
+    "cityPhoto": "https://www.gyeongju.go.kr/design/mayor/img/sub/7th_plan_down.pdf#page=136",
+    "imageryCatalog": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  },
+  "scope": "Historic public roadside exterior, manually traced roof envelope. No interior or access layout. Visible architecture dated 2018 in city photo; current appearance/operation not verified."
+}

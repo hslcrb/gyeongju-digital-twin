@@ -1,0 +1,18 @@
+{
+  "centerXYM": [
+    2543.545,
+    2049.062
+  ],
+  "visualBaseM": 154.273,
+  "modelHeightM": 8.61,
+  "meshCount": 14,
+  "terrainWindowXYM": [
+    2516.0,
+    2017.0,
+    2575.0,
+    2081.0
+  ],
+  "roadsideFacadeAcrossM": 17.03,
+  "footprintCorners": 20,
+  "viewNode": "bulguk-kindergarten-exterior-focus"
+}
