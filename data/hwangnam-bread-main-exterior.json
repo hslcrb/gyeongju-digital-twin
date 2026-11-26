@@ -1,0 +1,11 @@
+{
+ "originLonLat":[129.211,35.832],
+ "facadeAnchorXYM":[244.02,974.70],
+ "osmPlace":4297810997,
+ "frontOwnerWays":[1414185327,1414185329],
+ "rearRetainedWay":1414185328,
+ "officialPublicAddress":"경상북도 경주시 태종로 783 (황오동)",
+ "publicSignatures":["황남빵","경주시 지정 전통음식","천년약속경주의맛","千年約束慶州神味"],
+ "schematicRoofHeightM":9.19,
+ "southFrontCorridor":[229.26,973.85,258.48,975.00]
+}

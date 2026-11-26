@@ -137,3 +137,25 @@ test('sixth owner of the Lifelong Family Center follows the current city and ret
  deepEqual(doc.extras.cityOwnerExcludedFaceCount,proof.counts);
  equal(proof.counts['gyeongju-lifelong-family-exterior-city'],22);
 });
+
+test('the two Hwangnam Bread front wings add only their 20 faces to the previous 211 city faces',async()=>{
+ const data=await read('city-detail');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {deriveBusCurrentProxy,deriveEupseongCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.mjs');
+ const extra=await Promise.all([
+  import('../scripts/derive-sorabol-current-proxy.mjs'),import('../scripts/derive-hyanggyo-current-proxy.mjs'),
+  import('../scripts/derive-lifelong-current-proxy.mjs'),import('../scripts/derive-hwangnam-bread-current-proxy.mjs'),
+ ]);
+ const names=['gyochon-choi-exterior','gyeongju-bus-terminals-exterior','gyeongju-eupseong-exterior','sorabol-cultural-hall-exterior',
+   'hyanggyo-daeseongjeon-exterior','gyeongju-lifelong-family-exterior-city','hwangnam-bread-main-exterior'];
+ const specs=await Promise.all([deriveGyochonCurrentProxy(data),deriveBusCurrentProxy(data),deriveEupseongCurrentProxy(data)]);
+ const fns=['deriveSorabolCurrentProxy','deriveHyanggyoCurrentProxy','deriveLifelongCurrentProxy','deriveHwangnamBreadCurrentProxy'];
+ for(const [i,mod] of extra.entries()){
+   const checked=await mod[fns[i]](data,specs);ok(checked,names[i+3]);specs.push(checked);
+ }
+ const proof=uniteEditableFaceSpecs(Object.fromEntries(names.map((m,i)=>[m,specs[i]])));
+ equal(Object.values(proof.spec.trianglesByMesh).flat().length,231);
+ const doc=json(await applyEditableFaceExclusion(data,proof.spec,proof.counts));
+ deepEqual(doc.extras.cityOwnerExcludedFaceCount,proof.counts);
+ equal(proof.counts['hwangnam-bread-main-exterior'],20);
+});

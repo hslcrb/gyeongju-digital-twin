@@ -100,3 +100,10 @@ test('the Kim Yusin local precinct and grass mound outrank the corresponding Cop
  const mound=triangle('Yusin_GrassMound_Exterior',.405);floor.add(mound);
  assert.ok(Math.abs(floor.height(.2,.2)-.505)<1e-6);
 });
+
+test('the WISE viewport uses the successfully loaded sloping campus terrain instead of the old DSM',()=>{
+ const floor=createFlightTerrain();
+ floor.add(triangle('경주시 전역 · Copernicus DSM',.4));
+ const campus=triangle('WiseCentennial_ConditionalRegionalDSMInset',.38);floor.add(campus);
+ assert.ok(Math.abs(floor.height(.2,.2)-.48)<1e-6);
+});
