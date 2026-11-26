@@ -13,6 +13,7 @@ function revision(data: Buffer) {
 const model = bytes('./assets/gyeongju.glb');
 if (!model) throw new Error('Missing regional model assets/gyeongju.glb');
 const schoolFacade='./assets/geunhwa-middle-exterior.glb';
+const hwangseongFacade=bytes('./assets/hwangseong-elementary-exterior.glb');
 const education = bytes('./src/education-exteriors.json');
 const additions = education && bytes('./assets/education-exteriors.glb')
   ? JSON.parse(education.toString('utf8')) as {id:string; detail:string; exteriorConfidence:string}[] : [];
@@ -21,6 +22,13 @@ if (!bytes(schoolFacade)) {
   if (place) {
     place.detail='여중·여고 공유 부지의 위치 표식 · 본관 외관 파일 없음';
     place.exteriorConfidence='site-marker-only';
+  }
+}
+if(hwangseongFacade){
+  const place=additions.find(p=>p.id==='hwangseong-elementary');
+  if(place){
+    place.detail='황성초등학교 본관 외관 · 황토빛 벽돌과 녹청색 수직창 · 공개 사진·OSM 외곽 기준';
+    place.exteriorConfidence='photo-and-osm-main-exterior';
   }
 }
 const city = bytes('./src/city-detail-places.json');
@@ -89,6 +97,9 @@ detail(['bulguk-kindergarten','hwangseong-elementary','geunhwa-girls-middle'],
 // Keep the shared schematic as the build fallback if the optional facade is absent.
 detail(['geunhwa-girls-middle'], 'geunhwa-middle-exterior.glb', 6,
   '근화여중 본관 외관 · 창호·시계부·벽돌턱 상세 · 공개 사진 기준', true, [-.20,.45,1]);
+
+detail(['hwangseong-elementary'], 'hwangseong-elementary-exterior.glb', 6,
+  '황성초등학교 본관 외관 · 사진과 OSM 외곽에 맞춘 근사', true, [-.12,.19,1]);
 
 detail(['gampo-corridor'], 'gampo-corridor.glb', 8,
   '경주 도심–감포항 개관 · 국도4호선 기반 · 통행 안내 아님', true);

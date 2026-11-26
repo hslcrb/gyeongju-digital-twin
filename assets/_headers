@@ -101,3 +101,6 @@
 /gyeongju-nam-toll.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/hwangseong-elementary-exterior.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

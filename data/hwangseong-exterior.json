@@ -1,0 +1,90 @@
+{
+  "provenance": {
+    "school": "https://www.openstreetmap.org/way/471355156",
+    "building": "https://www.openstreetmap.org/way/1333352583",
+    "license": "ODbL-1.0",
+    "snapshot": "2026-11-24T21:21:23Z",
+    "coordinate": "Existing Gyeongju longitude/latitude projection; model units 1 km."
+  },
+  "main": {
+    "center": [
+      1109.714,
+      3045.761
+    ],
+    "angleRadians": -0.12102403,
+    "width": 118.746,
+    "depth": 9.986,
+    "localOuterRing": [
+      [
+        -59.373,
+        -4.993
+      ],
+      [
+        59.373,
+        -4.993
+      ],
+      [
+        59.373,
+        4.948
+      ],
+      [
+        47.944,
+        4.958
+      ],
+      [
+        47.942,
+        7.89
+      ],
+      [
+        41.242,
+        7.882
+      ],
+      [
+        41.239,
+        4.993
+      ],
+      [
+        5.328,
+        4.981
+      ],
+      [
+        5.324,
+        10.477
+      ],
+      [
+        -4.204,
+        10.471
+      ],
+      [
+        -4.207,
+        4.672
+      ],
+      [
+        -50.462,
+        4.644
+      ],
+      [
+        -50.459,
+        7.756
+      ],
+      [
+        -54.414,
+        7.757
+      ],
+      [
+        -54.418,
+        4.801
+      ],
+      [
+        -59.372,
+        4.792
+      ]
+    ],
+    "surfaceWorldY": 0.08267471,
+    "elevation": 41.3374,
+    "gradeRangeMeters": [
+      82.045,
+      83.337
+    ]
+  }
+}
