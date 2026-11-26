@@ -61,6 +61,7 @@ if 'gameunsa-pagodas' in names:join_rects['gameunsa-pagodas']=(23940,-9390,24075
 if 'hwarang-village-hall' in names:join_rects['hwarang-village-hall']=(-2981,3143,-2863,3248)
 if 'yangnam-columnar-fan-city' in names:join_rects['yangnam-columnar-fan-city']=(23681.2403429,-16358.5603792,24045.2403429,-16066.5603792)
 if 'gyeongju-tower-city' in names:join_rects['gyeongju-tower-city']=(7032.1307242,-98.067598,7100.1307242,-30.067598)
+if 'bomun-pavilion-exterior' in names:join_rects['bomun-pavilion-exterior']=(7011.309504,974.374932,7099.309504,1028.374932)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:

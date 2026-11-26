@@ -20,7 +20,7 @@ import {dressStreetfront,setStreetDampness} from './street-material';
 import {chooseWeatherPreset,sampleForecast,readForecast} from './street-weather';
 import {createDrakenScene} from './draken-scene';
 import type {CircuitSource} from './draken-ride';
-import {applyWorldComposition,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
+import {applyWorldComposition,bomunPavilion,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
 type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,number];modelNode?:string; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
@@ -353,6 +353,13 @@ const world=createContinuousWorld(cityRoot,
           if(spec.asset==='road-streetscape.glb'&&/Kit|glyph|signal|plaque/i.test(node.name))node.castShadow=true;
         }});
       }
+      if(spec.asset==='bomun-pavilion-exterior.glb'){
+        forest?.setLocalPlanting(bomunPavilion);
+        model.traverse(node=>{if(node instanceof Mesh){
+          node.receiveShadow=true;
+          node.castShadow=!/^(BomunScenicBank|BomunDisplayOnly|11_PrimaryPond)/.test(node.name);
+        }});
+      }
       if(spec.asset==='bomun-mulneoul.glb')model.traverse(node=>{
         if(node instanceof Mesh){
           node.receiveShadow=true;
@@ -544,6 +551,7 @@ async function openModel(){
           report:status=>{map.dataset.forest=status;},
         });
         forest.setLocalWoodland(mounted.has('gyerim-woodland.glb'));
+        if(mounted.has('bomun-pavilion-exterior.glb'))forest.setLocalPlanting(bomunPavilion);
         for(const layer of mounted.values())forest.decorate(layer);
         map.dataset.forestCells=String(forest.coverage);
         draw();

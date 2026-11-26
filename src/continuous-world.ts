@@ -55,6 +55,7 @@ const gwangajeong:Rect=[3.657,-18.655,3.740,-18.575];
 const hwarang:Rect=[-2.981,-3.248,-2.863,-3.143];
 const yangnamFan:Rect=[23.6812403429,16.0665603792,24.0452403429,16.3585603792];
 const expoTowerPad:Rect=[7.0321307242,.0300675980,7.1001307242,.0980675980];
+export const bomunPavilion:Rect=[7.011309504,-1.028374932,7.099309504,-.974374932];
 const gameunsa:Rect=[23.940,9.255,24.075,9.390];
 const oldStation:Rect=[.61360,-1.41290,.63820,-1.31568];
 const centralMarket:Rect=[-.46113,-1.40388,-.39811,-1.39560];
@@ -132,6 +133,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('hwarang-village-hall')&&terrain)cuts.push(hwarang);
     if(has('yangnam-columnar-fan-city')&&terrain)cuts.push(yangnamFan);
     if(has('gyeongju-tower-city')&&terrain)cuts.push(expoTowerPad);
+    if(has('bomun-pavilion-exterior')&&terrain)cuts.push(bomunPavilion);
     if(has('gameunsa-pagodas')&&terrain)cuts.push(gameunsa);
     if(has('donggung-wolji')&&terrain)cuts.push(wolji);
     const proxyDaereungwon=has('daereungwon-exterior')&&/^대릉원[ _]고분[ _]개념/.test(name);
