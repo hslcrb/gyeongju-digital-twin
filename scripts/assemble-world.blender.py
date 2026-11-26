@@ -1,6 +1,7 @@
 """Build the editable city in Blender metres, with all sources as named collections."""
 import json
 import re
+import runpy
 import sys
 from pathlib import Path
 from mathutils import Matrix
@@ -24,9 +25,19 @@ fallback_roads={
     'gampo':r'^(감포_도로|간선_중심선)',
 }
 for path in paths:
+    if path.stem=='draken-mugunghwaho':
+        helper=runpy.run_path(str(root/'scripts/assemble-draken-train.py'))
+        helper['add_draken_train'](path,root)
+        continue
     before=set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=str(path.resolve()))
-    added=set(bpy.data.objects)-before
+    authored=root/'models/gyeongju-world-park.blend'
+    if path.stem=='gyeongju-world-park' and authored.is_file():
+        with bpy.data.libraries.load(str(authored.resolve())) as (lib,loaded):
+            loaded.objects=lib.objects
+        added={obj for obj in loaded.objects if obj is not None}
+    else:
+        bpy.ops.import_scene.gltf(filepath=str(path.resolve()))
+        added=set(bpy.data.objects)-before
     collection=bpy.data.collections.new('City · '+path.stem)
     scene.collection.children.link(collection)
     if path.stem=='road-below-grade':

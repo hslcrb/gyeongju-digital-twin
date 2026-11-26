@@ -1,0 +1,86 @@
+[
+  {
+    "id": "world",
+    "name": "경주월드",
+    "group": "경주월드",
+    "lon": 129.28239071,
+    "lat": 35.8367637,
+    "zoom": 570,
+    "detail": "경주월드 지형과 공개 지도 기반 외곽 · 정문과 드라켄 상세",
+    "elevation": 102.8,
+    "xy": [
+      6443.1,
+      529.4
+    ],
+    "source": "https://www.gjw.co.kr/images/contents/guidemap.pdf",
+    "osm": "https://www.openstreetmap.org/way/132713406",
+    "frameDirection": [
+      0.65,
+      1.05,
+      0.7
+    ]
+  },
+  {
+    "id": "gyeongju-world-gate",
+    "name": "경주월드 정문",
+    "group": "경주월드",
+    "lon": 129.28368035,
+    "lat": 35.8359617,
+    "zoom": 31,
+    "detail": "양방향 사진 참고 정문 · 높이와 재질은 근사",
+    "elevation": 107.09145000000001,
+    "xy": [
+      6559.491999999999,
+      440.272
+    ],
+    "source": "https://www.gjw.co.kr/images/contents/guidemap.pdf",
+    "osm": "https://www.openstreetmap.org/way/1001914964",
+    "frameDirection": [
+      1,
+      0.24,
+      0.08
+    ]
+  },
+  {
+    "id": "draken-overview",
+    "name": "드라켄 전경",
+    "group": "경주월드",
+    "lon": 129.28313197,
+    "lat": 35.83820883,
+    "zoom": 86,
+    "detail": "공개 지도 선형, 사진과 공개 형상 자료 기반 외관",
+    "elevation": 117.0,
+    "xy": [
+      6510.0,
+      690.0
+    ],
+    "source": "https://www.gjw.co.kr/Contents/eng_contents.php?cmsNo=ENGN100%2Fview%2F14",
+    "osm": "https://www.openstreetmap.org/way/1238736245",
+    "frameDirection": [
+      0.65,
+      0.75,
+      -0.4
+    ]
+  },
+  {
+    "id": "draken-station",
+    "name": "드라켄 · 무궁화호",
+    "group": "경주월드",
+    "lon": 129.28313918,
+    "lat": 35.83796555,
+    "zoom": 21,
+    "detail": "드라켄 승강장 · 무궁화호 가상 탑승",
+    "elevation": 105.41005,
+    "xy": [
+      6510.651,
+      662.963
+    ],
+    "source": "https://www.gjw.co.kr/Contents/eng_contents.php?cmsNo=ENGN100%2Fview%2F14",
+    "osm": "https://www.openstreetmap.org/way/1238736245",
+    "frameDirection": [
+      0.72,
+      0.45,
+      0.75
+    ]
+  }
+]

@@ -38,6 +38,16 @@ type Streetfront = {
 const storefront=bytes('./src/hwangridan-streetfronts-places.json');
 const storefronts=storefront&&bytes('./assets/hwangridan-streetfronts.glb')
   ? JSON.parse(storefront.toString('utf8')) as Streetfront[] : [];
+const parkPlacesData=bytes('./src/gyeongju-world-park-places.json');
+const parkAsset=bytes('./assets/gyeongju-world-park.glb');
+const drakenPoints=bytes('./src/draken-track.json');
+const drakenTrain=bytes('./assets/draken-mugunghwaho.glb');
+const parkPlaces=parkPlacesData&&parkAsset?JSON.parse(parkPlacesData.toString('utf8')) as {
+  id:string; detail:string; frameDirection:[number,number,number]
+}[]:[];
+const readyRide=parkAsset&&drakenPoints&&drakenTrain?{
+  routeRevision:revision(drakenPoints), revision:revision(drakenTrain)
+}:null;
 const details: Record<string, unknown> = {};
 const background: unknown[] = [];
 function detail(ids: string[], asset: string, priority: number, note: string, frameAsset?: boolean, frameDirection?: [number,number,number], frameNode?: string) {
@@ -78,17 +88,33 @@ if(roadTiles.every(tile=>bytes('./assets/'+tile))){
   detail([],'road-detail.glb',12,'공개 태그 기반 차선 · 가로등 위치는 추정');
 }
 
+for(const place of parkPlaces){
+  if(place.id==='draken-station'&&!readyRide)continue;
+  detail([place.id],'gyeongju-world-park.glb',10,place.detail,false,place.frameDirection);
+}
 for(const place of storefronts){
   detail([place.id],'hwangridan-streetfronts.glb',4,place.detail,true,place.frameDirection,place.modelNode);
 }
 
 export default defineConfig({
   base:'./', publicDir:'assets', server:{fs:{strict:true}},
+  plugins:[{name:'draken-authoring-route',
+    generateBundle(){
+      if(readyRide&&drakenPoints)this.emitFile({type:'asset',fileName:'draken-track.json',source:drakenPoints});
+    },
+    configureServer(server){
+      server.middlewares.use('/draken-track.json',(_req,res,next)=>{
+        if(!readyRide||!drakenPoints)return next();
+        res.setHeader('Content-Type','application/json');res.end(drakenPoints);
+      });
+    },
+  }],
   define:{
     __MODEL_REVISION__:JSON.stringify(revision(model)),
     __DETAIL_LAYERS__:JSON.stringify(details),
     __BACKGROUND_LAYERS__:JSON.stringify(background),
+    __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });

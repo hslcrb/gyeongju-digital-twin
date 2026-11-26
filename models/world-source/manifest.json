@@ -1,0 +1,111 @@
+{
+  "bytes": 47775293,
+  "sha256": "290fb9df5c739ef4272cd1fd20a1d1f5e1fa4fa71fd264f372cd011f8d526d8f",
+  "parts": [
+    {
+      "name": "gyeongju-world.blend.part-00",
+      "bytes": 2350000,
+      "sha256": "ee262ab44de1374bef776b58f3fff0ec770b137167fc1c3019dc6f0be12ac06a"
+    },
+    {
+      "name": "gyeongju-world.blend.part-01",
+      "bytes": 2350000,
+      "sha256": "0609ad2b5b9241e044609877ec5ac359137d11635489d730685a48ca21987935"
+    },
+    {
+      "name": "gyeongju-world.blend.part-02",
+      "bytes": 2350000,
+      "sha256": "135baaf7fbe8cfb46011c68b9f7462da94981044173033a048456538530c56ae"
+    },
+    {
+      "name": "gyeongju-world.blend.part-03",
+      "bytes": 2350000,
+      "sha256": "5172255b8800fd45d5ed4589d839aed3254149f7afeab48c6dadd2e8c08c0d9b"
+    },
+    {
+      "name": "gyeongju-world.blend.part-04",
+      "bytes": 2350000,
+      "sha256": "de88426b4024ee455570494283f714dd8adea6ae2da67cfe1e010612b3b65443"
+    },
+    {
+      "name": "gyeongju-world.blend.part-05",
+      "bytes": 2350000,
+      "sha256": "aca8f7d060fef8db60402578d30bb598a7103e4516ffdc6ce897df4b524fa3e8"
+    },
+    {
+      "name": "gyeongju-world.blend.part-06",
+      "bytes": 2350000,
+      "sha256": "85f31086fe282f36fc6b83611af637c53e89ed8c0a02236e2896d2345ed8a75f"
+    },
+    {
+      "name": "gyeongju-world.blend.part-07",
+      "bytes": 2350000,
+      "sha256": "267b72b6d854f38605b99aa984d3468218c5abca5715fc5d3c9e1e46b164c5ec"
+    },
+    {
+      "name": "gyeongju-world.blend.part-08",
+      "bytes": 2350000,
+      "sha256": "6fd1d6bffefbae61ef6860fce176dfe7a16b62c46beef30fbe6321ee6de92b05"
+    },
+    {
+      "name": "gyeongju-world.blend.part-09",
+      "bytes": 2350000,
+      "sha256": "e852e3d68bd5f9ebf37a625b5ca77335c77b25ed30299b843b5d2ebacdedce72"
+    },
+    {
+      "name": "gyeongju-world.blend.part-10",
+      "bytes": 2350000,
+      "sha256": "0a8ce4e2190923ea05201b5eac27c0f4277f0d6d18e818f5e2149c0bdd4dcb23"
+    },
+    {
+      "name": "gyeongju-world.blend.part-11",
+      "bytes": 2350000,
+      "sha256": "2ff5e45b8b5cc3377c1fdb19605166575c47baec1b2a4931f6bd4dbce8321ea9"
+    },
+    {
+      "name": "gyeongju-world.blend.part-12",
+      "bytes": 2350000,
+      "sha256": "d2d4d0f8704613e610f68dafec5f87dae058c0ea28949a1075a2168e661d3c95"
+    },
+    {
+      "name": "gyeongju-world.blend.part-13",
+      "bytes": 2350000,
+      "sha256": "2b565c8e82b46fa6318134ce0bbe8b8b993854f206d3423b60e7284de3fec249"
+    },
+    {
+      "name": "gyeongju-world.blend.part-14",
+      "bytes": 2350000,
+      "sha256": "9b97820a226a3dcbf34e8ae218e1195d5a83c3f0e4dc554f1a725417759ab4df"
+    },
+    {
+      "name": "gyeongju-world.blend.part-15",
+      "bytes": 2350000,
+      "sha256": "915cc51ae7e403e7b328766b79fdbc23a2a080a9e87e5e9676b3b7e62b2b1548"
+    },
+    {
+      "name": "gyeongju-world.blend.part-16",
+      "bytes": 2350000,
+      "sha256": "1a87cc1931329dc10477a3ccc60ec13fbbddb9cae7e1b57fefd3da0bf4e4a52f"
+    },
+    {
+      "name": "gyeongju-world.blend.part-17",
+      "bytes": 2350000,
+      "sha256": "55f43fa99674f5cb27dd1b2cd8e224be6c8416adfc0a46e032320c0d7c70eecf"
+    },
+    {
+      "name": "gyeongju-world.blend.part-18",
+      "bytes": 2350000,
+      "sha256": "bfa8cafed5bbbfa11fcb50611f7f9f819e866afaca5471feb4dee1367df74de0"
+    },
+    {
+      "name": "gyeongju-world.blend.part-19",
+      "bytes": 2350000,
+      "sha256": "77da8aec671e7cb9dd243d51ad063a9047cef651c5758b5e1dee3f41f9dee58b"
+    },
+    {
+      "name": "gyeongju-world.blend.part-20",
+      "bytes": 775293,
+      "sha256": "5facc589e84c2d5e590d714bd147466a27ad2186caee4bd9efc1790b85ead11a"
+    }
+  ]
+}

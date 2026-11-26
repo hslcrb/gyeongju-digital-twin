@@ -20,7 +20,7 @@ const server=createServer((request,res)=>{
       res.writeHead(403,{'Content-Type':'text/html'}).end('Access expired');
       return;
     }
-    res.writeHead(200,{'Content-Type':({'js':'text/javascript','css':'text/css','html':'text/html','glb':'model/gltf-binary'})[extname(f).slice(1)]??'application/octet-stream'}).end(bytes);
+    res.writeHead(200,{'Content-Type':({'js':'text/javascript','css':'text/css','json':'application/json','html':'text/html','glb':'model/gltf-binary'})[extname(f).slice(1)]??'application/octet-stream'}).end(bytes);
   }catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -188,6 +188,41 @@ try {
         }
       }
       assert.equal(req.slice(first).filter(x=>x==='/hwangridan-streetfronts.glb').length,1);
+    }
+    if(hasModel('gyeongju-world-park.glb')&&hasModel('draken-mugunghwaho.glb')){
+      assert.ok(mountedBefore.includes('gyeongju-world-park.glb'));
+      assert.equal(req.slice(first).filter(x=>x==='/draken-mugunghwaho.glb'||x==='/draken-track.json').length,0);
+      await click('경주월드 정문');await waitForDetail('gyeongju-world-park.glb');
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-gyeongju-world-gate.jpg'),Buffer.from(shot.data,'base64'));
+      }
+      await click('드라켄 · 무궁화호');
+      const panelState=key=>evalJs("document.querySelector('#draken-ride').dataset."+key);
+      const action=a=>evalJs("document.querySelector('#draken-ride [data-action="+a+"]').click()");
+      const until=async(phase,tries=100)=>{
+        for(let i=0;i<tries;i++){if(await panelState('phase')===phase)return;await nap(150);}
+        assert.fail('Draken phase not reached: '+phase);
+      };
+      await until('docked');
+      await action(width<500?'release':'board');await until('countdown');
+      assert.equal(await panelState('view'),width<500?'chase':'cab');
+      await until('running');
+      await action('chase');
+      assert.equal(await panelState('view'),'chase');
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-draken-train.jpg'),Buffer.from(shot.data,'base64'));
+      }
+      await action('cab');assert.equal(await panelState('view'),'cab');
+      await action('leave');assert.equal(await panelState('view'),'map');
+      if(width>500&&process.env.FULL_RIDE==='1'){
+        await until('arrived',900);
+        await action('board');await until('countdown');
+      }
+      assert.equal(req.slice(first).filter(x=>x==='/draken-mugunghwaho.glb').length,1);
+      assert.equal(req.slice(first).filter(x=>x==='/draken-track.json').length,1);
+      assert.equal(req.slice(first).filter(x=>x==='/gyeongju-world-park.glb').length,1);
     }
     assert.equal(await evalJs("document.querySelectorAll('canvas').length"),1);
     await evalJs("document.querySelector('#reset').click()");
