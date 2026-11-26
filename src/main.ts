@@ -6,12 +6,14 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import regionalPlaces from './places.json';
 import terrainJoins from './world-ground.json';
 import {strictGlb} from './detail-layers';
-import {applyWorldComposition,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer} from './continuous-world';
+import {applyWorldComposition,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
 type Place = (typeof regionalPlaces)[number];
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
-declare const __EXTRA_PLACES__: Place[];
-const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center']);
+declare const __EXTRA_PLACES__: (Place & {modelNode?:string})[];
+declare const __BACKGROUND_LAYERS__:WorldLayer[];
+declare const __SHOP_CUTS__:Rect[];
+const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center',...__EXTRA_PLACES__.filter(p=>p.modelNode).map(p=>p.id)]);
 const places: Place[] = regionalPlaces.flatMap(place => place.id === 'hwangridan'
   ? [place, ...__EXTRA_PLACES__.filter(detail => frontageIds.has(detail.id))]
   : [place]);
@@ -66,7 +68,7 @@ let sphere:Sphere|undefined;
 const initialStatus='경주시 전역 · 한 장면';
 const mounted=new Map<string,Group>();
 const failures=new Map<string,unknown>();
-const queue=[...new Map(Object.values(__DETAIL_LAYERS__).map(spec=>[spec.asset,spec])).values()]
+const queue=[...new Map([...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAYERS__].map(spec=>[spec.asset,spec])).values()]
   .sort((a,b)=>a.priority-b.priority);
 let selected:Place|undefined;
 let selectionVersion=0;
@@ -94,13 +96,14 @@ const world=createContinuousWorld(cityRoot,
       if(join)cityRoot.add(makeTerrainJoin(join));
       mounted.set(spec.asset,model);
       failures.delete(spec.asset);
-      applyWorldComposition(mounted);
+      applyWorldComposition(mounted,__SHOP_CUTS__);
     }else failures.set(spec.asset,error);
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
     draw();
   });
-function setCamera(center:Vector3,direction:Vector3,distance:number){
+function setCamera(center:Vector3,direction:Vector3,distance:number,fov=42){
+  camera.fov=fov;
   camera.near = Math.max(.00020, Math.min(.012,distance*.025));
   camera.far=300;
   camera.updateProjectionMatrix();
@@ -115,6 +118,7 @@ function frame(){
   selected=undefined;
   map.dataset.detail='regional';
   if(sphere)status.textContent=initialStatus;
+  if(failures.size)for(const spec of __BACKGROUND_LAYERS__)if(failures.has(spec.asset))void world.ensure(spec);
   const center=sphere?.center??new Vector3(2,0,-3);
   const distance=sphere?.radius??34;
   const fitScale=Math.max(1,.85/camera.aspect);
@@ -133,8 +137,14 @@ function show(p:Place){
   const view=()=>{
     const model=spec?world.get(spec):undefined;
     const center=new Vector3(p.xy[0]/1000,p.elevation*2/1000,-p.xy[1]/1000);
-    if(spec?.frameAsset&&model){
-      const extent=new Box3().setFromObject(model).getBoundingSphere(new Sphere());
+    if(spec?.frameNode){
+      // Keep the eye inside Poseok-ro's street section, not across it in the next building.
+      // Metadata xy lies on the façade edge, unlike the origin used for whole buildings.
+      center.y+=.0019;
+      setCamera(center,new Vector3(preferred[0],.18,preferred[2]),.0084,62);
+    }else if(spec?.frameAsset&&model){
+      const subject=spec.frameNode?model.getObjectByName(spec.frameNode)??model:model;
+      const extent=new Box3().setFromObject(subject).getBoundingSphere(new Sphere());
       const pose=presentationFor({center:extent.center,radius:extent.radius,direction:preferred},camera.fov,camera.aspect);
       setCamera(pose.center,new Vector3(...pose.direction),pose.distance);
     }else{

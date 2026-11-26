@@ -31,12 +31,21 @@ const frontage = bytes('./src/hwangnamgwan-place.json');
 const frontagePlaces = frontage && bytes('./assets/hwangnamgwan.glb') ? JSON.parse(frontage.toString('utf8')) : [];
 const centers = bytes('./src/hwangridan-center-place.json');
 const centerPlaces = centers && bytes('./assets/hwangridan-center.glb') ? JSON.parse(centers.toString('utf8')) : [];
+type Streetfront = {
+  id:string; modelNode:string; detail:string; frameDirection:[number,number,number];
+  cut:[number,number,number,number];
+};
+const storefront=bytes('./src/hwangridan-streetfronts-places.json');
+const storefronts=storefront&&bytes('./assets/hwangridan-streetfronts.glb')
+  ? JSON.parse(storefront.toString('utf8')) as Streetfront[] : [];
 const details: Record<string, unknown> = {};
-function detail(ids: string[], asset: string, priority: number, note: string, frameAsset?: boolean, frameDirection?: [number,number,number]) {
+const background: unknown[] = [];
+function detail(ids: string[], asset: string, priority: number, note: string, frameAsset?: boolean, frameDirection?: [number,number,number], frameNode?: string) {
   if (!/^[a-z-]+\.glb$/.test(asset)) throw new Error('Invalid detail asset name');
   const blob = bytes('./assets/' + asset);
   if (!blob) return;
-  const spec = {asset, revision: revision(blob), priority, note, frameAsset, frameDirection};
+  const spec = {asset, revision: revision(blob), priority, note, frameAsset, frameDirection, frameNode};
+  if(!ids.length)background.push(spec);
   for (const id of ids) details[id] = spec;
 }
 detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', 0,
@@ -62,11 +71,24 @@ detail(['cheomseongdae'], 'cheomseongdae.glb', 2,
 detail(['woljeonggyo'], 'woljeonggyo.glb', 5,
   '월정교 · 경주시 복원 자료와 외관 사진 기반 · 부재 치수 근사', true, [-.95,.34,.50]);
 
+const roadTiles=['northwest','northeast','southwest','southeast','central']
+  .map(name=>'road-network-'+name+'.glb');
+if(roadTiles.every(tile=>bytes('./assets/'+tile))){
+  for(const tile of roadTiles)detail([],tile,11,'OSM 도로망 · Blender 메시');
+  detail([],'road-detail.glb',12,'공개 태그 기반 차선 · 가로등 위치는 추정');
+}
+
+for(const place of storefronts){
+  detail([place.id],'hwangridan-streetfronts.glb',4,place.detail,true,place.frameDirection,place.modelNode);
+}
+
 export default defineConfig({
   base:'./', publicDir:'assets', server:{fs:{strict:true}},
   define:{
     __MODEL_REVISION__:JSON.stringify(revision(model)),
     __DETAIL_LAYERS__:JSON.stringify(details),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces, ...centerPlaces]),
+    __BACKGROUND_LAYERS__:JSON.stringify(background),
+    __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts]),
   },
 });
