@@ -53,6 +53,7 @@ const sila:Rect=[.0712116449,-.9446195560,.0952116449,-.9186195560];
 const wolji:Rect=[1.225,-.455,1.556,-.162];
 const gwangajeong:Rect=[3.657,-18.655,3.740,-18.575];
 const hwarang:Rect=[-2.981,-3.248,-2.863,-3.143];
+const yangnamFan:Rect=[23.6812403429,16.0665603792,24.0452403429,16.3585603792];
 const gameunsa:Rect=[23.940,9.255,24.075,9.390];
 const oldStation:Rect=[.61360,-1.41290,.63820,-1.31568];
 const centralMarket:Rect=[-.46113,-1.40388,-.39811,-1.39560];
@@ -128,6 +129,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     const proxyToll=has('gyeongju-toll')&&/^(?:요금소|경주[ _]요금소)[ _]/.test(name);
     if(has('yangdong-gwangajeong')&&terrain)cuts.push(gwangajeong);
     if(has('hwarang-village-hall')&&terrain)cuts.push(hwarang);
+    if(has('yangnam-columnar-fan-city')&&terrain)cuts.push(yangnamFan);
     if(has('gameunsa-pagodas')&&terrain)cuts.push(gameunsa);
     if(has('donggung-wolji')&&terrain)cuts.push(wolji);
     const proxyDaereungwon=has('daereungwon-exterior')&&/^대릉원[ _]고분[ _]개념/.test(name);
