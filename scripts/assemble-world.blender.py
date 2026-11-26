@@ -1,6 +1,7 @@
 """Build the editable city in Blender metres, with all sources as named collections."""
 import json
 import re
+import hashlib
 import runpy
 import sys
 from pathlib import Path
@@ -27,7 +28,7 @@ if {'gyochon-choi-exterior','city-detail'} <= names:
         prepared=json.loads(raw.read(int.from_bytes(head[12:16],'little')))
     tags=prepared.get('extras',{})
     expected=sum(len(a) for a in mask['trianglesByMesh'].values())
-    gyochon_ready=tags.get('gyochonOriginalSha256')==mask['cityDetailSha256'] and tags.get('gyochonExcludedFaceCount')==expected
+    gyochon_ready=tags.get('gyochonOriginalSha256')==hashlib.sha256((root/'assets/city-detail.glb').read_bytes()).hexdigest() and tags.get('gyochonExcludedFaceCount')==expected
     if not gyochon_ready:print('Gyochon detail hidden: regenerate matching city-detail and Gyochon exports together.')
 
 coastal='gampo-nature-coast' in names

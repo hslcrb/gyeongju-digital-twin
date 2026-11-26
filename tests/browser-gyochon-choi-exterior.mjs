@@ -5,6 +5,8 @@ import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
+import {deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.mjs';
+const buildMask=await deriveGyochonCurrentProxy(readFileSync(new URL('../assets/city-detail.glb',import.meta.url)));
 const root=resolve('.'),requestPaths=[],errors=[];
 const page=`<!doctype html><html lang="ko"><meta charset="utf-8"><title>경주 최부자댁 · 외관 검증</title>
 <style>body{margin:0;background:#8aa6bc;color:#fff} canvas{display:block} #caption{position:absolute;left:18px;top:16px;background:#182622;color:#fff;padding:10px 16px;border-radius:8px;font:17px system-ui}</style>
@@ -67,6 +69,9 @@ const types={js:'text/javascript',css:'text/css',json:'application/json',html:'t
 const server=createServer((request,res)=>{
   try{
     const pathname=new URL(request.url,'http://localhost').pathname;
+    if(pathname==='/data/gyochon-choi-proxy-triangles.json'){
+      res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(buildMask));return;
+    }
     requestPaths.push(pathname);
     if(pathname==='/'){res.writeHead(200,{'Content-Type':'text/html'}).end(page);return;}
     if(!/^\/(?:assets\/(?:gyochon-choi-exterior|city-detail)\.glb|data\/gyochon-choi-(?:exterior|proxy-triangles)\.json|node_modules\/three\/)/.test(pathname)){res.writeHead(404).end();return;}

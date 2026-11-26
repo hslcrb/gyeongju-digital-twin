@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {existsSync, readFileSync} from 'node:fs';
 import {defineConfig} from 'vite';
 import regionalPlaces from './src/places.json';
-import type {ProxyFaceSpec} from './src/proxy-triangles';
+import {deriveGyochonCurrentProxy} from './scripts/derive-gyochon-proxy-triangles.mjs';
 
 function bytes(path: string) {
   const url = new URL(path, import.meta.url);
@@ -236,11 +236,10 @@ const oryuPinePlaces=oryuPineData&&naturePlaces.length&&bytes('./assets/oryu-pin
   ? JSON.parse(oryuPineData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of oryuPinePlaces)detail([place.id],'oryu-pine-strips-city.glb',5,place.detail,false,place.frameDirection);
 const gyochonData=bytes('./src/gyochon-choi-exterior-place.json');
-const gyochonProxyData=bytes('./data/gyochon-choi-proxy-triangles.json');
-const gyochonProxy=gyochonProxyData?JSON.parse(gyochonProxyData.toString('utf8')) as ProxyFaceSpec:null;
-const citySource=gyochonProxy&&bytes('./assets/city-detail.glb');
-const gyochonFits=citySource&&createHash('sha256').update(citySource).digest('hex')===gyochonProxy?.cityDetailSha256;
-const gyochonPlaces=gyochonData&&gyochonFits&&bytes('./assets/gyochon-choi-exterior.glb')
+const gyochonAsset=gyochonData&&bytes('./assets/gyochon-choi-exterior.glb');
+const citySource=gyochonAsset&&bytes('./assets/city-detail.glb');
+const gyochonProxy=citySource?await deriveGyochonCurrentProxy(citySource):null;
+const gyochonPlaces=gyochonData&&gyochonProxy
   ? JSON.parse(gyochonData.toString('utf8')) as {id:string;detail:string}[]:[];
 for(const place of gyochonPlaces)detail([place.id],'gyochon-choi-exterior.glb',4,place.detail,false,[.75,.31,.44]);
 const oreungData=bytes('./src/oreung-places.json');
