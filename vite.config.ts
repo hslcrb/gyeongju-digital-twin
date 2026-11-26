@@ -119,6 +119,10 @@ const localViewMetadata=regionalPlaces.flatMap(p=>{
     ...p,xy:[24891.75,-10414],zoom:74,eyeOffsetMetres:[-73,50,77],
     detail:'봉길리 앞 대왕암의 보이는 암초와 주변 물결 · 구체 치수는 근사'
   }];
+  if(p.id==='gam-eun'&&bytes('./assets/gameunsa-pagodas.glb'))return [{
+    ...p,xy:[24006.1,-9320.85],zoom:63,elevation:17.0,eyeOffsetMetres:[13,24,80],
+    detail:'공개 지도와 사진에 맞춘 동·서 삼층석탑과 보행선'
+  }];
   if(p.id==='donggung'&&bytes('./assets/donggung-wolji.glb'))return [{
     ...p,zoom:185,detail:'실제 연못과 두 섬 · 복원 누각 세 동과 물가 석축'
   }];
@@ -147,6 +151,8 @@ const artsData=bytes('./src/gyeongju-arts-center-place.json');
 const artsPlaces=artsData&&bytes('./assets/gyeongju-arts-center-exterior.glb')
   ? JSON.parse(artsData.toString('utf8')) as {id:string;detail:string}[]:[];
 for(const place of artsPlaces)detail([place.id],'gyeongju-arts-center-exterior.glb',5,place.detail,true,[.52,.39,1]);
+detail(['gam-eun'],'gameunsa-pagodas.glb',5,
+  '감은사지 동·서 삼층석탑 · 두 탑 위치와 공개 보행선 · 부재 치수 근사',false,[.28,.36,1]);
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
