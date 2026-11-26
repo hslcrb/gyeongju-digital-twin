@@ -174,13 +174,14 @@ const yonggulPlaces=caves?([
   detail:'저작된 실제 입구 바깥 암벽 · 공개 사진과 OSM 기준, 내부와 통행 정보 제외',
   eyeOffsetMetres:p.cameraExampleWorld.map((point,i)=>(point-p.focusWorld[i])*1000),
 })):[];
-for(const p of yonggulPlaces)detail([p.id],'gampo-yonggul-exterior-city.glb',6,p.detail,false,[-1,.18,.2]);
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
 detail(['museum'],'gyeongju-museum-exterior.glb',6,'국립경주박물관 전시관 네 곳 · 공개 사진 외관 재구성',true,[.55,.53,.95]);
 for(const p of museumPlaces)detail([p.id],'gyeongju-museum-exterior.glb',6,p.detail,false,p.frameDirection);
 for(const place of naturePlaces)detail([place.id],'gampo-nature-coast.glb',2,place.detail,false,place.frameDirection);
+// Register exact cave views after the coast fallback so the shared place ID resolves to the higher-detail asset.
+for(const p of yonggulPlaces)detail([p.id],'gampo-yonggul-exterior-city.glb',6,p.detail,false,[-1,.18,.2]);
 detail([],'education-exteriors.glb',7,'교육시설 · 선택 외관이 없을 때 기존 위치 표기');
 detail(['bulguk-kindergarten','hwangseong-elementary','geunhwa-girls-middle'],
   'education-exteriors.glb', 7, '교육시설 · 위치 표기와 공개 자료 기반 외관 도식');
