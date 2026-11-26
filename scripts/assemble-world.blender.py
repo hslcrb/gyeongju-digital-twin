@@ -1,5 +1,6 @@
 """Build the editable city in Blender metres, with all sources as named collections."""
 import json
+import re
 import sys
 from pathlib import Path
 from mathutils import Matrix
@@ -15,18 +16,35 @@ scene.unit_settings.system='METRIC'
 scene['source']='Existing Blender-derived GLBs georeferenced in km. Editable assembly scales them to metres.'
 scene['limits']='Web compositing uses local surface substitution. Coarse terrain is retained here for editing.'
 names={p.stem for p in paths}
+road_tiles={f'road-network-{name}' for name in ('central','northwest','northeast','southwest','southeast')}
+have_roads=road_tiles <= names
+fallback_roads={
+    'gyeongju':r'^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|footway|service|pedestrian|living_street)',
+    'city-detail':r'^(streets|street-joints)',
+    'gampo':r'^(감포_도로|간선_중심선)',
+}
 for path in paths:
     before=set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(path.resolve()))
     added=set(bpy.data.objects)-before
     collection=bpy.data.collections.new('City · '+path.stem)
     scene.collection.children.link(collection)
+    if path.stem=='road-below-grade':
+        # Preserve the ground and underground separately; artists may enable this
+        # collection and isolate it for a sectional view.
+        collection.hide_viewport=True
+        collection.hide_render=True
+        collection['note']='Approximate roadbed depths; no survey or tunnel interiors'
     for obj in added:
         for old in tuple(obj.users_collection):old.objects.unlink(obj)
         collection.objects.link(obj)
         if obj.parent not in added:
             obj.matrix_world=Matrix.Scale(1000,4) @ obj.matrix_world
-        if path.stem=='gyeongju' and ((obj.name.startswith('첨성대_') and 'cheomseongdae' in names) or (obj.name.startswith('월정교_') and 'woljeonggyo' in names)):
+        pattern=fallback_roads.get(path.stem)
+        if have_roads and pattern and re.match(pattern,obj.name):
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='gyeongju'  and ((obj.name.startswith('첨성대_') and 'cheomseongdae' in names) or (obj.name.startswith('월정교_') and 'woljeonggyo' in names)):
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='education-exteriors' and obj.name=='Education_geunhwa-girls-middle' and 'geunhwa-middle-exterior' in names:
