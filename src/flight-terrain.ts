@@ -8,7 +8,7 @@ const priorityFor=(name:string)=>{
   if(/^YonggulTerrainPatch/.test(name))return 6;
   if(/^(?:봉황대[ _]봉분[ _]382249600|(?:cheonmachong|hwangnamdaechong|michuwangneung|geomchong|tumulus-\d+).*mound)/i.test(name))return 5;
   if(/interpretive[ _]apron/i.test(name))return 5;
-  if(/^(Gyerim_walkway_gravel|Terrain_Bulguksa|Terrain_BulgukKindergarten|Terrain_Museum_Courtyard|Terrain_GampoNature|BeachWet_|BeachDry_)/.test(name))return 5;
+  if(/^(Gyerim_walkway_gravel|석빙고[ _]잔디[ _]봉토|Terrain_Bulguksa|Terrain_BulgukKindergarten|Terrain_Museum_Courtyard|Terrain_GampoNature|BeachWet_|BeachDry_)/.test(name))return 5;
   if(/^(?:Blended terrain join|Wolji_Terrain_PhysicalInset|Gwangajeong_DSM_PhysicalInset|Gameunsa_DSM_PhysicalInset|Hwarang_DSM_PhysicalInset|Yangnam_regional_coastline_fitted_DSM_rim|GyeongjuTower_terrain_fitted_pad)/.test(name))return 2;
   if(/^01_Context_(Foreground|Terrace|Sill)/.test(name))return 3;
   if(/^terrain[/_ -]|^감포 일대.*DSM/.test(name))return 4;
