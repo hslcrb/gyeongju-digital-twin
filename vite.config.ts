@@ -157,6 +157,10 @@ const cityHallData=bytes('./src/gyeongju-cityhall-exterior-place.json');
 const cityHallPlaces=cityHallData&&bytes('./assets/gyeongju-cityhall-exterior.glb')
   ? JSON.parse(cityHallData.toString('utf8')) as {id:string;detail:string}[]:[];
 for(const place of cityHallPlaces)detail([place.id],'gyeongju-cityhall-exterior.glb',4,place.detail,false,[.11,.18,1]);
+const bonghwangData=bytes('./src/bonghwangdae-place.json');
+const bonghwangPlaces=bonghwangData&&bytes('./assets/bonghwangdae-exterior.glb')
+  ?JSON.parse(bonghwangData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of bonghwangPlaces)detail([place.id],'bonghwangdae-exterior.glb',5,place.detail,false,place.frameDirection);
 const hwarangData=bytes('./src/hwarang-village-place.json');
 const hwarangPlaces=hwarangData&&bytes('./assets/hwarang-village-hall.glb')
   ? JSON.parse(hwarangData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
@@ -272,7 +276,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

@@ -138,6 +138,8 @@ for label in ('gyeongju','city-detail'):
             clip_ground(obj,(-461.13,1395.60,-398.11,1403.88))
         if label=='city-detail' and 'old-gyeongju-station-exterior' in names and re.match(r'^(?:building-facades|flat-roofs|mapped-or-inferred-pitch)',obj.name):
             clip_ground(obj,(613.60,1315.68,638.2,1412.90))
+        if label=='city-detail' and 'bonghwangdae-exterior' in names and re.match(r'^mapped-tomb-relief[/_]?earth$',obj.name):
+            clip_ground(obj,(-72.15,991.49,7.08,1070.58))
         if label=='city-detail' and obj.name.startswith('terrain') and 'woljeonggyo' in names:
             clip_ground(obj,join_rects['woljeonggyo'])
 collection=bpy.data.collections.new('City · local terrain joins')

@@ -138,6 +138,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   },roadVariant);
   set('city-detail',name=>{
     const cuts:Rect[]=[];
+    if(has('bonghwangdae-exterior')&&/^mapped-tomb-relief[/_]?earth$/.test(name))cuts.push([-.07215,-1.07058,.00708,-.99149]);
     if(cityBuildings.test(name)){
       if(has('hwangnamgwan'))cuts.push(hwangnam);
       if(has('hwangridan-center'))cuts.push(culture);

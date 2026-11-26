@@ -6,6 +6,7 @@ const idx=(v:number)=>Math.floor(v/span);
 const key=(x:number,z:number)=>x+':'+z;
 const priorityFor=(name:string)=>{
   if(/^YonggulTerrainPatch/.test(name))return 6;
+  if(/^(?:봉황대[ _]봉분[ _]382249600|(?:cheonmachong|hwangnamdaechong|michuwangneung|geomchong|tumulus-\d+).*mound)/i.test(name))return 5;
   if(/interpretive[ _]apron/i.test(name))return 5;
   if(/^(Gyerim_walkway_gravel|Terrain_Bulguksa|Terrain_BulgukKindergarten|Terrain_Museum_Courtyard|Terrain_GampoNature|BeachWet_|BeachDry_)/.test(name))return 5;
   if(/^(?:Blended terrain join|Wolji_Terrain_PhysicalInset|Gwangajeong_DSM_PhysicalInset|Gameunsa_DSM_PhysicalInset|Hwarang_DSM_PhysicalInset)/.test(name))return 2;
