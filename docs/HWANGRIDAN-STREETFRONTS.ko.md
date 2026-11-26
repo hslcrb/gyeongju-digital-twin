@@ -1,4 +1,6 @@
-# 황리단길 포석로 상점 외관 3곳
+# 황리단길 포석로 상점 외관 3곳 · 1차 기록
+
+> 현재 입면과 낮·밤 재현, 새 제작 명령은 [2차 기록](HWANGRIDAN-DAY-NIGHT.ko.md)을 참조한다.
 
 ## 범위와 지도 배치
 
@@ -29,10 +31,11 @@
 ## 재생성과 검산
 
 ```sh
-blender -b --python scripts/hwangridan-streetfronts.py -- /tmp/hwang-shops --places src/hwangridan-streetfronts-places.json --render
+blender -b --python scripts/hwangridan-streetfronts.py -- /tmp/hwang-shops --batang /path/to/GowunBatang-Bold.ttf --dodum /path/to/GowunDodum-Regular.ttf --places src/hwangridan-streetfronts-places.json --render
 npx --no-install gltfpack -i /tmp/hwang-shops/hwangridan-streetfronts-raw.glb -o assets/hwangridan-streetfronts.glb -cc -vpf -vn 12 -kn -km
 cp /tmp/hwang-shops/hwangridan-streetfronts.blend models/
 node --test tests/hwangridan-streetfronts.test.mjs
 ```
 
 Noto Sans CJK Bold가 기본 경로에 없으면 Blender 호출에 --font 경로를 추가한다. 문자는 메시로 변환되므로 웹에서 별도의 글꼴 요청을 하지 않는다. 시험은 Three.js GLTFLoader·Meshopt로 실제 최종 파일을 읽어 모델 세 곳, 중복 없는 원본 way, 지형 위의 유효한 위치·높이, 간판·유리 메시, 전역 범위에서의 위치와 크기 상한을 검사한다.
+

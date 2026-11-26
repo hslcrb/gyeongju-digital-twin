@@ -1,22 +1,26 @@
 import './style.css';
-import {AmbientLight,Color,DirectionalLight,Group,PerspectiveCamera,Scene,Sphere,Vector3,WebGLRenderer,Box3} from 'three';
+import {AmbientLight,Color,DirectionalLight,Group,PerspectiveCamera,Scene,Sphere,Vector3,WebGLRenderer,Box3,SpotLight,PCFShadowMap,Mesh,FogExp2} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import regionalPlaces from './places.json';
 import terrainJoins from './world-ground.json';
 import {strictGlb} from './detail-layers';
+import {createStreetSky} from './street-sky';
+import {dateInKorea,koreanMinutes,naturalFrame,startOfKoreanDay,sunsetInGyeongju} from './street-astronomy';
+import {dressStreetfront,setStreetDampness} from './street-material';
+import {chooseWeatherPreset,sampleForecast,readForecast} from './street-weather';
 import {createDrakenScene} from './draken-scene';
 import type {CircuitSource} from './draken-ride';
 import {applyWorldComposition,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
-type Place = (typeof regionalPlaces)[number];
+type Place = (typeof regionalPlaces)[number] & {modelNode?:string; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
-declare const __EXTRA_PLACES__: (Place & {modelNode?:string})[];
+declare const __EXTRA_PLACES__: Place[];
 declare const __BACKGROUND_LAYERS__:WorldLayer[];
 declare const __SHOP_CUTS__:Rect[];
 declare const __DRAKEN_RIDE__:{routeRevision:string;revision:string;ktx?:{power:string;coach:string}}|null;
-const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center',...__EXTRA_PLACES__.filter(p=>p.modelNode).map(p=>p.id)]);
+const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center',...__EXTRA_PLACES__.filter(p=>p.modelNode&&p.group.startsWith("황리단길")).map(p=>p.id)]);
 const places: Place[] = regionalPlaces.flatMap(place => place.id === 'hwangridan'
   ? [place, ...__EXTRA_PLACES__.filter(detail => frontageIds.has(detail.id))]
   : [place]);
@@ -29,15 +33,50 @@ const status=document.querySelector<HTMLElement>('#status')!;
 const active=document.querySelector<HTMLElement>('#active')!;
 const reset=document.querySelector<HTMLButtonElement>('#reset')!;
 const buttons=new Map<string,HTMLButtonElement>();
+const lightSwitch=document.querySelector<HTMLButtonElement>('#street-light')!;
+const lightStatus=document.querySelector<HTMLElement>('#street-light-status')!;
+const lookUp=document.querySelector<HTMLButtonElement>('#street-look-up')!;
+const magic=document.querySelector<HTMLButtonElement>('#street-magic')!;
+const nowButton=document.querySelector<HTMLButtonElement>('#street-now')!;
+const dateInput=document.querySelector<HTMLInputElement>('#street-date')!;
+const minuteInput=document.querySelector<HTMLInputElement>('#street-minute')!;
+const entry=new URLSearchParams(location.search);
+let calendarDay=startOfKoreanDay(entry.get('date')??dateInKorea(Date.now()));
+if(!Number.isFinite(calendarDay))calendarDay=startOfKoreanDay(dateInKorea(Date.now()));
+let liveClock=!entry.has('date')&&!entry.has('light');
+let naturalTime=liveClock?Date.now():calendarDay+(entry.get('light')==='night'?1320:870)*60000;
+let forecast:Awaited<ReturnType<typeof readForecast>>;
+let weatherInFlight=false;
+let night=false;
+const timeLabel=(minute:number)=>String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
 // Same-origin Blender GLBs. Details load only after selection; rendering is demand-driven.
 const scene=new Scene();
+const skyFog=new FogExp2(0xa0afbc,.019);
+scene.fog=skyFog;
 const cityRoot=new Group();
 cityRoot.name='Gyeongju continuous coordinate scene';
 scene.add(cityRoot);
-scene.background=new Color(0x182b31);
-scene.add(new AmbientLight(0xecf3ff,1.55));
-const sun=new DirectionalLight(0xfff4d5,2.0);sun.position.set(-28,50,24);scene.add(sun);
+const ambient=new AmbientLight(0xecf3ff,1.55);
+scene.add(ambient);
+const sun=new DirectionalLight(0xfff4d5,2.0);
+const lamp=new SpotLight(0xffc483, .00185, .035, .78, .55, 2);
+lamp.visible=false;
+scene.add(sun,sun.target,lamp,lamp.target);
 const camera=new PerspectiveCamera(42,1,.0008,300);
+const sky=createStreetSky(camera,draw);
+scene.add(sky.group);
+sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=sun.shadow.camera.bottom=-.022;
+sun.shadow.camera.right=sun.shadow.camera.top=.022;
+sun.shadow.camera.near=.001;
+sun.shadow.camera.far=.12;
+sun.shadow.bias=-.000075;
+sun.shadow.normalBias=.00015;
+lamp.shadow.mapSize.set(512,512);
+lamp.shadow.camera.near=.0004;
+lamp.shadow.camera.far=.035;
+lamp.shadow.bias=-.00009;
+lamp.shadow.normalBias=.00012;
 let renderer:WebGLRenderer;
 try{renderer=new WebGLRenderer({canvas,antialias:true,powerPreference:'low-power',logarithmicDepthBuffer:true});}
 catch{
@@ -47,6 +86,9 @@ catch{
   throw new Error('WebGL 2 unavailable');
 }
 
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=PCFShadowMap;
+renderer.shadowMap.autoUpdate=false;
 const controls=new OrbitControls(camera,canvas);
 controls.minDistance=.011;
 controls.maxDistance=132;
@@ -55,12 +97,12 @@ controls.listenToKeyEvents(canvas);
 let pending=0;
 function draw(){
   if(pending)return;
-  pending=requestAnimationFrame(()=>{pending=0;renderer.render(scene,camera);});
+  pending=requestAnimationFrame(()=>{pending=0;sky.update(renderer.getPixelRatio());renderer.render(scene,camera);});
 }
 function fit(){
   const w=map.clientWidth,h=map.clientHeight;
   if(!w||!h)return;
-  camera.aspect=w/h;camera.updateProjectionMatrix();
+  camera.aspect=w/h;if(selected?.facadeFrame)camera.fov=streetFov(selected.facadeFrame[0],selected.facadeFrame[2]);camera.updateProjectionMatrix();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));
   renderer.setSize(w,h,false);
   draw();
@@ -75,6 +117,106 @@ const queue=[...new Map([...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAY
   .sort((a,b)=>a.priority-b.priority);
 let selected:Place|undefined;
 let selectionVersion=0;
+function streetFov(width:number,distance:number){
+  return Math.min(92, Math.max(56,2*Math.atan(width*.60/(Math.max(.5,camera.aspect)*distance))*180/Math.PI));
+}
+function setIllumination(){
+  const local=selected?.modelNode?selected:undefined;
+  const center=local?new Vector3(local.xy[0]/1000,local.elevation*2/1000,-local.xy[1]/1000):new Vector3(0,0,0);
+  const astro=naturalFrame(naturalTime);
+  night=astro.altitude < -4.5;
+  const warm=astro.warmth;
+  const degree=astro.altitude;
+  const magicHour=degree >= -7 && degree <= 11 ? (astro.direction[0]>0?'해뜰녘':'매직아워') : '';
+  const weather=sampleForecast(forecast,naturalTime);
+  const preset=chooseWeatherPreset(naturalTime,astro.altitude,weather);
+  sky.setTime(naturalTime,astro,preset,weather);
+  canvas.dataset.skyPreset=preset.variant.id;
+  const cover=weather?weather.cover/100:preset.variant.cloud;
+  skyFog.color.set(night?0x152337:preset.family==='golden'?0xb49c87:0xa3aeb8);
+  skyFog.density=preset.family==='fog'?.6+preset.variant.haze:
+    preset.family==='rain'||preset.family==='snow'?.16+preset.variant.haze*.11:.008+preset.variant.haze*.033;
+  setStreetDampness(weather?.precipitation ? Math.min(1,weather.precipitation/.8) : 0);
+  canvas.dataset.light=night?'night':magicHour?'twilight':'day';
+  lightSwitch.setAttribute('aria-pressed',String(night));
+  lightSwitch.textContent=night?'낮으로 전환':'밤으로 전환';
+  lookUp.hidden=!night;
+  const date=dateInKorea(naturalTime),minute=koreanMinutes(naturalTime);
+  dateInput.value=date;
+  minuteInput.value=String(minute);
+  minuteInput.setAttribute('aria-valuetext',timeLabel(minute)+' KST');
+  nowButton.setAttribute('aria-pressed',String(liveClock));
+  lightStatus.textContent=date.slice(5,7)+'월 '+date.slice(8,10)+'일 · '+timeLabel(minute)+' KST'+(magicHour?' · '+magicHour:'');
+  ambient.color.set(night?0x9eb6e2:0xecf3ff);
+  ambient.intensity=.45+.95*astro.day+.10*astro.afterglow;
+  sun.intensity=degree>-.8?(.43+1.67*astro.day)*(1-cover*.66):0;
+  sun.color.setRGB(1,.97-warm*.28,.88-warm*.46);
+  sun.target.position.copy(center);
+  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),local?.055:55);
+  sun.castShadow=!!local&&degree>.5;
+  lamp.visible=lamp.castShadow=!!local&&degree<4;
+  lamp.intensity=.00185*(1-astro.day);
+  if(local){
+    const v=__DETAIL_LAYERS__[local.id]?.frameDirection??[0,.1,1];
+    const front=new Vector3(v[0],0,v[2]).normalize();
+    lamp.position.copy(center).addScaledVector(front,.0065);
+    lamp.position.y+=.0074;
+    lamp.target.position.copy(center);
+    lamp.target.position.y+=.001;
+  }
+  renderer.shadowMap.needsUpdate=true;
+  draw();
+}
+lightSwitch.addEventListener('click',()=>{
+  liveClock=false;applyTime(calendarDay+(night?870:1320)*60000);
+  if(!night&&controls.maxPolarAngle>Math.PI*.5){if(selected)show(selected);else frame();}
+});
+function applyTime(value:number){
+  naturalTime=value;
+  calendarDay=startOfKoreanDay(dateInKorea(value));
+  setIllumination();
+}
+dateInput.addEventListener('change',()=>{
+  const changed=startOfKoreanDay(dateInput.value);
+  if(Number.isFinite(changed)){
+    liveClock=false;
+    applyTime(changed+koreanMinutes(naturalTime)*60000);
+  }else dateInput.value=dateInKorea(naturalTime);
+});
+minuteInput.addEventListener('input',()=>{
+  liveClock=false;
+  applyTime(calendarDay+Number(minuteInput.value)*60000);
+});
+magic.addEventListener('click',()=>{
+  liveClock=false;
+  applyTime(sunsetInGyeongju(calendarDay)-9*60000);
+});
+nowButton.addEventListener('click',()=>{liveClock=true;applyTime(Date.now());});
+setInterval(()=>{if(liveClock&&!document.hidden)applyTime(Date.now());},30000);
+async function refreshWeather(){
+  if(weatherInFlight||document.hidden)return;
+  weatherInFlight=true;
+  try{forecast=await readForecast()??forecast;setIllumination();}
+  finally{weatherInFlight=false;}
+}
+setInterval(()=>{void refreshWeather();},45*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){
+  if(liveClock)applyTime(Date.now());
+  void refreshWeather();
+}});
+void refreshWeather();
+lookUp.addEventListener('click',()=>{
+  // Hold this position; rotate the viewing direction upward from the same map.
+  const forward=new Vector3();
+  camera.getWorldDirection(forward);
+  forward.setY(0).normalize();
+  controls.maxPolarAngle=Math.PI*.83;
+  const pos=camera.position.clone();
+  const view=new Vector3(forward.x,.69,forward.z).normalize();
+  const distance=Math.max(.003,Math.min(.021,controls.target.distanceTo(pos)));
+  setCamera(pos.clone().addScaledVector(view,distance),view.negate(),distance,58);
+});
+setIllumination();
 
 class AccessExpired extends Error {}
 async function modelResponse(asset:string, revision:string) {
@@ -101,7 +243,12 @@ const world=createContinuousWorld(cityRoot,
     if(model){
       const join=terrainJoins.find(item=>item.asset===spec.asset);
       if(join)cityRoot.add(makeTerrainJoin(join));
+      if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
+      if(spec.asset==='city-detail.glb'||spec.asset.startsWith('road-network-')||spec.asset==='road-detail.glb'){
+        model.traverse(node=>{if(node instanceof Mesh)node.receiveShadow=true;});
+      }
       mounted.set(spec.asset,model);
+      renderer.shadowMap.needsUpdate=true;
       failures.delete(spec.asset);
       applyWorldComposition(mounted,__SHOP_CUTS__);
     }else failures.set(spec.asset,error);
@@ -124,6 +271,8 @@ function frame(){
   ++selectionVersion;
   ride?.select(false);
   selected=undefined;
+  controls.maxPolarAngle=Math.PI*.49;
+  setIllumination();
   map.dataset.detail='regional';
   if(sphere)status.textContent=initialStatus;
   if(failures.size)for(const spec of __BACKGROUND_LAYERS__)if(failures.has(spec.asset))void world.ensure(spec);
@@ -139,6 +288,8 @@ function frame(){
 }
 function show(p:Place){
   selected=p;
+  controls.maxPolarAngle=Math.PI*.49;
+  setIllumination();
   ride?.select(p.id==='draken-station');
   const token=++selectionVersion;
   const spec=__DETAIL_LAYERS__[p.id];
@@ -149,8 +300,9 @@ function show(p:Place){
     if(spec?.frameNode){
       // Keep the eye inside Poseok-ro's street section, not across it in the next building.
       // Metadata xy lies on the façade edge, unlike the origin used for whole buildings.
-      center.y+=.0019;
-      setCamera(center,new Vector3(preferred[0],.18,preferred[2]),.0084,62);
+      const [width,height,distance]=p.facadeFrame??[0,1.9,8.4];
+      center.y+=height/1000;
+      setCamera(center,new Vector3(preferred[0],.18,preferred[2]),distance/1000,width?streetFov(width,distance):62);
     }else if(spec?.frameAsset&&model){
       const subject=spec.frameNode?model.getObjectByName(spec.frameNode)??model:model;
       const extent=new Box3().setFromObject(subject).getBoundingSphere(new Sphere());
@@ -230,7 +382,8 @@ async function openModel(){
     sphere=new Box3().setFromObject(regionalModel).getBoundingSphere(new Sphere());
     for(const b of buttons.values())b.disabled=false;
     reset.disabled=false;
-    frame();
+    const place=places.find(p=>p.id===entry.get('place'));
+    if(place)show(place);else frame();
     // Start the whole city after the first visible frame, not only on place clicks.
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       let i=0;
@@ -248,3 +401,4 @@ async function openModel(){
 void openModel();
 canvas.addEventListener('webglcontextlost',(event)=>{event.preventDefault();status.textContent='그래픽 연결이 끊겼어요.';});
 canvas.addEventListener('webglcontextrestored',()=>{if(sphere) frame(); else status.textContent='3D 모델을 불러오는 중';draw();});
+

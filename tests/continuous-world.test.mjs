@@ -42,7 +42,7 @@ test('regional and detailed ground survive, with local cuts and only duplicate l
   const schema={vertexShader:'#include <common>\n#include <worldpos_vertex>',fragmentShader:'#include <common>\n#include <clipping_planes_fragment>',uniforms:{}};
   base.children[0].material.onBeforeCompile(schema);
   assert.match(schema.fragmentShader,/discard/);
-  assert.equal(schema.uniforms.cityWindows.value.length,8);
+  assert.equal(schema.uniforms.cityWindows.value.length,12);
   assert.deepEqual(base.children[4].material.userData.cityCutWindows,[]);
 });
 test('camera framing neither switches worlds nor cuts off the distant city',()=>{
@@ -69,4 +69,23 @@ test('a missing road tile retains the legacy roads; the full network is activate
   assert.equal(base.children[0].visible,false);
   assert.equal(base.children[1].visible,true);
   assert.equal(tabs.get('road-network-northwest.glb').visible,true);
+});
+
+
+test('all eight mapped addresses retain their proxy cuts with adjacent landmarks',()=>{
+  const city=groupWith('building-facades', 'streetsasphalt');
+  const tabs=new Map([
+    ['city-detail.glb',city],['hwangnamgwan.glb',groupWith('gate')],
+    ['hwangridan-center.glb',groupWith('center')],['woljeonggyo.glb',groupWith('bridge')],
+    ['hwangridan-streetfronts.glb',groupWith('shops')],
+  ]);
+  const cuts=Array.from({length:8},(_,i)=>[i,i,i+1,i+1]);
+  applyWorldComposition(tabs,cuts);
+  const mat=city.children[0].material;
+  const shader={vertexShader:'#include <common>',fragmentShader:'#include <common>',uniforms:{}};
+  mat.onBeforeCompile(shader);
+  assert.equal(mat.userData.cityCutWindows.length,11);
+  assert.deepEqual(shader.uniforms.cityWindows.value[10].toArray(),[7,7,8,8]);
+  assert.equal(city.children[1].material.userData.cityCutWindows.length,1);
+  assert.ok(!city.children[1].material.userData.cityCutWindows.some(r=>r[0]===7));
 });

@@ -99,5 +99,205 @@
       -0.13271,
       -0.44097
     ]
+  },
+  {
+    "id": "olivee",
+    "name": "올리브 · 사정로57번길 7-6",
+    "group": "황리단길 · 상점 외관",
+    "lon": 129.2090840523,
+    "lat": 35.837193989,
+    "zoom": 13,
+    "detail": "공개 사진 재구성 · 연두색 골목 문, 밝은 회벽, 목제 통유리, 정원 · 배치 근사",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=7295&mnu_uid=2287",
+    "osm": "https://www.openstreetmap.org/way/1483480080",
+    "xy": [
+      -172.9167,
+      577.2184
+    ],
+    "elevation": 39.469,
+    "mapPoint": [
+      35.8372103751,
+      129.2090464569
+    ],
+    "address": "사정로57번길 7-6",
+    "modelNode": "shop_olivee",
+    "photo": "https://kr.trip.com/moments/detail/gyeongju-431-119446416/",
+    "positionSource": "https://gyeongju.webforai.kr/places/ollibeu/",
+    "facadeFrame": [
+      8.0,
+      1.88,
+      8.4
+    ],
+    "frameDirection": [
+      0.0573,
+      0.15,
+      -0.8784
+    ],
+    "cut": [
+      -0.17756,
+      -0.57775,
+      -0.16777,
+      -0.56576
+    ]
+  },
+  {
+    "id": "no-words",
+    "name": "노워즈 · 태종로 744",
+    "group": "황리단길 · 상점 외관",
+    "lon": 129.2093640658,
+    "lat": 35.8393043729,
+    "zoom": 13,
+    "detail": "공개 사진 재구성 · 초록 출입구, 흰 사각 타일, 붉은 상단 간판, 2층 작은 가게 · 배치 근사",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=22&mnu_uid=2287",
+    "osm": "https://www.openstreetmap.org/way/1479836716",
+    "xy": [
+      -147.6451,
+      811.7496
+    ],
+    "elevation": 41.94947,
+    "mapPoint": [
+      35.8392661,
+      129.209417
+    ],
+    "address": "태종로 744",
+    "modelNode": "shop_no-words",
+    "photo": "https://kr.trip.com/moments/detail/gyeongju-431-144822344/",
+    "positionSource": "https://82rg.com/nearby/restaurant/469700",
+    "facadeFrame": [
+      7.15,
+      2.7,
+      7.9
+    ],
+    "frameDirection": [
+      -0.2657,
+      0.15,
+      -0.8441
+    ],
+    "cut": [
+      -0.15179,
+      -0.81301,
+      -0.14126,
+      -0.80104
+    ]
+  },
+  {
+    "id": "hwangnam-jutaek",
+    "name": "황남주택 · 포석로1050번길 45-8",
+    "group": "황리단길 · 상점 외관",
+    "lon": 129.2148368481,
+    "lat": 35.8347764178,
+    "zoom": 13,
+    "detail": "공개 사진 재구성 · 흰 회벽에 검은 창호, 세로 상호, 자갈 마당과 야외 좌석 · 배치 근사",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=379&mnu_uid=4812",
+    "osm": "https://www.openstreetmap.org/way/1481128700",
+    "xy": [
+      346.2803,
+      308.5489
+    ],
+    "elevation": 42.72467,
+    "mapPoint": [
+      35.8348088,
+      129.2148407
+    ],
+    "address": "포석로1050번길 45-8",
+    "modelNode": "shop_hwangnam-jutaek",
+    "photo": "https://www.coteacote.co.kr/INNERCIRCLE/?bmode=view&idx=6681657",
+    "positionSource": "https://findby.co.kr/details/38166-471304716228-st-652b3d988c641f9e389cc2e5",
+    "facadeFrame": [
+      12.8,
+      1.88,
+      12.6
+    ],
+    "frameDirection": [
+      -0.1663,
+      0.15,
+      1.1061
+    ],
+    "cut": [
+      0.33963,
+      -0.31716,
+      0.35473,
+      -0.30708
+    ]
+  },
+  {
+    "id": "hwangnam-toad",
+    "name": "황남 두꺼비식당 · 포석로1050번길 16",
+    "group": "황리단길 · 상점 외관",
+    "lon": 129.2109172275,
+    "lat": 35.8345283236,
+    "zoom": 13,
+    "detail": "공개 사진 재구성 · 붉은 전구 포털, 낮은 검은 기와, 대나무와 입간판 · 배치 근사",
+    "source": "https://www.gyeongju.go.kr/tour_bak/page.do?cmd=2&con_uid=7482&mnu_uid=2287",
+    "osm": "https://www.openstreetmap.org/way/1481581496",
+    "xy": [
+      -7.4703,
+      280.9777
+    ],
+    "elevation": 40.38039,
+    "mapPoint": [
+      35.834491289,
+      129.2109158042
+    ],
+    "address": "포석로1050번길 16",
+    "modelNode": "shop_hwangnam-toad",
+    "photo": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=fe89168c-6d2f-44c1-8236-9e7ebbe070e0",
+    "positionSource": "https://gyeongju.webforai.kr/places/hwangnamdukkeobisikdang/",
+    "facadeFrame": [
+      7.35,
+      1.88,
+      7.9
+    ],
+    "frameDirection": [
+      0.0312,
+      0.15,
+      -0.8795
+    ],
+    "cut": [
+      -0.01223,
+      -0.28141,
+      -0.00308,
+      -0.27367
+    ]
+  },
+  {
+    "id": "premium-dance-studio",
+    "name": "프리미엄댄스학원 · 중앙로29번길 4",
+    "group": "경주 도심 · 문화시설",
+    "lon": 129.2114909647,
+    "lat": 35.842601467,
+    "zoom": 13,
+    "detail": "공식 채널 주소·2층 및 OSM 윤곽 확인 · 외관 사진 미확인, 창호·간판은 개념 표현",
+    "source": "https://www.youtube.com/channel/UCBatunD4YgAwzy8Xrd1ucOw",
+    "osm": "https://www.openstreetmap.org/way/1479834501",
+    "xy": [
+      44.3102,
+      1178.1622
+    ],
+    "elevation": 45.13798,
+    "mapPoint": [
+      35.8426486,
+      129.2114958
+    ],
+    "address": "중앙로29번길 4, 2층 (노동동 104-2)",
+    "modelNode": "shop_premium-dance-studio",
+    "positionSource": "https://findby.co.kr/details/38154-471304716089-st-652b12fc8c641f9e388efc9e",
+    "facadeFrame": [
+      15.9,
+      2.7,
+      12.6
+    ],
+    "approximate": true,
+    "frameDirection": [
+      -0.0065,
+      0.15,
+      1.12
+    ],
+    "cut": [
+      0.02913,
+      -1.1975,
+      0.05273,
+      -1.17781
+    ]
   }
 ]

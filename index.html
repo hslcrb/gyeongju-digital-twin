@@ -13,6 +13,15 @@
     <nav id="places" aria-label="주요 장소"></nav>
     <details id="sources"><summary>자료와 모델 범위</summary><p>비공식 초기판. 건물 외곽과 지형은 지도 자료, 자세한 지붕과 외관은 표시된 범위에서 추정. 현장 안내용이 아닙니다.</p>
     <p><a href="https://github.com/KnellBalm/kr-admin-geojson">국가공간정보포털 경계 / 변환본</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+    <details class="natural-preview"><summary>하늘 미리보기</summary>
+    <div class="street-time"><button type="button" id="street-light" aria-pressed="false" aria-describedby="street-light-status">밤으로 전환</button><button type="button" id="street-magic">매직아워</button><button type="button" id="street-now" aria-pressed="false">지금</button><small id="street-light-status"></small></div>
+    <div class="street-clock">
+      <label>경주 날짜 <input id="street-date" type="date" min="2000-01-01" max="2099-12-31"></label>
+      <label>하루의 시각 <input id="street-minute" type="range" min="0" max="1439" step="1" value="870"></label>
+      <button type="button" id="street-look-up" hidden>밤하늘 올려다보기</button>
+    </div>
+    </details>
+    <p>경주 예보 <a href="https://open-meteo.com/">Open-Meteo</a> · 촬영 하늘: <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky">Poly Haven (CC0)</a> · 밤하늘: <a href="./licenses/d3-celestial-stars.txt">d3-celestial 별 목록 (BSD 3-Clause)</a> · 경주 기준 주요 별의 방향을 계산하고, 해당 시간대 예보에 맞는 하늘을 표시합니다.</p>
     <p>produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p></details>
   </aside>
   <section id="map" aria-label="경주 3D 모델">
@@ -41,3 +50,4 @@
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
+
