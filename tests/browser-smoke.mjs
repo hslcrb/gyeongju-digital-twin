@@ -393,6 +393,30 @@ try {
       console.log(width+'px: five real terrace, venue, market and river views; one city with matched vegetation detail; OK');
       continue;
     }
+    if(process.env.GYEONGJU_NIGHT_WALL_PINE_ONLY==='1'){
+      const scenes=[
+        ['경주읍성 · 향일문과 동성벽','gyeongju-eupseong-exterior.glb'],
+        ['경주시립도서관 본관','gyeongju-city-library-exterior.glb'],
+        ['전촌솔밭해변 · 접지한 해송 두 숲','jeonchon-pine-grove-city.glb'],
+        ['경주 서천 · 흥무공원 앞 둔치','seocheon-left-bank.glb'],
+        ['경주 서천 · 가을 억새 둔치','seocheon-left-bank.glb'],
+      ];
+      for(const [name,asset] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(asset==='gyeongju-eupseong-exterior.glb'){
+          assert.deepEqual(await evalJs("(()=>{const m=document.querySelector('#map').dataset;return [m.gyochonProxy,m.busTerminalProxy,m.eupseongProxy]})()"),['82','47','22']);
+        }
+        if(asset==='jeonchon-pine-grove-city.glb')
+          assert.equal(await evalJs("document.querySelector('#map').dataset.jeonchonGrove"),'ready');
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){
       const views=[
         ['경주 요금소','gyeongju-toll.glb','toll'],
@@ -681,7 +705,15 @@ try {
     console.log(width+'px: one canvas, passive world assembly, persistent detail layers and Access retry; OK');
   }
 }finally{
-  ws?.close();p.kill('SIGTERM');server.close();await Promise.race([new Promise(r=>p.once('exit',r)),nap(500)]);
+  const stopped=new Promise(r=>p.once('exit',r));
+  ws?.close();
+  p.kill('SIGTERM');
+  server.close();
+  server.closeAllConnections?.();
+  p.stderr.destroy();
+  await Promise.race([stopped,nap(650)]);
+  if(p.exitCode===null&&p.signalCode===null)p.kill('SIGKILL');
+  p.unref();
   rmSync(dir,{force:true,recursive:true,maxRetries:3});
 }
 
