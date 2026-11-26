@@ -440,8 +440,6 @@ try {
     if(process.env.GYEONGJU_NIGHT_GAMPO_AND_BUKCHEON_ONLY==='1'){
       const visits=[
         ['감포읍 · 감포읍행정복지센터','gampo-office.glb','office'],
-        ['나정 오토캠핑장 · 공개 안내실','najeong-camp-info-exterior-city.glb','camp'],
-        ['나정 오토캠핑장 · 안내실 외부 모서리','najeong-camp-info-exterior-city.glb','camp-corner'],
         ['바라다 · 감포로 항구 앞 백색 외관','gampo-barada-frontage.glb','barada'],
         ['북천 알천북로 · 초여름 큰금계국 비탈','bukcheon-flower-verge.glb','verge'],
         ['북천 · 큰금계국 꽃잎 가까이','bukcheon-flower-verge.glb','petals']
@@ -463,7 +461,6 @@ try {
         assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
         assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
         if(id==='office')assert.equal(await evalJs("document.querySelector('#map').dataset.gampoOfficeProxy"),'10');
-        if(id==='camp')assert.equal(await evalJs("document.querySelector('#map').dataset.najeongInfoGround"),'ready');
         if(id==='barada')assert.equal(await evalJs("document.querySelector('#map').dataset.gampoBaradaGround"),'ready');
         if(id==='verge')previousCount=await focusFlowerMore(0);
         if(id==='petals')await focusFlowerMore(previousCount);
@@ -475,7 +472,10 @@ try {
       }
       for(const n of ['gampo.glb','gampo-nature-coast.glb'])assert.ok(mountedBefore.includes(n),n);
       assert.deepEqual(graphicsErrors,[]);
-      console.log(width+'px: six public Gampo and Bukcheon views; exact office faces; same 107 flower batches');
+      assert.equal(mountedBefore.includes('najeong-camp-info-exterior-city.glb'),false);
+      assert.equal(req.slice(first).includes('/najeong-camp-info-exterior-city.glb'),false);
+      assert.equal(await evalJs("[...document.querySelectorAll('#places button')].some(b=>b.textContent.includes('나정 오토캠핑장 ·'))"),false);
+      console.log(width+'px: four public Gampo and Bukcheon views, held reference does not register or download');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_ANGANG_AND_RIDGE_ONLY==='1'){
