@@ -506,6 +506,12 @@ detail(['premium-dance-studio'],'premium-dance-building.glb',4,
 
 export default defineConfig({
   base:'./', publicDir:'assets', server:{fs:{strict:true}},
+  // Keep the versioned renderer reusable across asset and place changes.
+  build:{rollupOptions:{output:{manualChunks(id){
+    const name=id.replaceAll('\\','/');
+    if(name.includes('/node_modules/three/build/')||name.includes('/node_modules/three/src/'))return 'viewer-three-core';
+  }}}},
+
   plugins:[{name:'draken-authoring-route',
     generateBundle(){
       if(readyRide&&drakenPoints)this.emitFile({type:'asset',fileName:'draken-track.json',source:drakenPoints});
