@@ -73,7 +73,7 @@ export function createEastSea(){
         decorated.add(material);
         const compile=material.onBeforeCompile.bind(material);
         const key=material.customProgramCacheKey();
-        const shoreDepth=material.name.startsWith('Sea_GampoNature_ShoreDepth');
+        const shoreDepth=/^Sea_(?:GampoNature_ShoreDepth|Munmu_Shore)/.test(material.name);
         material.onBeforeCompile=(shader,renderer)=>{
           compile(shader,renderer);
           shader.uniforms.seaClock=clock; shader.uniforms.seaDay=day;
