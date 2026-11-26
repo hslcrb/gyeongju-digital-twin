@@ -64,3 +64,13 @@ test('the Seokbinggo grass mound is solid ground without marking walls as terrai
   assert.equal(floor.add(triangle('석빙고_남측_석축',2)),false);
   assert.ok(Math.abs(floor.height(.2,.2)-.4)<1e-6);
 });
+
+test('new Oreung exterior mounds prevent the flight camera from parking underground',()=>{
+ const floor=createFlightTerrain();
+ floor.add(triangle('Copernicus DSM',.15));
+ const mound=triangle('Oreung_Mound_south-twin',.7);
+ floor.add(mound);
+ assert.ok(floor.height(.05,.05)>.72);
+ const eye={x:.05,y:.8,z:.05};sweepFlight(eye,0,-1,0,floor.height);
+ assert.ok(eye.y>floor.height(.05,.05));
+});

@@ -1,3 +1,5 @@
+import {createOreungPineLod} from './oreung-pine-lod';
+import oreungForestFootprints from './oreung-forest-footprints.json';
 import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-data';
 import {createEastSea} from './east-sea';
 import './style.css';
@@ -128,6 +130,7 @@ const flight=createFreeFlight({
   },
 });
 const eastSea=createEastSea();
+const oreungPines=createOreungPineLod();
 const reducedSeaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 reducedSeaMotion.addEventListener('change',draw);
 document.addEventListener('visibilitychange',draw);
@@ -159,6 +162,11 @@ function draw(){
         }
         if(map.dataset.flowerBatches!==String(active))map.dataset.flowerBatches=String(active);
         if(map.dataset.flowerSilhouettes!==String(silhouettes))map.dataset.flowerSilhouettes=String(silhouettes);
+      }
+      const oreung=oreungPines.update(camera);
+      if(oreung){
+        const key=oreung.join('/');
+        if(map.dataset.oreungPines!==key)map.dataset.oreungPines=key;
       }
       renderer.render(scene,camera);
       if(seaMoving)draw();});
@@ -426,6 +434,10 @@ const world=createContinuousWorld(cityRoot,
         eastGardenBatches=[...byKey.values()];
         eastGardenLastEye.set(Infinity,Infinity,Infinity);
       }
+      if(spec.asset==='oreung-exterior.glb'){
+        oreungPines.install(model);
+        forest?.setLocalPlantingPolygons('oreung',oreungForestFootprints);
+      }
       mounted.set(spec.asset,model);
       if(spec.asset==='city-detail.glb'||spec.asset==='gyochon-choi-exterior.glb'){
         const city=mounted.get('city-detail.glb'),replacement=mounted.get('gyochon-choi-exterior.glb');
@@ -615,6 +627,7 @@ async function openModel(){
         });
         forest.setLocalWoodland(mounted.has('gyerim-woodland.glb'));
         if(mounted.has('bomun-pavilion-exterior.glb'))forest.setLocalPlanting(bomunPavilion);
+        if(mounted.has('oreung-exterior.glb'))forest.setLocalPlantingPolygons('oreung',oreungForestFootprints);
         for(const layer of mounted.values())forest.decorate(layer);
         map.dataset.forestCells=String(forest.coverage);
         draw();
