@@ -1,0 +1,56 @@
+[
+  {
+    "id": "bonggil-landward-sand",
+    "name": "봉길대왕암해변 · 육지 쪽 모래",
+    "group": "동해 · 봉길대왕암해변",
+    "xy": [
+      24597.88559158768,
+      -10038.478794120967
+    ],
+    "elevation": 3.694622039794922,
+    "lat": 35.74167067276643,
+    "lon": 129.4835489988327,
+    "zoom": 67,
+    "frameDirection": [
+      52,
+      31,
+      55
+    ],
+    "eyeOffsetMetres": [
+      52,
+      31,
+      55
+    ],
+    "frameFovDegrees": 47,
+    "frameNearMetres": 0.13,
+    "detail": "공개 백사장의 육지 안쪽 부분 · 기존 해안선·동해와 대왕암 유지",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4713"
+  },
+  {
+    "id": "bonggil-landward-herbs",
+    "name": "봉길대왕암해변 · 모래와 잔풀",
+    "group": "동해 · 봉길대왕암해변",
+    "xy": [
+      24579.488066819526,
+      -9996.865438948278
+    ],
+    "elevation": 2.525189971923828,
+    "lat": 35.742045122566424,
+    "lon": 129.48334515094757,
+    "zoom": 9,
+    "frameDirection": [
+      -2.4,
+      2.8,
+      6.4
+    ],
+    "eyeOffsetMetres": [
+      -2.4,
+      2.8,
+      6.4
+    ],
+    "frameFovDegrees": 49,
+    "frameNearMetres": 0.13,
+    "detail": "항공에서 확인되는 16m² 정도의 작은 잔풀 경계 · 출입로·수종 상세는 재현하지 않음",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4713"
+  }
+]
