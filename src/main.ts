@@ -1,3 +1,5 @@
+import {createTohamWoodyLod} from './toham-woody-lod';
+import tohamWoodyForestFootprints from './toham-woody-forest-footprints.json';
 import {createBukcheonFlowerLod} from './bukcheon-flower-lod';
 import {createDanseokHillLod} from './danseok-hill-lod';
 import danseokHillForestFootprints from './danseok-hill-forest-footprints.json';
@@ -20,6 +22,7 @@ import {createOreungPineLod} from './oreung-pine-lod';
 import oreungForestFootprints from './oreung-forest-footprints.json';
 import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-data';
 import {createEastSea} from './east-sea';
+import {exactCivicRoadsReady} from './civic-road-readiness';
 import {updateJjondeugiSignOwnership} from './jjondeugi-sign-ownership';
 import './style.css';
 import {retainStaticGLBTransforms} from './static-glb-transforms';
@@ -51,6 +54,7 @@ declare const __BACKGROUND_LAYERS__:WorldLayer[];
 declare const __SHOP_CUTS__:Rect[];
 declare const __CITY_PROXY_OWNERS__:Record<string,ProxyFaceSpec>;
 declare const __GAMPO_PROXY_OWNERS__:Record<string,ProxyFaceSpec>;
+declare const __CHEONBUK_ROAD_HOSTS__:Record<string,string>;
 declare const __DRAKEN_RIDE__:{routeRevision:string;revision:string;ktx?:{power:string;coach:string}}|null;
 const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center',...__EXTRA_PLACES__.filter(p=>p.modelNode&&p.group.startsWith("황리단길")).map(p=>p.id)]);
 const replacements = new Map(__EXTRA_PLACES__.map(place=>[place.id,place]));
@@ -177,6 +181,7 @@ const bomunNorthCanopy=createBomunNorthCanopyLod();
 const gwanseongPines=createGwanseongPineLod();
 const bukcheonFlowers=createBukcheonFlowerLod();
 const danseokHill=createDanseokHillLod();
+const tohamWoody=createTohamWoodyLod();
 const danseokShadowReceivers=new Map<Mesh,boolean>();
 const samneungPines=createSamneungPineLod();
 const hwangseongPark=createHwangseongParkLod();
@@ -213,6 +218,11 @@ function draw(){
         }
         if(map.dataset.flowerBatches!==String(active))map.dataset.flowerBatches=String(active);
         if(map.dataset.flowerSilhouettes!==String(silhouettes))map.dataset.flowerSilhouettes=String(silhouettes);
+      }
+      const woody=tohamWoody.update(camera);
+      if(woody){
+        const key=woody.join('/');
+        if(map.dataset.tohamWoodyLayers!==key)map.dataset.tohamWoodyLayers=key;
       }
       const hill=danseokHill.update(camera);
       if(hill){
@@ -484,10 +494,12 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
   const wantCity=asset==='city-detail.glb'&&cityProxyAssets.length;
   const wantGampo=asset==='gampo.glb'&&gampoProxyAssets.length;
   const wantPaintHost=asset==='road-network-central.glb'||asset==='city-detail.glb';
-  if((wantCity||wantGampo||wantPaintHost)&&globalThis.crypto?.subtle){
+  const wantCivicHost=Object.hasOwn(__CHEONBUK_ROAD_HOSTS__,asset);
+  if((wantCity||wantGampo||wantPaintHost||wantCivicHost)&&globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
     const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
     if(wantPaintHost&&sha)scene.userData.terminalPaintHostSha256=sha;
+    if(wantCivicHost&&sha)scene.userData.verifiedCivicRoadSha256=sha;
     if(wantCity)cityMasks.set(scene,prepareLayeredProxyExclusion(scene,__CITY_PROXY_OWNERS__,sha));
     if(wantGampo)gampoMasks.set(scene,prepareLayeredProxyExclusion(scene,__GAMPO_PROXY_OWNERS__,sha));
   }
@@ -579,6 +591,7 @@ const world=createContinuousWorld(cityRoot,
         eastGardenBatches=[...byKey.values()];
         eastGardenLastEye.set(Infinity,Infinity,Infinity);
       }
+      if(spec.asset==='toham-woody-slope.glb')tohamWoody.install(model);
       if(spec.asset==='danseok-hill-wood-edge.glb'){
         danseokHill.install(model);
         model.traverse(node=>{
@@ -619,6 +632,10 @@ const world=createContinuousWorld(cityRoot,
         map.dataset.bomunNorthForest='ready';
       }
       if(spec.asset==='danseok-hill-wood-edge.glb'&&selected?.id.startsWith('danseok-hill-'))setIllumination();
+      if(spec.asset==='toham-woody-slope.glb'&&forest){
+        forest.setLocalPlantingPolygons('toham-woody-slope',tohamWoodyForestFootprints);
+        map.dataset.tohamWoodyForest='ready';
+      }
       if(spec.asset==='danseok-hill-wood-edge.glb'&&forest){
         forest.setLocalPlantingPolygons('danseok-hill',danseokHillForestFootprints);
         map.dataset.danseokHillForest='ready';
@@ -679,6 +696,7 @@ const world=createContinuousWorld(cityRoot,
         forest?.clearLocalPlantingPolygons('sports-center-roof');
         map.dataset.sportsRoofForest='fallback';
       }
+      if(spec.asset==='toham-woody-slope.glb')map.dataset.tohamWoodyForest='fallback';
       if(spec.asset==='danseok-hill-wood-edge.glb')map.dataset.danseokHillForest='fallback';
       if(spec.asset==='gwanseong-pine-edge.glb')map.dataset.gwanseongForest='fallback';
       if(spec.asset==='samneung-exterior.glb')map.dataset.samneungForest='fallback';
@@ -690,6 +708,11 @@ const world=createContinuousWorld(cityRoot,
       const installed=updateJjondeugiSignOwnership(mounted.get('hwangridan-streetfronts.glb'),
         mounted.get('hwangnam-jjondeugi-sign.glb'),mounted.has('city-detail.glb'));
       map.dataset.jjondeugiSign=installed?'verified':'fallback';
+    }
+    const cheonbuk=mounted.get('cheonbuk-community-exterior-city.glb');
+    if(cheonbuk&&(spec.asset==='cheonbuk-community-exterior-city.glb'||Object.hasOwn(__CHEONBUK_ROAD_HOSTS__,spec.asset))){
+      cheonbuk.visible=exactCivicRoadsReady(__CHEONBUK_ROAD_HOSTS__,mounted);
+      map.dataset.cheonbukRoad=cheonbuk.visible?'verified':'waiting';
     }
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
@@ -892,6 +915,10 @@ async function openModel(){
         if(mounted.has('gyeongju-sports-center-exterior-city.glb')){
           forest.setLocalPlantingPolygons('sports-center-roof',sportsRoofFootprint);
           map.dataset.sportsRoofForest='ready';
+        }
+        if(mounted.has('toham-woody-slope.glb')){
+          forest.setLocalPlantingPolygons('toham-woody-slope',tohamWoodyForestFootprints);
+          map.dataset.tohamWoodyForest='ready';
         }
         if(mounted.has('danseok-hill-wood-edge.glb')){
           forest.setLocalPlantingPolygons('danseok-hill',danseokHillForestFootprints);
