@@ -1,0 +1,182 @@
+[
+  {
+    "id": "toll",
+    "name": "경주 요금소",
+    "xy": [
+      -1855.281,
+      -2432.063
+    ],
+    "lon": 129.1904432,
+    "lat": 35.8101155,
+    "group": "고속도로와 요금소",
+    "elevation": 40.185,
+    "zoom": 72,
+    "frameDirection": [
+      -0.83,
+      0.43,
+      1
+    ],
+    "detail": "한국도로공사 현장 사진과 OSM 지붕 윤곽 기반 · 부재 치수는 근사",
+    "asset": "gyeongju-toll.glb"
+  },
+  {
+    "id": "seo-toll",
+    "name": "서경주 요금소",
+    "xy": [
+      -11526.482,
+      961.553
+    ],
+    "lon": 129.0832845,
+    "lat": 35.8406524,
+    "group": "고속도로와 요금소",
+    "elevation": 116.8745,
+    "zoom": 72,
+    "frameDirection": [
+      0.21,
+      0.47,
+      0.93
+    ],
+    "detail": "실제 OSM 지붕 외곽과 접근로 · 높이·부스·마감은 근사",
+    "asset": "gyeongju-seo-toll.glb"
+  },
+  {
+    "id": "dong-toll",
+    "name": "동경주 요금소",
+    "xy": [
+      20251.93,
+      -5972.513
+    ],
+    "lon": 129.435395,
+    "lat": 35.7782575,
+    "group": "고속도로와 요금소",
+    "elevation": 65.621,
+    "zoom": 72,
+    "frameDirection": [
+      0.91,
+      0.51,
+      0.68
+    ],
+    "detail": "실제 OSM 지붕 외곽과 접근로 · 높이·부스·마감은 근사",
+    "asset": "gyeongju-dong-toll.glb"
+  },
+  {
+    "id": "nam-toll",
+    "name": "남경주 요금소",
+    "xy": [
+      9302.09,
+      -10360.492
+    ],
+    "lon": 129.3140688,
+    "lat": 35.7387731,
+    "group": "고속도로와 요금소",
+    "elevation": 91.719,
+    "zoom": 72,
+    "frameDirection": [
+      -0.22,
+      0.47,
+      1
+    ],
+    "detail": "실제 OSM 지붕 외곽과 접근로 · 높이·부스·마감은 근사",
+    "asset": "gyeongju-nam-toll.glb"
+  },
+  {
+    "id": "expressway-gyeongju",
+    "name": "경주 나들목 · 경부고속도로",
+    "group": "고속도로 · 나들목",
+    "lat": 35.80923427995537,
+    "lon": 129.18800862659631,
+    "xy": [
+      -2075,
+      -2530
+    ],
+    "elevation": 43.2,
+    "zoom": 510,
+    "frameDirection": [
+      0.24,
+      0.83,
+      0.44
+    ],
+    "detail": "고속국도 1호 · OSM 본선과 진출입로, 지형·폭은 근사",
+    "asset": "gyeongju-expressways.glb"
+  },
+  {
+    "id": "expressway-seogyeongju",
+    "name": "서경주 나들목 · 경부고속도로",
+    "group": "고속도로 · 나들목",
+    "lat": 35.8425730122737,
+    "lon": 129.08346712873416,
+    "xy": [
+      -11510,
+      1175
+    ],
+    "elevation": 112.21,
+    "zoom": 540,
+    "frameDirection": [
+      0.34,
+      0.86,
+      0.52
+    ],
+    "detail": "고속국도 1호 · OSM 본선과 진출입로, 지형·폭은 근사",
+    "asset": "gyeongju-expressways.glb"
+  },
+  {
+    "id": "expressway-donggyeongju",
+    "name": "동경주 나들목 · 동해고속도로",
+    "group": "고속도로 · 나들목",
+    "lat": 35.778909980923586,
+    "lon": 129.43648166205563,
+    "xy": [
+      20350,
+      -5900
+    ],
+    "elevation": 55.66,
+    "zoom": 950,
+    "frameDirection": [
+      0.32,
+      0.94,
+      0.55
+    ],
+    "detail": "고속국도 65호 · OSM 본선과 진출입로, 지형·폭은 근사",
+    "asset": "gyeongju-expressways.glb"
+  },
+  {
+    "id": "expressway-namgyeongju",
+    "name": "남경주 나들목 · 동해고속도로",
+    "group": "고속도로 · 나들목",
+    "lat": 35.736401972429185,
+    "lon": 129.31454428166634,
+    "xy": [
+      9345,
+      -10624
+    ],
+    "elevation": 84.28,
+    "zoom": 690,
+    "frameDirection": [
+      0.25,
+      0.87,
+      0.53
+    ],
+    "detail": "고속국도 65호 · OSM 본선과 진출입로, 지형·폭은 근사",
+    "asset": "gyeongju-expressways.glb"
+  },
+  {
+    "id": "expressway-daegupo-north",
+    "name": "경주 북부 · 대구포항고속도로",
+    "group": "고속도로 · 나들목",
+    "lat": 36.05344836770687,
+    "lon": 129.26019599899396,
+    "xy": [
+      4440,
+      24610
+    ],
+    "elevation": 71.22,
+    "zoom": 1280,
+    "frameDirection": [
+      0.54,
+      0.77,
+      1.02
+    ],
+    "detail": "고속국도 20호 · OSM 본선과 진출입로, 지형·폭은 근사",
+    "asset": "gyeongju-expressways.glb"
+  }
+]

@@ -1,0 +1,126 @@
+{
+  "baseline": {
+    "overview": [
+      {
+        "matrixCalls": 110880,
+        "drawCalls": 1241,
+        "triangles": 1522535,
+        "cpuMs": 10.599999999627471
+      },
+      {
+        "matrixCalls": 110880,
+        "drawCalls": 1241,
+        "triangles": 1522535,
+        "cpuMs": 9.599999999627471
+      },
+      {
+        "matrixCalls": 110880,
+        "drawCalls": 1241,
+        "triangles": 1522535,
+        "cpuMs": 17.200000000186265
+      }
+    ],
+    "토함산": [
+      {
+        "matrixCalls": 111760,
+        "drawCalls": 28,
+        "triangles": 1173917,
+        "cpuMs": 11.200000000186265
+      },
+      {
+        "matrixCalls": 111760,
+        "drawCalls": 28,
+        "triangles": 1173917,
+        "cpuMs": 11.100000000558794
+      },
+      {
+        "matrixCalls": 111760,
+        "drawCalls": 28,
+        "triangles": 1173917,
+        "cpuMs": 10.800000000745058
+      }
+    ],
+    "첨성대": [
+      {
+        "matrixCalls": 112400,
+        "drawCalls": 207,
+        "triangles": 1016861,
+        "cpuMs": 16.40000000037253
+      },
+      {
+        "matrixCalls": 112400,
+        "drawCalls": 207,
+        "triangles": 1016861,
+        "cpuMs": 15.899999999441206
+      },
+      {
+        "matrixCalls": 112400,
+        "drawCalls": 207,
+        "triangles": 1016861,
+        "cpuMs": 16.100000000558794
+      }
+    ]
+  },
+  "optimized": {
+    "overview": [
+      {
+        "matrixCalls": 1520,
+        "drawCalls": 1241,
+        "triangles": 1522535,
+        "cpuMs": 0.8999999994412065
+      },
+      {
+        "matrixCalls": 1520,
+        "drawCalls": 1241,
+        "triangles": 1522535,
+        "cpuMs": 0.5
+      },
+      {
+        "matrixCalls": 1520,
+        "drawCalls": 1241,
+        "triangles": 1522535,
+        "cpuMs": 0.5
+      }
+    ],
+    "토함산": [
+      {
+        "matrixCalls": 2400,
+        "drawCalls": 28,
+        "triangles": 1173917,
+        "cpuMs": 0.39999999944120646
+      },
+      {
+        "matrixCalls": 2400,
+        "drawCalls": 28,
+        "triangles": 1173917,
+        "cpuMs": 0.2999999998137355
+      },
+      {
+        "matrixCalls": 2400,
+        "drawCalls": 28,
+        "triangles": 1173917,
+        "cpuMs": 0.2999999998137355
+      }
+    ],
+    "첨성대": [
+      {
+        "matrixCalls": 3040,
+        "drawCalls": 207,
+        "triangles": 1016861,
+        "cpuMs": 0.40000000037252903
+      },
+      {
+        "matrixCalls": 3040,
+        "drawCalls": 207,
+        "triangles": 1016861,
+        "cpuMs": 0.5
+      },
+      {
+        "matrixCalls": 3040,
+        "drawCalls": 207,
+        "triangles": 1016861,
+        "cpuMs": 0.40000000037252903
+      }
+    ]
+  }
+}

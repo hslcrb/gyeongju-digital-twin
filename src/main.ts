@@ -1,6 +1,7 @@
 import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-data';
 import {createEastSea} from './east-sea';
 import './style.css';
+import {retainStaticGLBTransforms} from './static-glb-transforms';
 import './free-flight.css';
 import {createFlightTerrain} from './flight-terrain';
 import {createFreeFlight} from './free-flight';
@@ -28,10 +29,12 @@ declare const __BACKGROUND_LAYERS__:WorldLayer[];
 declare const __SHOP_CUTS__:Rect[];
 declare const __DRAKEN_RIDE__:{routeRevision:string;revision:string;ktx?:{power:string;coach:string}}|null;
 const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center',...__EXTRA_PLACES__.filter(p=>p.modelNode&&p.group.startsWith("황리단길")).map(p=>p.id)]);
+const replacements = new Map(__EXTRA_PLACES__.map(place=>[place.id,place]));
+const regionalIds = new Set(regionalPlaces.map(place=>place.id));
 const places: Place[] = regionalPlaces.flatMap(place => place.id === 'hwangridan'
   ? [place, ...__EXTRA_PLACES__.filter(detail => frontageIds.has(detail.id))]
-  : [place]);
-places.push(...__EXTRA_PLACES__.filter(place => !frontageIds.has(place.id)));
+  : [replacements.has(place.id)?{...replacements.get(place.id)!,group:place.group}:place]);
+places.push(...__EXTRA_PLACES__.filter(place => !frontageIds.has(place.id)&&!regionalIds.has(place.id)));
 const mountainPlaces:Place[]=mountains.places.map(({osmElevation,...p})=>({...p,zoom:300}));
 const ridgeShortcuts=['토함산','금오봉','고위봉','단석산','구미산','무장산','삼태봉','소금강산','낭산'];
 places.push(...ridgeShortcuts.flatMap(name=>mountainPlaces.find(p=>p.name===name)??[]));
@@ -191,11 +194,12 @@ function streetFov(width:number,distance:number){
 }
 function setIllumination(){
   const temple=selected?.id.startsWith('bulguksa')&&!!__DETAIL_LAYERS__[selected.id];
-  const local=(selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'||temple)?selected:undefined;
+  const toll=selected?.id.endsWith('toll')&&!!__DETAIL_LAYERS__[selected.id];
+  const local=(toll||selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'||temple)?selected:undefined;
   const center=local?new Vector3(local.xy[0]/1000,local.elevation*2/1000,-local.xy[1]/1000):new Vector3(0,0,0);
   if(temple&&selected?.id==='bulguksa')center.add(new Vector3(-.010,.018,-.089));
-  const shadowWidth=temple?.130:.022;
-  const shadowDistance=temple?.34:.12;
+  const shadowWidth=temple?.130:toll?.076:.022;
+  const shadowDistance=temple?.34:toll?.23:.12;
   if(sun.shadow.camera.right!==shadowWidth){
     sun.shadow.camera.left=sun.shadow.camera.bottom=-shadowWidth;
     sun.shadow.camera.right=sun.shadow.camera.top=shadowWidth;
@@ -235,9 +239,9 @@ function setIllumination(){
   sun.intensity=degree>-.8?(.43+1.67*astro.day)*(1-cover*.66):0;
   sun.color.setRGB(1,.97-warm*.28,.88-warm*.46);
   sun.target.position.copy(center);
-  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),temple?.155:local?.055:55);
+  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),temple?.155:toll?.114:local?.055:55);
   sun.castShadow=!!local&&degree>.5;
-  lamp.visible=lamp.castShadow=!!local&&!temple&&degree<4;
+  lamp.visible=lamp.castShadow=!!local&&!temple&&!toll&&degree<4;
   lamp.intensity=.00185*(1-astro.day);
   if(local){
     const v=__DETAIL_LAYERS__[local.id]?.frameDirection??[0,.1,1];
@@ -315,14 +319,15 @@ async function modelResponse(asset:string, revision:string) {
   }
   return {response,url};
 }
-async function modelData(asset:string,revision:string):Promise<Group>{
+async function modelData(asset:string,revision:string,rigid=false):Promise<Group>{
   const {response,url}=await modelResponse(asset,revision);
   const data=await response.arrayBuffer();
   strictGlb(data);
-  return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,url.href)).scene;
+  const {scene,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,url.href);
+  return rigid&&animations.length===0?retainStaticGLBTransforms(scene):scene;
 }
 const world=createContinuousWorld(cityRoot,
-  spec=>modelData(spec.asset,spec.revision),
+  spec=>modelData(spec.asset,spec.revision,true),
   (spec,model,error)=>{
     if(model){
       const join=terrainJoins.find(item=>item.asset===spec.asset);
@@ -335,6 +340,9 @@ const world=createContinuousWorld(cityRoot,
       redrapeAdministrative();
       flight.sync();
       if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
+      if(/^gyeongju-(?:seo-|dong-|nam-)?toll\.glb$/.test(spec.asset))model.traverse(node=>{
+        if(node instanceof Mesh){node.receiveShadow=true;node.castShadow=!/asphalt|paving|surface|stripe/i.test(node.name);}
+      });
       if(spec.asset==='bulguksa.glb')model.traverse(node=>{if(node instanceof Mesh){
         node.receiveShadow=!/roof|eaves|ridge|hips/i.test(node.name);
         node.castShadow=!/^Terrain_Bulguksa/.test(node.name);
@@ -498,7 +506,7 @@ reset.addEventListener('click',frame);
 fit();frame();
 async function openModel(){
   try{
-    const regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__);
+    const regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__,true);
     cityRoot.add(regionalModel);
     mounted.set('gyeongju.glb',regionalModel);
     applyWorldComposition(mounted,__SHOP_CUTS__);

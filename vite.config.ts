@@ -25,6 +25,9 @@ if (!bytes(schoolFacade)) {
 }
 const city = bytes('./src/city-detail-places.json');
 const cityPlaces = city && bytes('./assets/city-detail.glb') ? JSON.parse(city.toString('utf8')) : [];
+type ExpressPlace = {id:string;detail:string;asset:string;frameDirection:[number,number,number]};
+const expressData=bytes('./src/gyeongju-express-places.json');
+const expressPlaces=expressData?(JSON.parse(expressData.toString('utf8')) as ExpressPlace[]).filter(p=>bytes('./assets/'+p.asset)):[];
 const nature=bytes('./src/gampo-nature-places.json');
 const naturePlaces=nature&&bytes('./assets/gampo-nature-coast.glb')?JSON.parse(nature.toString('utf8')) as {
   id:string; detail:string; frameDirection:[number,number,number]
@@ -79,6 +82,7 @@ function detail(ids: string[], asset: string, priority: number, note: string, fr
 detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', 0,
   '도심 확대 · 공개 지도 윤곽 · 건물 높이와 재질은 근사');
 detail(['gampo'], 'gampo.glb', 1, '감포항 확대 · 공개 지도 해안·방파제 · 시설은 근사');
+for(const place of expressPlaces)detail([place.id],place.asset,6,place.detail,place.id.endsWith('toll'),place.frameDirection);
 for(const place of naturePlaces)detail([place.id],'gampo-nature-coast.glb',2,place.detail,false,place.frameDirection);
 detail(['bulguk-kindergarten','hwangseong-elementary','geunhwa-girls-middle'],
   'education-exteriors.glb', 7, '교육시설 · 위치 표기와 공개 자료 기반 외관 도식');
@@ -144,7 +148,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

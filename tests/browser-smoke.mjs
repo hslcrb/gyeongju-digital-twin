@@ -63,7 +63,7 @@ try {
     return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});ws.send(JSON.stringify({method,params,id}));});
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -112,6 +112,30 @@ try {
     assert.equal(originalCanvas,true);
     const cameraCanv=await evalJs("document.querySelector('canvas').getBoundingClientRect().width");
     assert.ok(cameraCanv>250&&cameraCanv<=width);
+    if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){
+      const views=[
+        ['경주 요금소','gyeongju-toll.glb','toll'],
+        ['서경주 요금소','gyeongju-seo-toll.glb','seo'],
+        ['동경주 요금소','gyeongju-dong-toll.glb','dong'],
+        ['남경주 요금소','gyeongju-nam-toll.glb','nam'],
+        ['경주 나들목 · 경부고속도로','gyeongju-expressways.glb','one'],
+        ['동경주 나들목 · 동해고속도로','gyeongju-expressways.glb','sixty-five'],
+        ['경주 북부 · 대구포항고속도로','gyeongju-expressways.glb','twenty'],
+      ];
+      for(const [spot,asset,id] of views){
+        await click(spot);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        if(process.env.SHOT_DIR){
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-express-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      for(const asset of new Set(views.map(v=>v[1])))assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: 4 toll plazas and all 3 expressway routes in one persistent WebGL world; GLBs single-loaded; OK');
+      continue;
+    }
     for(const [spot,file] of [['황리단길','district'],['경주 요금소','toll']]){
       const result=await evalJs(`(()=>{const b=[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)});b?.click();return {active:document.querySelector('#active').textContent,selected:b?.getAttribute('aria-current')};})()`);
       assert.equal(result.selected,'true');
