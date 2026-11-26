@@ -63,6 +63,26 @@
     ]
   },
   {
+    "id": "draken-gate",
+    "name": "드라켄 입구",
+    "group": "경주월드",
+    "lon": 129.28288821,
+    "lat": 35.83800907,
+    "zoom": 14.9,
+    "detail": "현장 사진 기반 용 조각·벽돌 입구 · 치수와 위치는 근사",
+    "elevation": 104.8288,
+    "xy": [
+      6488,
+      667.8
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Draken_(roller_coaster).jpg",
+    "frameDirection": [
+      -0.59,
+      0.09,
+      -0.81
+    ]
+  },
+  {
     "id": "draken-station",
     "name": "드라켄 · 무궁화호",
     "group": "경주월드",
