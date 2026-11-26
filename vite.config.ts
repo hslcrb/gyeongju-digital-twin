@@ -42,12 +42,22 @@ const parkPlacesData=bytes('./src/gyeongju-world-park-places.json');
 const parkAsset=bytes('./assets/gyeongju-world-park.glb');
 const drakenPoints=bytes('./src/draken-track.json');
 const drakenTrain=bytes('./assets/draken-mugunghwaho.glb');
+const ktxPower=bytes('./assets/ktx-sancheon-power.glb');
+const ktxCoach=bytes('./assets/ktx-sancheon-coach.glb');
 const parkPlaces=parkPlacesData&&parkAsset?JSON.parse(parkPlacesData.toString('utf8')) as {
-  id:string; detail:string; frameDirection:[number,number,number]
+  id:string; name:string; detail:string; frameDirection:[number,number,number]
 }[]:[];
 const readyRide=parkAsset&&drakenPoints&&drakenTrain?{
-  routeRevision:revision(drakenPoints), revision:revision(drakenTrain)
+  routeRevision:revision(drakenPoints), revision:revision(drakenTrain),
+  ktx:ktxPower&&ktxCoach?{power:revision(ktxPower),coach:revision(ktxCoach)}:undefined
 }:null;
+if(readyRide?.ktx){
+  const station=parkPlaces.find(place=>place.id==='draken-station');
+  if(station){
+    station.name='드라켄 · 가상 탑승';
+    station.detail='드라켄 승강장 · 무궁화호 / KTX-산천';
+  }
+}
 const details: Record<string, unknown> = {};
 const background: unknown[] = [];
 function detail(ids: string[], asset: string, priority: number, note: string, frameAsset?: boolean, frameDirection?: [number,number,number], frameNode?: string) {

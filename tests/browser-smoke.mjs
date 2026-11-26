@@ -197,7 +197,7 @@ try {
         const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
         writeFileSync(resolve(process.env.SHOT_DIR,width+'-gyeongju-world-gate.jpg'),Buffer.from(shot.data,'base64'));
       }
-      await click('드라켄 · 무궁화호');
+      await click(hasModel('ktx-sancheon-power.glb')&&hasModel('ktx-sancheon-coach.glb')?'드라켄 · 가상 탑승':'드라켄 · 무궁화호');
       const panelState=key=>evalJs("document.querySelector('#draken-ride').dataset."+key);
       const action=a=>evalJs("document.querySelector('#draken-ride [data-action="+a+"]').click()");
       const until=async(phase,tries=100)=>{
@@ -205,9 +205,19 @@ try {
         assert.fail('Draken phase not reached: '+phase);
       };
       await until('docked');
+      const withKtx=hasModel('ktx-sancheon-power.glb')&&hasModel('ktx-sancheon-coach.glb');
+      const stockRequests=()=>req.slice(first).filter(x=>x==='/ktx-sancheon-power.glb'||x==='/ktx-sancheon-coach.glb');
+      const choose=id=>evalJs(`(()=>{const s=document.querySelector('[data-draken-stock]');s.value=${JSON.stringify(id)};s.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+      const chooserDisabled=()=>evalJs("document.querySelector('[data-draken-stock]').disabled");
+      if(withKtx){
+        assert.equal(stockRequests().length,0);
+        await choose('ktx-sancheon');await until('docked');assert.equal(await panelState('stock'),'ktx-sancheon');
+        await choose('mugunghwa');await until('docked');assert.equal(await panelState('stock'),'mugunghwa');
+      }
       await action(width<500?'release':'board');await until('countdown');
       assert.equal(await panelState('view'),width<500?'chase':'cab');
       await until('running');
+      if(withKtx)assert.equal(await chooserDisabled(),true);
       await action('chase');
       assert.equal(await panelState('view'),'chase');
       if(process.env.SHOT_DIR){
@@ -218,8 +228,20 @@ try {
       await action('leave');assert.equal(await panelState('view'),'map');
       if(width>500&&process.env.FULL_RIDE==='1'){
         await until('arrived',900);
+        if(withKtx){
+          await choose('ktx-sancheon');await until('docked');
+          assert.equal(await panelState('stock'),'ktx-sancheon');
+          await action('release');await until('running');
+          if(process.env.SHOT_DIR){
+            const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+            writeFileSync(resolve(process.env.SHOT_DIR,width+'-ktx-draken-chase.jpg'),Buffer.from(shot.data,'base64'));
+          }
+          await until('arrived',900);
+          assert.equal(await chooserDisabled(),false);
+        }
         await action('board');await until('countdown');
       }
+      if(withKtx)assert.deepEqual(stockRequests().sort(),['/ktx-sancheon-coach.glb','/ktx-sancheon-power.glb']);
       assert.equal(req.slice(first).filter(x=>x==='/draken-mugunghwaho.glb').length,1);
       assert.equal(req.slice(first).filter(x=>x==='/draken-track.json').length,1);
       assert.equal(req.slice(first).filter(x=>x==='/gyeongju-world-park.glb').length,1);

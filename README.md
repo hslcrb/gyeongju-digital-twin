@@ -18,3 +18,5 @@
 - 한 좌표계에서 탐색: [연속 장면의 합성, 재생성 및 편집용 Blender 명령](docs/CONTINUOUS-WORLD.ko.md).
 
 - 추가 자료: [경주시 OSM 도로·차선·조명과 Blender 원본](docs/ROADS.ko.md) · [황리단길 3곳의 실제 사진 기반 상점 외관](docs/HWANGRIDAN-STREETFRONTS.ko.md) · [경주월드·드라켄과 무궁화호 탑승](docs/GYEONGJU-WORLD.ko.md).
+
+- 드라켄 승강장에서는 **무궁화호 / KTX-산천**을 선택할 수 있다. [산천 편성과 Blender 장면 추가 방법](docs/DEVLOG.ko.md#2026-11-26--드라켄에-ktx-산천-편성-추가).

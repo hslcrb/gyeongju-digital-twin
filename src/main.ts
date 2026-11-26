@@ -15,7 +15,7 @@ declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: (Place & {modelNode?:string})[];
 declare const __BACKGROUND_LAYERS__:WorldLayer[];
 declare const __SHOP_CUTS__:Rect[];
-declare const __DRAKEN_RIDE__:{routeRevision:string;revision:string}|null;
+declare const __DRAKEN_RIDE__:{routeRevision:string;revision:string;ktx?:{power:string;coach:string}}|null;
 const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center',...__EXTRA_PLACES__.filter(p=>p.modelNode).map(p=>p.id)]);
 const places: Place[] = regionalPlaces.flatMap(place => place.id === 'hwangridan'
   ? [place, ...__EXTRA_PLACES__.filter(detail => frontageIds.has(detail.id))]
@@ -191,15 +191,21 @@ const ride=__DRAKEN_RIDE__?createDrakenScene({
   root:cityRoot,camera,panel:document.querySelector<HTMLElement>('#draken-ride')!,draw,
   freeCamera:free=>{controls.enabled=free;},
   returnCamera:()=>{if(selected)show(selected);else frame();},
-  load:async()=>{
+  ktxAvailable:!!__DRAKEN_RIDE__.ktx,
+  loadRoute:async()=>{
     const cfg=__DRAKEN_RIDE__!;
     const park=__DETAIL_LAYERS__['draken-station'];
     if(!park||!await world.ensure(park))throw Error('Draken rails unavailable');
-    return Promise.all([
-      modelResponse('draken-track.json',cfg.routeRevision).then(({response})=>response.json() as Promise<CircuitSource>),
-      modelData('draken-mugunghwaho.glb',cfg.revision),
-    ]);
-  }
+    const {response}=await modelResponse('draken-track.json',cfg.routeRevision);
+    return response.json() as Promise<CircuitSource>;
+  },
+  loadStock:async id=>{
+    const cfg=__DRAKEN_RIDE__!;
+    if(id==='mugunghwa')return [await modelData('draken-mugunghwaho.glb',cfg.revision)];
+    if(!cfg.ktx)throw Error('KTX-Sancheon stock unavailable');
+    return Promise.all([modelData('ktx-sancheon-power.glb',cfg.ktx.power),
+      modelData('ktx-sancheon-coach.glb',cfg.ktx.coach)]);
+  },
 }):null;
 let group='';
 let groupEl:HTMLElement=menu;

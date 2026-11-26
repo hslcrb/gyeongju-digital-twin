@@ -48,7 +48,10 @@ def clip_ground(obj,rect):
 ground_joins=json.loads((root/'src/world-ground.json').read_text())
 join_rects={p['asset'][:-4]:(1000*p['rect'][0],-1000*p['rect'][3],
     1000*p['rect'][2],-1000*p['rect'][1]) for p in ground_joins}
+ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
+    if path.stem in ktx_parts:
+        continue
     if path.stem=='draken-mugunghwaho':
         helper=runpy.run_path(str(root/'scripts/assemble-draken-train.py'))
         helper['add_draken_train'](path,root)
@@ -113,6 +116,9 @@ for p in ground_joins:
     mat=bpy.data.materials.new(p['asset']+' land')
     mat.diffuse_color=(*(c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4 for c in rgb),1)
     mesh.materials.append(mat)
+
+if ktx_parts <= names and 'gyeongju-world-park' in names:
+    runpy.run_path(str(root/'scripts/assemble-draken-ktx.py'))['add_draken_ktx'](root,source_dir)
 
 for screen in bpy.data.screens:
     for area in screen.areas:
