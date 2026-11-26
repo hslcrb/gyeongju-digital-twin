@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -415,6 +415,20 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'){
+      assert.equal(await evalJs("document.querySelector('#quiet-view')?.getAttribute('aria-pressed')"),'false','quiet view initially off');
+      const before=await evalJs("document.querySelector('#map').clientWidth*document.querySelector('#map').clientHeight");
+      await evalJs("document.querySelector('#quiet-view').click()");
+      assert.deepEqual(await evalJs("[document.querySelector('#quiet-view').getAttribute('aria-pressed'), getComputedStyle(document.querySelector('#panel')).display, document.querySelector('canvas')===window.originalCanvas]"),['true','none',true]);
+      assert.ok(await evalJs("document.querySelector('#map').clientWidth*document.querySelector('#map').clientHeight")>before);
+      await evalJs("document.querySelector('#scene').focus();document.querySelector('#scene').dispatchEvent(new KeyboardEvent('keydown',{key:'i',bubbles:true,cancelable:true}))");
+      assert.deepEqual(await evalJs("[document.querySelector('#quiet-view').getAttribute('aria-pressed'),document.activeElement.id,document.querySelector('canvas')===window.originalCanvas]"),['false','scene',true]);
+      await evalJs("(()=>{const d=document.querySelector('#street-date');d.dispatchEvent(new KeyboardEvent('keydown',{key:'i',bubbles:true,cancelable:true}));})()");
+      assert.equal(await evalJs("document.querySelector('#quiet-view').getAttribute('aria-pressed')"),'false');
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: unobstructed view enters and restores the same canvas, keyboard-safe');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_ROYAL_RIVER_ONLY==='1'){

@@ -7,3 +7,12 @@
 #map[data-flight=active] #hint{display:block;max-width:calc(100% - 1.8rem);font-variant-numeric:tabular-nums}
 @media(max-width:690px){#flight-toggle{top:.5rem;right:.5rem}}
 @media(pointer:coarse){#flight-toggle{display:none}#badges{padding-right:0}}
+#quiet-view{position:absolute;top:.9rem;right:5.65rem;display:grid;place-items:center;width:42px;height:42px;padding:0;background:#172322e8}
+#quiet-view[aria-pressed=false] .quiet-return,#quiet-view[aria-pressed=true] .quiet-enter{display:none}
+#quiet-view[aria-pressed=true]{color:#f8dc9c;border-color:#bb9960}
+#badges{padding-right:8.3rem}
+#layout[data-quiet-view]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#layout[data-quiet-view] #panel,#layout[data-quiet-view] #map:not([data-detail=error]) #badges,
+#layout[data-quiet-view] #map:not([data-flight=active]) #hint{display:none}
+@media(max-width:690px){#quiet-view{top:.5rem;right:5.2rem}}
+@media(pointer:coarse){#quiet-view{right:.5rem}#badges{padding-right:3.2rem}}
