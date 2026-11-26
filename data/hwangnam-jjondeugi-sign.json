@@ -1,0 +1,26 @@
+{
+  "targetId": "hwangnam-jjondeugi",
+  "baseLayer": "hwangridan-streetfronts.glb",
+  "targetNode": "shop_hwangnam-jjondeugi",
+  "patchNode": "hwangnam-jjondeugi-sign-v2",
+  "address": "포석로 1078 (황남동 283-2)",
+  "osmWay": 1480931697,
+  "part": "east-of-street west-facing right bay sign strip only",
+  "rootTranslation": [-0.112579122, 0.0790786594, -0.57848376],
+  "rootQuaternion": [0, -0.72435689, 0, 0.68942523],
+  "rootScale": [0.00100000005, 0.00100000005, 0.00100000005],
+  "rootChildCountAtInspection": 29,
+  "legacySignParts": {
+    "StoreSign": {"positions": 1859, "material": "Ivory", "min": [0.325145469, 2.606430039, 0.140009863], "max": [3.342622500, 2.825843827, 0.150010123]},
+    "SignBacking_Steel": {"positions": 24, "material": "Steel", "min": [0.142129421, 2.550048828, 0.017509460], "max": [3.479043484, 2.909912109, 0.122505188]},
+    "Icon_Chili": {"positions": 4, "material": "Chili", "min": [0.310037136, 2.620117188, 0.130012512], "max": [0.720010281, 2.830078125, 0.130012512]}
+  },
+  "sources": {
+    "kto": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=a8264a27-3b43-4d3a-9f9b-d1312b293148",
+    "ktoExterior": "https://cdn.visitkorea.or.kr/img/call?cmd=VIEW&id=e1ee7f09-08cb-478d-a40e-eb4fc10f7f61",
+    "datedCloseup": "https://d12zq4w4guyljn.cloudfront.net/750_750_20260201071904332_photo_acaebb7723d3.webp",
+    "datedStreet": "https://gosary.tistory.com/449",
+    "osm": "https://www.openstreetmap.org/way/1480931697",
+    "esri": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+  }
+}
