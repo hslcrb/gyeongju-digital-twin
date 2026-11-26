@@ -6,6 +6,7 @@ import catalogue from './street-stars.json';
 
 import {horizontalDirection,localSiderealDegrees,naturalFrame} from './street-astronomy';
 import type {chooseWeatherPreset,ForecastSample} from './street-weather';
+import type {nightWeatherOptics} from './night-weather-optics';
 
 const horizonVertex=`
 varying vec3 vDirection;
@@ -19,7 +20,7 @@ export function createStreetSky(camera:PerspectiveCamera,redraw:()=>void) {
   const domeUniforms={
     night:{value:0}, hasDay:{value:0}, hasNight:{value:0},
     warmth:{value:0}, afterglow:{value:0}, cloudOffset:{value:.29}, clouds:{value:.75}, solar:{value:new Vector3()},
-    haze:{value:.08}, storm:{value:0},
+    storm:{value:0}, midnightVeil:{value:0}, midnightScatter:{value:0},
     dayPhoto:{value:null as Texture|null}, nightPhoto:{value:null as Texture|null},
   };
   const loader=new TextureLoader();
@@ -50,7 +51,7 @@ export function createStreetSky(camera:PerspectiveCamera,redraw:()=>void) {
     uniforms:domeUniforms, side:BackSide, depthTest:false, depthWrite:false, toneMapped:false,
     vertexShader:horizonVertex,
     fragmentShader:`
-      varying vec3 vDirection; uniform float night,hasDay,hasNight,warmth,afterglow,cloudOffset,clouds,haze,storm;
+      varying vec3 vDirection; uniform float night,hasDay,hasNight,warmth,afterglow,cloudOffset,clouds,storm,midnightVeil,midnightScatter;
       uniform vec3 solar;
       uniform sampler2D dayPhoto,nightPhoto;
       vec2 sphereUV(vec3 d,float twist) {
@@ -83,6 +84,9 @@ export function createStreetSky(camera:PerspectiveCamera,redraw:()=>void) {
         dark+=warmth*(vec3(.27,.115,.030)*exp(-raised*3.4)+vec3(.26,.07,-.033)*pop);
         clear=mix(clear,vec3(.63,.67,.69),haze*(.43+.4*hazeBand)*(1.-storm*.69));
         clear=mix(clear,vec3(.36,.42,.51),storm*.58);
+        // The foreground illuminance stays the same; scattering lowers contrast in the sky.
+        dark=mix(dark,vec3(.108,.128,.165),midnightVeil*(.52+.38*hazeBand));
+        dark+=vec3(.047,.031,.022)*midnightScatter*hazeBand;
         vec3 c=mix(clear,dark,night);
         gl_FragColor=vec4(mix(mix(vec3(.55,.58,.54),vec3(.05,.054,.067),night),c,ground),1.);
       }`,
@@ -140,7 +144,7 @@ export function createStreetSky(camera:PerspectiveCamera,redraw:()=>void) {
   domeGroup.add(fixedStars);
   return {
     group:domeGroup,
-    setTime(time:number,frame:ReturnType<typeof naturalFrame>,preset:ReturnType<typeof chooseWeatherPreset>,forecast?:ForecastSample) {
+    setTime(time:number,frame:ReturnType<typeof naturalFrame>,preset:ReturnType<typeof chooseWeatherPreset>,forecast:ForecastSample|undefined,optics:ReturnType<typeof nightWeatherOptics>) {
       const v=preset.variant,f=preset.family;
       domeUniforms.night.value=1-frame.day;
       domeUniforms.warmth.value=frame.warmth*(f==='golden'?v.warm: .17);
@@ -149,9 +153,10 @@ export function createStreetSky(camera:PerspectiveCamera,redraw:()=>void) {
       domeUniforms.cloudOffset.value=(frame.cloudOffset*.37+v.bearing)%1;
       const cover=forecast?forecast.cover/100:v.cloud;
       domeUniforms.clouds.value=.38+cover*.28+v.cloud*.32;
-      domeUniforms.haze.value=v.haze;
+      domeUniforms.midnightVeil.value=optics.veil;
+      domeUniforms.midnightScatter.value=optics.scatter;
       domeUniforms.storm.value=f==='rain'?.70:f==='snow'?.37:0;
-      opacity.value=frame.stars*Math.pow(1-cover,1.5);
+      opacity.value=frame.stars*Math.pow(1-cover,1.5)*optics.starTransmission;
       fixedStars.visible=opacity.value>.015;
       if(fixedStars.visible)placeStars(time);
       requestPhoto(v.photo);

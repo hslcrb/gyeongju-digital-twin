@@ -43,6 +43,7 @@ import {createStreetSky} from './street-sky';
 import {dateInKorea,koreanMinutes,naturalFrame,startOfKoreanDay,sunsetInGyeongju} from './street-astronomy';
 import {dressStreetfront,setStreetDampness} from './street-material';
 import {chooseWeatherPreset,sampleForecast,readForecast} from './street-weather';
+import {nightWeatherOptics} from './night-weather-optics';
 import {createDrakenScene} from './draken-scene';
 import type {CircuitSource} from './draken-ride';
 import {applyWorldComposition,bomunPavilion,nawonClearing,muyeolSteleClearing,createContinuousWorld,detailCameraNear,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
@@ -355,17 +356,21 @@ function setIllumination(){
   const magicHour=degree >= -7 && degree <= 11 ? (astro.direction[0]>0?'해뜰녘':'매직아워') : '';
   const weather=sampleForecast(forecast,naturalTime);
   const preset=chooseWeatherPreset(naturalTime,astro.altitude,weather);
-  sky.setTime(naturalTime,astro,preset,weather);
+  const optics=nightWeatherOptics(weather,astro.altitude);
+  sky.setTime(naturalTime,astro,preset,weather,optics);
+  canvas.dataset.nightStarTransmission=optics.starTransmission.toFixed(3);
   canvas.dataset.skyPreset=preset.variant.id;
   const cover=weather?weather.cover/100:preset.variant.cloud;
   eastSea.light((astro.day+.15*astro.afterglow)*(1-cover*.32));
   skyFog.color.set(night?0x152337:preset.family==='golden'?0xb49c87:0xa3aeb8);
-  const localHaze=preset.family==='fog'?.6+preset.variant.haze:
+  const presetHaze=preset.family==='fog'?.6+preset.variant.haze:
     preset.family==='rain'||preset.family==='snow'?.16+preset.variant.haze*.11:.008+preset.variant.haze*.033;
+  const localHaze=Math.max(presetHaze,optics.depth);
   // The overview camera stands tens of kilometres above the boundary, beyond
   // the surface aerosol layer. Keep regional relief legible; use full haze
   // when the camera is down in a mapped place.
   skyFog.density=selected?localHaze:Math.min(.0038,localHaze*.14);
+  canvas.dataset.weatherFogDensity=skyFog.density.toFixed(4);
   setStreetDampness(weather?.precipitation ? Math.min(1,weather.precipitation/.8) : 0);
   canvas.dataset.light=night?'night':magicHour?'twilight':'day';
   lightSwitch.setAttribute('aria-pressed',String(night));
