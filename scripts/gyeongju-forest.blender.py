@@ -128,7 +128,9 @@ def tree(col, kind, point, size, rot):
     ob = bpy.data.objects.new(kind, None)
     ob.instance_type = 'COLLECTION'
     ob.instance_collection, base = stock[kind]
-    ob.location, ob.rotation_euler.z, ob.scale = point, rot, (size / base,) * 3
+    ob.location, ob.rotation_euler.z = point, rot
+    spread = 1.27 if col == forest else 1.0
+    ob.scale = (spread * size / base, spread * size / base, size / base)
     col.objects.link(ob)
 
 grid = 24
@@ -149,18 +151,39 @@ mesh.update()
 ground = bpy.data.objects.new('24 m soil / WorldCover class 10', mesh)
 terrain.objects.link(ground)
 for shade, rgb in enumerate(((.035,.068,.025),(.045,.084,.032),(.054,.095,.039),(.105,.133,.055),(.117,.139,.066),(.100,.115,.054))):
-    mesh.materials.append(tint('Surface ' + str(shade + 1), rgb))
+    mat = tint('Surface ' + str(shade + 1), rgb)
+    nt = mat.node_tree
+    tex = nt.nodes.new('ShaderNodeTexNoise')
+    tex.inputs['Scale'].default_value = .16 if shade < 3 else .36
+    tex.inputs['Detail'].default_value = 3.5
+    nt.links.new(nt.nodes.new('ShaderNodeTexCoord').outputs['Object'], tex.inputs['Vector'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = (*(c * .55 for c in rgb), 1)
+    ramp.color_ramp.elements[1].color = (*(c * 1.34 for c in rgb), 1)
+    nt.links.new(tex.outputs['Fac'], ramp.inputs[0])
+    nt.links.new(ramp.outputs[0], nt.nodes.get('Principled BSDF').inputs['Base Color'])
+    mesh.materials.append(mat)
 for poly, index in zip(mesh.polygons, indexes):
     poly.material_index = index
     poly.use_smooth = True
 # More samples near camera, progressively thin the distant editable stand.
-for y in range(ymin + 10, ymin + (depth - 1) * grid - 10, 11):
-    for x in range(xmin + 10, xmin + (width - 1) * grid - 10, 11):
-        xx, yy = x + rng.uniform(-4, 4), y + rng.uniform(-4, 4)
+for y in range(ymin + 10, ymin + (depth - 1) * grid - 10, 7):
+    for x in range(xmin + 10, xmin + (width - 1) * grid - 10, 7):
+        xx, yy = x + rng.uniform(-3.3, 3.3), y + rng.uniform(-3.3, 3.3)
         near = math.hypot(xx - focus_x, yy - focus_y) < 410
-        if not covered(xx, yy) or rng.random() > (.95 if near else .28):
+        if not covered(xx, yy):
             continue
-        h = height(xx, yy) / 2
+        metre = height(xx, yy) / 2
+        nearby = [height(xx+96,yy)/2, height(xx-96,yy)/2,
+                  height(xx,yy+96)/2, height(xx,yy-96)/2]
+        local_slope = math.hypot(nearby[0]-nearby[1],nearby[2]-nearby[3])/192
+        crest = max(0,metre - sum(nearby)/4)
+        inward = sum(covered(xx+u*34, yy+v*34) for u,v in ((-1,0),(1,0),(0,1),(0,-1)))/4
+        patches = .73+.15*math.sin(xx*.017+math.sin(yy*.023))*math.cos(yy*.012+math.sin(xx*.026))
+        probability = (1.50 if near else 1.02)*patches*(.45+inward*.55)*max(.48,1-.51*local_slope-.013*crest)
+        if rng.random() > probability:
+            continue
+        h = metre
         r = rng.random()
         kind = 'ginkgo' if h < 180 and r > .994 else 'cherry' if h < 450 and r > .992 else 'pine' if r < .43 else 'oak'
         tree(forest, kind, pos(xx, yy, -.35), rng.uniform(7, 15), rng.random() * math.tau)
@@ -186,7 +209,7 @@ def camera(name, where, target, lens):
     c.lens, c.clip_end = lens, 10000
     return obj
 
-main = camera('To-ham west flank · geographic', (-425,-205,12), (510,170,235), 43)
+main = camera('To-ham west flank · geographic', (-385,-220,28), (390,112,178), 43)
 sample = camera('Species lineup · illustrative', (5,4090,25), (0,4200,6), 47)
 world = bpy.data.worlds.new('Physical sky')
 world.use_nodes = True

@@ -77,6 +77,7 @@ try{
     assert.equal(found,true,'an actual peak shortcut');
     await until(async()=>await panel('forest')==='detailed','detailed');
     const detail=(await panel('forestTrees')).split('/').map(Number);
+    assert.ok(Number(await panel('forestUnderstory'))>1000,'ground fill is present at same anchors');
     assert.ok(detail[2]>80&&detail[2]<=510);
     assert.equal(requestPaths.slice(from).filter(p=>/^\/forest-.*\.glb$/.test(p)).length,4);
     assert.ok(requestPaths.slice(from).some(p=>p.endsWith('/basis_transcoder.wasm')));

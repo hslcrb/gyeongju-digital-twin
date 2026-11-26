@@ -1,0 +1,103 @@
+import {Box3,Frustum,Matrix4,Mesh,MeshStandardMaterial,Vector3,type Camera,type Group} from 'three';
+
+// direction, wavelength (m), period (s), amplitude (m), phase
+export const EAST_SEA_SWELLS=[
+  [-.94,.34,64,6.4,.64,.6],[-.63,-.78,43,5.2,.39,2.1],
+  [-.98,-.20,26,4.1,.23,4.4],[-.38,.925,17,3.3,.12,1.6],
+  [-.78,-.625,8.6,2.35,.068,5.3],[-.09,.996,4.1,1.62,.026,2.8],
+] as const;
+const num=(n:number)=>n.toFixed(6);
+const phaseCode=EAST_SEA_SWELLS.map(([x,z,len,period,amp,phase],i)=>
+  `swell(vec2(${num(x)},${num(z)}),${num(len)},${num(6.2831853/period)},${num(amp)},${num(phase)},${i}.0,p,grain,field,crest);`).join('\n');
+const source=`
+uniform float seaClock;
+uniform float seaDay;
+varying vec3 vSeaWorld;
+void swell(vec2 d,float len,float rate,float amp,float seed,float family,vec2 p,float grain,inout vec3 f,inout float crest){
+  float k=6.2831853/len;
+  float phase=k*dot(d,p)-seaClock*rate+seed+.75*sin(dot(p,vec2(.017,-.021))+family*1.7)+.34*grain;
+  float fade=1.-smoothstep(.55,2.4,fwidth(phase));
+  float a=amp*fade;
+  vec2 phases=k*d+.75*cos(dot(p,vec2(.017,-.021))+family*1.7)*vec2(.017,-.021);
+  f+=a*vec3(sin(phase),cos(phase)*phases);
+  if(family<4.0) crest+=a*pow(max(sin(phase),0.),5.);
+}
+float seaNoise(vec2 p){
+  vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  vec4 a=fract(sin(vec4(dot(i,vec2(127.1,311.7)))+vec4(0.,127.1,311.7,438.8))*43758.5453);
+  return mix(mix(a.x,a.y,f.x),mix(a.z,a.w,f.x),f.y);
+}
+`;
+export function isEastSeaSurface(name:string){
+  return /^동해(?:[ _]+수평면|[ _]*·[ _]*수심|_수심)/u.test(name);
+}
+export function shouldAnimateEastSea(visible:boolean,intersects:boolean,distanceKm:number,hidden:boolean,reducedMotion:boolean) {
+  return visible&&intersects&&distanceKm<5.8&&!hidden&&!reducedMotion;
+}
+export function createEastSea(){
+  const clock={value:0},day={value:1};
+  const decorated=new WeakSet<MeshStandardMaterial>(),bounds=new Map<Mesh,Box3>();
+  const frustum=new Frustum(),matrix=new Matrix4(),nearest=new Vector3();
+  function install(root:Group){
+    root.updateWorldMatrix(true,true);
+    root.traverse(node=>{
+      if(!(node instanceof Mesh)||!isEastSeaSurface(node.name))return;
+      if(!bounds.has(node))bounds.set(node,new Box3().setFromObject(node));
+      for(const material of Array.isArray(node.material)?node.material:[node.material]){
+        if(!(material instanceof MeshStandardMaterial)||decorated.has(material))continue;
+        decorated.add(material);
+        const compile=material.onBeforeCompile.bind(material);
+        const key=material.customProgramCacheKey();
+        material.onBeforeCompile=(shader,renderer)=>{
+          compile(shader,renderer);
+          shader.uniforms.seaClock=clock; shader.uniforms.seaDay=day;
+          shader.vertexShader=shader.vertexShader
+            .replace('#include <common>','#include <common>\nvarying vec3 vSeaWorld;')
+            .replace('#include <begin_vertex>','#include <begin_vertex>\nvSeaWorld=(modelMatrix*vec4(position,1.)).xyz;');
+          shader.fragmentShader=shader.fragmentShader
+            .replace('#include <common>','#include <common>\n'+source)
+            .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+vec2 p=(vSeaWorld.xz-vec2(25.,2.))*1000.;
+float grain=seaNoise(p*.019+vec2(seaClock*.03,-seaClock*.045));
+vec3 field=vec3(0.); float crest=0.;
+${phaseCode}
+vec3 oceanN=normalize(vec3(-field.y,1.,-field.z));
+normal=normalize(mat3(viewMatrix)*oceanN);
+vec3 sight=normalize(cameraPosition-vSeaWorld);
+float fresnel=.025+.975*pow(1.-max(dot(oceanN,sight),0.),5.);
+float bright=clamp(.9*seaDay+.10,.10,1.);
+vec3 deep=mix(vec3(.006,.025,.044),vec3(.012,.117,.175),bright);
+vec3 fres=mix(vec3(.025,.046,.083),vec3(.173,.325,.411),bright);
+float streak=seaNoise(p*.36+vec2(-seaClock*.47,seaClock*.18));
+float foam=smoothstep(.79,1.14,crest)*(1.-smoothstep(.055,.17,max(fwidth(p.x),fwidth(p.y))*.01));
+foam*=smoothstep(.39,.73,grain*.73+streak*.27)*seaDay;
+diffuseColor.rgb=mix(mix(deep*(.93+grain*.11+field.x*.072),fres,fresnel),vec3(.72,.82,.81),foam*.82);
+roughnessFactor=clamp(.23+grain*.22+foam*.4,.2,.82);
+`);
+        };
+        material.customProgramCacheKey=()=>key+'|east-sea-waves-v1';
+        material.needsUpdate=true;
+      }
+    });
+  }
+  let phase=0,last:number|undefined;
+  return {install,light(value:number){day.value=Math.max(0,Math.min(1,value));},
+    frame(now:number,camera:Camera,background:boolean,reduced:boolean){
+      matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+      frustum.setFromProjectionMatrix(matrix);
+      let animate=false;
+      for(const [mesh,b] of bounds){
+        let visible=true;
+        for(let node=mesh as import('three').Object3D|null;node;node=node.parent)if(!node.visible){visible=false;break;}
+        if(shouldAnimateEastSea(visible,frustum.intersectsBox(b),b.clampPoint(camera.position,nearest).distanceTo(camera.position),background,reduced)){
+          animate=true; break;
+        }
+      }
+      // Do not jump by elapsed wall time when the scene was idle or the tab resumes.
+      if(animate&&last!==undefined)phase+=Math.min(.065,(now-last)/1000);
+      last=animate?now:undefined;
+      clock.value=phase;
+      return animate;
+    },
+  };
+}
