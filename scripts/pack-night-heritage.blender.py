@@ -40,7 +40,11 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'nawon-five-story-pagoda':'경주 나원리 오층석탑',
         'gyeongju-post-office-exterior':'경주우체국 현존 황오동 청사 외관',
         'samneung-exterior':'경주 배동 삼릉 현존 봉분과 솔숲',
-        'igyeondae-pavilion-exterior':'이견정 외관과 대왕암 고정 조망'}
+        'igyeondae-pavilion-exterior':'이견정 외관과 대왕암 고정 조망',
+        'muyeol-royal-tomb-exterior':'태종무열왕릉 봉분·태종무열왕릉비',
+        'bomun-woodland':'보문호 서쪽 호반길과 숲',
+        'gyeongju-jungdo-tower-exterior':'황룡원 중도타워',
+        'geumjangdae-pavilion-exterior':'금장대 복원 외관과 형산강 방향 조망'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]
