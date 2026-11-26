@@ -26,3 +26,8 @@ node --test tests/bomun-stage-exterior.test.mjs
 ```
 
 scripts/reference-bomun-stage-ortho.py의 원본 항공자료는 외곽 비교를 위한 로컬 참고용이다.
+
+[편집 원본의 보문 수상공연장 장면](../models/gyeongju-night-facilities-06.blend)
+
+![보문호수면을 그대로 사용한 공연장 Cycles 조망](renders/bomun-stage-lake.jpg)
+![객석과 캐노피 외부의 실제 Cycles 렌더](renders/bomun-stage-seats.jpg)

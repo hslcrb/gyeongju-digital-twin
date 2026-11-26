@@ -15,3 +15,8 @@
 - 배포 에셋을 렌더 준비한 경우에만 `gyeongju.glb`의 `경주시_전역_·_Copernicus_DSM`에 `[7.0321307242, .0300675980, 7.1001307242, .0980675980]` 절개 창을 적용한다. 기단 근처 ±34m. 도로, 바다, 다른 시설 또는 임의 프록시는 마스킹하지 않는다. 원래 자산에서 별도의 경주타워 프록시는 확인되지 않았다. 상세 초점과 카메라 예제는 `gyeongju-tower-placement.json`.
 - 재현: 프로젝트 Three.js를 이용해 `node extract-tower-dsm.mjs assets/gyeongju.glb packed-terrain.json`, 이후 `blender -b --python-exit-code 1 --python build-gyeongju-tower.py -- packed-terrain.json out`과 `gltfpack -i out/gyeongju-tower-city-raw.glb -o out/gyeongju-tower-city.glb -cc -kn -ke -noq`. `TOWER_REPO`로 Three.js가 설치된 프로젝트 디렉토리 지정 가능. Blender의 Cycles 프레임은 증빙용 실제 모델 렌더다.
 - 검증: 양방향으로 개구부 높이마다 레이를 쏴 투과하는지 확인하고, 각 처마의 바깥쪽 투과와 그 아래 불투과를 확인한다. 공중에 스킨만 그린 것이 아니라 반대편까지 연결한 실제 절개 모델인지 확인한다. 배포 GLB 두 자산을 Three.js로 다시 열어 지형 이음도 비교한다. 이음 오차는 현장 측량 오차가 아니다.
+
+[편집 원본의 경주타워 장면](../models/gyeongju-night-facilities-06.blend)
+
+![경주타워의 아홉 처마 관통 실루엣 실제 Cycles](renders/gyeongju-tower-axis.jpg)
+![경주타워 옆면과 공개 대지에서 본 측면 실제 Cycles](renders/gyeongju-tower-oblique.jpg)

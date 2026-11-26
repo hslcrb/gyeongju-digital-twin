@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -89,7 +89,7 @@ try {
   assert.ok(scenarios.length,'requested size is a real smoke configuration');
   for(const [width,height] of scenarios){
     const first=req.length;
-    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_CIVIC_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY!=='1';
+    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_CIVIC_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_BOMUN_ONLY!=='1';
     const before=req.filter(x=>x==='/gyeongju.glb').length;
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
     await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/?date=2026-11-26&light=day&size='+width});
@@ -258,6 +258,26 @@ try {
       assert.ok(mountedBefore.includes('gyeongju-station-exterior.glb'),'old station must not replace current KTX terminal');
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: old station, stadium, Bonghwangdae and Yangnam share the same compiled WebGL viewer; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'){
+      const scenes=[
+        ['보문호 물너울교','bomun-mulneoul.glb'],
+        ['경주동궁원 · 식물원 외관','bomun-donggungwon-exterior.glb'],
+        ['보문호수상공연장 · 공개 전망','bomun-stage-exterior.glb'],
+        ['보문호수상공연장 · 원형 포장광장','bomun-stage-exterior.glb'],
+        ['경주엑스포대공원 · 경주타워','gyeongju-tower-city.glb'],
+        ['보문정','bomun-pavilion-exterior.glb'],
+      ];
+      for(const [spot,asset] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(spot); await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: five Bomun/Expo layers and two stage viewpoints share the compiled WebGL scene; OK');
       continue;
     }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){

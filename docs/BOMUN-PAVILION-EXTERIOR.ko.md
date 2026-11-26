@@ -12,7 +12,7 @@
 
 ## 산출물과 검증
 
-- [편집용 Blender](../models/bomun-pavilion-exterior.blend), [봄 Cycles](renders/bomun-pavilion-exterior-spring.jpg), [가을 Cycles](renders/bomun-pavilion-exterior-autumn.jpg), [실제 WebGL](renders/bomun-pavilion-exterior-browser.jpg).
+- [편집용 Blender 봄](../models/gyeongju-night-facilities-06.blend) · [가을을 포함한 전체 편집 보관본](../models/night06-full/README.md), [봄 Cycles](renders/bomun-pavilion-exterior-spring.jpg), [가을 Cycles](renders/bomun-pavilion-exterior-autumn.jpg), [실제 WebGL](renders/bomun-pavilion-exterior-browser.jpg).
 - 기본 파일은 미터 단위 로컬 원점이다. `coordinate_origin_world_metres`에 기존 프로젝트 오프셋을 숫자로 남겼다. 통합 시 월드 좌표 GLB의 원점·스케일을 다시 적용하지 않는다.
 - 웹 자산은 GLB의 메시옵트 압축과 16비트 위치/10비트 법선 저장을 사용하며, 삼각형 간략화를 하지 않았다. Viewer가 이미 사용하는 Meshopt 경로다.
 - Vite의 신규 장소 키는 `bomun-pavilion`이다. `?place=bomun-pavilion`을 Chromium에서 열어 요청 및 마운트를 검사했다. 공개 배포 확인이 아니라 로컬 프로덕션 빌드 테스트다.
