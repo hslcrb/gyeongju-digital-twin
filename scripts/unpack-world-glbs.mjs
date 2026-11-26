@@ -1,30 +1,18 @@
-/** Decode packed static GLBs to editable, texture-free GLBs for Blender scene assembly. */
+/** Prepare embedded GLBs for Blender, preserving textures and instance scenes. */
 import {readdir,readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {decodeEditableGlb} from './world-editable-glb.mjs';
 
-globalThis.FileReader ??= class {
-  async readAsArrayBuffer(blob){
-    this.result=await blob.arrayBuffer();
-    this.onloadend?.();
-  }
-};
 const source=fileURLToPath(new URL('../assets/',import.meta.url));
-const dest=resolve(process.argv[2]??'out/world-editable');
+const [output='out/world-editable',...only]=process.argv.slice(2);
+const dest=resolve(output),safe=n=>/^[a-z0-9-]+\.glb$/.test(n)&&!n.startsWith('forest-');
+const files=(only.length?[...new Set(only)]:await readdir(source)).filter(safe).sort();
+if(!only.length&&!files.includes('gyeongju.glb'))throw Error('Missing regional model');
+if(only.some(n=>!safe(n)))throw Error('Use embedded city-layer .glb basenames only');
 await mkdir(dest,{recursive:true});
-const files=(await readdir(source)).filter(n=>/^[a-z-]+\.glb$/.test(n)&&!n.startsWith('forest-')).sort();
-if(!files.includes('gyeongju.glb'))throw Error('Missing regional model');
 for(const file of files){
-  const binary=await readFile(resolve(source,file));
-  const n=binary.readUInt32LE(12),gltf=JSON.parse(binary.subarray(20,20+n));
-  if(gltf.images?.length)throw Error('Static world exporter does not accept textures: '+file);
-  const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .parseAsync(Uint8Array.from(binary).buffer,'');
-  const decoded=await new GLTFExporter().parseAsync(scene,{binary:true,onlyVisible:false});
-  await writeFile(resolve(dest,file),new Uint8Array(decoded));
+  const binary=await readFile(resolve(source,file)),decoded=await decodeEditableGlb(binary);
+  await writeFile(resolve(dest,file),decoded);
   console.log(file,binary.length,'→',decoded.byteLength);
 }
-

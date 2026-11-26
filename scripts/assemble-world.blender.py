@@ -115,6 +115,11 @@ for path in paths:
         if path.stem=='gampo-nature-coast' and 'gampo-yonggul-exterior-city' in names and re.match(r'^RockGrotto_(Saryong|Danyong)$',obj.name):
             obj.hide_set(True)
             obj.hide_render=True
+        # Keep both web distance tiers editable but never draw them in the same
+        # Blender view; the detailed plants occupy the same roots.
+        if path.stem=='east-historic-garden' and obj.type=='MESH' and obj.data.name.startswith('GardenFarPrototype_'):
+            obj.hide_set(True)
+            obj.hide_render=True
         if path.stem=='oryu-pine-strips-city' and 'gampo-nature-coast' not in names:
             obj.hide_set(True)
             obj.hide_render=True
