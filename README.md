@@ -113,3 +113,9 @@
 | 송대말 두 등대 · Blender Cycles | 오류고아라해변 해송 · Blender Cycles |
 | --- | --- |
 | [![송대말의 백색 원통 및 삼층석탑형 등대](docs/renders/songdaemal-lighthouse-towers.jpg)](docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md) | [![오류고아라해변 뒤 두 비정렬 해송 숲](docs/renders/oryu-pine-canopy.jpg)](docs/ORYU-PINE-STRIPS.ko.md) |
+
+[황룡사지 현존 초석](docs/HWANGNYONG-RUINS-EXTERIOR.ko.md) · [나정의 마른 모래와 잔풀](docs/NAJEONG-SAND-FRINGE.ko.md) · [황성공원 솔숲과 갈림길](docs/HWANGSEONG-PARK-WOODLAND.ko.md) · [경주 고속·시외버스터미널](docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md) · [9회차 Blender 원본](models/gyeongju-night-facilities-09.blend)
+
+| 황룡사지 · 낮게 남은 초석 | 황성공원 · 기존 솔숲 |
+| --- | --- |
+| [![현존 목탑지와 중금당지 외부의 Cycles 렌더](docs/renders/hwangnyong-ruins-layout.jpg)](docs/HWANGNYONG-RUINS-EXTERIOR.ko.md) | [![황성공원 숲과 길의 Cycles 렌더](docs/renders/hwangseong-park-overview.jpg)](docs/HWANGSEONG-PARK-WOODLAND.ko.md) |
