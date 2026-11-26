@@ -98,6 +98,10 @@ if(roadTiles.every(tile=>bytes('./assets/'+tile))){
   detail([],'road-detail.glb',12,'공개 태그 기반 차선 · 가로등 위치는 추정');
 }
 
+const roadStreetPlace=bytes('./assets/road-streetscape.glb') ? [{"id":"poseok-cheomseong-crossing","name":"포석로·첨성로 교차로","group":"황리단길 · 거리 설비","lat":35.8330153,"lon":129.2095008,"zoom":12,"detail":"한국형 도로명판·가로 신호기·연석·노면 단면 · 공개 지도 기반 근사","xy":[-135.305,112.832],"elevation":37.7085},{"id":"poseok-paving","name":"포석로1050번길 · 포장 골목","group":"황리단길 · 거리 설비","lat":35.83501134,"lon":129.21417291,"zoom":8,"detail":"OSM 포장 태그 · 독립 3D 석재 포장 블록","xy":[286.359,334.656],"elevation":43.2382}] : [];
+detail(roadStreetPlace.map(p=>p.id),'road-streetscape.glb',13,
+  '경주 도심 도로명판·신호등·포장 메시 · 공개 위치 기반, 세부 위치 근사',false,[-.54,.27,.80]);
+
 for(const place of parkPlaces){
   if(place.id==='draken-station'&&!readyRide)continue;
   detail([place.id],'gyeongju-world-park.glb',10,place.detail,false,place.frameDirection);
@@ -125,6 +129,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
+

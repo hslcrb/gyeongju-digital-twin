@@ -59,3 +59,8 @@
 /ktx-sancheon-coach.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+
+
+/road-streetscape.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
