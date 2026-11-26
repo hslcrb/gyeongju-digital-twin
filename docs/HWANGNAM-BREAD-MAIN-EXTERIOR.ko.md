@@ -32,3 +32,7 @@ cp out/native/hwangnam-bread-main-exterior-metrics.json data/
 HWANGNAM_BREAD_PROJECT_CITY=assets/city-detail.glb node --test tests/hwangnam-bread-main-exterior.test.mjs
 blender -b out/native/hwangnam-bread-main-exterior.blend -t 5 --python-exit-code 1 --python scripts/render-hwangnam-bread-main-exterior.py -- --terrain "$DECODED_CITY" --ground-script scripts/road-ground.py --metrics data/hwangnam-bread-main-exterior-metrics.json --out docs/renders
 ```
+
+[18회차 Blender 편집 원본](../models/gyeongju-night-facilities-18.blend). 실제 앱에서는 태종로 정면·동서 외피를 선택한다. 체크아웃 도시의 두 앞동 20면만 전체 소유권 검증을 통과한 경우에만 원래 외피와 바뀐다.
+
+![현재 태종로 정면과 기존 주변 도로의 실제 Chromium 화면](renders/hwangnam-bread-browser.jpg)

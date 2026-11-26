@@ -252,4 +252,23 @@ Blender 4.3.2에서 5개 편집 장면을 다시 열고, 위치·수면·비행 
 
 ![경주 버드파크 공개 외관의 실제 Blender Cycles](renders/gyeongju-birdpark-facade.jpg)
 
-[17회차 네 장면](../models/gyeongju-night-facilities-17.blend)과 1~17회차 통합 원본 **74개 장면·메시 18,299개·내장 이미지 9개**를 Blender 4.3.2에서 열었다. 관련 Node 153개와 TypeScript/Vite, Chromium 390px 전체 로컬/1280px 새 자산 중심에서 같은 캔버스의 여섯 뷰, 네 GLB의 1회 요청, 기존 동궁식물원·전촌용굴·접지한 해송 두 숲을 확인했다. 큰 통합 화면을 찍는 과정은 소프트웨어 Chromium CDP의 캡처 제한에 걸렸으므로, 통합 검수는 뷰 선택과 렌더 상태로 확인했고 각 지점은 실제 Cycles·개별 WebGL 캡처를 남겼다.
+[17회차 네 장면](../models/gyeongju-night-facilities-17.blend)과 1~17회차 통합 원본 **74개 장면·메시 18,299개·내장 이미지 9개**를 Blender 4.3.2에서 열었다. 관련 Node 153개와 TypeScript/Vite, Chromium 390px 전체 로컬/1280px 새 자산 중심에서 같은 캔버스의 여섯 뷰, 네 GLB의 1회 요청, 기존 동궁식물원·전촌용굴·접지한 해송 두 숲을 확인했다. 큰 통합 화면을 찍는 과정은 소프트웨어 Chromium CDP의 캡처 제한에 걸렸으므로, 통합 검수는 뷰 선택과 렌더 상태로 확인했고 각 지점은 실제 Cycles, 일부는 개별 WebGL 캡처를 남겼다.
+
+## 열여덟 번째 작업 묶음 · 용장사곡, 태종로, 석장동, 신평동
+
+| 위치 | 바뀐 현실 근거 메시 | 검수 |
+| --- | --- | --- |
+| 용장사곡 삼층석탑 | 남산 바위에 놓인 현재 석탑·좁은 표면. 새 탐방 동선이나 절터 복원 없음. | [62KB GLB와 소스·렌더](YONGJANG-PAGODA.ko.md) |
+| 황남빵 본점 | 현재 태종로 783의 공개 앞동 두 채와 입체 간판. 후면, 도로, 기존 황리단길 상가 유지. | [현재 도시 소유 면 20개와 정면](HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md) |
+| 동국대 WISE 100주년기념관 | 현존 공개 두 박공·석재·유리 외피, 기존 지면과 색·높이·표면 방향을 공유하는 좁은 장면 보정. | [46개 이음 표본과 708개 기단 샘플](WISE-CENTENNIAL.ko.md) |
+| 보문호 북안 | 신평동의 13개 대표 나무와 마른 잔풀 3곳. 먼 수관 유지, 근원거리 같은 위치, 기존 물·길·다리 유지. | [3,349개 지역 지면 쌍](BOMUN-NORTH-VERGE.ko.md) |
+
+![WISE 공개 정면과 현실 자료의 앞뜰, Blender Cycles](renders/wise-centennial-facade.jpg)
+
+![보문호 북쪽의 새 식생, 실제 Chromium 화면](renders/bomun-north-browser-desktop.jpg)
+
+[18회차 네 장면](../models/gyeongju-night-facilities-18.blend)과 **78개 장면·18,420개 메시 객체·9개 내장 이미지** 전체 저작 파일을 각각 Blender에서 다시 열었다. 실제 Chromium 390px 전체 로컬 및 1280px 관련 자산 구성에서 7뷰, 네 GLB의 한 번씩 적재, 기존 서안과 북성로 본관 재선택, 황남빵 앞동 원래 면 20개와 북안 전역 숲 교체 준비 상태를 확인했다. 일곱 건물 오버레이 소유자 231면은 원 도시의 실제 체크아웃에서 서로 겹치지 않았다.
+
+![황남빵 태종로 공개 앞동의 실제 웹 화면](renders/hwangnam-bread-browser.jpg)
+
+관련 Node 166개와 TypeScript/Vite가 통과했다. WISE 건물 주변 원본과 새 지형의 확인 가능한 46개 경계 표본은 높이 차 최대 0.00050m, 선형 RGB 벡터 차 0.000331, 표면 방향 차 0.0534°였고, 지역에서 높이 바꾼 최대치는 3.30m다. 현장 실측이나 차량 접근 판단이 아닌, 기존 지형의 접합 수치만 설명한다.

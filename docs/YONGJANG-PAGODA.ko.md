@@ -24,3 +24,5 @@ node --test tests/yongjang-pagoda.test.mjs
 npm run build
 CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-yongjang-pagoda.mjs
 ```
+
+[18회차 Blender 원본의 삼층석탑·노출 암반](../models/gyeongju-night-facilities-18.blend) · [남산의 기존 숲과 함께 본 Chromium](renders/yongjang-pagoda-browser.jpg).
