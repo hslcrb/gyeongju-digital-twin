@@ -51,3 +51,5 @@ blender -b out/tolls/gyeongju-toll-gates.blend -P scripts/render-gyeongju-tolls.
 지역 원형의 경주 요금소 관문은 상세 경주 요금소 GLB가 성공한 뒤에만 숨긴다. 서경주·동경주·남경주에는 지도 좌표에 맞춘 각자의 GLB와 기본 관람 각도를 주었다. 기존 진출입 곡선과 요금소 사이의 연결은 같은 경주 좌표계를 재사용한다. 네 개 웹 GLB는 합계 415,828바이트이며, [편집용 Blender](../models/gyeongju-toll-gates.blend)에 네 외관이 들어 있다.
 
 ![경주 요금소의 실제 Chromium 렌더](renders/gyeongju-toll-web.jpg)
+
+[서·동·남경주 현존 정면 추가 근거 점검](TOLL-REFERENCE-CHECK.ko.md)에서 실제 기관 사진인지와 명칭을 다시 대조했다. 사진이 현재 정면을 충분히 보여 주지 않아 세 곳의 기존 지도 기반 외관 및 도로·표지를 바꾸지 않았다.
