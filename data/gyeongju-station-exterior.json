@@ -1,0 +1,53 @@
+{
+  "name": "경주역",
+  "id": "station",
+  "lonLat": [
+    129.1389632,
+    35.7982689
+  ],
+  "osmWay": 175745978,
+  "osmRawSha256": "f011eec7236c33d867def5616e4996f333692a886e6c16c8ece9d1edf199c2ba",
+  "bbox": [
+    129.135,
+    35.795,
+    129.143,
+    35.802
+  ],
+  "footprintLonLat": [
+    [
+      129.1371824,
+      35.7988675
+    ],
+    [
+      129.1403058,
+      35.7970489
+    ],
+    [
+      129.14083,
+      35.7976409
+    ],
+    [
+      129.1400857,
+      35.7980744
+    ],
+    [
+      129.1377193,
+      35.7994761
+    ],
+    [
+      129.1375805,
+      35.7993173
+    ],
+    [
+      129.1371824,
+      35.7988675
+    ]
+  ],
+  "longAxisDeg": -35.65,
+  "provenance": {
+    "operatorPhoto": "https://korailstory.com/page/vol10/15.html",
+    "rename": "https://www.kric.go.kr/jsp/board/portal/sub01/railNewsDetail.jsp?p_id1=M01060101&p_id2=544597&p_id3=2023.12.28",
+    "architect": "https://www.poscoanc.com/common/pdf/POSCO_BROCHURE_COMPLEX.pdf",
+    "geography": "https://www.openstreetmap.org/way/175745978"
+  }
+}

@@ -86,7 +86,8 @@ for path in paths:
         if obj.parent not in added:
             obj.matrix_world=Matrix.Scale(1000,4) @ obj.matrix_world
         if path.stem=='gyeongju' and (('gyeongju-toll' in names and re.match(r'^(?:요금소|경주[ _]요금소)[ _]',obj.name)) or
-                 ('gyeongju-expressways' in names and re.match(r'^motorway(?:_link)?$',obj.name))):
+                 ('gyeongju-expressways' in names and re.match(r'^motorway(?:_link)?$',obj.name)) or
+                 ('gyeongju-station-exterior' in names and re.match(r'^경주역[ _](?:역동|지붕)[ _]개념',obj.name))):
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='gyeongju' and re.match(r'^경주시[ _]외곽선$',obj.name):
