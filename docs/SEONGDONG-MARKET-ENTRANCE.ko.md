@@ -34,3 +34,7 @@ cp out/native/seongdong-market-entrance-metrics.json data/
 SEONGDONG_PROJECT_TERRAIN=assets/city-detail.glb node --test tests/seongdong-market-entrance.test.mjs
 blender -b out/native/seongdong-market-entrance.blend -t 5 --python-exit-code 1 --python scripts/render-seongdong-market-entrance.py -- --terrain "$DECODED_CITY" --ground-script scripts/road-ground.py --metrics data/seongdong-market-entrance-metrics.json --out docs/renders
 ```
+
+[17회차 Blender 편집 원본](../models/gyeongju-night-facilities-17.blend). 기존 도시 지면이 올라온 다음만 아치를 표시하며 다른 현지 시장·옛 경주역과 함께 같은 캔버스에 남는다.
+
+![서편 북향 아치와 글자 Blender Cycles](renders/seongdong-market-front.jpg)

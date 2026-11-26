@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -415,6 +415,35 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'){
+      const scenes=[
+        ['천군동 · 동·서 삼층석탑','cheongun-pagodas.glb','pagodas'],
+        ['경주 성동시장 · 서편 아치','seongdong-market-entrance.glb','market'],
+        ['경주 버드파크 · 공개 외관','gyeongju-birdpark-exterior-city.glb','birdpark'],
+        ['경주 버드파크 · 흰 깃펜 조형','gyeongju-birdpark-exterior-city.glb','quill'],
+        ['전촌항 바깥 · 노출 암반','jeonchon-outer-rock-exposure.glb','rock'],
+        ['전촌항 바깥 · 암반 결 가까이','jeonchon-outer-rock-exposure.glb','seams'],
+      ];
+      for(const [name,asset,id] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(process.env.SHOT_DIR&&['pagodas','market','birdpark'].includes(id)){
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-night17-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      for(const [name,asset] of [['경주동궁원 · 식물원 외관','bomun-donggungwon-exterior.glb'],['전촌 용굴 해안','gampo-yonggul-exterior-city.glb'],['전촌솔밭해변 · 접지한 해송 두 숲','jeonchon-pine-grove-city.glb']]){
+        if(!hasModel(asset))continue;
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: six Cheongun, Market, Bird Park and coastal-rock views, greenhouse and existing Gampo detail retained');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'){

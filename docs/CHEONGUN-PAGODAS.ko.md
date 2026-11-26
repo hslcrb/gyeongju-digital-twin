@@ -29,3 +29,5 @@ node --test tests/cheongun-pagodas.test.mjs
 npm run build
 CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-cheongun-pagodas.mjs
 ```
+
+[17회차 Blender 편집 원본](../models/gyeongju-night-facilities-17.blend) · [같은 도시에서 연 실제 Chromium](renders/cheongun-pagodas-browser.jpg).
