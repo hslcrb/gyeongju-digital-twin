@@ -42,7 +42,7 @@ test('regional and detailed ground survive, with local cuts and only duplicate l
   const schema={vertexShader:'#include <common>\n#include <worldpos_vertex>',fragmentShader:'#include <common>\n#include <clipping_planes_fragment>',uniforms:{}};
   base.children[0].material.onBeforeCompile(schema);
   assert.match(schema.fragmentShader,/discard/);
-  assert.equal(schema.uniforms.cityWindows.value.length,4);
+  assert.equal(schema.uniforms.cityWindows.value.length,8);
   assert.deepEqual(base.children[4].material.userData.cityCutWindows,[]);
 });
 test('camera framing neither switches worlds nor cuts off the distant city',()=>{
@@ -54,4 +54,19 @@ test('local elevation join is an upward-facing mesh with a closed ground patch',
   const patch=makeTerrainJoin({rect:[.6,.2,.7,.4],nx:1,nz:1,heights:[.09,.09,.08,.08],color:'#859a75'});
   assert.equal(patch.geometry.index.count,6);
   assert.ok(patch.geometry.getAttribute('normal').getY(0)>.9);
+});
+test('a missing road tile retains the legacy roads; the full network is activated together',()=>{
+  const base=groupWith('primary','rail','경주역_지붕_개념');
+  const tabs=new Map([['gyeongju.glb',base]]);
+  for(const id of ['northwest','northeast','southwest','southeast']){
+    tabs.set('road-network-'+id+'.glb',groupWith('Surface'));
+  }
+  applyWorldComposition(tabs);
+  assert.ok(base.children.every(o=>o.visible));
+  assert.equal(tabs.get('road-network-northwest.glb').visible,false);
+  tabs.set('road-network-central.glb',groupWith('Surface'));
+  applyWorldComposition(tabs);
+  assert.equal(base.children[0].visible,false);
+  assert.equal(base.children[1].visible,true);
+  assert.equal(tabs.get('road-network-northwest.glb').visible,true);
 });

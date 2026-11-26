@@ -90,6 +90,12 @@ try {
     for(const m of ['gyeongju.glb','city-detail.glb','geunhwa-middle-exterior.glb','cheomseongdae.glb','woljeonggyo.glb','hwangnamgwan.glb','hwangridan-center.glb','education-exteriors.glb','gampo-corridor.glb']){
       if(hasModel(m))assert.ok(mountedBefore.includes(m),m+' must be present before place click');
     }
+    for(const name of ['road-network-central.glb','road-network-northwest.glb','road-network-northeast.glb','road-network-southwest.glb','road-network-southeast.glb','road-detail.glb','hwangridan-streetfronts.glb']){
+      if(hasModel(name)){
+        assert.ok(mountedBefore.includes(name),name+' should populate the shared scene with no menu interaction');
+        assert.equal(req.slice(first).filter(x=>x==='/'+name).length,1);
+      }
+    }
     const originalCanvas=await evalJs("(window.originalCanvas=document.querySelector('canvas'),window.originalCanvas.isConnected)");
     assert.equal(originalCanvas,true);
     const cameraCanv=await evalJs("document.querySelector('canvas').getBoundingClientRect().width");
@@ -168,6 +174,18 @@ try {
         const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
         writeFileSync(resolve(process.env.SHOT_DIR,width+'-'+file.replace('.glb','.jpg')),Buffer.from(shot.data,'base64'));
       }
+    }
+    if(hasModel('hwangridan-streetfronts.glb')){
+      const shops=['황남쫀드기 · 포석로 1078','경주 황금십원빵 · 포석로 1083','가배향주 · 포석로 1063'];
+      for(const [i,name] of shops.entries()){
+        await click(name);await waitForDetail('hwangridan-streetfronts.glb');
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        if(process.env.SHOT_DIR){
+          const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-store-'+i+'.jpg'),Buffer.from(shot.data,'base64'));
+        }
+      }
+      assert.equal(req.slice(first).filter(x=>x==='/hwangridan-streetfronts.glb').length,1);
     }
     assert.equal(await evalJs("document.querySelectorAll('canvas').length"),1);
     await evalJs("document.querySelector('#reset').click()");

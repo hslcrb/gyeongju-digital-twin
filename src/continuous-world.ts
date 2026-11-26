@@ -5,6 +5,7 @@ export type WorldLayer = {
   revision:string;
   priority:number;
   frameAsset?:boolean;
+  frameNode?:string;
   frameDirection?:[number,number,number];
   note:string;
 };
@@ -37,7 +38,7 @@ export function createContinuousWorld<T extends Group>(
   };
 }
 
-type Rect=readonly [x0:number,z0:number,x1:number,z1:number];
+export type Rect=readonly [x0:number,z0:number,x1:number,z1:number];
 const city:Rect=[-.850,-2.390,1.120,.330];
 const gampo:Rect=[25,1.75,27.375,4];
 const namcheon:Rect=[.60460,.27142,.68118,.33798];
@@ -46,17 +47,25 @@ const hwangnam:Rect=[-.14352,-.22921,-.10429,-.17219];
 const culture:Rect=[-.06918,-.37873,-.02801,-.33918];
 const gates:Rect=[.63247,.26099,.65345,.34856];
 const school:Rect=[1.333,-4.424,1.517,-4.295];
-const maxCuts=4;
+const maxCuts=8;
 const cityRoad=/^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|footway|service|pedestrian|living_street)/;
 const cityBuildings=/^(building-facades|flat-roofs|mapped-or-inferred-pitch)/;
 const coarsePark=/^대릉원_고분_개념/;
+const roadTiles=['northwest','northeast','southwest','southeast','central']
+  .map(name=>'road-network-'+name+'.glb');
 
 /**
  * Local ground data replaces only the matching square. Facade footprints
  * remove proxy walls/roofs without removing the rest of the road network.
  */
-export function applyWorldComposition(layers:ReadonlyMap<string,Group>) {
+export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:readonly Rect[] = []) {
   const has=(f:string)=>layers.has(f+'.glb');
+  const haveRoadNetwork=roadTiles.every(name=>layers.has(name));
+  // Keep the fallback together until there is not a single missing network tile.
+  for(const name of [...roadTiles,'road-detail.glb']){
+    const layer=layers.get(name);
+    if(layer)layer.visible=haveRoadNetwork;
+  }
   const set=(asset:string,rule:(name:string)=>{visible:boolean;cuts:Rect[]})=>{
     const model=layers.get(asset+'.glb');if(!model)return;
     for(const child of model.children) {
@@ -76,7 +85,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>) {
     if(has('gampo')&&(terrain||cityRoad.test(name)||/^동해_수평면/.test(name)))cuts.push(gampo);
     if(has('geunhwa-middle-exterior')&&terrain)cuts.push(school);
     if(has('woljeonggyo')&&terrain)cuts.push(bridgeJoin);
-    return {cuts,visible:!(has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_'))};
+    return {cuts,visible:!(haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_'))};
   });
   set('city-detail',name=>{
     const cuts:Rect[]=[];
@@ -84,11 +93,13 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>) {
       if(has('hwangnamgwan'))cuts.push(hwangnam);
       if(has('hwangridan-center'))cuts.push(culture);
       if(has('woljeonggyo'))cuts.push(gates);
+      if(has('hwangridan-streetfronts'))cuts.push(...shopCuts);
     }
     if(has('woljeonggyo')&&/^terrain/.test(name))cuts.push(bridgeJoin);
     if(has('woljeonggyo')&&/^(mapped-green|street)/.test(name))cuts.push(namcheon);
-    return {visible:true,cuts};
+    return {visible:!(haveRoadNetwork&&/^(streets|street-joints)/.test(name)),cuts};
   });
+  set('gampo',name=>({visible:!(haveRoadNetwork&&/^(감포_도로|간선_중심선)/.test(name)),cuts:[]}));
   const education=layers.get('education-exteriors.glb');
   const schoolMarker=education?.getObjectByName('Education_geunhwa-girls-middle');
   if(schoolMarker)schoolMarker.visible=!has('geunhwa-middle-exterior');
@@ -98,7 +109,9 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>) {
       if(has('city-detail'))cuts.push(city);
       if(has('gampo'))cuts.push(gampo);
     }
-    return {visible:true,cuts};
+    // Old enlarged endpoints are diagram symbols, not physical structures.
+    // At street scale they used to cover the sky above Poseok-ro.
+    return {visible:!(/^(도심_연결축_시작|감포항_연결축_끝)/.test(name)),cuts};
   });
 }
 

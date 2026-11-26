@@ -32,3 +32,24 @@
 /geunhwa-middle-exterior.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/road-network-central.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/road-network-northwest.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/road-network-northeast.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/road-network-southwest.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/road-network-southeast.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/road-detail.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/hwangridan-streetfronts.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
