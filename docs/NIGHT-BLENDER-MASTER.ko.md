@@ -38,3 +38,14 @@ blender -b --python-exit-code 1 -P scripts/assemble-night-packages.blender.py --
 21회차는 [새 장면 네 개, 메시 51개인 독립 편집 묶음](../models/gyeongju-night-facilities-21.blend)을 Blender에서 다시 열었다.
 
 [각 회차의 실제 렌더, 지도 출처·한계 및 배포 검증](NIGHT-PROGRESS-20261127.ko.md).
+
+## 이미 조립한 파일에 새 회차만 더하기
+
+기존 단일 파일이 있고 그 다음 회차가 일반 .blend 묶음으로 올라온 경우, Blender를 처음부터 모두 다시 조립하지 않아도 된다. 입력 원본과 기존 출력의 덮어쓰기를 막고, 건너뛴 회차나 두 번 들어간 회차를 새로 넣지 않는다.
+
+```sh
+blender -b --python-exit-code 1 -P scripts/append-night-phase.blender.py -- \
+  out/gyeongju-everything-21.blend models/gyeongju-night-facilities-22.blend out/gyeongju-everything-22.blend
+```
+
+실제 21회차 통합 검수본은 첫 도시(19개 GLB, 메시 651개)와 저작 장면 90개, 합계 **91개 장면·메시 19,282개·이미지 9개**였다. 22회차 원본 네 장면을 새 명령으로 더한 파일을 Blender 4.3.2에서 다시 열어 **95개 장면·메시 19,416개·내장 이미지 9개**를 확인했다. 첫 장면의 검수 도시 651개 메시와 활성 장면을 그대로 유지한다. 최신의 모든 웹 모델이나 날씨 동작을 포함한 것은 아니며, 합친 대용량 모델은 이 문서의 절차로 저장소 파일에서 생성한다.
