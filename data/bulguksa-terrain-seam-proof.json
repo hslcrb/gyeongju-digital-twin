@@ -1,0 +1,787 @@
+{
+  "originalTempleSHA": "960700cf0d1316ac33915d781e1b34c13286400b67960af65dd975ece30557a4",
+  "regionalSHA": "b2e79981c04bf62e4ec4c8206dc733eb985987b83d953fd7ea3ad4bec4c8b880",
+  "candidateSHA": "d7aecdb6cf5845d6426c3dfda72babfc6525e2e59a0ebc708f9491b5e84f1943",
+  "addedBytes": 246968,
+  "targetVertices": 36839,
+  "changedWithinNineM": 5888,
+  "protectedRows": 30951,
+  "maxActualBandM": 8.437764181702612,
+  "deltaLinearRGBMax": 0.005428460037805571,
+  "representationalNormChangeOutsideMax": 4.1080437256712735e-8,
+  "originalPackedDataPreserved": true,
+  "positionAndTopologyIdentical": true,
+  "samplesPerDepthSide": 81,
+  "size": {
+    "1": {
+      "West": {
+        "angleOld": {
+          "median": 5.787429,
+          "p95": 7.752427,
+          "max": 7.992348
+        },
+        "angleNew": {
+          "median": 0.232499,
+          "p95": 0.312322,
+          "max": 0.321381
+        },
+        "colorOld": {
+          "median": 0.002407,
+          "p95": 0.003543,
+          "max": 0.003977
+        },
+        "colorNew": {
+          "median": 0.003107,
+          "p95": 0.004366,
+          "max": 0.00442
+        },
+        "heightUnchangedM": {
+          "median": 0.021462,
+          "p95": 0.052419,
+          "max": 0.062692
+        }
+      },
+      "East": {
+        "angleOld": {
+          "median": 4.136945,
+          "p95": 5.360947,
+          "max": 5.497713
+        },
+        "angleNew": {
+          "median": 0.16698,
+          "p95": 0.215192,
+          "max": 0.22077
+        },
+        "colorOld": {
+          "median": 0.003204,
+          "p95": 0.00542,
+          "max": 0.005489
+        },
+        "colorNew": {
+          "median": 0.000147,
+          "p95": 0.003175,
+          "max": 0.003198
+        },
+        "heightUnchangedM": {
+          "median": 0.081007,
+          "p95": 0.109913,
+          "max": 0.120058
+        }
+      },
+      "North": {
+        "angleOld": {
+          "median": 7.043409,
+          "p95": 7.919206,
+          "max": 8.02169
+        },
+        "angleNew": {
+          "median": 0.284164,
+          "p95": 0.320492,
+          "max": 0.324703
+        },
+        "colorOld": {
+          "median": 0.000884,
+          "p95": 0.000884,
+          "max": 0.000884
+        },
+        "colorNew": {
+          "median": 0.000068,
+          "p95": 0.000068,
+          "max": 0.000068
+        },
+        "heightUnchangedM": {
+          "median": 0.063743,
+          "p95": 0.119846,
+          "max": 0.126653
+        }
+      },
+      "South": {
+        "angleOld": {
+          "median": 3.050525,
+          "p95": 3.26461,
+          "max": 3.290175
+        },
+        "angleNew": {
+          "median": 0.123954,
+          "p95": 0.132713,
+          "max": 0.133685
+        },
+        "colorOld": {
+          "median": 0.003541,
+          "p95": 0.005673,
+          "max": 0.00596
+        },
+        "colorNew": {
+          "median": 0.003129,
+          "p95": 0.004425,
+          "max": 0.004473
+        },
+        "heightUnchangedM": {
+          "median": 0.028361,
+          "p95": 0.061211,
+          "max": 0.068091
+        }
+      }
+    },
+    "3": {
+      "West": {
+        "angleOld": {
+          "median": 5.76761,
+          "p95": 7.733772,
+          "max": 7.954977
+        },
+        "angleNew": {
+          "median": 1.519984,
+          "p95": 2.037162,
+          "max": 2.095683
+        },
+        "colorOld": {
+          "median": 0.007722,
+          "p95": 0.009542,
+          "max": 0.010306
+        },
+        "colorNew": {
+          "median": 0.008174,
+          "p95": 0.009305,
+          "max": 0.009663
+        },
+        "heightUnchangedM": {
+          "median": 0.020435,
+          "p95": 0.045864,
+          "max": 0.060686
+        }
+      },
+      "East": {
+        "angleOld": {
+          "median": 4.158166,
+          "p95": 5.381488,
+          "max": 5.518192
+        },
+        "angleNew": {
+          "median": 1.096577,
+          "p95": 1.418812,
+          "max": 1.454528
+        },
+        "colorOld": {
+          "median": 0.008299,
+          "p95": 0.009357,
+          "max": 0.009684
+        },
+        "colorNew": {
+          "median": 0.006504,
+          "p95": 0.007766,
+          "max": 0.007979
+        },
+        "heightUnchangedM": {
+          "median": 0.078014,
+          "p95": 0.109749,
+          "max": 0.123684
+        }
+      },
+      "North": {
+        "angleOld": {
+          "median": 6.992645,
+          "p95": 7.877532,
+          "max": 7.980118
+        },
+        "angleNew": {
+          "median": 1.841716,
+          "p95": 2.074394,
+          "max": 2.101798
+        },
+        "colorOld": {
+          "median": 0.00575,
+          "p95": 0.008237,
+          "max": 0.008703
+        },
+        "colorNew": {
+          "median": 0.005126,
+          "p95": 0.007625,
+          "max": 0.008278
+        },
+        "heightUnchangedM": {
+          "median": 0.063412,
+          "p95": 0.117215,
+          "max": 0.124884
+        }
+      },
+      "South": {
+        "angleOld": {
+          "median": 3.06168,
+          "p95": 3.278002,
+          "max": 3.303791
+        },
+        "angleNew": {
+          "median": 0.807508,
+          "p95": 0.864401,
+          "max": 0.87169
+        },
+        "colorOld": {
+          "median": 0.009362,
+          "p95": 0.010259,
+          "max": 0.010515
+        },
+        "colorNew": {
+          "median": 0.00885,
+          "p95": 0.009989,
+          "max": 0.010131
+        },
+        "heightUnchangedM": {
+          "median": 0.027965,
+          "p95": 0.064141,
+          "max": 0.074821
+        }
+      }
+    },
+    "6": {
+      "West": {
+        "angleOld": {
+          "median": 5.737928,
+          "p95": 7.705835,
+          "max": 7.927193
+        },
+        "angleNew": {
+          "median": 4.247719,
+          "p95": 5.664634,
+          "max": 5.828669
+        },
+        "colorOld": {
+          "median": 0.024328,
+          "p95": 0.026486,
+          "max": 0.028389
+        },
+        "colorNew": {
+          "median": 0.024651,
+          "p95": 0.026287,
+          "max": 0.028148
+        },
+        "heightUnchangedM": {
+          "median": 0.023043,
+          "p95": 0.051682,
+          "max": 0.061268
+        }
+      },
+      "East": {
+        "angleOld": {
+          "median": 4.190056,
+          "p95": 5.412352,
+          "max": 5.548964
+        },
+        "angleNew": {
+          "median": 3.101951,
+          "p95": 3.981503,
+          "max": 4.082893
+        },
+        "colorOld": {
+          "median": 0.024865,
+          "p95": 0.028016,
+          "max": 0.029129
+        },
+        "colorNew": {
+          "median": 0.024113,
+          "p95": 0.027641,
+          "max": 0.028523
+        },
+        "heightUnchangedM": {
+          "median": 0.083076,
+          "p95": 0.110523,
+          "max": 0.119398
+        }
+      },
+      "North": {
+        "angleOld": {
+          "median": 6.928925,
+          "p95": 7.815041,
+          "max": 7.917783
+        },
+        "angleNew": {
+          "median": 5.132762,
+          "p95": 5.769915,
+          "max": 5.846863
+        },
+        "colorOld": {
+          "median": 0.022796,
+          "p95": 0.026721,
+          "max": 0.028473
+        },
+        "colorNew": {
+          "median": 0.022657,
+          "p95": 0.026497,
+          "max": 0.028251
+        },
+        "heightUnchangedM": {
+          "median": 0.064421,
+          "p95": 0.122142,
+          "max": 0.132725
+        }
+      },
+      "South": {
+        "angleOld": {
+          "median": 3.078751,
+          "p95": 3.298375,
+          "max": 3.324493
+        },
+        "angleNew": {
+          "median": 2.279898,
+          "p95": 2.442807,
+          "max": 2.462029
+        },
+        "colorOld": {
+          "median": 0.025967,
+          "p95": 0.028105,
+          "max": 0.031229
+        },
+        "colorNew": {
+          "median": 0.025624,
+          "p95": 0.027904,
+          "max": 0.030636
+        },
+        "heightUnchangedM": {
+          "median": 0.027955,
+          "p95": 0.065336,
+          "max": 0.071132
+        }
+      }
+    },
+    "12": {
+      "West": {
+        "angleOld": {
+          "median": 5.678733,
+          "p95": 7.650122,
+          "max": 7.871787
+        },
+        "angleNew": {
+          "median": 5.624861,
+          "p95": 7.539426,
+          "max": 7.76091
+        },
+        "colorOld": {
+          "median": 0.075329,
+          "p95": 0.084914,
+          "max": 0.087295
+        },
+        "colorNew": {
+          "median": 0.075329,
+          "p95": 0.084914,
+          "max": 0.087295
+        },
+        "heightUnchangedM": {
+          "median": 0.018765,
+          "p95": 0.045041,
+          "max": 0.060624
+        }
+      },
+      "East": {
+        "angleOld": {
+          "median": 4.254036,
+          "p95": 5.474269,
+          "max": 5.610694
+        },
+        "angleNew": {
+          "median": 4.220409,
+          "p95": 5.406104,
+          "max": 5.542467
+        },
+        "colorOld": {
+          "median": 0.075729,
+          "p95": 0.084613,
+          "max": 0.085808
+        },
+        "colorNew": {
+          "median": 0.075729,
+          "p95": 0.084613,
+          "max": 0.085808
+        },
+        "heightUnchangedM": {
+          "median": 0.083608,
+          "p95": 0.110958,
+          "max": 0.124521
+        }
+      },
+      "North": {
+        "angleOld": {
+          "median": 6.801514,
+          "p95": 7.690138,
+          "max": 7.793197
+        },
+        "angleNew": {
+          "median": 6.777982,
+          "p95": 7.660123,
+          "max": 7.741573
+        },
+        "colorOld": {
+          "median": 0.073109,
+          "p95": 0.081284,
+          "max": 0.08744
+        },
+        "colorNew": {
+          "median": 0.073109,
+          "p95": 0.081284,
+          "max": 0.08744
+        },
+        "heightUnchangedM": {
+          "median": 0.059806,
+          "p95": 0.110269,
+          "max": 0.1347
+        }
+      },
+      "South": {
+        "angleOld": {
+          "median": 3.161875,
+          "p95": 17.453096,
+          "max": 35.54443
+        },
+        "angleNew": {
+          "median": 3.161875,
+          "p95": 17.453096,
+          "max": 35.544429
+        },
+        "colorOld": {
+          "median": 0.076547,
+          "p95": 0.087051,
+          "max": 0.087947
+        },
+        "colorNew": {
+          "median": 0.076547,
+          "p95": 0.087051,
+          "max": 0.087947
+        },
+        "heightUnchangedM": {
+          "median": 0.035172,
+          "p95": 0.092951,
+          "max": 0.7651
+        }
+      }
+    },
+    "0.05": {
+      "West": {
+        "angleOld": {
+          "median": 5.796852,
+          "p95": 7.761296,
+          "max": 8.038353
+        },
+        "angleNew": {
+          "median": 0.011632,
+          "p95": 0.015917,
+          "max": 0.01706
+        },
+        "colorOld": {
+          "median": 0.002464,
+          "p95": 0.003085,
+          "max": 0.003318
+        },
+        "colorNew": {
+          "median": 0.000047,
+          "p95": 0.000077,
+          "max": 0.000171
+        },
+        "heightUnchangedM": {
+          "median": 0.023698,
+          "p95": 0.05276,
+          "max": 0.064016
+        }
+      },
+      "East": {
+        "angleOld": {
+          "median": 4.126875,
+          "p95": 5.351201,
+          "max": 5.487995
+        },
+        "angleNew": {
+          "median": 0.008142,
+          "p95": 0.011074,
+          "max": 0.012451
+        },
+        "colorOld": {
+          "median": 0.003188,
+          "p95": 0.005137,
+          "max": 0.005426
+        },
+        "colorNew": {
+          "median": 0.000009,
+          "p95": 0.00005,
+          "max": 0.000057
+        },
+        "heightUnchangedM": {
+          "median": 0.079616,
+          "p95": 0.113482,
+          "max": 0.12331
+        }
+      },
+      "North": {
+        "angleOld": {
+          "median": 7.095678,
+          "p95": 7.939006,
+          "max": 8.04144
+        },
+        "angleNew": {
+          "median": 0.014274,
+          "p95": 0.016833,
+          "max": 0.017502
+        },
+        "colorOld": {
+          "median": 0.000847,
+          "p95": 0.000847,
+          "max": 0.000847
+        },
+        "colorNew": {
+          "median": 0.000009,
+          "p95": 0.000009,
+          "max": 0.00001
+        },
+        "heightUnchangedM": {
+          "median": 0.066159,
+          "p95": 0.115485,
+          "max": 0.134176
+        }
+      },
+      "South": {
+        "angleOld": {
+          "median": 3.04529,
+          "p95": 3.258302,
+          "max": 3.283761
+        },
+        "angleNew": {
+          "median": 0.006218,
+          "p95": 0.007121,
+          "max": 0.007482
+        },
+        "colorOld": {
+          "median": 0.001762,
+          "p95": 0.00386,
+          "max": 0.005239
+        },
+        "colorNew": {
+          "median": 0.00005,
+          "p95": 0.000102,
+          "max": 0.000132
+        },
+        "heightUnchangedM": {
+          "median": 0.03378,
+          "p95": 0.071158,
+          "max": 0.079439
+        }
+      }
+    },
+    "0.25": {
+      "West": {
+        "angleOld": {
+          "median": 5.794867,
+          "p95": 7.759429,
+          "max": 8.036599
+        },
+        "angleNew": {
+          "median": 0.057669,
+          "p95": 0.078102,
+          "max": 0.080332
+        },
+        "colorOld": {
+          "median": 0.002051,
+          "p95": 0.002978,
+          "max": 0.003119
+        },
+        "colorNew": {
+          "median": 0.00069,
+          "p95": 0.000972,
+          "max": 0.000996
+        },
+        "heightUnchangedM": {
+          "median": 0.022126,
+          "p95": 0.049797,
+          "max": 0.060606
+        }
+      },
+      "East": {
+        "angleOld": {
+          "median": 4.128994,
+          "p95": 5.353252,
+          "max": 5.49004
+        },
+        "angleNew": {
+          "median": 0.041575,
+          "p95": 0.053781,
+          "max": 0.056051
+        },
+        "colorOld": {
+          "median": 0.003191,
+          "p95": 0.00514,
+          "max": 0.005429
+        },
+        "colorNew": {
+          "median": 0.000036,
+          "p95": 0.00071,
+          "max": 0.000715
+        },
+        "heightUnchangedM": {
+          "median": 0.078989,
+          "p95": 0.110063,
+          "max": 0.123225
+        }
+      },
+      "North": {
+        "angleOld": {
+          "median": 7.091265,
+          "p95": 7.934837,
+          "max": 8.037282
+        },
+        "angleNew": {
+          "median": 0.071294,
+          "p95": 0.080012,
+          "max": 0.081853
+        },
+        "colorOld": {
+          "median": 0.000855,
+          "p95": 0.000855,
+          "max": 0.000855
+        },
+        "colorNew": {
+          "median": 0.000018,
+          "p95": 0.000018,
+          "max": 0.000018
+        },
+        "heightUnchangedM": {
+          "median": 0.068356,
+          "p95": 0.111716,
+          "max": 0.130952
+        }
+      },
+      "South": {
+        "angleOld": {
+          "median": 3.046388,
+          "p95": 3.259627,
+          "max": 3.285108
+        },
+        "angleNew": {
+          "median": 0.030816,
+          "p95": 0.033338,
+          "max": 0.033858
+        },
+        "colorOld": {
+          "median": 0.001912,
+          "p95": 0.003923,
+          "max": 0.005249
+        },
+        "colorNew": {
+          "median": 0.000698,
+          "p95": 0.000998,
+          "max": 0.001042
+        },
+        "heightUnchangedM": {
+          "median": 0.030291,
+          "p95": 0.068404,
+          "max": 0.072732
+        }
+      }
+    },
+    "8.6": {
+      "West": {
+        "angleOld": {
+          "median": 5.712249,
+          "p95": 7.681666,
+          "max": 7.903157
+        },
+        "angleNew": {
+          "median": 5.592873,
+          "p95": 7.518156,
+          "max": 7.702316
+        },
+        "colorOld": {
+          "median": 0.044528,
+          "p95": 0.04947,
+          "max": 0.051943
+        },
+        "colorNew": {
+          "median": 0.044553,
+          "p95": 0.049465,
+          "max": 0.051919
+        },
+        "heightUnchangedM": {
+          "median": 0.021399,
+          "p95": 0.046334,
+          "max": 0.059789
+        }
+      },
+      "East": {
+        "angleOld": {
+          "median": 4.217748,
+          "p95": 5.439152,
+          "max": 5.575684
+        },
+        "angleNew": {
+          "median": 4.135167,
+          "p95": 5.309393,
+          "max": 5.442746
+        },
+        "colorOld": {
+          "median": 0.045148,
+          "p95": 0.050715,
+          "max": 0.052009
+        },
+        "colorNew": {
+          "median": 0.045107,
+          "p95": 0.050687,
+          "max": 0.05196
+        },
+        "heightUnchangedM": {
+          "median": 0.079883,
+          "p95": 0.108742,
+          "max": 0.120258
+        }
+      },
+      "North": {
+        "angleOld": {
+          "median": 6.873709,
+          "p95": 7.760903,
+          "max": 7.863782
+        },
+        "angleNew": {
+          "median": 6.783286,
+          "p95": 7.658594,
+          "max": 7.735455
+        },
+        "colorOld": {
+          "median": 0.04299,
+          "p95": 0.048355,
+          "max": 0.048548
+        },
+        "colorNew": {
+          "median": 0.042981,
+          "p95": 0.048346,
+          "max": 0.048539
+        },
+        "heightUnchangedM": {
+          "median": 0.062435,
+          "p95": 0.110918,
+          "max": 0.13939
+        }
+      },
+      "South": {
+        "angleOld": {
+          "median": 3.111289,
+          "p95": 3.322875,
+          "max": 3.602856
+        },
+        "angleNew": {
+          "median": 3.080929,
+          "p95": 3.290401,
+          "max": 3.57319
+        },
+        "colorOld": {
+          "median": 0.046861,
+          "p95": 0.052421,
+          "max": 0.054259
+        },
+        "colorNew": {
+          "median": 0.046861,
+          "p95": 0.052403,
+          "max": 0.05425
+        },
+        "heightUnchangedM": {
+          "median": 0.028803,
+          "p95": 0.067901,
+          "max": 0.080297
+        }
+      }
+    }
+  }
+}
