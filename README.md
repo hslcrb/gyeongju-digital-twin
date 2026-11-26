@@ -107,3 +107,9 @@
 | 황룡사 역사문화관 · Blender Cycles | 동부사적지 봄꽃 · Blender Cycles |
 | --- | --- |
 | [![낮은 한옥 처마와 청록 유리 외장](docs/renders/hwangnyong-history-center-overview.jpg)](docs/HWANGNYONG-HISTORY-CENTER.ko.md) | [![메시 꽃잎과 곡선 산책로의 봄 정원](docs/renders/east-historic-garden-north.jpg)](docs/EAST-HISTORIC-GARDEN.ko.md) |
+
+[송대말 구·신등대](docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md) · [오류고아라해변 해송](docs/ORYU-PINE-STRIPS.ko.md) · [교촌 최부자댁](docs/GYOCHON-CHOI-EXTERIOR.ko.md) · [경주 오릉](docs/OREUNG-EXTERIOR.ko.md) · [8회차 Blender 원본](models/night08-full/README.md) · [텍스처가 있는 도시 편집본](docs/BLENDER-TEXTURED-WORLD.ko.md)
+
+| 송대말 두 등대 · Blender Cycles | 오류고아라해변 해송 · Blender Cycles |
+| --- | --- |
+| [![송대말의 백색 원통 및 삼층석탑형 등대](docs/renders/songdaemal-lighthouse-towers.jpg)](docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md) | [![오류고아라해변 뒤 두 비정렬 해송 숲](docs/renders/oryu-pine-canopy.jpg)](docs/ORYU-PINE-STRIPS.ko.md) |

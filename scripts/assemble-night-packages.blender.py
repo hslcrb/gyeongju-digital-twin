@@ -12,18 +12,19 @@ dst=Path(arg[0]).resolve()
 if dst.suffix.lower()!='.blend':raise ValueError('Output needs the .blend extension')
 if dst.exists():raise FileExistsError(dst)
 source_dir=root/'models'
-packs=sorted(source_dir.glob('gyeongju-night-facilities-[0-9][0-9].blend'))
-if not packs:raise FileNotFoundError('No local overnight authoring packs')
+packs={p.stem[-2:]:p for p in source_dir.glob('gyeongju-night-facilities-[0-9][0-9].blend')}
+archives={p.parent.name[5:7]:p for p in source_dir.glob('night[0-9][0-9]-full/manifest.json')}
+phases=sorted(set(packs)|set(archives))
+if not phases:raise FileNotFoundError('No local overnight authoring packs')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 scenes=[]
 stats=[]
 with TemporaryDirectory() as td:
-    for file in packs:
-        phase=file.stem[-2:]
-        manifest=source_dir/f'night{phase}-full'/'manifest.json'
-        src=file
-        if manifest.is_file():
+    for phase in phases:
+        src=packs.get(phase)
+        manifest=archives.get(phase)
+        if manifest:
             src=Path(td)/f'phase-{phase}.blend'
             argv=sys.argv
             try:
@@ -33,7 +34,7 @@ with TemporaryDirectory() as td:
                 sys.argv=argv
         with bpy.data.libraries.load(str(src.resolve()),link=False) as (source,imported):
             imported.scenes=list(source.scenes)
-        if any(scene is None for scene in imported.scenes):raise ValueError('Cannot append '+file.name)
+        if any(scene is None for scene in imported.scenes):raise ValueError('Cannot append '+src.name)
         for scene in sorted(imported.scenes,key=lambda s:s.name):
             meshes=sum(o.type=='MESH' for o in scene.objects)
             if not meshes:raise ValueError('Scene has no geometry: '+scene.name)
