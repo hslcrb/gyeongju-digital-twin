@@ -323,3 +323,12 @@ test('Songdaemal replaces only its own ten simplified tower meshes and one rock 
  m.delete('songdaemal-lighthouse-exterior.glb');applyWorldComposition(m);
  assert.ok(land.children.every(n=>n.visible));assert.ok(shore.children.every(n=>n.visible));
 });
+
+test('Oryu pine strips stay anchored to the mapped coast without replacing water or sand',()=>{
+ const pines=groupWith('OryuPine_00_Canopy_Bark'),coast=groupWith('Terrain_GampoNature_북부','동해_수평면','BeachDry_Oryu');
+ const m=new Map([['oryu-pine-strips-city.glb',pines]]);
+ applyWorldComposition(m);assert.equal(pines.visible,false);
+ m.set('gampo-nature-coast.glb',coast);applyWorldComposition(m);
+ assert.equal(pines.visible,true);
+ assert.ok(coast.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+});

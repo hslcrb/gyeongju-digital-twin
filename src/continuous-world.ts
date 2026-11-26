@@ -169,6 +169,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   if(dance)dance.visible=!has('premium-dance-building');
   const lighthouse=layers.get('gampo-south-breakwater-lighthouse-city.glb');
   if(lighthouse)lighthouse.visible=has('gampo');
+  const oryuPines=layers.get('oryu-pine-strips-city.glb');
+  if(oryuPines)oryuPines.visible=has('gampo-nature-coast');
   const songdaemal=layers.get('songdaemal-lighthouse-exterior.glb');
   const songdaemalReady=!!songdaemal&&has('gampo');
   if(songdaemal)songdaemal.visible=songdaemalReady;
