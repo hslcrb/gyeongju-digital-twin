@@ -112,6 +112,9 @@ const marketPlaces=marketData&&bytes('./assets/gyeongju-central-market-city.glb'
   ? JSON.parse(marketData.toString('utf8')) as {id:string;detail:string}[]:[];
 for(const place of marketPlaces)detail([place.id],'gyeongju-central-market-city.glb',4,place.detail,false,[.08,.22,-1]);
 const localViewMetadata=regionalPlaces.flatMap(p=>{
+  if(p.id==='daereungwon'&&bytes('./assets/daereungwon-exterior.glb'))return [{
+    ...p,xy:[108,685],zoom:235,elevation:41.749,detail:'지도에 기록된 봉분 16곳과 야외 보행선 17구간'
+  }];
   if(p.id==='donggung'&&bytes('./assets/donggung-wolji.glb'))return [{
     ...p,zoom:185,detail:'실제 연못과 두 섬 · 복원 누각 세 동과 물가 석축'
   }];
@@ -120,6 +123,8 @@ const localViewMetadata=regionalPlaces.flatMap(p=>{
   }];
   return [];
 });
+detail(['daereungwon'],'daereungwon-exterior.glb',3,
+  '대릉원 외부 · OSM 봉분 16곳과 산책로 · 천마총·황남대총의 기록 치수 참고',false,[.55,.66,1]);
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);

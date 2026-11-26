@@ -101,10 +101,11 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('gyeongju-museum-exterior')&&terrain)cuts.push(museum);
     const proxyToll=has('gyeongju-toll')&&/^(?:요금소|경주[ _]요금소)[ _]/.test(name);
     if(has('donggung-wolji')&&terrain)cuts.push(wolji);
+    const proxyDaereungwon=has('daereungwon-exterior')&&/^대릉원[ _]고분[ _]개념/.test(name);
     const proxyWolji=has('donggung-wolji')&&/^동궁과[ _]월지[ _]/.test(name);
     const proxyStation=has('gyeongju-station-exterior')&&/^경주역[ _](?:역동|지붕)[ _]개념/.test(name);
     const proxyExpress=has('gyeongju-expressways')&&/^motorway(?:_link)?$/.test(name);
-    return {cuts,visible:!(proxyToll||proxyWolji||proxyStation||proxyExpress||haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_')||has('bulguksa')&&/^불국사[ _]/.test(name))};
+    return {cuts,visible:!(proxyToll||proxyDaereungwon||proxyWolji||proxyStation||proxyExpress||haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_')||has('bulguksa')&&/^불국사[ _]/.test(name))};
   });
   set('city-detail',name=>{
     const cuts:Rect[]=[];
