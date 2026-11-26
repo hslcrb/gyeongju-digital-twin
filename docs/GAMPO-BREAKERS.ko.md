@@ -9,3 +9,20 @@
 Chromium의 오류고아라 데스크톱(960×660)과 나정 모바일 에뮬레이션(390×844)에서 같은 카메라로 두 프레임 사이의 바다 픽셀 변화를 확인했다. 두 환경 모두 동작 줄이기에서는 캡처가 동일했고, 설정을 다시 켜고 전체 보기로 나갔을 때도 연속 렌더링은 멈췄다. 셰이더 오류 0, 관련 Node 테스트 5개와 웹 빌드 통과.
 
 ![같은 해안선의 실제 Chromium 프레임 두 장에서 달라지는 쇄파와 포말](renders/gampo-breaking-wave-sequences.jpg)
+
+## 멀리서의 렌더 연산만 줄이기
+
+실제 동해 메시의 화면 범위와 월드 좌표로 보이는 물 표면이 5.8km 안에 있는지 확인한다. 모든 보이는 물이 멀다면 결과가 0으로 사라질 세밀한 너울 6항의 삼각함수와 화면 미분을 건너뛴다. 이 조건은 한 프레임 전체에서 같은 값이므로 이웃 픽셀 사이의 셰이더 화면 미분을 깨뜨리지 않는다. 파도 시간, 원 수면, 잔류 포말·청록 색과 지리 형상은 유지한다. 근거리에서 동작 줄이기를 켜면 시간만 멈추고, 그 시점의 물결 모양은 그대로 남는다.
+
+동일 모델, 시각, 카메라를 사용한 실제 Chromium 1280×850 시험에서 경주시 전역과 문무대왕릉의 정지 PNG가 최적화 전후 각각 **바이트까지 같았다(다른 픽셀 0)**. 이는 멀리 있는 물에서 연산을 제거한 검수다. 휴대전화 프레임·시간·전력 소비율을 측정하지는 않았다. 확인할 때는 같은 GLB 목록으로 두 Vite 빌드를 만든 뒤 각자의 작업 폴더에서 다음을 실행한다. 캡처 폴더는 각각 미리 만들고 서로 다른 경로를 쓴다.
+
+```sh
+CHROMIUM=/path/to/chromium GYEONGJU_SMOKE_WIDTH=1280 GYEONGJU_SEA_STILL_PROOF=1 SHOT_DIR=/path/to/frames node tests/browser-smoke.mjs
+node scripts/compare-ocean-frames.mjs /path/to/before /path/to/after
+```
+
+![경주 전역의 원경 동해, 실제 비교 후 캡처](renders/sea-lod-regional.png)
+
+![근거리 물결 모양을 보존한 문무대왕릉, 실제 비교 후 캡처](renders/sea-lod-coast.png)
+
+[경주시의 나정 해변 기록](https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=262&mnu_uid=4715)과 [해양수산부 전촌·나정 연안 모니터링 목록](https://coast.mof.go.kr/coastScene/coastMediaService.do)은 해변과 관측 위치를 찾는 공개 자료다. 그 사이트의 상황별 영상·최근 정지 사진은 해당 관측 시점 자료이며, 이 프로젝트는 이를 실시간으로 받아오거나 측정 파고·주기로 쓰지 않는다.

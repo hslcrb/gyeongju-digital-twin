@@ -1,3 +1,5 @@
+import {createDanseokHillLod} from './danseok-hill-lod';
+import danseokHillForestFootprints from './danseok-hill-forest-footprints.json';
 import wonseongMoundFootprint from '../data/wonseong-forest-footprint.json';
 import sportsRoofFootprint from '../data/sports-center-forest-footprint.json';
 import {createBomunNorthCanopyLod} from './bomun-north-canopy-lod';
@@ -95,6 +97,8 @@ const nowButton=document.querySelector<HTMLButtonElement>('#street-now')!;
 const dateInput=document.querySelector<HTMLInputElement>('#street-date')!;
 const minuteInput=document.querySelector<HTMLInputElement>('#street-minute')!;
 const entry=new URLSearchParams(location.search);
+// Optional direct scene links can start without the navigator, without replacing the canvas.
+if(entry.get('quiet')==='1')setQuietView(true);
 let calendarDay=startOfKoreanDay(entry.get('date')??dateInKorea(Date.now()));
 if(!Number.isFinite(calendarDay))calendarDay=startOfKoreanDay(dateInKorea(Date.now()));
 let liveClock=!entry.has('date')&&!entry.has('light');
@@ -168,6 +172,8 @@ const seaAssets=new Set(['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','mu
 const oreungPines=createOreungPineLod();
 const bomunNorthCanopy=createBomunNorthCanopyLod();
 const gwanseongPines=createGwanseongPineLod();
+const danseokHill=createDanseokHillLod();
+const danseokShadowReceivers=new Map<Mesh,boolean>();
 const samneungPines=createSamneungPineLod();
 const hwangseongPark=createHwangseongParkLod();
 const bomunWoodland=createBomunWoodlandTreeLod();
@@ -203,6 +209,12 @@ function draw(){
         }
         if(map.dataset.flowerBatches!==String(active))map.dataset.flowerBatches=String(active);
         if(map.dataset.flowerSilhouettes!==String(silhouettes))map.dataset.flowerSilhouettes=String(silhouettes);
+      }
+      const hill=danseokHill.update(camera);
+      if(hill){
+        const key=hill.join('/');
+        if(map.dataset.danseokHillTrees!==key)map.dataset.danseokHillTrees=key;
+        if(selected?.id.startsWith('danseok-hill-'))renderer.shadowMap.needsUpdate=true;
       }
       const gwanseong=gwanseongPines.update(camera);
       if(gwanseong){
@@ -306,11 +318,12 @@ function setIllumination(){
   const toll=selected?.id.endsWith('toll')&&!!__DETAIL_LAYERS__[selected.id];
   const culturalSite=selected&&__DETAIL_LAYERS__[selected.id]&&
     (selected.id==='hwangnyong-history-center'||selected.id==='solgeo-museum'||selected.id==='tongiljeon');
-  const local=(culturalSite||toll||selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'||temple)?selected:undefined;
+  const hill=selected?.id.startsWith('danseok-hill-')&&mounted.has('danseok-hill-wood-edge.glb');
+  const local=(hill||culturalSite||toll||selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'||temple)?selected:undefined;
   const center=local?new Vector3(local.xy[0]/1000,local.elevation*2/1000,-local.xy[1]/1000):new Vector3(0,0,0);
   if(temple&&selected?.id==='bulguksa')center.add(new Vector3(-.010,.018,-.089));
-  const shadowWidth=temple?.130:culturalSite?.073:toll?.076:.022;
-  const shadowDistance=temple?.34:culturalSite?.205:toll?.23:.12;
+  const shadowWidth=hill?(selected?.id.endsWith('needle') ? .042 : .130):temple?.130:culturalSite?.073:toll?.076:.022;
+  const shadowDistance=hill ? .39 : temple?.34:culturalSite?.205:toll?.23:.12;
   if(sun.shadow.camera.right!==shadowWidth){
     sun.shadow.camera.left=sun.shadow.camera.bottom=-shadowWidth;
     sun.shadow.camera.right=sun.shadow.camera.top=shadowWidth;
@@ -350,9 +363,19 @@ function setIllumination(){
   sun.intensity=degree>-.8?(.43+1.67*astro.day)*(1-cover*.66):0;
   sun.color.setRGB(1,.97-warm*.28,.88-warm*.46);
   sun.target.position.copy(center);
-  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),temple?.155:culturalSite?.136:toll?.114:local?.055:55);
+  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),hill ? .17 : temple?.155:culturalSite?.136:toll?.114:local?.055:55);
   sun.castShadow=!!local&&degree>.5;
-  lamp.visible=lamp.castShadow=!!local&&!temple&&!toll&&!culturalSite&&degree<4;
+  if(hill&&!danseokShadowReceivers.size){
+    mounted.get('gyeongju.glb')?.traverse(node=>{
+      if(node instanceof Mesh&&node.name.includes('Copernicus_DSM')){
+        danseokShadowReceivers.set(node,node.receiveShadow);node.receiveShadow=true;
+      }
+    });
+  }else if(!hill&&danseokShadowReceivers.size){
+    for(const [node,was] of danseokShadowReceivers)node.receiveShadow=was;
+    danseokShadowReceivers.clear();
+  }
+  lamp.visible=lamp.castShadow=!!local&&!hill&&!temple&&!toll&&!culturalSite&&degree<4;
   lamp.intensity=.00185*(1-astro.day);
   if(local){
     const v=__DETAIL_LAYERS__[local.id]?.frameDirection??[0,.1,1];
@@ -539,6 +562,14 @@ const world=createContinuousWorld(cityRoot,
         eastGardenBatches=[...byKey.values()];
         eastGardenLastEye.set(Infinity,Infinity,Infinity);
       }
+      if(spec.asset==='danseok-hill-wood-edge.glb'){
+        danseokHill.install(model);
+        model.traverse(node=>{
+          if(node instanceof Mesh){
+            node.castShadow=/^DanseokRidge/.test(node.name);node.receiveShadow=true;
+          }
+        });
+      }
       if(spec.asset==='gwanseong-pine-edge.glb'){
         gwanseongPines.install(model);
       }
@@ -568,6 +599,11 @@ const world=createContinuousWorld(cityRoot,
       if(spec.asset==='bomun-north-verge.glb'&&forest){
         forest.setLocalPlantingPolygons('bomun-north',bomunNorthForestFootprints);
         map.dataset.bomunNorthForest='ready';
+      }
+      if(spec.asset==='danseok-hill-wood-edge.glb'&&selected?.id.startsWith('danseok-hill-'))setIllumination();
+      if(spec.asset==='danseok-hill-wood-edge.glb'&&forest){
+        forest.setLocalPlantingPolygons('danseok-hill',danseokHillForestFootprints);
+        map.dataset.danseokHillForest='ready';
       }
       if(spec.asset==='gwanseong-pine-edge.glb'&&forest){
         forest.setLocalPlantingPolygons('gwanseong',gwanseongForestFootprints);
@@ -615,6 +651,7 @@ const world=createContinuousWorld(cityRoot,
         forest?.clearLocalPlantingPolygons('sports-center-roof');
         map.dataset.sportsRoofForest='fallback';
       }
+      if(spec.asset==='danseok-hill-wood-edge.glb')map.dataset.danseokHillForest='fallback';
       if(spec.asset==='gwanseong-pine-edge.glb')map.dataset.gwanseongForest='fallback';
       if(spec.asset==='samneung-exterior.glb')map.dataset.samneungForest='fallback';
       if(spec.asset==='bomun-north-verge.glb')map.dataset.bomunNorthForest='fallback';
@@ -810,6 +847,10 @@ async function openModel(){
         if(mounted.has('gyeongju-sports-center-exterior-city.glb')){
           forest.setLocalPlantingPolygons('sports-center-roof',sportsRoofFootprint);
           map.dataset.sportsRoofForest='ready';
+        }
+        if(mounted.has('danseok-hill-wood-edge.glb')){
+          forest.setLocalPlantingPolygons('danseok-hill',danseokHillForestFootprints);
+          map.dataset.danseokHillForest='ready';
         }
         if(mounted.has('gwanseong-pine-edge.glb')){
           forest.setLocalPlantingPolygons('gwanseong',gwanseongForestFootprints);

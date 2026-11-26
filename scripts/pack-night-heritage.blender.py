@@ -76,7 +76,11 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'sannae-office':'산내면 현 청사의 공개 행정동',
         'oedong-market-exterior-city':'외동공설시장 장옥의 공개 외장',
         'misil-cafe-frontage':'사정로57번길 카페 미실 공개 앞면',
-        'gampo-yongoreum-plaza':'감포항 용오름광장 물결색 지표'}
+        'gampo-yongoreum-plaza':'감포항 용오름광장 물결색 지표',
+        'angang-office':'안강 북경주행정복지센터 현 본동',
+        'yangnam-residents-hall-exterior-city':'하서리 양남면주민회관',
+        'munhwa-stationery-frontage':'대릉원 옆 문화문구 공개 골목',
+        'danseok-hill-wood-edge':'화랑의 언덕 남쪽 초지 수관'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]

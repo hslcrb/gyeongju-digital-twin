@@ -44,6 +44,7 @@ have_roads=road_tiles <= names
 host_dependency={
     'ryomi-hanok-front':'city-detail',
     'misil-cafe-frontage':'city-detail',
+    'munhwa-stationery-frontage':'city-detail',
     'hwangnam-sand-storefront':'city-detail',
     'seongdong-market-entrance':'city-detail',
     'hwangnam-civic-exterior-city':'city-detail',
@@ -206,6 +207,9 @@ for path in paths:
             obj.hide_render=True
         if path.stem=='bomun-north-verge' and obj.type=='MESH' and (
                 obj.name.startswith('BomunNorthCanopyFar_') or obj.data.name in {'BomunNorthCanopy_0.001','BomunNorthCanopy_1.001'}):
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='danseok-hill-wood-edge' and obj.type=='MESH' and obj.name.startswith('DanseokRidgeFar_'):
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='gwanseong-pine-edge' and obj.type=='MESH' and (

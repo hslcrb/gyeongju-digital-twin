@@ -1,0 +1,22 @@
+[
+  {
+    "id": "angang-office",
+    "name": "안강읍 · 북경주행정복지센터",
+    "group": "북경주 · 공공시설",
+    "lon": 129.22706936,
+    "lat": 35.99014279,
+    "xy": [
+      1438.2911177807157,
+      17569.71139140265
+    ],
+    "elevation": 15.999782825197391,
+    "zoom": 57,
+    "detail": "비화원로 47 · 본동의 오목한 정면, 밝은 석재와 청색 세로창",
+    "source": "https://www.gyeongju.go.kr/village/angang/page.do?mnu_uid=372",
+    "eyeOffsetMetres": [
+      -46,
+      17,
+      54
+    ]
+  }
+]

@@ -187,6 +187,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   for(const tile of roadTiles)set(tile.slice(0,-4),name=>({
     visible:true,cuts:has('gampo')&&/^Surface_/.test(name)?[gampo]:[]
   }));
+  const munhwa=layers.get('munhwa-stationery-frontage.glb');
+  if(munhwa)munhwa.visible=has('city-detail');
   const misil=layers.get('misil-cafe-frontage.glb');
   if(misil)misil.visible=has('city-detail');
   const ryomi=layers.get('ryomi-hanok-front.glb');

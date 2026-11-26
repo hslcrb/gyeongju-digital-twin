@@ -1,0 +1,98 @@
+{
+  "placeKey": "munhwa-stationery-frontage",
+  "publicAddress": "경주시 포석로1092번길 62-4 (황남동 210-1)",
+  "sourcePinLonLat": [
+    129.214879681862,
+    35.8352792242787
+  ],
+  "osmHostWay": 1481128577,
+  "osmAlleyWay": 1573419804,
+  "originLonLat": [
+    129.211,
+    35.832
+  ],
+  "hostOutlineLonLat": [
+    [
+      129.214838,
+      35.8352876
+    ],
+    [
+      129.214943,
+      35.835277
+    ],
+    [
+      129.2149494,
+      35.8353181
+    ],
+    [
+      129.2148443,
+      35.8353287
+    ],
+    [
+      129.214838,
+      35.8352876
+    ]
+  ],
+  "hostOutlineXYM": [
+    [
+      345.9950866392899,
+      365.5644408366709
+    ],
+    [
+      355.4608198607574,
+      364.38577461389605
+    ],
+    [
+      356.0377788370166,
+      368.9558860994583
+    ],
+    [
+      346.5630306346277,
+      370.1345523214431
+    ],
+    [
+      345.9950866392899,
+      365.5644408366709
+    ]
+  ],
+  "courtyardSouthFaceXYM": [
+    [
+      346.38,
+      365.36
+    ],
+    [
+      355.86,
+      364.18
+    ]
+  ],
+  "sources": {
+    "city": "https://www.gyeongju.go.kr/hwangridan/article/view.nm?article_id=657&bbsId=6",
+    "streetPhoto": "https://gyeongju.go.kr/hwangridan/images/monthly/202510/img_44.jpg",
+    "courtyardPhoto": "https://gyeongju.go.kr/hwangridan/images/monthly/202510/img_46.jpg",
+    "map": "https://place.map.kakao.com/1941791433",
+    "recent": "https://im-bell.tistory.com/4?category=1358750",
+    "osm": "https://www.openstreetmap.org/way/1481128577"
+  },
+  "originalCityHostXYM": [
+    [
+      346.38,
+      365.36
+    ],
+    [
+      355.86,
+      364.18
+    ],
+    [
+      356.44,
+      368.75
+    ],
+    [
+      346.95,
+      369.93
+    ],
+    [
+      346.38,
+      365.36
+    ]
+  ]
+}
