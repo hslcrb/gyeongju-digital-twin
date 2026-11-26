@@ -26,3 +26,11 @@ CHROMIUM=chromium SHOT_DIR=build-sungdeokjeon node tests/browser-gyeongju-sungde
 ```
 
 Blender 생성기에서 필요하면 공개 Noto Serif CJK 폰트를 `--font`로 지정한다. 실제 앱 `?place=sungdeokjeon`과 기존 `?place=oreung-mounds`, 외관 전체와 단청·세 문 정면의 Cycles 두 각도를 검수했다. 범위와 색은 공개 사진 기반이며 현재의 출입을 안내하지 않는다.
+
+[14회차 편집용 원본의 숭덕전 장면](../models/gyeongju-night-facilities-14.blend)
+
+| 공개 전경 · Blender Cycles | 본전 정면 · Blender Cycles |
+| --- | --- |
+| ![숭덕전 정면과 기존 지형](renders/gyeongju-sungdeokjeon-exterior-overview.jpg) | ![붉은 기둥 세 칸과 지붕](renders/gyeongju-sungdeokjeon-exterior-facade.jpg) |
+
+[오릉과 별도 장소로 선택한 실제 Chromium 화면](renders/gyeongju-sungdeokjeon-exterior-browser.jpg).

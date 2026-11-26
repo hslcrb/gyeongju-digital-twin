@@ -23,3 +23,9 @@
 최종 샘플 1,115쌍(잔풀 89): 원터레인 위 최대 +0.04102m, 원 동해 표시 평면과 최소 수직 간격 4.758m, 원 해안선 참조점과 최소 수평 거리 9.563m(표본 기준). 이 수치는 기존 모델과 충돌 검사에 쓴 장면 수치이며, 수문·수심이나 현장 수위 관측값이 아니다. 지역 DSM의 성긴 해안 주변 색과 형태는 원래 것이므로, 웹의 갈색 샌드 패치는 해당 육지 내부만 표시하며 해안선 전체가 사실화된 것이 아니다.
 
 Chromium 실검수: 데스크톱·390px 모래와 잔풀 장소, 전역 복귀, 기존 대왕암/이견대에서 원래 GLB, 새 GLB 강제 다운로드 실패 시 원래 도시·동해 유지. 두 Cycles 컷과 실제 WebGL 캡처를 따로 보관했다.
+
+[14회차 편집용 Blender](../models/gyeongju-night-facilities-14.blend)
+
+![육지 모래와 작은 초본지, 실제 Blender Cycles 두 컷](renders/bonggil-cycles-overview.jpg)
+
+[실제 Chromium 두 폭](renders/bonggil-web-overview.jpg) · [기존 대왕암](renders/bonggil-browser-reef.jpg) · [기존 이견대 조망](renders/bonggil-browser-pavilion.jpg). 이번 조각 밖의 해변과 지역 지형은 기존 표현이라 색감과 질감이 다를 수 있다. 땅 위에 얹은 것은 최대 0.04102m이며, 섬이나 새 물길을 추가하지 않았다.

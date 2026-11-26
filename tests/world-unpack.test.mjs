@@ -87,3 +87,18 @@ test('native and web agree on all three independent city facade owners',async()=
  const doc=json(await applyEditableFaceExclusion(base,g.spec,g.counts));
  deepEqual(doc.extras.cityOwnerExcludedFaceCount,g.counts);
 });
+
+test('native preparation and runtime can use four independently verified facade owners without duplicating indices',async()=>{
+ const base=await read('city-detail');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {deriveBusCurrentProxy,deriveEupseongCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.mjs');
+ const {deriveSorabolCurrentProxy}=await import('../scripts/derive-sorabol-current-proxy.mjs');
+ const [a,b,c]=await Promise.all([deriveGyochonCurrentProxy(base),deriveBusCurrentProxy(base),deriveEupseongCurrentProxy(base)]);
+ const d=await deriveSorabolCurrentProxy(base,[a,b,c]);
+ ok(d);
+ const g=uniteEditableFaceSpecs({'gyochon-choi-exterior':a,'gyeongju-bus-terminals-exterior':b,'gyeongju-eupseong-exterior':c,'sorabol-cultural-hall-exterior':d});
+ equal(Object.values(g.spec.trianglesByMesh).flat().length,173);
+ const doc=json(await applyEditableFaceExclusion(base,g.spec,g.counts));
+ deepEqual(doc.extras.cityOwnerExcludedFaceCount,g.counts);
+ equal(g.counts['sorabol-cultural-hall-exterior'],22);
+});
