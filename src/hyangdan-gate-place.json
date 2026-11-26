@@ -1,0 +1,22 @@
+[
+  {
+    "id": "yangdong-hyangdan-gate",
+    "name": "양동마을 · 향단 바깥대문 외관",
+    "group": "양동마을 · 공개 문화유산",
+    "lon": 129.25299328565598,
+    "lat": 35.99990971103809,
+    "xy": [
+      3789.94617703338,
+      18660.14200708527
+    ],
+    "elevation": 28.684426841743292,
+    "zoom": 12,
+    "detail": "향단 현존 외부 대문채의 높은 한 칸 · 바깥에서 보는 닫힌 입면과 기와지붕",
+    "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=12%2C04120000%2C37&pageNo=1_1_1_1",
+    "eyeOffsetMetres": [
+      12,
+      3.0,
+      3.9
+    ]
+  }
+]
