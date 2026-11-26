@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'||process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1'||process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1'||process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTHWEST_MARKET_ONLY==='1'||process.env.GYEONGJU_SEA_STILL_PROOF==='1'||process.env.GYEONGJU_NIGHT_ANGANG_AND_RIDGE_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'||process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1'||process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1'||process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTHWEST_MARKET_ONLY==='1'||process.env.GYEONGJU_SEA_STILL_PROOF==='1'||process.env.GYEONGJU_NIGHT_ANGANG_AND_RIDGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_GAMPO_AND_BUKCHEON_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -89,7 +89,7 @@ try {
   assert.ok(scenarios.length,'requested size is a real smoke configuration');
   for(const [width,height] of scenarios){
     const first=req.length;
-    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_CIVIC_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_BOMUN_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_SOUTHWEST_MARKET_ONLY!=='1'&&process.env.GYEONGJU_SEA_STILL_PROOF!=='1'&&process.env.GYEONGJU_NIGHT_ANGANG_AND_RIDGE_ONLY!=='1';
+    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_CIVIC_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_BOMUN_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_SOUTHWEST_MARKET_ONLY!=='1'&&process.env.GYEONGJU_SEA_STILL_PROOF!=='1'&&process.env.GYEONGJU_NIGHT_ANGANG_AND_RIDGE_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_GAMPO_AND_BUKCHEON_ONLY!=='1';
     const before=req.filter(x=>x==='/gyeongju.glb').length;
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
     await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/?date=2026-11-26&light=day&size='+width});
@@ -435,6 +435,47 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_GAMPO_AND_BUKCHEON_ONLY==='1'){
+      const visits=[
+        ['감포읍 · 감포읍행정복지센터','gampo-office.glb','office'],
+        ['나정 오토캠핑장 · 공개 안내실','najeong-camp-info-exterior-city.glb','camp'],
+        ['나정 오토캠핑장 · 안내실 외부 모서리','najeong-camp-info-exterior-city.glb','camp-corner'],
+        ['바라다 · 감포로 항구 앞 백색 외관','gampo-barada-frontage.glb','barada'],
+        ['북천 알천북로 · 초여름 큰금계국 비탈','bukcheon-flower-verge.glb','verge'],
+        ['북천 · 큰금계국 꽃잎 가까이','bukcheon-flower-verge.glb','petals']
+      ];
+      let previousCount=0;
+      async function focusFlowerMore(min){
+        for(let i=0;i<100;i++){
+          const v=await evalJs("document.querySelector('#map').dataset.bukcheonFlowers");
+          const [near,far]=(v??'').split('/').map(Number);
+          if(near>min&&near+far===107)return near;
+          await nap(140);
+        }
+        assert.fail('did not render same 107 flower batches');
+      }
+      for(const [spot,asset,id] of visits){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(spot);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(id==='office')assert.equal(await evalJs("document.querySelector('#map').dataset.gampoOfficeProxy"),'10');
+        if(id==='camp')assert.equal(await evalJs("document.querySelector('#map').dataset.najeongInfoGround"),'ready');
+        if(id==='barada')assert.equal(await evalJs("document.querySelector('#map').dataset.gampoBaradaGround"),'ready');
+        if(id==='verge')previousCount=await focusFlowerMore(0);
+        if(id==='petals')await focusFlowerMore(previousCount);
+        if(process.env.SHOT_DIR&&id!=='camp-corner'){
+          await nap(650);
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-night23-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      for(const n of ['gampo.glb','gampo-nature-coast.glb'])assert.ok(mountedBefore.includes(n),n);
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: six public Gampo and Bukcheon views; exact office faces; same 107 flower batches');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_ANGANG_AND_RIDGE_ONLY==='1'){

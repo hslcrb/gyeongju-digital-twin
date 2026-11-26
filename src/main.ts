@@ -1,3 +1,4 @@
+import {createBukcheonFlowerLod} from './bukcheon-flower-lod';
 import {createDanseokHillLod} from './danseok-hill-lod';
 import danseokHillForestFootprints from './danseok-hill-forest-footprints.json';
 import wonseongMoundFootprint from '../data/wonseong-forest-footprint.json';
@@ -173,6 +174,7 @@ const seaAssets=new Set(['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','mu
 const oreungPines=createOreungPineLod();
 const bomunNorthCanopy=createBomunNorthCanopyLod();
 const gwanseongPines=createGwanseongPineLod();
+const bukcheonFlowers=createBukcheonFlowerLod();
 const danseokHill=createDanseokHillLod();
 const danseokShadowReceivers=new Map<Mesh,boolean>();
 const samneungPines=createSamneungPineLod();
@@ -216,6 +218,11 @@ function draw(){
         const key=hill.join('/');
         if(map.dataset.danseokHillTrees!==key)map.dataset.danseokHillTrees=key;
         if(selected?.id.startsWith('danseok-hill-'))renderer.shadowMap.needsUpdate=true;
+      }
+      const bukcheon=bukcheonFlowers.update(camera);
+      if(bukcheon){
+        const key=bukcheon.join('/');
+        if(map.dataset.bukcheonFlowers!==key)map.dataset.bukcheonFlowers=key;
       }
       const gwanseong=gwanseongPines.update(camera);
       if(gwanseong){
@@ -577,6 +584,7 @@ const world=createContinuousWorld(cityRoot,
           }
         });
       }
+      if(spec.asset==='bukcheon-flower-verge.glb')bukcheonFlowers.install(model);
       if(spec.asset==='gwanseong-pine-edge.glb'){
         gwanseongPines.install(model);
       }
@@ -677,6 +685,8 @@ const world=createContinuousWorld(cityRoot,
     }
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
+    if(mounted.has('najeong-camp-info-exterior-city.glb'))map.dataset.najeongInfoGround=mounted.get('najeong-camp-info-exterior-city.glb')?.visible?'ready':'ground-missing';
+    if(mounted.has('gampo-barada-frontage.glb'))map.dataset.gampoBaradaGround=mounted.get('gampo-barada-frontage.glb')?.visible?'ready':'ground-missing';
     if(mounted.has('gampo-yongoreum-plaza.glb'))map.dataset.yongoreumGround=mounted.get('gampo-yongoreum-plaza.glb')?.visible?'ready':'ground-missing';
     if(mounted.has('cheoksa-north-rock.glb'))map.dataset.cheoksaGround=mounted.get('cheoksa-north-rock.glb')?.visible?'ready':'ground-missing';
     draw();

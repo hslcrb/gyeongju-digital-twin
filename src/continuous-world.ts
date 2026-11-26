@@ -204,6 +204,10 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   if(dance)dance.visible=!has('premium-dance-building');
   const lighthouse=layers.get('gampo-south-breakwater-lighthouse-city.glb');
   if(lighthouse)lighthouse.visible=has('gampo');
+  const najeongInfo=layers.get('najeong-camp-info-exterior-city.glb');
+  if(najeongInfo)najeongInfo.visible=has('gampo-nature-coast');
+  const gampoBarada=layers.get('gampo-barada-frontage.glb');
+  if(gampoBarada)gampoBarada.visible=has('gampo');
   const najeongFringe=layers.get('najeong-sand-fringe-city.glb');
   if(najeongFringe)najeongFringe.visible=has('gampo-nature-coast');
   const oryuPines=layers.get('oryu-pine-strips-city.glb');

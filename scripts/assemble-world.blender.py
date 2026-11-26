@@ -50,6 +50,8 @@ host_dependency={
     'hwangnam-civic-exterior-city':'city-detail',
     'cheoksa-north-rock':'gampo',
     'gampo-yongoreum-plaza':'gampo',
+    'gampo-barada-frontage':'gampo',
+    'najeong-camp-info-exterior-city':'gampo-nature-coast',
     'gampo-south-breakwater-lighthouse-city':'gampo',
     'gampo-public-market-exterior-city':'gampo',
     'oryu-pine-strips-city':'gampo-nature-coast',
@@ -222,6 +224,9 @@ for path in paths:
             obj.hide_render=True
         if path.stem=='bomun-north-verge' and obj.type=='MESH' and (
                 obj.name.startswith('BomunNorthCanopyFar_') or obj.data.name in {'BomunNorthCanopy_0.001','BomunNorthCanopy_1.001'}):
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='bukcheon-flower-verge' and obj.type=='MESH' and obj.name.startswith('BukFlowerFar_'):
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='danseok-hill-wood-edge' and obj.type=='MESH' and obj.name.startswith('DanseokRidgeFar_'):
