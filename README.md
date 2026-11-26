@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | ![경주시 전역 Blender 조감](docs/renders/gyeongju-overview.jpg) | ![황리단길 Blender 조감](docs/renders/gyeongju-hwangridan.jpg) | ![경주 요금소 Blender 조감](docs/renders/gyeongju-toll.jpg) |
 
+- [야간에 추가하거나 보강한 101곳·구간](docs/NIGHT-LOCATION-INDEX-20261127.ko.md)
 - [상세 개발기](docs/DEVLOG.ko.md) · [작업 계획](docs/PLAN.ko.md) · [출처와 재생성](docs/SOURCES.ko.md)
 - 최신 통합 편집 원본: [`models/gyeongju-world.blend`](models/gyeongju-world.blend). 근화여중 상세와 보정한 도로를 포함한 단일 Blender 파일이다. 초기 광역 원본은 `models/gyeongju.blend`.
 - `npm ci && npm test && npm run build` 후 `npm run dev`로 로컬에서 볼 수 있다. 별도의 런타임 지도 서버나 외부 폰트·지도 API는 없다.
@@ -211,3 +212,5 @@
 [불국유치원 서남쪽 원본](docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md) · [천북커뮤니티센터 도로 대조](docs/CHEONBUK-COMMUNITY.ko.md) · [우양미술관의 돌과 금속 지붕](docs/WOOYANG-MUSEUM-EXTERIOR.ko.md) · [조항산의 같은 뿌리와 낱잎](docs/TOHAM-WOODY-SLOPE.ko.md) · [25회차 Blender](models/gyeongju-night-facilities-25.blend)
 
 [경주 예보에 따라 달라지는 같은 밤의 하늘](docs/GYEONGJU-SKY-ATLAS.ko.md#같은-밤의-안개비눈을-구분하기) · [실제 비교 Blender](models/gyeongju-night-optical-lab.blend)
+
+**학교·학원·감포를 한 번에:** [황성초·불국유치원·프리미엄댄스학원·감포 Blender](models/gyeongju-schools-gampo.blend) · [도시와 전체 저작 원본 한 파일 조립](docs/NIGHT-BLENDER-MASTER.ko.md)

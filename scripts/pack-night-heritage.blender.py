@@ -5,7 +5,11 @@ import bpy
 
 files = list(map(Path,sys.argv[sys.argv.index('--')+1:]))
 if len(files)<2:raise ValueError("Expected one or more scene .blend files, then output")
-labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁과 월지','bunhwangsa':'분황사 모전석탑',
+labels={'hwangseong-elementary-exterior':'황성초등학교 본관',
+        'bulguk-kindergarten-exterior':'불국유치원 전체 공개 외관',
+        'premium-dance-building':'프리미엄댄스학원 주소와 2층',
+        'gampo-nature-coast':'감포 해안 지형·물 표면 메시',
+        'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁과 월지','bunhwangsa':'분황사 모전석탑',
         'gyeongju-central-market-city':'중앙시장 북편','gyerim-woodland':'계림 숲길',
         'daereungwon-exterior':'대릉원 봉분·탐방로','seokguram-exterior':'석굴암 목조 보호각',
         'yangdong-gwangajeong':'양동마을 관가정','gampo-south-breakwater-lighthouse':'감포항 남방파제등대',

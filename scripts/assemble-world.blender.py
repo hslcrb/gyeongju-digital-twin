@@ -152,6 +152,8 @@ for path in paths:
         collection.hide_viewport=True
         collection.hide_render=True
         collection['Missing host layer']=missing_host
+    if path.stem=='toham-woody-slope':
+        collection['Visible foliage tier']='Near, far remains editable but hidden'
     if path.stem=='cheonbuk-community-exterior-city':
         # The preview authoring scene is retained; the assembled city inputs
         # are only the selected subset, not the full deployment road proof.
@@ -241,6 +243,14 @@ for path in paths:
         if path.stem=='bukcheon-flower-verge' and obj.type=='MESH' and obj.name.startswith('BukFlowerFar_'):
             obj.hide_set(True)
             obj.hide_render=True
+        if path.stem=='toham-woody-slope':
+            node=obj
+            while node:
+                if node.name.startswith(('TohamCoverFar_','TohamFarPrototype_')):
+                    obj.hide_set(True)
+                    obj.hide_render=True
+                    break
+                node=node.parent
         if path.stem=='danseok-hill-wood-edge' and obj.type=='MESH' and obj.name.startswith('DanseokRidgeFar_'):
             obj.hide_set(True)
             obj.hide_render=True
