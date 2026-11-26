@@ -368,6 +368,31 @@ try {
       console.log(width+'px: six heritage/coast/woodland/transit views; exact concurrent owner masks in one canvas; OK');
       continue;
     }
+    if(process.env.GYEONGJU_NIGHT_TERRACE_RIVER_ONLY==='1'){
+      const scenes=[
+        ['경주 통일전 · 본전 외관','tongiljeon-exterior.glb'],
+        ['경주화백컨벤션센터','gyeongju-hico-exterior.glb'],
+        ['감포공설시장 · 공개 외관','gampo-public-market-exterior-city.glb'],
+        ['경주 서천 · 흥무공원 앞 둔치','seocheon-left-bank.glb'],
+        ['경주 서천 · 가을 억새 둔치','seocheon-left-bank.glb'],
+      ];
+      for(const [name,asset] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+      }
+      const plants=()=>evalJs("document.querySelector('#map').dataset.seocheonPlants");
+      for(let i=0;i<40&&(!await plants()||await plants()==='0/0');i++)await nap(85);
+      assert.ok((await plants())?.split('/').some(k=>Number(k)>0));
+      await evalJs("document.querySelector('#reset').click()");
+      for(let i=0;i<40&&await plants()!=='0/0';i++)await nap(85);
+      assert.equal(await plants(),'0/0');
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: five real terrace, venue, market and river views; one city with matched vegetation detail; OK');
+      continue;
+    }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){
       const views=[
         ['경주 요금소','gyeongju-toll.glb','toll'],

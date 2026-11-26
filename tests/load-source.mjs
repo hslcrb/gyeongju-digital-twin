@@ -9,8 +9,10 @@ export function loadSource(relative) {
     fileName:url.pathname,
     compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},
   }).outputText;
-  // data: modules do not resolve a package relative to the importer; this is
-  // the only runtime import in the tested modules, use the project resolution.
-  return import('data:text/javascript;base64,'+Buffer.from(output.replace(/(['"])three\1/g,
-    () => JSON.stringify(import.meta.resolve('three')))).toString('base64'));
+  // data: modules have no base URL; retain the true package and JSON paths.
+  const resolvable=output
+    .replace(/(['"])three\1/g,()=>JSON.stringify(import.meta.resolve('three')))
+    .replace(/from\s+(['"])(\.\.?\/[^'"\n]+\.json)\1/g,(_,q,relative)=>
+      'from '+JSON.stringify(new URL(relative,url).href)+" with {type:'json'}");
+  return import('data:text/javascript;base64,'+Buffer.from(resolvable).toString('base64'));
 }

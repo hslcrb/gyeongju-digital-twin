@@ -74,3 +74,11 @@ test('new Oreung exterior mounds prevent the flight camera from parking undergro
  const eye={x:.05,y:.8,z:.05};sweepFlight(eye,0,-1,0,floor.height);
  assert.ok(eye.y>floor.height(.05,.05));
 });
+
+test('Seocheon flight height matches the new river surface rather than the former uneven regional floor',()=>{
+ const floor=createFlightTerrain();
+ floor.add(triangle('Copernicus DSM',.10));
+ assert.ok(floor.height(.2,.2)>.19);
+ floor.add(triangle('Seocheon_Local_Water_Visible_Only',.02));
+ assert.ok(floor.height(.2,.2)<.121);
+});

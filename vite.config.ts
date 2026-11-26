@@ -267,6 +267,22 @@ for(const place of busPlaces)detail([place.id],'gyeongju-bus-terminals-exterior.
 const proxyOwners=Object.fromEntries(Object.entries({
   'gyochon-choi-exterior.glb':gyochonProxy,'gyeongju-bus-terminals-exterior.glb':transitProxy,
 }).flatMap(([asset,p])=>p?[[asset,{cityDetailSha256:p.cityDetailSha256,meshCounts:p.meshCounts,trianglesByMesh:p.trianglesByMesh}]]:[]));
+const tongiljeonData=bytes('./src/tongiljeon-place.json');
+const tongiljeonPlaces=tongiljeonData&&bytes('./assets/tongiljeon-exterior.glb')
+  ? JSON.parse(tongiljeonData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of tongiljeonPlaces)detail([place.id],'tongiljeon-exterior.glb',5,place.detail,false,place.frameDirection);
+const hicoData=bytes('./src/gyeongju-hico-exterior-place.json');
+const hicoPlaces=hicoData&&bytes('./assets/gyeongju-hico-exterior.glb')
+  ? JSON.parse(hicoData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of hicoPlaces)detail([place.id],'gyeongju-hico-exterior.glb',5,place.detail,false,[-.95,.32,-.17]);
+const gampoMarketData=bytes('./src/gampo-public-market-place.json');
+const gampoMarketPlaces=gampoMarketData&&bytes('./assets/gampo-public-market-exterior-city.glb')&&bytes('./assets/gampo.glb')
+  ? JSON.parse(gampoMarketData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of gampoMarketPlaces)detail([place.id],'gampo-public-market-exterior-city.glb',5,place.detail,false,place.frameDirection);
+const seocheonData=bytes('./src/seocheon-left-bank-places.json');
+const seocheonPlaces=seocheonData&&bytes('./assets/seocheon-left-bank.glb')
+  ? JSON.parse(seocheonData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of seocheonPlaces)detail([place.id],'seocheon-left-bank.glb',5,place.detail,false,place.frameDirection);
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
@@ -358,7 +374,7 @@ export default defineConfig({
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
     __CITY_PROXY_OWNERS__:JSON.stringify(proxyOwners),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...najeongFringePlaces,...gyochonPlaces,...oreungPlaces,...hwangseongParkPlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...najeongFringePlaces,...gyochonPlaces,...oreungPlaces,...hwangseongParkPlaces,...tongiljeonPlaces,...hicoPlaces,...gampoMarketPlaces,...seocheonPlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

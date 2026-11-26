@@ -1,0 +1,10 @@
+{
+  "originLonLat": [129.211,35.832],
+  "hallCenterLonLat": [129.23878745,35.79849180],
+  "hallOutlineLonLat": [[129.238701,35.798594],[129.2386808,35.7984031],[129.2388739,35.7983896],[129.2388941,35.7985805],[129.238701,35.798594]],
+  "frontAxisDegrees": -4.94,
+  "mapSources": {"mainHall": "712571649", "coveredGallery": "712571654", "shortOpenAxis": "712571648"},
+  "sizeInterpretation": {"osmEastWestM":17.5,"osmNorthSouthM":21.3,"outerRoofWidthM":24.2,"outerRoofDepthM":18.2},
+  "cutRelativeEastNorthM": [-37,-42,67,42],
+  "excluded": ["interiors","painting","operational detail","access controls","outer grounds","other site structures","historical reconstruction"]
+}

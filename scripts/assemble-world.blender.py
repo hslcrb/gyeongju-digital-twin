@@ -76,6 +76,12 @@ if 'hwarang-village-hall' in names:join_rects['hwarang-village-hall']=(-2981,314
 if 'yangnam-columnar-fan-city' in names:join_rects['yangnam-columnar-fan-city']=(23681.2403429,-16358.5603792,24045.2403429,-16066.5603792)
 if 'gyeongju-tower-city' in names:join_rects['gyeongju-tower-city']=(7032.1307242,-98.067598,7100.1307242,-30.067598)
 if 'bomun-pavilion-exterior' in names:join_rects['bomun-pavilion-exterior']=(7011.309504,974.374932,7099.309504,1028.374932)
+if 'tongiljeon-exterior' in names:
+    x0,z0,x1,z1=json.loads((root/'data/tongiljeon-exterior-metrics.json').read_text())['terrainCutKm']
+    join_rects['tongiljeon-exterior']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
+if 'seocheon-left-bank' in names:
+    x0,z0,x1,z1=json.loads((root/'src/seocheon-left-bank-cut.json').read_text())
+    join_rects['seocheon-left-bank']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:
@@ -142,10 +148,17 @@ for path in paths:
                 obj.name.startswith('HwangseongFar_') or re.fullmatch(r'Hwangseong_(?:pine|broad|tuft)_[01]\.001',obj.data.name)):
             obj.hide_set(True)
             obj.hide_render=True
+        if path.stem=='seocheon-left-bank' and obj.type=='MESH' and (
+                obj.name.startswith('SeocheonPlantFar_') or re.fullmatch(r'(?:Reed|Willow)_[01]\.001',obj.data.name)):
+            obj.hide_set(True)
+            obj.hide_render=True
         if path.stem=='east-historic-garden' and obj.type=='MESH' and obj.data.name.startswith('GardenFarPrototype_'):
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem in {'oryu-pine-strips-city','najeong-sand-fringe-city'} and 'gampo-nature-coast' not in names:
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='gampo-public-market-exterior-city' and 'gampo' not in names:
             obj.hide_set(True)
             obj.hide_render=True
         if 'songdaemal-lighthouse-exterior' in names and (('gampo' not in names and path.stem=='songdaemal-lighthouse-exterior') or

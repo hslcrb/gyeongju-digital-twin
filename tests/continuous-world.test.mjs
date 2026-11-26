@@ -341,3 +341,37 @@ test('Najeong dry fringe waits for its physical coastline and never removes wate
  assert.equal(fringe.visible,true);
  assert.ok(coast.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
 });
+
+test('Tongiljeon terrace hides only its exact existing regional DSM window on successful load',()=>{
+ const old=groupWith('Copernicus_DSM','도심 월성','primary');
+ const m=new Map([['gyeongju.glb',old]]);
+ applyWorldComposition(m);assert.ok(old.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+ const terrain=groupWith('Tongiljeon_DSM_PhysicalInset');
+ m.set('tongiljeon-exterior.glb',terrain);applyWorldComposition(m);
+ const [cut]=old.children[0].material.userData.cityCutWindows;
+ assert.ok(Math.abs((cut[2]-cut[0])*1000-104)<1e-6);
+ assert.ok(Math.abs((cut[3]-cut[1])*1000-84)<1e-6);
+ assert.ok(old.children.slice(1).every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+ m.delete('tongiljeon-exterior.glb');applyWorldComposition(m);
+ assert.equal(old.children[0].material.userData.cityCutWindows.length,0);
+});
+
+test('Gampo market depends on its actual coastal DSM and does not cut nearby ground or road',()=>{
+ const market=groupWith('Market_OpaqueExteriorImplantedShell');
+ const land=groupWith('감포 DSM','아스팔트 도로','감포항');
+ const m=new Map([['gampo-public-market-exterior-city.glb',market]]);
+ applyWorldComposition(m);assert.equal(market.visible,false);
+ m.set('gampo.glb',land);applyWorldComposition(m);
+ assert.equal(market.visible,true);
+ assert.ok(land.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+});
+
+test('the mapped Seocheon inset cuts regional DSM alone and keeps Namcheon, Woljeonggyo and local roads',()=>{
+ const base=groupWith('Copernicus_DSM','남천','월정교_누각','residential_street','보문호');
+ const m=new Map([['gyeongju.glb',base]]);
+ applyWorldComposition(m);assert.ok(base.children.every(n=>!n.material.userData.cityCutWindows.length));
+ m.set('seocheon-left-bank.glb',groupWith('Seocheon_Local_Bank_Paired_DSM'));applyWorldComposition(m);
+ const only=base.children[0].material.userData.cityCutWindows;
+ assert.equal(only.length,1);assert.ok(only[0][2]<-.850);
+ assert.ok(base.children.slice(1).every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+});
