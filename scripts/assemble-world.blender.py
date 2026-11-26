@@ -115,6 +115,10 @@ for path in paths:
         if path.stem=='gampo-nature-coast' and 'gampo-yonggul-exterior-city' in names and re.match(r'^RockGrotto_(Saryong|Danyong)$',obj.name):
             obj.hide_set(True)
             obj.hide_render=True
+        if 'songdaemal-lighthouse-exterior' in names and (('gampo' not in names and path.stem=='songdaemal-lighthouse-exterior') or
+                ('gampo' in names and (path.stem=='gampo' and re.match(r'^송대말등대[ _]',obj.name) or path.stem=='gampo-nature-coast' and obj.name=='RockShelf_Songdaemal'))):
+            obj.hide_set(True)
+            obj.hide_render=True
 bpy.context.view_layer.update()
 if {'gampo-yonggul-exterior-city','gampo-nature-coast'} <= names:
     for obj in bpy.data.collections['City · gampo-nature-coast'].objects:

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "songdaemal-lighthouse",
+    "name": "송대말 · 구등대와 신등대",
+    "group": "감포 · 해변과 자연",
+    "lon": 129.5114167,
+    "lat": 35.8072778,
+    "xy": [
+      27112.98,
+      -2747.427
+    ],
+    "elevation": 7.9508,
+    "zoom": 65,
+    "detail": "백색 원통 구등대와 석탑형 신등대, 바로 아래 층리 바위 · 사진과 공개 지도 기반 외관",
+    "source": "https://search.gyeongju.go.kr/tour/page.do?mnu_uid=4862"
+  }
+]
