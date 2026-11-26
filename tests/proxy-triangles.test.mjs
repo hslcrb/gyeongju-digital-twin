@@ -8,7 +8,8 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {loadSource} from './load-source.mjs';
 const {prepareProxyExclusion}=await loadSource('../src/proxy-triangles.ts');
 const input=readFileSync(new URL('../assets/city-detail.glb',import.meta.url));
-const source=JSON.parse(readFileSync(new URL('../data/gyochon-choi-proxy-triangles.json',import.meta.url),'utf8'));
+import {deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.mjs';
+const source=await deriveGyochonCurrentProxy(input);
 const open=()=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(Uint8Array.from(input).buffer,'');
 test('82 photographed-home proxy triangles are reversibly removed without changing any remaining indices',async()=>{
  const assetHash=createHash('sha256').update(input).digest('hex');

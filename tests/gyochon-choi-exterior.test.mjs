@@ -8,7 +8,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const read=(p)=>readFileSync(new URL('../'+p,import.meta.url));
 const d=JSON.parse(read('data/gyochon-choi-exterior.json'));
 const c=JSON.parse(read('data/gyochon-choi-context.json'));
-const p=JSON.parse(read('data/gyochon-choi-proxy-triangles.json'));
+import {deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.mjs';
 const [place]=JSON.parse(read('src/gyochon-choi-exterior-place.json'));
 const ids=Object.values(d.buildings).map(o=>o.way);
 const [X,Y]=d.projectedCenter,theta=d.rotationDegrees*Math.PI/180;
@@ -82,6 +82,7 @@ test('final web GLB keeps roof ribs, each four-wing outline and public forecourt
 });
 test('index mask is bound to exactly one city binary and leaves all other indices intact',async()=>{
  const bytes=process.env.BASE_CITY_GLTF?readFileSync(process.env.BASE_CITY_GLTF):read('assets/city-detail.glb');
+ const p=await deriveGyochonCurrentProxy(bytes);
  assert.equal(createHash('sha256').update(bytes).digest('hex'),p.cityDetailSha256);
  assert.deepEqual(Object.keys(p.ownerTriangles).map(Number),ids);
  assert.deepEqual(Object.values(p.check).map(x=>[x.wallTriangles,x.roofTriangles]),[[18,7],[26,11],[8,2],[8,2]]);

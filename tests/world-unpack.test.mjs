@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {deepEqual,equal,ok,rejects} from 'node:assert/strict';
 import {decodeEditableGlb} from '../scripts/world-editable-glb.mjs';
+import {deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.mjs';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const read=asset=>readFile(new URL('../assets/'+asset+'.glb',import.meta.url));
 const json=b=>JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));
@@ -35,8 +36,8 @@ test('uncompressed embedded GLBs pass through and a truncated header cannot crea
 
 test('the Blender preparation applies only the 82 verified Gyochon faces while the released city file is untouched',async()=>{
  const {applyEditableFaceExclusion}=await import('../scripts/world-editable-glb.mjs');
- const g=JSON.parse(await readFile(new URL('../data/gyochon-choi-proxy-triangles.json',import.meta.url)));
  const base=await read('city-detail'),u=await decodeEditableGlb(base);
+ const g=await deriveGyochonCurrentProxy(base);
  const v=await applyEditableFaceExclusion(base,g);
  const a=json(u),b=json(v);
  equal(b.extras.gyochonExcludedFaceCount,82);
@@ -50,4 +51,14 @@ test('the Blender preparation applies only the 82 verified Gyochon faces while t
  }
  deepEqual(index(b,bin(v),'terrainland'),index(a,bin(u),'terrainland'));
  await rejects(applyEditableFaceExclusion(await read('gyeongju'),g),/SHA/);
+});
+
+
+test('an equivalent city GLB with a different SHA is proven again, never accepted by substituting the hash label',async()=>{
+ const base=await read('city-detail'),expanded=await decodeEditableGlb(base);
+ const a=await deriveGyochonCurrentProxy(base),b=await deriveGyochonCurrentProxy(expanded);
+ ok(a.cityDetailSha256!==b.cityDetailSha256);deepEqual(b.ownerTriangles,a.ownerTriangles);
+ deepEqual(b.meshCounts,a.meshCounts);
+ const damaged=await read('gyeongju');
+ await rejects(deriveGyochonCurrentProxy(damaged),/owner/i);
 });
