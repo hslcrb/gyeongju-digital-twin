@@ -143,6 +143,10 @@ const lighthousePlaces=lighthouseData&&bytes('./assets/gampo-south-breakwater-li
 for(const place of lighthousePlaces)detail([place.id],'gampo-south-breakwater-lighthouse-city.glb',5,place.detail,false,[-1,.22,.5]);
 detail(['munmu'],'munmu-daewangam.glb',6,
   '문무대왕릉 대왕암 · 실제 노출 규모와 공개 사진 기반 암초·포말 · 수중 제외',false,[-.72,.43,.76]);
+const artsData=bytes('./src/gyeongju-arts-center-place.json');
+const artsPlaces=artsData&&bytes('./assets/gyeongju-arts-center-exterior.glb')
+  ? JSON.parse(artsData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of artsPlaces)detail([place.id],'gyeongju-arts-center-exterior.glb',5,place.detail,true,[.52,.39,1]);
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
@@ -231,7 +235,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...artsPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

@@ -1,0 +1,100 @@
+{
+  "id": "gyeongju-arts-center",
+  "name": "경주예술의전당",
+  "address": "경주시 알천북로 1",
+  "centerLonLat": [
+    129.2061285,
+    35.8625373
+  ],
+  "node": 10852816435,
+  "osmSource": "https://api.openstreetmap.org/api/0.6/map?bbox=129.2037,35.8609,129.2080,35.8642",
+  "osmSha256": "9474aaaf600948d1a40388506cef62b43de95b9123e6968997c87358e0b90708",
+  "attribution": "© OpenStreetMap contributors, ODbL-1.0",
+  "buildings": [
+    {
+      "id": 535888372,
+      "outlineLonLat": [
+        [
+          129.2059326,
+          35.8628742
+        ],
+        [
+          129.2064995,
+          35.8627344
+        ],
+        [
+          129.2061175,
+          35.8615558
+        ],
+        [
+          129.2058026,
+          35.861639
+        ],
+        [
+          129.2055506,
+          35.8617056
+        ],
+        [
+          129.2059326,
+          35.8628742
+        ]
+      ],
+      "label": "긴 주 건물"
+    },
+    {
+      "id": 535888373,
+      "outlineLonLat": [
+        [
+          129.2065162,
+          35.8618656
+        ],
+        [
+          129.2066843,
+          35.8616802
+        ],
+        [
+          129.2068665,
+          35.8618505
+        ],
+        [
+          129.2069926,
+          35.862263
+        ],
+        [
+          129.2068758,
+          35.8626453
+        ],
+        [
+          129.2067217,
+          35.8627247
+        ],
+        [
+          129.2065769,
+          35.8626074
+        ],
+        [
+          129.2064835,
+          35.8622025
+        ],
+        [
+          129.2065162,
+          35.8618656
+        ]
+      ],
+      "label": "곡면 별동"
+    }
+  ],
+  "fountain": {
+    "id": 5192889488,
+    "lonLat": [
+      129.2057106,
+      35.8614124
+    ]
+  },
+  "sources": {
+    "operator": "https://www.garts.kr/index.do?menuId=00000580",
+    "architecture": "https://www.aurum.re.kr/Bits/BuildingDoc.aspx?mm=4&num=1898&ss=1",
+    "city": "https://www.gyeongju.go.kr/news/page.do?mnu_uid=1334&pageNo=480&pageOrder=0&pagePrvNxt=1&pageRef=0&parm_bod_uid=87842",
+    "aerial": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "centerXYM": [
+    -439.659,
+    3393.671
+  ],
+  "visualBaseM": 62.248,
+  "worldFocus": "gyeongju-arts-center-focus",
+  "mainGroundXYM": [
+    -448.995,
+    3358.131
+  ],
+  "fountainXYM": [
+    -477.375,
+    3268.659
+  ],
+  "mainAxisM": [
+    54.19,
+    137.14
+  ],
+  "meshByZone": {
+    "main": 21,
+    "pavilion": 5,
+    "plaza": 5
+  },
+  "osmBuildings": [
+    535888372,
+    535888373
+  ],
+  "osmFountain": 5192889488
+}
