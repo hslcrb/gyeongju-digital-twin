@@ -13,7 +13,7 @@
 
 ## 산출물·검증
 
-- [편집용 Blender](renders/bunhwangsa.blend) · [전체 Cycles 스틸](renders/bunhwangsa.jpg) · [감실·기단 상세 Cycles 스틸](renders/bunhwangsa-detail.jpg) · [실제 브라우저 캡처](renders/bunhwangsa-browser.jpg).
+- [편집용 Blender 묶음의 분황사 장면](../models/gyeongju-night-facilities-02.blend) · [전체 Cycles 스틸](renders/bunhwangsa.jpg) · [감실·기단 상세 Cycles 스틸](renders/bunhwangsa-detail.jpg) · [실제 브라우저 캡처](renders/bunhwangsa-browser.jpg).
 - 웹 파일 `assets/bunhwangsa.glb`는 Meshopt 압축 2,170,056 B, 원시 6,172,484 B에서 좌표 양자화·폴리곤 간소화 없이 압축했다. 웹에서는 색상과 기하를 유지하며, Blender Cycles의 절차적 미세 표면 요철은 Blender 원본에만 있다.
 - 실제 Chromium에서 `?place=bunhwangsa` 엔트리에서 전용 GLB가 불러와지고, 기존 위치 대신 현존 탑을 중심으로 첫 화면이 잡히는 것을 확인했다. Geo/GLB 단위 테스트로 외부 부재, 위치, 높이와 딥링크를 검증했다.
 
