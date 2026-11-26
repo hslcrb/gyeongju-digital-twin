@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
+import {resolve} from 'node:path';
 import {Box3,Raycaster,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-const get=(p)=>new URL('../'+p,import.meta.url), env=process.env.BONGGIL_REGIONAL_ASSETS??'/tmp/hwang/assets';
+const get=(p)=>new URL('../'+p,import.meta.url);
+const regional=(file)=>process.env.BONGGIL_REGIONAL_ASSETS
+  ?resolve(process.env.BONGGIL_REGIONAL_ASSETS,file):get('assets/'+file);
 const D=JSON.parse(await readFile(get('data/bonggil-landward.odbl.json')));
-const newScene=await load(get('assets/bonggil-landward-sandscape.glb')),region=await load(env+'/gyeongju.glb');
+const newScene=await load(get('assets/bonggil-landward-sandscape.glb')),region=await load(regional('gyeongju.glb'));
 const find=(s,r)=>{const a=[];s.traverse(o=>{if(o.isMesh&&r.test(o.name))a.push(o)});return a};
 const land=find(region,/Copernicus_DSM/),sea=find(region,/^동해_수평면$/),surface=find(newScene,/Sand_Surface|Herb_Surface/);
 const ray=(objects,x,y)=>new Raycaster(new Vector3(x/1000,.15,-y/1000),new Vector3(0,-1,0),0,.4).intersectObjects(objects,false)[0]?.point.y*1000;
@@ -41,7 +44,7 @@ test('all four decorative mesh groups stay local without colliding with existing
  const here=new Box3().setFromObject(newScene);
  assert.equal(find(newScene,/^Bonggil_/).length,4);
  for(const name of ['munmu-daewangam','igyeondae-pavilion-exterior-city','gampo-nature-coast','najeong-sand-fringe-city','oryu-pine-strips-city']){
-   const obj=new Box3().setFromObject(await load(env+'/'+name+'.glb'));
+   const obj=new Box3().setFromObject(await load(regional(name+'.glb')));
    assert.ok(!obj.intersectsBox(here),name);
  }
  const veg=find(newScene,/Folded_Leaf_Blades/)[0],rocks=find(newScene,/Small_Pebble_Volumes/)[0];
