@@ -1,0 +1,12 @@
+[{
+  "id":"gyerim-woodland",
+  "name":"계림 숲길",
+  "group":"역사 도심",
+  "lat":35.83216,
+  "lon":129.21766,
+  "xy":[600.508,17.742],
+  "zoom":99,
+  "elevation":46.5,
+  "source":"https://gyeongju.go.kr/tour_bak/page.do?mnu_uid=2490",
+  "detail":"계림 사적 · 공개 지도에 기록된 숲길과 숲 경계 · 나무 위치 및 수종은 시각적 근사"
+}]

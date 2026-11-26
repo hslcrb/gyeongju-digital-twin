@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync} from 'node:fs';
 import {defineConfig} from 'vite';
+import regionalPlaces from './src/places.json';
 
 function bytes(path: string) {
   const url = new URL(path, import.meta.url);
@@ -106,6 +107,22 @@ detail(['gampo'], 'gampo.glb', 1, '감포항 확대 · 공개 지도 해안·방
 for(const place of expressPlaces)detail([place.id],place.asset,6,place.detail,place.id.endsWith('toll'),place.frameDirection);
 detail(['silla-great-bell'],'silla-great-bell-city.glb',5,
   '경주시 사진·OSM 기반 신라대종 종각과 공원 지면 · 단청과 부조는 근사',true,[.46,.40,1]);
+const marketData=bytes('./src/gyeongju-central-market-place.json');
+const marketPlaces=marketData&&bytes('./assets/gyeongju-central-market-city.glb')
+  ? JSON.parse(marketData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of marketPlaces)detail([place.id],'gyeongju-central-market-city.glb',4,place.detail,false,[.08,.22,-1]);
+const localViewMetadata=regionalPlaces.flatMap(p=>{
+  if(p.id==='donggung'&&bytes('./assets/donggung-wolji.glb'))return [{
+    ...p,zoom:185,detail:'실제 연못과 두 섬 · 복원 누각 세 동과 물가 석축'
+  }];
+  if(p.id==='station'&&bytes('./assets/gyeongju-station-exterior.glb'))return [{
+    ...p,detail:'현 경주역 지상 외관 · 파형 철골 지붕·유리 전면·광장'
+  }];
+  return [];
+});
+detail(['station'],'gyeongju-station-exterior.glb',5,
+  '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
+detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
 detail(['museum'],'gyeongju-museum-exterior.glb',6,'국립경주박물관 전시관 네 곳 · 공개 사진 외관 재구성',true,[.55,.53,.95]);
 for(const p of museumPlaces)detail([p.id],'gyeongju-museum-exterior.glb',6,p.detail,false,p.frameDirection);
 for(const place of naturePlaces)detail([place.id],'gampo-nature-coast.glb',2,place.detail,false,place.frameDirection);
@@ -130,6 +147,14 @@ detail(['hwangnamgwan-frontage'], 'hwangnamgwan.glb', 3,
 
 detail(['hwangridan-center'], 'hwangridan-center.glb', 4,
   '생활문화센터 · 2026년 외관 사진과 경사로 자료 · 치수 근사', true, [.35,.24,1]);
+const bunhwangPlacesData=bytes('./src/bunhwangsa-place.json');
+const bunhwangPlaces=bunhwangPlacesData&&bytes('./assets/bunhwangsa.glb')
+  ? JSON.parse(bunhwangPlacesData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of bunhwangPlaces)detail([place.id], 'bunhwangsa.glb', 3, place.detail, false, [-.45,.34,1]);
+const gyerimData=bytes('./src/gyerim-woodland-place.json');
+const gyerimPlaces=gyerimData&&bytes('./assets/gyerim-woodland.glb')
+  ? JSON.parse(gyerimData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of gyerimPlaces)detail([place.id],'gyerim-woodland.glb',5,place.detail,false,[-.32,.34,1]);
 detail(['cheomseongdae'], 'cheomseongdae.glb', 2,
   '첨성대 · 국가유산·공개 실측 자료 기반 · 풍화와 이음은 근사', true, [.37,.20,.98]);
 
@@ -183,7 +208,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

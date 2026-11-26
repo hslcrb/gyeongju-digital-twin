@@ -3,6 +3,7 @@ import {Box3,Color,DoubleSide,InstancedBufferAttribute,DataTexture,Group,Instanc
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
+import woodland from '../data/gyerim-woodland.odbl.json';
 import {readForest,seed,treeSpecies,understoryCell,standAnchor,crownKey,crownProfile,type Canopy,type Species,type TreeSample} from './gyeongju-forest-data';
 type Loader=(file:string)=>Promise<ArrayBuffer>;
 type Slice={geo:BufferGeometry;mat:Material|Material[];local:Matrix4};
@@ -82,7 +83,7 @@ function nearStock(renderer:WebGLRenderer,load:Loader):Promise<Stock>{
   })).then(entries=>Object.fromEntries(entries) as Stock).finally(()=>worker.dispose());
 }
 
-function pointsAround(field:Canopy,x:number,y:number,r:number,step:number,limit:number){
+function pointsAround(field:Canopy,x:number,y:number,r:number,step:number,limit:number,keep:(t:TreeSample)=>boolean){
   const earliest=(n:number,origin:number)=>Math.max(0,Math.floor((n-r-origin)/field.cell/step)*step);
   const last=(n:number,origin:number,len:number)=>Math.min(len,Math.ceil((n+r-origin)/field.cell));
   const samples:{tree:TreeSample;distance:number;priority:number}[]=[];
@@ -92,7 +93,7 @@ function pointsAround(field:Canopy,x:number,y:number,r:number,step:number,limit:
       if(!tree)continue;
       if(step!==1){
         const distance=(tree.x-x)**2+(tree.y-y)**2;
-        if(distance<r*r)samples.push({tree,distance,priority:distance});
+        if(distance<r*r&&keep(tree))samples.push({tree,distance,priority:distance});
         continue;
       }
       // Large foreground trunks come from the same irregular stands as the
@@ -100,7 +101,7 @@ function pointsAround(field:Canopy,x:number,y:number,r:number,step:number,limit:
       const crowns=understoryCell(field,i,j);
       for(const t of crowns){
         const distance=(t.x-x)**2+(t.y-y)**2;
-        if(distance>=r*r)continue;
+        if(distance>=r*r||!keep(t))continue;
         const profile=crownProfile(t);
         if(profile.layer==='shrub')continue; // low-cost, separately shaped brush
         const offset=profile.layer==='canopy'?95:0;
@@ -181,10 +182,23 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
   }
 
   // A few real-geometry canopies per macroblock mark large stands from regional altitude.
-  const farTrees:TreeSample[]=[];
+  let gyerimReady=false;
+  const outline=woodland.boundary;
+  const keep=(tree:TreeSample)=>{
+    const {x,y}=tree;
+    if(!gyerimReady||x<487||x>771||y< -103||y>140)return true;
+    let inside=false;
+    for(let i=1;i<outline.length;i++){
+      const [ax,ay]=outline[i-1],[bx,by]=outline[i];
+      if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;
+    }
+    return !inside;
+  };
+  const allFarTrees:TreeSample[]=[];
   for(let j=0;j<field.rows;j+=7)for(let i=0;i<field.cols;i+=7){
-    const sample=standAnchor(field,i,j,7);if(sample)farTrees.push(sample);
+    const sample=standAnchor(field,i,j,7);if(sample)allFarTrees.push(sample);
   }
+  let farTrees=allFarTrees;
   silhouettes(low,farTrees,lowMat,'far');
   const texW=Math.ceil(field.cols/2),texH=Math.ceil(field.rows/2);
   const raster=new Uint8Array(texW*texH);
@@ -290,7 +304,7 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
     let midPicks:TreeSample[]=[];
     if(wantsMid){
       const area=midRadius*midBlend;
-      const picks=pointsAround(field,x,y,area,2,maxMediumTrees);
+      const picks=pointsAround(field,x,y,area,2,maxMediumTrees,keep);
       const cut=coverageRadius(picks,area,maxMediumTrees,0);
       const keyed=new Map(picks.filter(t=>inside(t,x,y,cut,firstBand)).map(t=>[crownKey(t),t]));
       for(const anchor of farTrees)
@@ -309,14 +323,14 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
       const hiY=Math.min(field.rows,Math.ceil((lookY+area-field.y0)/field.cell));
       for(let j=loY;j<hiY;j++)for(let i=loX;i<hiX;i++)
         for(const t of understoryCell(field,i,j))
-          if((t.x-lookX)**2+(t.y-lookY)**2<area**2)under.push(t);
+          if((t.x-lookX)**2+(t.y-lookY)**2<area**2&&keep(t))under.push(t);
       under.sort((a,b)=>(a.x-lookX)**2+(a.y-lookY)**2-(b.x-lookX)**2-(b.y-lookY)**2);
       const visible=under.slice(0,maxUnderstory);
       const cut=coverageRadius(visible,area,maxUnderstory,0,lookX,lookY);
       const keyed=new Map(visible.filter(t=>inside(t,lookX,lookY,cut,secondBand)).map(t=>[crownKey(t),t]));
       for(const anchor of midPicks)
         if(inside(anchor,lookX,lookY,cut,secondBand))keyed.set(crownKey(anchor),anchor);
-      const picks=pointsAround(field,lookX,lookY,Math.min(nearRadius*nearBlend,cut),1,maxNearTrees)
+      const picks=pointsAround(field,lookX,lookY,Math.min(nearRadius*nearBlend,cut),1,maxNearTrees,keep)
         .filter(t=>inside(t,lookX,lookY,cut,secondBand));
       const promoted=new Set(picks.map(crownKey));
       const groundCrowns=[...keyed.values()].filter(t=>!promoted.has(crownKey(t)));
@@ -343,5 +357,12 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
     }
     report?.(wantsNear?'detailed':'mapped');
   }
-  return {update:refresh,decorate,coverage:field.coverage,stats};
+  function setLocalWoodland(isReady:boolean){
+    if(gyerimReady===isReady)return;
+    gyerimReady=isReady;
+    farTrees=gyerimReady?allFarTrees.filter(keep):allFarTrees;
+    clearInstances(low);silhouettes(low,farTrees,lowMat,'far');stats.far=farTrees.length;
+    if(camera)refresh(camera,true);
+  }
+  return {update:refresh,decorate,setLocalWoodland,coverage:field.coverage,stats};
 }

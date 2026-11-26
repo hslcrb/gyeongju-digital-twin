@@ -1,0 +1,13 @@
+[{
+  "id":"central-market",
+  "name":"경주 중앙시장",
+  "group":"교통·생활",
+  "lat":35.8446260,
+  "lon":129.2061618,
+  "xy":[-436.65,1403.15],
+  "zoom":38,
+  "elevation":39.35314435958863,
+  "source":"https://gyeongju.go.kr/tour/page.do?mnu_uid=4826",
+  "detail":"화랑로 북편 공개 입면과 중앙야시장 입구 · 경주시 공개 사진 기준 근사",
+  "eyeOffsetMetres":[-1,5.8,-31]
+}]

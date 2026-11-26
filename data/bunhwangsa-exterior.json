@@ -1,0 +1,108 @@
+{
+  "provenance": {
+    "license": "ODbL-1.0",
+    "wayTimestamps": {
+      "479216009": "2026-10-09T13:33:40Z",
+      "1421237327": "2025-08-09T20:31:51Z",
+      "1421237326": "2025-08-09T20:31:51Z"
+    },
+    "heritage": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700300000",
+    "pagodaNode": 4723588467
+  },
+  "pagoda": {
+    "way": 1421237327,
+    "center": [
+      2042.4758,
+      950.6258
+    ],
+    "sfLonLat": [
+      129.233631,
+      35.84055403
+    ],
+    "surfaceWorldY": 0.11609867,
+    "angleRadians": 0.00538753,
+    "bodyWidth": 7.76,
+    "bodyDepth": 7.88,
+    "aspect": 1.015464,
+    "bodyScaleSource": "photographic approximation",
+    "foundationWidth": 13.0,
+    "foundationDepth": 13.2,
+    "documentedHeight": 9.3,
+    "stories": 3,
+    "mapFootprint": [
+      [
+        2036.709,
+        957.424
+      ],
+      [
+        2036.014,
+        943.966
+      ],
+      [
+        2048.45,
+        944.033
+      ],
+      [
+        2048.73,
+        957.08
+      ]
+    ]
+  },
+  "precinct": {
+    "way": 479216009,
+    "ring": [
+      [
+        1996.971,
+        947.234
+      ],
+      [
+        2020.328,
+        934.465
+      ],
+      [
+        2040.454,
+        933.398
+      ],
+      [
+        2084.28,
+        931.131
+      ],
+      [
+        2108.44,
+        1000.244
+      ],
+      [
+        2087.06,
+        1045.485
+      ],
+      [
+        1984.471,
+        1024.526
+      ]
+    ]
+  },
+  "buildings": [
+    {
+      "way": 1421237326,
+      "ring": [
+        [
+          2065.228,
+          1015.424
+        ],
+        [
+          2066.338,
+          1003.222
+        ],
+        [
+          2075.454,
+          1003.377
+        ],
+        [
+          2074.867,
+          1014.891
+        ]
+      ],
+      "detail": "mapped plan with generic roof representation"
+    }
+  ]
+}

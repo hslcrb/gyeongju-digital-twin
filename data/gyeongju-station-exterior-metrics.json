@@ -1,0 +1,18 @@
+{
+  "centerXYM": [
+    -6501.411,
+    -3748.604
+  ],
+  "visualBaseM": 241.936,
+  "footprintAxisM": [
+    347.0,
+    83.2
+  ],
+  "meshCount": 28,
+  "viewNode": "gyeongju-station-exterior-focus",
+  "frontUnitEN": [
+    0.5828323364257812,
+    0.8125924468040466
+  ],
+  "osmWay": 175745978
+}

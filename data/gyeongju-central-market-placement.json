@@ -1,0 +1,30 @@
+{
+  "name": "경주 중앙시장",
+  "focus": "화랑로 북편 공개 가로 전면과 중앙야시장 공개 진입부",
+  "officialAddress": "경상북도 경주시 금성로 295",
+  "publicRoofLengthHistoricalCityM": 75,
+  "modelNorthFrontWidthM": 62.4,
+  "approxRoofMaxAboveModelDatumM": 11.47,
+  "osmComplexBoundary": 477075259,
+  "osmFootprintProxy": 1414187048,
+  "osmPublicPerimeterPath": 1167540438,
+  "staticGlbWorldOriginXYZ": [
+    -0.42965,
+    0.07705628871917725,
+    -1.39645
+  ],
+  "northEntranceFocusWorldXYZ": [
+    -0.43665,
+    0.07870628871917726,
+    -1.4031500000000001
+  ],
+  "optionalProxyCutWorldXZ": [
+    -0.46113,
+    -1.40388,
+    -0.39811,
+    -1.3956
+  ],
+  "cutLayers": "Only generic facade, flat roof, pitched roof; exclude terrain/road.",
+  "groundApronOffsetM": 0.034,
+  "approximation": "Geometry from public exterior visual references; color follows City archive; independent abstract picture band. Heights, structural depths, lettering and kiosk count are interpretive. No tenant or non-public plan."
+}

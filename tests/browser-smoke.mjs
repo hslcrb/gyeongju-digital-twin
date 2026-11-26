@@ -52,7 +52,7 @@ try {
     const m=JSON.parse(e.data);if(!m.id){
       if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error'){
         const message=m.params.args.map(x=>x.value??x.description??'').join(' ');
-        if(/WebGLProgram|VALIDATE_STATUS|shader error/i.test(message))graphicsErrors.push(message);
+        if(/WebGLProgram|VALIDATE_STATUS|shader error|Couldn.t load texture|INVALID_OPERATION/i.test(message))graphicsErrors.push(message);
       }
       return;
     }
@@ -63,7 +63,7 @@ try {
     return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});ws.send(JSON.stringify({method,params,id}));});
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -135,6 +135,30 @@ try {
       for(const asset of new Set(views.map(v=>v[1])))assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: independent facilities and coast in one canvas, each GLB fetched once; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_HERITAGE_ONLY==='1'){
+      const views=[
+        ['경주역','gyeongju-station-exterior.glb','station'],
+        ['동궁과 월지','donggung-wolji.glb','donggung'],
+        ['분황사','bunhwangsa.glb','bunhwangsa'],
+        ['경주 중앙시장','gyeongju-central-market-city.glb','central-market'],
+        ['계림 숲길','gyerim-woodland.glb','woodland'],
+      ];
+      for(const [spot,asset,id] of views){
+        assert.ok(mountedBefore.includes(asset),asset+' should already be in the foreground world');
+        await click(spot);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(process.env.SHOT_DIR){
+          await nap(670);
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-heritage-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: five heritage, woodland and civic locations in one canvas; each GLB fetched once; OK');
       continue;
     }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){
