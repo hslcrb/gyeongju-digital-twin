@@ -36,6 +36,7 @@ palette = {
     "EntryFrame": ((.068, .124, .174), .53),
     "Dial": ((.80, .772, .658), .51),
     "Hand": ((.092, .094, .083), .80),
+    "ExteriorChevronIvory": ((.66, .665, .625), .67),
     "Foreground": ((.37, .309, .199), .98),
     "Terrace": ((.28, .253, .223), .98),
     "StoneWarm": ((.33, .30, .27), .96),
@@ -254,6 +255,25 @@ for left,right in ((-44.,-17.),(10.,43.)):
                 face(plant,mat,[base[k],base[side],(rx,ry,.34+h)])
                 face(plant,mat,[base[side],base[k],(rx,ry,.05)])
 
+# The school's published home banner corroborates a single ivory V-shaped
+# exterior element in the rightmost glazed bay beside the end brick pier.
+# A little of the bay below is obscured in that photo and is not inferred.
+chevron = "13_EastRibbonPublicChevron"
+tip = (40.88, -.80, 9.67)
+for end in ((39.17, -.80, 11.40), (42.59, -.80, 11.40)):
+    # One shared vertical mitre at the tip, not two open-ended visual strips.
+    dx,dz=end[0]-tip[0],end[2]-tip[2]
+    L=math.hypot(dx,dz)
+    wx=-math.copysign(1,dx)*dz/L*.07
+    wz=abs(dx)/L*.07
+    miter=.07*L/abs(dx)
+    outline=[(tip[0],tip[2]-miter),(end[0]-wx,end[2]-wz),
+             (end[0]+wx,end[2]+wz),(tip[0],tip[2]+miter)]
+    if dx<0:outline.reverse()
+    corners=[(x,tip[1]+side,z) for side in (-.07,.07) for x,z in outline]
+    for indices in ((0,1,2,3),(7,6,5,4),(1,0,4,5),(2,1,5,6),(3,2,6,7),(0,3,7,4)):
+        face(chevron,"ExteriorChevronIvory",[corners[i] for i in indices])
+
 group_collections = {}
 for (name, mat), (verts, faces) in batches.items():
     if name not in group_collections:
@@ -267,7 +287,7 @@ for (name, mat), (verts, faces) in batches.items():
     group_collections[name].objects.link(obj)
     obj.data.materials.append(materials[mat])
 
-scene["scope"] = "2023 published exterior; no interior, access routes, security or operations."
+scene["scope"] = "2023 published exterior with one school-banner verified V-shaped exterior detail; no interior, access routes, security or operations."
 scene["georeference"] = "Existing shared site point. Frontage orientation and dimensions are approximations."
 scene.world=bpy.data.worlds.new("Soft winter daylight")
 scene.world.use_nodes=True
@@ -283,8 +303,8 @@ bpy.ops.object.camera_add()
 cam=bpy.context.object
 scene.camera=cam
 scene.render.engine="CYCLES"
-scene.cycles.samples=32
-scene.cycles.use_denoising=False
+scene.cycles.samples=24
+scene.cycles.use_denoising=bool(getattr(bpy.app.build_options, "openimagedenoise", False))
 scene.view_settings.view_transform="AgX"
 scene.render.resolution_x=1360
 scene.render.resolution_y=760
@@ -297,13 +317,6 @@ def camera(at, target, lens):
 
 camera((-28,-112,14),(-1,-.7,8.5),35)
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"geunhwa-middle-exterior.blend"),compress=True)
-if args.render:
-    scene.render.filepath=str(out/"geunhwa-middle-exterior.jpg")
-    bpy.ops.render.render(write_still=True)
-    camera((-14,-32,10),(1,-.2,10),33)
-    scene.render.filepath=str(out/"geunhwa-middle-exterior-detail.jpg")
-    bpy.ops.render.render(write_still=True)
-
 source=Path(__file__).resolve().parent.parent/"src/education-exteriors.json"
 place=next(p for p in json.loads(source.read_text()) if p["id"]=="geunhwa-girls-middle")
 east,north=place["xy"]
@@ -315,3 +328,20 @@ for obj in scene.objects:
         obj.matrix_world=transform @ obj.matrix_world
         obj.select_set(True)
 bpy.ops.export_scene.gltf(filepath=str(out/"geunhwa-middle-exterior-raw.glb"),export_format="GLB",use_selection=True)
+
+
+# Restore authored transforms for the Cycles comparison; the saved native file
+# already preserves the local-metre origins and the original main collection.
+if args.render:
+    inv=transform.inverted()
+    for obj in scene.objects:
+        if obj.type=="MESH":
+            obj.matrix_world=inv @ obj.matrix_world
+    camera((-27,-112,15),(-.4,-.7,8.7),36)
+    scene.render.filepath=str(out/"geunhwa-public-chevron-facade.jpg")
+    bpy.ops.render.render(write_still=True)
+    camera((38.8,-21.5,11.7),(39.4,-.5,10.15),53)
+    scene.render.resolution_x=1280
+    scene.render.resolution_y=920
+    scene.render.filepath=str(out/"geunhwa-public-chevron-detail.jpg")
+    bpy.ops.render.render(write_still=True)

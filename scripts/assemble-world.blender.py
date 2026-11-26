@@ -249,6 +249,55 @@ for path in paths:
                 ('gampo' in names and (path.stem=='gampo' and re.match(r'^송대말등대[ _]',obj.name) or path.stem=='gampo-nature-coast' and obj.name=='RockShelf_Songdaemal'))):
             obj.hide_set(True)
             obj.hide_render=True
+if 'terminal-crossing-paint' in names:
+    painted=bpy.data.collections['City · terminal-crossing-paint']
+    focus=painted.objects.get('terminal-gangbyeon-crossing-focus')
+    mode='Central' if have_roads else 'City'
+    host_name='road-network-central' if mode=='Central' else 'city-detail'
+    original=root/'assets'/f'{host_name}.glb'
+    expected=focus.get('Verified'+mode+'Rev') if focus else None
+    verified=(host_name in names and original.is_file() and isinstance(expected,str)
+              and hashlib.sha256(original.read_bytes()).hexdigest()==expected)
+    chosen=painted.objects.get('TerminalPaint_'+mode)
+    other=painted.objects.get('TerminalPaint_'+('City' if mode=='Central' else 'Central'))
+    if verified and chosen and other:
+        for node in [other,*other.children_recursive]:
+            node.hide_set(True)
+            node.hide_render=True
+        painted['Host match']=mode
+    else:
+        painted.hide_viewport=True
+        painted.hide_render=True
+        painted['Note']='Withheld without the exact road surface used to author this paint'
+
+if 'hwangnam-jjondeugi-sign' in names:
+    patch=bpy.data.collections['City · hwangnam-jjondeugi-sign']
+    detail_dir=root/'assets'
+    spec=json.loads((root/'data/hwangnam-jjondeugi-sign.json').read_text())
+    host_file=detail_dir/spec['baseLayer']
+    patch_file=detail_dir/'hwangnam-jjondeugi-sign.glb'
+    def matching_bytes(file,digest):
+        return file.is_file() and hashlib.sha256(file.read_bytes()).hexdigest()==digest
+    success=False
+    if {'city-detail','hwangridan-streetfronts'} <= names and matching_bytes(host_file,'4b5856d7d8d491efa4d19da7d1cb08867726421c2cd8afec313b501ff69bc2b8') and matching_bytes(patch_file,'800c8aa0f1ee13714d890cf00e417cb227f33fe56212ea5abff66aeb26495f30'):
+        old=[o for o in bpy.data.collections['City · hwangridan-streetfronts'].objects if o.name==spec['targetNode']]
+        new=[o for o in patch.objects if o.name==spec['patchNode'] and o.get('paired_original')==spec['targetNode'] and str(o.get('osm_way'))==str(spec['osmWay'])]
+        if len(old)==len(new)==1 and tuple(round(x,2) for x in old[0].location)==(-112.58,578.48,79.08):
+            hits=[]
+            for name,proof in spec['legacySignParts'].items():
+                matches=[o for o in old[0].children if o.type=='MESH' and o.name.split('.',1)[0]==name
+                         and len(o.data.vertices)==proof['positions'] and any(m.name.split('.',1)[0]==proof['material'] for m in o.data.materials)]
+                if len(matches)==1:hits.append(matches[0])
+            if len(hits)==3:
+                for o in hits:
+                    o.hide_set(True)
+                    o.hide_render=True
+                success=True
+    if not success:
+        patch.hide_viewport=True
+        patch.hide_render=True
+        patch['Note']='Original photographed storefront retained without verified replacement'
+
 bpy.context.view_layer.update()
 if {'gampo-yonggul-exterior-city','gampo-nature-coast'} <= names:
     for obj in bpy.data.collections['City · gampo-nature-coast'].objects:

@@ -84,7 +84,11 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'gampo-office':'감포읍 현 행정복지센터 외관',
         'najeong-camp-info-exterior-city':'나정 캠핑장 공개 안내실',
         'gampo-barada-frontage':'감포로 바라다 공개 끝벽',
-        'bukcheon-flower-verge':'북천 초여름 알천북로 큰금계국 비탈'}
+        'bukcheon-flower-verge':'북천 초여름 알천북로 큰금계국 비탈',
+        'geunhwa-public-chevron':'근화여중 공개 외피의 흰 V자 부재',
+        'bulguksa-terrain-seam-editable':'불국사 경내 이음 색·법선 편집 원본',
+        'hwangnam-jjondeugi-sign':'포석로 황남쫀드기 흰 입체 현판',
+        'terminal-crossing-paint':'시외터미널 남쪽 강변로의 확인된 흰 도색'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]

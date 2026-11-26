@@ -20,6 +20,7 @@ import {createOreungPineLod} from './oreung-pine-lod';
 import oreungForestFootprints from './oreung-forest-footprints.json';
 import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-data';
 import {createEastSea} from './east-sea';
+import {updateJjondeugiSignOwnership} from './jjondeugi-sign-ownership';
 import './style.css';
 import {retainStaticGLBTransforms} from './static-glb-transforms';
 import {prepareLayeredProxyExclusion,type ProxyFaceSpec} from './proxy-triangles';
@@ -482,9 +483,11 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
   const {scene,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,url.href);
   const wantCity=asset==='city-detail.glb'&&cityProxyAssets.length;
   const wantGampo=asset==='gampo.glb'&&gampoProxyAssets.length;
-  if((wantCity||wantGampo)&&globalThis.crypto?.subtle){
+  const wantPaintHost=asset==='road-network-central.glb'||asset==='city-detail.glb';
+  if((wantCity||wantGampo||wantPaintHost)&&globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
     const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
+    if(wantPaintHost&&sha)scene.userData.terminalPaintHostSha256=sha;
     if(wantCity)cityMasks.set(scene,prepareLayeredProxyExclusion(scene,__CITY_PROXY_OWNERS__,sha));
     if(wantGampo)gampoMasks.set(scene,prepareLayeredProxyExclusion(scene,__GAMPO_PROXY_OWNERS__,sha));
   }
@@ -683,8 +686,22 @@ const world=createContinuousWorld(cityRoot,
       if(spec.asset==='bomun-woodland.glb')map.dataset.bomunLakesideForest='fallback';
       failures.set(spec.asset,error);
     }
+    if(['city-detail.glb','hwangridan-streetfronts.glb','hwangnam-jjondeugi-sign.glb'].includes(spec.asset)){
+      const installed=updateJjondeugiSignOwnership(mounted.get('hwangridan-streetfronts.glb'),
+        mounted.get('hwangnam-jjondeugi-sign.glb'),mounted.has('city-detail.glb'));
+      map.dataset.jjondeugiSign=installed?'verified':'fallback';
+    }
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
+    const terminalPaint=mounted.get('terminal-crossing-paint.glb');
+    if(terminalPaint){
+      const mode=terminalPaint.userData.terminalCrossingHost??'waiting';
+      map.dataset.terminalCrossingHost=mode;
+      const chosen=selected&&__DETAIL_LAYERS__[selected.id];
+      if(chosen?.asset==='terminal-crossing-paint.glb'){
+        status.textContent=mode==='waiting'?'일치하는 원 노면을 불러오지 못해 도색은 숨겼어요. 기존 도로는 그대로예요.':chosen.note;
+      }
+    }
     if(mounted.has('najeong-camp-info-exterior-city.glb'))map.dataset.najeongInfoGround=mounted.get('najeong-camp-info-exterior-city.glb')?.visible?'ready':'ground-missing';
     if(mounted.has('gampo-barada-frontage.glb'))map.dataset.gampoBaradaGround=mounted.get('gampo-barada-frontage.glb')?.visible?'ready':'ground-missing';
     if(mounted.has('gampo-yongoreum-plaza.glb'))map.dataset.yongoreumGround=mounted.get('gampo-yongoreum-plaza.glb')?.visible?'ready':'ground-missing';
@@ -767,7 +784,8 @@ function show(p:Place){
     if(token!==selectionVersion||selected!==p)return;
     const model=world.get(spec);
     map.dataset.detail=model?spec.asset:failures.has(spec.asset)?'error':'loading';
-    status.textContent=model?spec.note:failures.get(spec.asset) instanceof AccessExpired
+    const paintWaiting=spec.asset==='terminal-crossing-paint.glb'&&model?.userData.terminalCrossingHost==='waiting';
+    status.textContent=paintWaiting?'일치하는 원 노면을 불러오지 못해 도색은 숨겼어요. 기존 도로는 그대로예요.':model?spec.note:failures.get(spec.asset) instanceof AccessExpired
       ?'인증이 만료되어 이 장소의 상세 모델을 읽지 못했어요. 현재 장면은 그대로예요.'
       :'상세 모델을 불러오는 중이에요. 현재 장면은 그대로예요.';
   };

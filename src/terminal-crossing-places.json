@@ -1,0 +1,56 @@
+[
+  {
+    "id": "intercity-gangbyeon-crossing",
+    "name": "시외터미널 남쪽 · 강변로 횡단 도색",
+    "group": "교통·생활",
+    "lon": 129.2021547164859,
+    "lat": 35.8392691,
+    "xy": [
+      -798.2978210802843,
+      807.8296212002252
+    ],
+    "elevation": 33.513101348195605,
+    "zoom": 21.540659228538015,
+    "eyeOffsetMetres": [
+      -8,
+      16,
+      12
+    ],
+    "frameDirection": [
+      -8,
+      16,
+      12
+    ],
+    "frameFovDegrees": 54,
+    "frameNearMetres": 0.12,
+    "detail": "2024년 항공으로 확인되고 원 노면에 실제 접지하는 일부 흰색 표시 · 도로·동선·차로 불변",
+    "source": "https://www.openstreetmap.org/way/1164614198"
+  },
+  {
+    "id": "intercity-gangbyeon-paint-close",
+    "name": "강변로 · 노면 페인트 접지",
+    "group": "교통·생활",
+    "lon": 129.20216690468382,
+    "lat": 35.83927629864666,
+    "xy": [
+      -797.1978210802844,
+      808.6296212002252
+    ],
+    "elevation": 33.513101348195605,
+    "zoom": 10.282509421342633,
+    "eyeOffsetMetres": [
+      3,
+      3.2,
+      9.3
+    ],
+    "frameDirection": [
+      3,
+      3.2,
+      9.3
+    ],
+    "frameFovDegrees": 54,
+    "frameNearMetres": 0.12,
+    "detail": "확인된 흰 줄만 기존 아스팔트 표면에 부착 · 정지선 및 가려진 도색은 추정하지 않음",
+    "source": "https://www.openstreetmap.org/way/1164614198"
+  }
+]
