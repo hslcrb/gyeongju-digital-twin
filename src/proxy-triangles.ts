@@ -41,6 +41,9 @@ export function prepareLayeredProxyExclusion(root:Object3D,specs:Record<string,P
       const ignore=new Set(indices),input=original.array;
       if(ignore.size!==indices.length||!(input instanceof Uint16Array||input instanceof Uint32Array))return;
       const plan=changes.get(key)??{geometry,original,faces:new Map(),variants:new Map()};
+      for(const other of plan.faces.values()){
+        if(indices.some(face=>other.has(face)))return;
+      }
       plan.faces.set(owner,ignore);
       changes.set(key,plan);faceCount+=ignore.size;
     }

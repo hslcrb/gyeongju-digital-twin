@@ -24,11 +24,25 @@ const includeSorabol=files.includes('sorabol-cultural-hall-exterior.glb');
 const includeHyanggyo=files.includes('hyanggyo-daeseongjeon-exterior.glb');
 const includeLifelong=files.includes('gyeongju-lifelong-family-exterior-city.glb');
 const includeHwangnamBread=files.includes('hwangnam-bread-main-exterior.glb');
+const wantedGampoOwners=[
+  ['gampo-office',new URL('../src/gampo-office-proxy.json',import.meta.url)]
+].filter(([name])=>files.includes(name+'.glb'));
 await mkdir(dest,{recursive:true});
 for(const file of files){
   const binary=await readFile(resolve(source,file));
   let decoded;
-  if(file==='city-detail.glb'&&(ownerDerivations.length||includeSorabol||includeHyanggyo||includeLifelong||includeHwangnamBread)){
+  if(file==='gampo.glb'&&wantedGampoOwners.length){
+    try{
+      const lookup=Object.fromEntries(await Promise.all(wantedGampoOwners.map(async([name,path])=>[name,JSON.parse(await readFile(path,'utf8'))])));
+      const {spec,counts}=uniteEditableFaceSpecs(lookup);
+      decoded=await applyEditableFaceExclusion(binary,spec,counts);
+    }catch(error){
+      // A different base keeps its original faces. The Blender assembler will
+      // then retain the detailed owners as hidden, editable collections.
+      console.warn('Gampo exact geometry did not match; keeping base:',error.message);
+      decoded=await decodeEditableGlb(binary);
+    }
+  }else if(file==='city-detail.glb'&&(ownerDerivations.length||includeSorabol||includeHyanggyo||includeLifelong||includeHwangnamBread)){
     const owners=Object.fromEntries(await Promise.all(ownerDerivations.map(async([name,derive])=>[name,await derive(binary)])));
     if(includeSorabol){
       const matched=await deriveSorabolCurrentProxy(binary,Object.values(owners),console.warn);
