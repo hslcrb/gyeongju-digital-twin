@@ -1,0 +1,13 @@
+[{
+  "id":"yangnam-columnar-fan",
+  "name":"양남 부채꼴 주상절리",
+  "group":"북부·동해안",
+  "lat":35.685955113,
+  "lon":129.474910389,
+  "xy":[23816.24034,-16227.56038],
+  "elevation":0.525,
+  "zoom":62,
+  "detail":"바닷가 부채꼴 노출암 · 공개 사진·OSM·지질학 자료에 맞춘 입체 기둥",
+  "source":"https://www.openstreetmap.org/way/1210815300",
+  "eyeOffsetMetres":[-22,43.95,44.5]
+}]

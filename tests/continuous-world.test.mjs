@@ -245,3 +245,42 @@ test('verified Yonggul exterior replaces only the two proxies and its local clif
  assert.equal(coast.children[0].material.userData.cityCutWindows.length,1);
  assert.equal(coast.children.at(-1).material.userData.cityCutWindows.length,0);
 });
+
+test('unrelated layers do not walk immutable GLB subtrees, but geometry dependencies, cut variants and replacement groups do',()=>{
+ const regional=groupWith('Copernicus_DSM','경주역_지붕_개념','동해_수평면');
+ const city=groupWith('building-facadesfacade_grey','terrainland','streetsasphalt');
+ const coast=groupWith('Terrain_GampoNature_암벽','RockGrotto_Saryong');
+ const taps=new Map();
+ function watch(g){
+   let count=0;
+   for(const child of g.children){const traverse=child.traverse;child.traverse=function(fn){count++;return traverse.call(this,fn);};}
+   return ()=>count;
+ }
+ const br=watch(regional),bc=watch(city),bs=watch(coast);
+ taps.set('gyeongju.glb',regional);taps.set('city-detail.glb',city);taps.set('gampo-nature-coast.glb',coast);
+ applyWorldComposition(taps);
+ const first=[br(),bc(),bs()];
+ taps.set('gyeongju-cityhall-exterior.glb',groupWith('public outside'));
+ taps.set('gyeongju-arts-center-exterior.glb',groupWith('separate world asset'));
+ applyWorldComposition(taps);
+ assert.deepEqual([br(),bc(),bs()],first);
+ taps.set('gyeongju-station-exterior.glb',groupWith('station'));
+ applyWorldComposition(taps);
+ assert.ok(br()>first[0]);assert.equal(bc(),first[1]);assert.equal(bs(),first[2]);
+ assert.equal(regional.getObjectByName('경주역_지붕_개념').visible,false);
+ taps.delete('gyeongju-station-exterior.glb');applyWorldComposition(taps);
+ assert.equal(regional.getObjectByName('경주역_지붕_개념').visible,true);
+ taps.set('hwangridan-streetfronts.glb',groupWith('facades'));
+ applyWorldComposition(taps,[[0,0,1,1]]);
+ const after=bc();
+ applyWorldComposition(taps,[[0,0,1,1]]);
+ assert.equal(bc(),after);
+ applyWorldComposition(taps,[[4,4,5,5]]);
+ assert.equal(bc(),after+3);
+ assert.deepEqual(city.children[0].material.userData.cityCutWindows.at(-1),[4,4,5,5]);
+ taps.set('gampo-yonggul-exterior-city.glb',groupWith('grotto'));
+ applyWorldComposition(taps);assert.equal(coast.getObjectByName('RockGrotto_Saryong').visible,false);
+ const updated=groupWith('building-facadesfacade_grey');
+ taps.set('city-detail.glb',updated);applyWorldComposition(taps,[[4,4,5,5]]);
+ assert.deepEqual(updated.children[0].material.userData.cityCutWindows.at(-1),[4,4,5,5]);
+});

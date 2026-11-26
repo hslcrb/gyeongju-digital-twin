@@ -1,0 +1,60 @@
+{
+  "name": "경주 양남 부채꼴 주상절리",
+  "osmCoreWay": 1210815300,
+  "osmNorthContextWay": 1210831785,
+  "osmRegionalShoreWay": 1322778692,
+  "nearbyObservatoryNode": 2478562998,
+  "ec2ResearchStationWgs84": [
+    35.68608888888888,
+    129.47530277777778
+  ],
+  "fanPivotWorld": [
+    23.818240342932874,
+    0.001,
+    16.230260379199986
+  ],
+  "fanPivotWgs84": [
+    35.685955113025955,
+    129.47491038917764
+  ],
+  "modelOriginXY": [
+    23767.240342932873,
+    -16222.560379199986
+  ],
+  "fanModelFocusWorld": [
+    23.816240342932876,
+    0.0010500000000000002,
+    16.227560379199986
+  ],
+  "obliqueCameraWorld": [
+    23.794240342932873,
+    0.045,
+    16.272060379199985
+  ],
+  "detailCameraWorld": [
+    23.837240342932873,
+    0.0109,
+    16.248560379199986
+  ],
+  "terrainCutOnly": "경주시_전역_·_Copernicus_DSM",
+  "terrainCutWorldXZ": [
+    23.681240342932874,
+    16.066560379199984,
+    24.045240342932875,
+    16.358560379199986
+  ],
+  "altitudeVisDatumExistingSeaM": -0.8,
+  "roadsAndExistingOceanUntouched": true,
+  "axes": {
+    "count": 331,
+    "polygonSideCounts": {
+      "4": 42,
+      "5": 135,
+      "6": 135,
+      "7": 17,
+      "8": 2
+    },
+    "fanCount": 142
+  },
+  "approximation": "공개 사진 기반 부채 및 노출면 방향·높이 근사. 조사 지점은 물리 배치 원점과 다르다. 1.7km 전 구간, 수심·조석, 비공개 세부 모두 제외."
+}

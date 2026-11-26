@@ -1,0 +1,22 @@
+[
+  {
+    "id": "civic-stadium",
+    "name": "경주시민운동장",
+    "group": "교통·생활",
+    "lon": 129.2122001,
+    "lat": 35.85994015,
+    "xy": [
+      108.3105,
+      3105.0447
+    ],
+    "elevation": 41.183769,
+    "zoom": 225,
+    "detail": "황성공원 시민운동장 외관 · 공개 사진과 OSM 윤곽 기준",
+    "source": "https://www.openstreetmap.org/way/640767501",
+    "eyeOffsetMetres": [
+      -199,
+      82,
+      170
+    ]
+  }
+]
