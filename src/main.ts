@@ -48,6 +48,7 @@ declare const __EXTRA_PLACES__: Place[];
 declare const __BACKGROUND_LAYERS__:WorldLayer[];
 declare const __SHOP_CUTS__:Rect[];
 declare const __CITY_PROXY_OWNERS__:Record<string,ProxyFaceSpec>;
+declare const __GAMPO_PROXY_OWNERS__:Record<string,ProxyFaceSpec>;
 declare const __DRAKEN_RIDE__:{routeRevision:string;revision:string;ktx?:{power:string;coach:string}}|null;
 const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center',...__EXTRA_PLACES__.filter(p=>p.modelNode&&p.group.startsWith("황리단길")).map(p=>p.id)]);
 const replacements = new Map(__EXTRA_PLACES__.map(place=>[place.id,place]));
@@ -455,6 +456,9 @@ async function modelResponse(asset:string, revision:string) {
 }
 const cityMasks=new WeakMap<Group,ReturnType<typeof prepareLayeredProxyExclusion>>();
 const cityProxyAssets=Object.keys(__CITY_PROXY_OWNERS__);
+const gampoMasks=new WeakMap<Group,ReturnType<typeof prepareLayeredProxyExclusion>>();
+const gampoProxyAssets=Object.keys(__GAMPO_PROXY_OWNERS__);
+const gampoProxyDataset:Record<string,string>={'gampo-office.glb':'gampoOfficeProxy'};
 const proxyDataset:Record<string,string>={
   'gyochon-choi-exterior.glb':'gyochonProxy',
   'gyeongju-bus-terminals-exterior.glb':'busTerminalProxy',
@@ -469,10 +473,13 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
   const data=await response.arrayBuffer();
   strictGlb(data);
   const {scene,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,url.href);
-  if(asset==='city-detail.glb'&&cityProxyAssets.length&&globalThis.crypto?.subtle){
+  const wantCity=asset==='city-detail.glb'&&cityProxyAssets.length;
+  const wantGampo=asset==='gampo.glb'&&gampoProxyAssets.length;
+  if((wantCity||wantGampo)&&globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
     const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
-    cityMasks.set(scene,prepareLayeredProxyExclusion(scene,__CITY_PROXY_OWNERS__,sha));
+    if(wantCity)cityMasks.set(scene,prepareLayeredProxyExclusion(scene,__CITY_PROXY_OWNERS__,sha));
+    if(wantGampo)gampoMasks.set(scene,prepareLayeredProxyExclusion(scene,__GAMPO_PROXY_OWNERS__,sha));
   }
   return rigid&&animations.length===0?retainStaticGLBTransforms(scene):scene;
 }
@@ -619,6 +626,16 @@ const world=createContinuousWorld(cityRoot,
       }
       if(spec.asset===JEONCHON_COAST||spec.asset===JEONCHON_GROVE){
         map.dataset.jeonchonGrove=syncJeonchonPines(mounted,forest,jeonchonPolygons)?'ready':'fallback';
+      }
+      if(spec.asset==='gampo.glb'||Object.hasOwn(__GAMPO_PROXY_OWNERS__,spec.asset)){
+        const base=mounted.get('gampo.glb'),mask=base?gampoMasks.get(base):undefined;
+        const ready=gampoProxyAssets.filter(asset=>mounted.has(asset));
+        mask?.showOwners(ready);
+        for(const asset of ready){
+          mounted.get(asset)!.visible=!!mask;
+          const label=gampoProxyDataset[asset];
+          if(label)map.dataset[label]=mask?String(mask.counts[asset]):'fallback';
+        }
       }
       if(spec.asset==='city-detail.glb'||Object.hasOwn(__CITY_PROXY_OWNERS__,spec.asset)){
         const city=mounted.get('city-detail.glb'),mask=city?cityMasks.get(city):undefined;

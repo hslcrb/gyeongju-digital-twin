@@ -115,6 +115,17 @@ if 'wise-centennial-exterior-city' in names:
 if 'bomun-north-shore' in names:
     x0,z0,x1,z1=json.loads((root/'src/bomun-north-shore-cut.json').read_text())
     join_rects['bomun-north-shore']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
+gampo_proxy_expected={'gampo-office':10}
+gampo_proxy_ready=set()
+if names.intersection(gampo_proxy_expected) and 'gampo' in names:
+    with (source_dir/'gampo.glb').open('rb') as raw:
+        head=raw.read(20)
+        assert head[:4]==b'glTF' and len(head)==20,'invalid Gampo GLB'
+        prepared_gampo=json.loads(raw.read(int.from_bytes(head[12:16],'little')))
+    tags=prepared_gampo.get('extras',{})
+    origin_gampo=root/'assets/gampo.glb'
+    if origin_gampo.is_file() and tags.get('cityOwnerOriginalSha256')==hashlib.sha256(origin_gampo.read_bytes()).hexdigest():
+        gampo_proxy_ready={name for name,n in gampo_proxy_expected.items() if tags.get('cityOwnerExcludedFaceCount',{}).get(name)==n}
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:
@@ -139,6 +150,10 @@ for path in paths:
         collection.hide_viewport=True
         collection.hide_render=True
         collection['Missing host layer']=missing_host
+    if path.stem in gampo_proxy_expected and path.stem not in gampo_proxy_ready:
+        collection.hide_viewport=True
+        collection.hide_render=True
+        collection['Missing exact footprint']='gampo'
     if path.stem=='road-below-grade':
         # Preserve the ground and underground separately; artists may enable this
         # collection and isolate it for a sectional view.
