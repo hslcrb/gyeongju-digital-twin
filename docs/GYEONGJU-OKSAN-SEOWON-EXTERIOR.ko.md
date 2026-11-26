@@ -27,3 +27,5 @@ CHROMIUM=chromium SHOT_DIR=build-oksan node tests/browser-gyeongju-oksan-seowon-
 ```
 
 필요하면 Blender 생성기 `--font`로 Noto Serif CJK를 지정한다. 독립 Cycles 2컷, 위치/두 기단·양끝 지붕/3개 표식 Node 테스트, 33개 편집 가능 메시 .blend 재개방 및 Chromium의 `?place=oksan-gate`, `?place=oksan-mubyeonru` 두 별도 실제 지도 보기를 확인했다.
+
+[15회차 Blender 원본의 두 외피](../models/gyeongju-night-facilities-15.blend) · [역락문 실제 Chromium](renders/gyeongju-oksan-seowon-exterior-oksan-gate-browser.jpg) · [무변루 실제 Chromium](renders/gyeongju-oksan-seowon-exterior-oksan-mubyeonru-browser.jpg).

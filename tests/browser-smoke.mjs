@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -415,6 +415,40 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'){
+      const scenes=[
+        ['경주향교 대성전 · 정면','hyanggyo-daeseongjeon-exterior.glb','school'],
+        ['경주향교 대성전 · 맞배지붕','hyanggyo-daeseongjeon-exterior.glb','gable'],
+        ['관성솔밭해변 · 해송과 모래 경계','gwanseong-pine-edge.glb','shore'],
+        ['관성솔밭해변 · 해송 숲 가장자리','gwanseong-pine-edge.glb','forest'],
+        ['옥산서원 · 역락문','gyeongju-oksan-seowon-exterior.glb','gate'],
+        ['옥산서원 · 무변루','gyeongju-oksan-seowon-exterior.glb','pavilion'],
+        ['황남동행정복지센터 · 공개 정면','hwangnam-civic-exterior-city.glb','civic'],
+        ['황남동행정복지센터 · 지붕과 앞뜰','hwangnam-civic-exterior-city.glb','civic-roof'],
+      ];
+      for(const [name,asset,id] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(id==='school')assert.equal(await evalJs("document.querySelector('#map').dataset.hyanggyoProxy"),'16');
+        if(id==='forest'&&hasModel('gyeongju-forest.bin'))assert.equal(await evalJs("document.querySelector('#map').dataset.gwanseongForest"),'ready');
+        if(process.env.SHOT_DIR&&['school','civic','forest'].includes(id)){
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-night15-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      for(const [name,asset,owner,count] of [['서라벌문화회관 · 금성로 외관','sorabol-cultural-hall-exterior.glb','sorabolProxy','22'],['경주읍성 · 향일문과 동성벽','gyeongju-eupseong-exterior.glb','eupseongProxy','22']]){
+        if(!hasModel(asset))continue;
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('#map').dataset["+JSON.stringify(owner)+"]"),count);
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: eight new public exteriors and Gwanseong views share one scene, preceding city masks retained');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'){

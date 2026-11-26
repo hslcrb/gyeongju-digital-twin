@@ -21,3 +21,9 @@
 `GWANSEONG_REGIONAL_ASSETS=assets node --test tests/gwanseong-pine-edge.test.mjs`는 원 지역 지형·동해 두 실 GLB와 새 모래 메시의 레이 993쌍, 각 수관 뿌리 행렬과 차도/상가/가드 이격을 검증한다. 기존면 대비 모래 가장 높은 추가부 +0.05284m, 기존 물면과 수직 거리 최소 7.2183m, 샘플에서 지도 해안선과 수평 최소 11.904m, 최대 수관 반경을 대입해도 제외 경계의 모델 이격 최소 0.3487m. 모두 장면 정합성 검사로, 실제 안전거리·수위·사구의 측량값이 아니다. 실제 Cycles 두 컷과 Chromium 데스크톱·390px/근원경 및 강제 실패 검수를 별도로 남겼다.
 
 Chromium 결과: 데스크톱과 390px의 해송+모래 뷰 4/12(near/far), 숲 세부 장소 15/1, 뿌리는 다른 좌표로 옮기지 않고 원경 0/16, 전역 복귀 0/0. 390px의 정상 로드는 ESA 마스크 준비, 새 GLB 차단은 원래 지역 레이어 유지. 이 좁은 위치의 전역 원경 표본 수는 두 경우 모두 38,293개라 기존 수목 일부가 실제로 사라졌다고 주장하지 않는다.
+
+[15회차 Blender 편집 원본](../models/gyeongju-night-facilities-15.blend)
+
+![현재 공개 해변과 숲 가장자리 중 검증한 범위, Blender Cycles](renders/gwanseong-cycles-overview.jpg)
+
+[근거리 잎과 가지의 실제 웹 화면](renders/gwanseong-pines-browser.jpg) · [원거리 같은 수관 모델](renders/gwanseong-browser-far.jpg). 주변 지역 지형과 물결은 기존 상태를 사용한다.

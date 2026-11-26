@@ -20,3 +20,7 @@
 - Three.js GLTFLoader/MeshoptDecoder: 48개 메시, 113,186 삼각형, 외부 이미지 0. 250개 기단점이 활성 지형에 0.160m 묻히며, 앞뜰에서 확인한 표본 293개는 약 0.041m 높다. 4개 지붕의 용마루를 별개 레이로 확인했다. 남향 외장 시험 8개 레이는 모두 불투명 표면에 맞았다.
 - 월드 좌표 GLB와 편집 .blend에는 신규 외피만 포함했다. 스튜디오 .blend에만 도로·인접 도심·기존 지형을 렌더 배경으로 담았다. 두 스틸은 동일 신규 지오메트리의 실제 Blender Cycles 1450 × 960 픽셀이다.
 - 재현: sample.mjs로 현재 city-detail.glb와 도로 표면 레이캐스트 → Blender build.py → gltfpack 옵션 -cc -kn -ke -vpf -vn 12. verify.mjs는 GLB와 placement JSON, verify.py는 월드 .blend를 검증한다.
+
+[15회차 편집 원본](../models/gyeongju-night-facilities-15.blend). 기존 도시 상세 지형이 실제 올라온 때만 웹의 상세 청사를 표시한다. 비공개 현장 정보·시청 본관·운영 정보를 덧붙이지 않았다.
+
+![실제 뷰어의 황남동 신축 청사 조망](renders/hwangnam-civic-browser.jpg)

@@ -153,3 +153,11 @@
 | 숭덕전 본전 · Blender Cycles | 신라역사과학관 석조 입면 · Blender Cycles |
 | --- | --- |
 | ![숭덕전 본전 전경](docs/renders/gyeongju-sungdeokjeon-exterior-overview.jpg) | ![신라역사과학관 공개 정면](docs/renders/silla-science-museum-facade.jpg) |
+
+### 야간 15회차 · 경주향교, 관성솔밭해변, 옥산서원과 황남동 청사
+
+[경주향교 대성전](docs/HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md) · [관성솔밭해변 모래·해송](docs/GWANSEONG-PINE-EDGE.ko.md) · [옥산서원 역락문·무변루](docs/GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md) · [황남동행정복지센터](docs/HWANGNAM-CIVIC.ko.md) · [15회차 Blender 원본](models/gyeongju-night-facilities-15.blend)
+
+| 관성솔밭해변 · Blender Cycles | 경주향교 대성전 · 실제 뷰어 |
+| --- | --- |
+| ![관성솔밭해변 모래와 해송](docs/renders/gwanseong-cycles-overview.jpg) | ![대성전과 현존 도시](docs/renders/hyanggyo-daeseongjeon-browser.jpg) |
