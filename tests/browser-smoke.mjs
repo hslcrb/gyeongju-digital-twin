@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'||process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'||process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1'||process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -415,6 +415,36 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1'){
+      const scenes=[
+        ['양동마을 · 향단 바깥대문 외관','hyangdan-gate.glb','hyangdan'],
+        ['황남샌드 · 포석로 정면','hwangnam-sand-storefront.glb','sand'],
+        ['경주국민체육센터 · 공개 정면','gyeongju-sports-center-exterior-city.glb','sports'],
+        ['경주국민체육센터 · 골판과 현판','gyeongju-sports-center-exterior-city.glb','metal'],
+        ['보문호 북안 · 수면과 지형 접합','bomun-north-shore.glb','water'],
+      ];
+      assert.equal(req.slice(first).filter(path=>path.startsWith('/assets/viewer-three-core-')).length,1);
+      for(const [name,asset,id] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(id==='sports'&&hasModel('gyeongju-forest.bin'))assert.equal(await evalJs("document.querySelector('#map').dataset.sportsRoofForest"),'ready');
+        if(process.env.SHOT_DIR&&['sand','sports','water'].includes(id)){
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-night19-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      for(const [name,asset] of [['보문호 북쪽 · 호안 수관','bomun-north-verge.glb'],['보문호 물너울교','bomun-mulneoul.glb'],['보문호수상공연장 · 공개 전망','bomun-stage-exterior.glb']]){
+        if(!hasModel(asset))continue;
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: five new shoreline, gate, storefront and sports views, earlier lake context and shared renderer verified');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1'){

@@ -27,12 +27,16 @@
 ## 재생성
 
 ```sh
-node scripts/extract-terrain.mjs assets/gyeongju.glb data/terrain.json
-python scripts/analyze.py path/to/osm.xml path/to/bomun-north.odbl.json
-blender -b -t 4 --python scripts/build.py -- --render
-node scripts/pack.mjs models/bomun-north-shore.raw.glb assets/bomun-north-shore.glb
+node scripts/extract-bomun-shore-terrain.mjs assets/gyeongju.glb data/bomun-north-shore-terrain.json
+python scripts/analyze-bomun-shore.py path/to/osm.xml path/to/bomun-north.odbl.json
+blender -b -t 4 --python scripts/build-bomun-shore.py -- --render
+node scripts/pack-bomun-shore.mjs models/bomun-north-shore.raw.glb assets/bomun-north-shore.glb
 BOMUN_REGIONAL_GLB="$PWD/assets/gyeongju.glb" node --test tests/bomun-north-shore.test.mjs
 python scripts/prepare.py path/to/repo > integration.patch
 ```
 
 Blender Python의 호환 Shapely 경로를 `BLENDER_VENDOR`로 지정한다. 분석 단계에는 비교대상 B18 `bomun-north.odbl.json`이 필요하다. 테스트의 Node CLI와 브라우저는 이번 보정의 결과만 독립 검수한다.
+
+[19회차 Blender 편집 원본의 보문호 지면 장면](../models/gyeongju-night-facilities-19.blend). 실제 웹에서는 성공한 때만 같은 지면 범위가 바뀌며, 자유비행에는 새 화면의 바닥이 쓰인다. 원래 수면을 바꾸지 않는다. 새 지면을 기준으로 기존 3.2 표시 m의 최소 비행 여유를 적용하고, 이 보정에서 지면이 원 수면 아래로 내려가는 양은 최대 0.28 표시 m다.
+
+![원래 동일 카메라의 가려진 호수와 보정 이후, 실제 Chromium 전후](renders/bomun-north-shore-browser-comparison.jpg)

@@ -30,3 +30,5 @@ cp out/native/hwangnam-sand-storefront-metrics.json data/
 HWANGNAM_SAND_PROJECT_ASSETS=assets node --test tests/hwangnam-sand-storefront.test.mjs
 blender -b out/native/hwangnam-sand-storefront.blend -t 5 --python-exit-code 1 --python scripts/render-hwangnam-sand-storefront.py -- --terrain "$DECODED_CITY" --ground-script scripts/road-ground.py --metrics data/hwangnam-sand-storefront-metrics.json --out docs/renders
 ```
+
+[19회차 Blender 편집 원본](../models/gyeongju-night-facilities-19.blend). 원 도심 상세 지면이 준비된 상태에서만 앞면을 표시하며 별도 겹침 마스크는 적용하지 않는다.

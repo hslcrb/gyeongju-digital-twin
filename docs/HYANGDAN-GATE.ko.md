@@ -29,3 +29,5 @@ node --test tests/hyangdan-gate.test.mjs
 npm run build
 CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-hyangdan-gate.mjs
 ```
+
+[19회차 Blender 편집 원본의 향단 장면](../models/gyeongju-night-facilities-19.blend) · [실제 Chromium](renders/hyangdan-gate-browser.jpg).

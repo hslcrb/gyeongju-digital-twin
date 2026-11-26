@@ -185,3 +185,11 @@
 | 용장사곡 암반 위의 서 있는 탑 · Cycles | 황남빵 본점의 현재 앞동 · Cycles |
 | --- | --- |
 | ![용장사곡 지방 외부](docs/renders/yongjang-pagoda-outcrop.jpg) | ![황남빵 현존 외피와 간판](docs/renders/hwangnam-bread-public-front.jpg) |
+
+### 야간 19회차 · 향단 대문, 황남샌드, 국민체육센터, 보문호 북안
+
+[양동 향단 바깥대문](docs/HYANGDAN-GATE.ko.md) · [황남샌드 공개 정면](docs/HWANGNAM-SAND-STOREFRONT.ko.md) · [경주국민체육센터](docs/SPORTS-CENTER-EXTERIOR.ko.md) · [보문호 원 수면 정합 전후](docs/BOMUN-NORTH-SHORE.ko.md) · [Three 캐시 비교](docs/VIEWER-CHUNK-CACHE.ko.md) · [19회차 Blender 원본](models/gyeongju-night-facilities-19.blend)
+
+| 보문호 북안 원 수면 · 실제 WebGL 전후 비교 | 황남샌드 현재 정면 · Blender Cycles |
+| --- | --- |
+| ![기존 수면의 지역 DEM 가림과 접합 보정](docs/renders/bomun-north-shore-browser-comparison.jpg) | ![포석로 1074-2 붉은 벽돌 정면](docs/renders/hwangnam-sand-public-front.jpg) |
