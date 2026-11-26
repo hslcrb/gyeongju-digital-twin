@@ -19,6 +19,7 @@ def add_draken_ktx(root, assets):
     original = bpy.context.scene
     assert bpy.data.scenes.get(SCENE_NAME) is None, 'KTX scene already exists'
     assert any('gyeongju-world-park' in c.name for c in original.collection.children), 'Authored park collection missing'
+    hidden = {o.name for o in original.objects if o.hide_get(view_layer=bpy.context.view_layer)}
     window = bpy.context.window
     assert window is not None, 'Cannot select authoring scene'
     cfg = json.loads((root / 'src/draken-ktx.json').read_text())
@@ -51,10 +52,17 @@ def add_draken_ktx(root, assets):
     for c in original.collection.children:
         if c.name != 'City · Draken × Mugunghwaho':
             scene.collection.children.link(c)
+    for obj in original.collection.objects:
+        scene.collection.objects.link(obj)
+    scene.camera = original.camera
     stock = bpy.data.collections.new('City · Draken × KTX-Sancheon')
     scene.collection.children.link(stock)
     window.scene = scene
     try:
+        for label in hidden:
+            obj=scene.objects.get(label)
+            if obj and obj.name in bpy.context.view_layer.objects:
+                obj.hide_set(True,view_layer=bpy.context.view_layer)
         templates = []
         for part in parts:
             before = set(bpy.data.objects)
@@ -166,5 +174,8 @@ if __name__ == '__main__':
     destination=Path(sys.argv[sys.argv.index('--')+1]).resolve()
     if not bpy.data.filepath or destination==Path(bpy.data.filepath).resolve():
         raise ValueError('Supply a separate output .blend; input canonical file is not overwritten')
+    if destination.suffix.lower() != '.blend':
+        raise ValueError('Output must be a .blend file')
     add_draken_ktx(root,root/'assets')
+    destination.parent.mkdir(parents=True,exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(destination),compress=True)
