@@ -1,0 +1,35 @@
+{
+  "focusNode": "hwangnyong-ruins-focus",
+  "centerXYM": [
+    1992.8325342297296,
+    591.5692411909342
+  ],
+  "visualBaseM": 113.02392578125,
+  "visibleGroups": [
+    {
+      "id": "pagoda-site",
+      "xy": [
+        1993.3157373746844,
+        563.0377349632807
+      ],
+      "visualBaseM": 113.0628662109375,
+      "surfaceCenterM": 114.0218662109375,
+      "widthM": 31.1,
+      "lengthM": 31.4,
+      "visualRiseM": 0.94
+    },
+    {
+      "id": "central-hall-site",
+      "xy": [
+        1993.3157373746844,
+        610.4279007498011
+      ],
+      "visualBaseM": 113.016845703125,
+      "surfaceCenterM": 113.815845703125,
+      "widthM": 57.2,
+      "lengthM": 31.3,
+      "visualRiseM": 0.78
+    }
+  ],
+  "meshCount": 9
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "busterminal",
+    "name": "경주고속버스터미널",
+    "group": "교통·생활",
+    "lon": 129.2035983,
+    "lat": 35.8386932,
+    "xy": [
+      -684.0629554742276,
+      738.293667371926
+    ],
+    "elevation": 35.181037843659645,
+    "zoom": 85,
+    "detail": "경주시 태종로685번길 2 · 현존 공개 외관과 보이는 정면",
+    "source": "https://www.openstreetmap.org/way/1334007334",
+    "eyeOffsetMetres": [
+      27,
+      15,
+      46
+    ]
+  },
+  {
+    "id": "intercity-bus-terminal",
+    "name": "경주시외버스터미널",
+    "group": "교통·생활",
+    "lon": 129.2024452,
+    "lat": 35.8397837,
+    "xy": [
+      -777.0550957613144,
+      871.0399078304586
+    ],
+    "elevation": 36.15772476695318,
+    "zoom": 87,
+    "detail": "경주시 강변로 184 · 현존 공개 외관과 보이는 정면",
+    "source": "https://www.openstreetmap.org/way/1334007333",
+    "eyeOffsetMetres": [
+      -46,
+      14,
+      31
+    ]
+  }
+]

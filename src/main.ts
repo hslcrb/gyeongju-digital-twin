@@ -1,10 +1,12 @@
+import {createHwangseongParkLod} from './hwangseong-park-lod';
+import hwangseongParkWoodland from './hwangseong-park-forest-footprints.json';
 import {createOreungPineLod} from './oreung-pine-lod';
 import oreungForestFootprints from './oreung-forest-footprints.json';
 import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-data';
 import {createEastSea} from './east-sea';
 import './style.css';
 import {retainStaticGLBTransforms} from './static-glb-transforms';
-import {prepareProxyExclusion,type ProxyFaceSpec} from './proxy-triangles';
+import {prepareLayeredProxyExclusion,type ProxyFaceSpec} from './proxy-triangles';
 import './free-flight.css';
 import {createFlightTerrain} from './flight-terrain';
 import {createFreeFlight} from './free-flight';
@@ -30,7 +32,7 @@ declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
 declare const __BACKGROUND_LAYERS__:WorldLayer[];
 declare const __SHOP_CUTS__:Rect[];
-declare const __GYOCHON_PROXY__:ProxyFaceSpec|null;
+declare const __CITY_PROXY_OWNERS__:Record<string,ProxyFaceSpec>;
 declare const __DRAKEN_RIDE__:{routeRevision:string;revision:string;ktx?:{power:string;coach:string}}|null;
 const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center',...__EXTRA_PLACES__.filter(p=>p.modelNode&&p.group.startsWith("황리단길")).map(p=>p.id)]);
 const replacements = new Map(__EXTRA_PLACES__.map(place=>[place.id,place]));
@@ -131,6 +133,7 @@ const flight=createFreeFlight({
 });
 const eastSea=createEastSea();
 const oreungPines=createOreungPineLod();
+const hwangseongPark=createHwangseongParkLod();
 const reducedSeaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 reducedSeaMotion.addEventListener('change',draw);
 document.addEventListener('visibilitychange',draw);
@@ -167,6 +170,11 @@ function draw(){
       if(oreung){
         const key=oreung.join('/');
         if(map.dataset.oreungPines!==key)map.dataset.oreungPines=key;
+      }
+      const parkCanopy=hwangseongPark.update(camera);
+      if(parkCanopy){
+        const key=parkCanopy.join('/');
+        if(map.dataset.hwangseongCanopy!==key)map.dataset.hwangseongCanopy=key;
       }
       renderer.render(scene,camera);
       if(seaMoving)draw();});
@@ -348,16 +356,17 @@ async function modelResponse(asset:string, revision:string) {
   }
   return {response,url};
 }
-const gyochonMasks=new WeakMap<Group, ReturnType<typeof prepareProxyExclusion>>();
+const cityMasks=new WeakMap<Group,ReturnType<typeof prepareLayeredProxyExclusion>>();
+const cityProxyAssets=Object.keys(__CITY_PROXY_OWNERS__);
 async function modelData(asset:string,revision:string,rigid=false):Promise<Group>{
   const {response,url}=await modelResponse(asset,revision);
   const data=await response.arrayBuffer();
   strictGlb(data);
   const {scene,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,url.href);
-  if(asset==='city-detail.glb'&&__GYOCHON_PROXY__&&globalThis.crypto?.subtle){
+  if(asset==='city-detail.glb'&&cityProxyAssets.length&&globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
     const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
-    gyochonMasks.set(scene,prepareProxyExclusion(scene,__GYOCHON_PROXY__,sha));
+    cityMasks.set(scene,prepareLayeredProxyExclusion(scene,__CITY_PROXY_OWNERS__,sha));
   }
   return rigid&&animations.length===0?retainStaticGLBTransforms(scene):scene;
 }
@@ -438,14 +447,19 @@ const world=createContinuousWorld(cityRoot,
         oreungPines.install(model);
         forest?.setLocalPlantingPolygons('oreung',oreungForestFootprints);
       }
+      if(spec.asset==='hwangseong-park-woodland.glb'){
+        hwangseongPark.install(model);
+        forest?.setLocalPlantingPolygons('hwangseong-woodland',hwangseongParkWoodland);
+      }
       mounted.set(spec.asset,model);
-      if(spec.asset==='city-detail.glb'||spec.asset==='gyochon-choi-exterior.glb'){
-        const city=mounted.get('city-detail.glb'),replacement=mounted.get('gyochon-choi-exterior.glb');
-        const mask=city?gyochonMasks.get(city):undefined;
-        mask?.hide(!!replacement);
-        if(replacement){
-          replacement.visible=!!mask;
-          map.dataset.gyochonProxy=mask?String(mask.faceCount):'fallback';
+      if(spec.asset==='city-detail.glb'||Object.hasOwn(__CITY_PROXY_OWNERS__,spec.asset)){
+        const city=mounted.get('city-detail.glb'),mask=city?cityMasks.get(city):undefined;
+        const ready=cityProxyAssets.filter(asset=>mounted.has(asset));
+        mask?.showOwners(ready);
+        for(const asset of ready){
+          mounted.get(asset)!.visible=!!mask;
+          const label=asset==='gyochon-choi-exterior.glb'?'gyochonProxy':'busTerminalProxy';
+          map.dataset[label]=mask?String(mask.counts[asset]):'fallback';
         }
       }
       renderer.shadowMap.needsUpdate=true;
@@ -628,6 +642,7 @@ async function openModel(){
         forest.setLocalWoodland(mounted.has('gyerim-woodland.glb'));
         if(mounted.has('bomun-pavilion-exterior.glb'))forest.setLocalPlanting(bomunPavilion);
         if(mounted.has('oreung-exterior.glb'))forest.setLocalPlantingPolygons('oreung',oreungForestFootprints);
+        if(mounted.has('hwangseong-park-woodland.glb'))forest.setLocalPlantingPolygons('hwangseong-woodland',hwangseongParkWoodland);
         for(const layer of mounted.values())forest.decorate(layer);
         map.dataset.forestCells=String(forest.coverage);
         draw();

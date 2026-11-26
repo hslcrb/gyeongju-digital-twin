@@ -344,6 +344,30 @@ try {
       console.log(width+'px: five real coastal/heritage viewpoints, precise owner replacement, same city and stable pine detail; OK');
       continue;
     }
+    if(process.env.GYEONGJU_NIGHT_TERMINAL_WOODLAND_ONLY==='1'){
+      const scenes=[
+        ['황룡사지 · 현존 초석','hwangnyong-ruins-exterior.glb'],
+        ['나정고운모래해변 · 모래와 잔풀 경계','najeong-sand-fringe-city.glb'],
+        ['황성공원 · 오래된 솔숲','hwangseong-park-woodland.glb'],
+        ['황성공원 · 숲길 갈림','hwangseong-park-woodland.glb'],
+        ['경주고속버스터미널','gyeongju-bus-terminals-exterior.glb'],
+        ['경주시외버스터미널','gyeongju-bus-terminals-exterior.glb'],
+      ];
+      for(const [name,asset] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(asset==='gyeongju-bus-terminals-exterior.glb'){
+          assert.equal(await evalJs("document.querySelector('#map').dataset.busTerminalProxy"),'47');
+          assert.equal(await evalJs("document.querySelector('#map').dataset.gyochonProxy"),'82');
+        }
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: six heritage/coast/woodland/transit views; exact concurrent owner masks in one canvas; OK');
+      continue;
+    }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){
       const views=[
         ['경주 요금소','gyeongju-toll.glb','toll'],

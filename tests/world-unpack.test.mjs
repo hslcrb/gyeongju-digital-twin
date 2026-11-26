@@ -62,3 +62,16 @@ test('an equivalent city GLB with a different SHA is proven again, never accepte
  const damaged=await read('gyeongju');
  await rejects(deriveGyochonCurrentProxy(damaged),/owner/i);
 });
+
+test('native preparation applies both checked facade owners on shared existing materials without losing either',async()=>{
+ const base=await read('city-detail');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {deriveBusCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.mjs');
+ const [a,b]=await Promise.all([deriveGyochonCurrentProxy(base),deriveBusCurrentProxy(base)]);
+ const g=uniteEditableFaceSpecs({'gyochon-choi-exterior':a,'gyeongju-bus-terminals-exterior':b});
+ deepEqual(g.counts,{'gyochon-choi-exterior':82,'gyeongju-bus-terminals-exterior':47});
+ equal(Object.values(g.spec.trianglesByMesh).flat().length,129);
+ const doc=json(await applyEditableFaceExclusion(base,g.spec,g.counts));
+ deepEqual(doc.extras.cityOwnerExcludedFaceCount,g.counts);
+ equal(doc.extras.cityOwnerOriginalSha256,g.spec.cityDetailSha256);
+});

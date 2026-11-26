@@ -1,0 +1,17 @@
+[
+  {
+    "id": "hwangnyong-ruins",
+    "name": "황룡사지 · 현존 초석",
+    "group": "문화유산 · 동부사적지",
+    "lon": 129.23310578,
+    "lat": 35.83732011,
+    "xy": [
+      1992.8325342297296,
+      591.5692411909342
+    ],
+    "elevation": 56.511962890625,
+    "zoom": 115,
+    "detail": "공개 현장에서 확인되는 목탑지·중금당지의 초석과 낮은 기단 외부 · 사라진 상부 건물·매장 구조 제외",
+    "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700060000"
+  }
+]

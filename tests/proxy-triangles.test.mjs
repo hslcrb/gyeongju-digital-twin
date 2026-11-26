@@ -42,3 +42,25 @@ test('an ordinal/signature mismatch leaves every neighboring mesh unchanged',asy
  assert.equal(prepareProxyExclusion(scene,data,source.cityDetailSha256),undefined);
  assert.equal(geo.index,raw);
 });
+
+test('two loaded overlays preserve the union of removals on one city index instead of overwriting each other',async()=>{
+ const {prepareLayeredProxyExclusion}=await loadSource('../src/proxy-triangles.ts');
+ const {scene}=await open(),name='building-facadesfacade_grey',geometry=scene.getObjectByName(name).geometry;
+ const base=geometry.index,extra={
+   cityDetailSha256:source.cityDetailSha256,meshCounts:{[name]:source.meshCounts[name]},
+   trianglesByMesh:{[name]:[1,2,3]},
+ };
+ const masks=prepareLayeredProxyExclusion(scene,{gyochon:source,transit:extra},source.cityDetailSha256);
+ assert.ok(masks);assert.deepEqual(masks.counts,{gyochon:82,transit:3});
+ const original=[...base.array],a=source.trianglesByMesh[name],b=extra.trianglesByMesh[name];
+ const expect=(owners,removed)=>{
+  masks.showOwners(owners);
+  assert.deepEqual([...geometry.index.array],original.filter((_,i)=>!removed.includes(Math.floor(i/3))));
+ };
+ expect(['gyochon'],a);
+ expect(['gyochon','transit'],[...a,...b]);
+ const both=geometry.index; masks.showOwners(['transit','gyochon','transit']);assert.equal(geometry.index,both);
+ expect(['transit'],b);
+ expect([],[]); assert.equal(geometry.index,base);
+ assert.throws(()=>masks.showOwners(['unexpected']),/unknown/i);
+});
