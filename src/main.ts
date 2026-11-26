@@ -1,3 +1,4 @@
+import sportsRoofFootprint from '../data/sports-center-forest-footprint.json';
 import {createBomunNorthCanopyLod} from './bomun-north-canopy-lod';
 import bomunNorthForestFootprints from './bomun-north-forest-footprints.json';
 import {createGwanseongPineLod} from './gwanseong-pine-lod';
@@ -455,6 +456,15 @@ const world=createContinuousWorld(cityRoot,
         redrapeAdministrative();
         flight.sync();
       }
+      if(spec.asset==='bomun-north-shore.glb')model.traverse(node=>{
+        if(!(node instanceof Mesh)||node.name!=='Terrain_BomunNorthShore_Reconciled')return;
+        for(const m of Array.isArray(node.material)?node.material:[node.material]){
+          // Same-height, protected seam overlap; deterministic depth winner.
+          m.polygonOffset=true;
+          m.polygonOffsetFactor=0;
+          m.polygonOffsetUnits=-12;
+        }
+      });
       if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
       if(/^gyeongju-(?:seo-|dong-|nam-)?toll\.glb$/.test(spec.asset))model.traverse(node=>{
         if(node instanceof Mesh){node.receiveShadow=true;node.castShadow=!/asphalt|paving|surface|stripe/i.test(node.name);}
@@ -533,6 +543,10 @@ const world=createContinuousWorld(cityRoot,
       if(spec.asset==='samneung-exterior.glb')samneungPines.install(model);
       if(spec.asset==='bomun-woodland.glb')bomunWoodland.install(model);
       mounted.set(spec.asset,model);
+      if(spec.asset==='gyeongju-sports-center-exterior-city.glb'&&forest){
+        forest.setLocalPlantingPolygons('sports-center-roof',sportsRoofFootprint);
+        map.dataset.sportsRoofForest='ready';
+      }
       if(spec.asset==='bomun-north-verge.glb'&&forest){
         forest.setLocalPlantingPolygons('bomun-north',bomunNorthForestFootprints);
         map.dataset.bomunNorthForest='ready';
@@ -574,6 +588,10 @@ const world=createContinuousWorld(cityRoot,
         forest?.decorate(layer);
       }
     }else{
+      if(spec.asset==='gyeongju-sports-center-exterior-city.glb'){
+        forest?.clearLocalPlantingPolygons('sports-center-roof');
+        map.dataset.sportsRoofForest='fallback';
+      }
       if(spec.asset==='gwanseong-pine-edge.glb')map.dataset.gwanseongForest='fallback';
       if(spec.asset==='samneung-exterior.glb')map.dataset.samneungForest='fallback';
       if(spec.asset==='bomun-north-verge.glb')map.dataset.bomunNorthForest='fallback';
@@ -760,6 +778,10 @@ async function openModel(){
         }
         if(mounted.has('nawon-five-story-pagoda.glb'))forest.setLocalPlanting(nawonClearing);
         if(mounted.has('muyeol-royal-tomb-exterior.glb'))forest.setLocalPlanting(muyeolSteleClearing);
+        if(mounted.has('gyeongju-sports-center-exterior-city.glb')){
+          forest.setLocalPlantingPolygons('sports-center-roof',sportsRoofFootprint);
+          map.dataset.sportsRoofForest='ready';
+        }
         if(mounted.has('gwanseong-pine-edge.glb')){
           forest.setLocalPlantingPolygons('gwanseong',gwanseongForestFootprints);
           map.dataset.gwanseongForest='ready';

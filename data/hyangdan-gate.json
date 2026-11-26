@@ -1,0 +1,48 @@
+{
+  "site": "경주 양동 향단",
+  "osmReference": 787561507,
+  "osmVersion": 1,
+  "osmContextRelation": 10954658,
+  "latitudeLongitude": [
+    35.99990971103809,
+    129.25299328565598
+  ],
+  "projectedCenter": [
+    3789.94617703338,
+    18660.14200708527
+  ],
+  "orientationDegrees": 88.2,
+  "referenceImage": {
+    "z": 18,
+    "tile": [
+      225191,
+      102940
+    ],
+    "approximateGateRoofCenterPixel": [
+      40.3,
+      73.7
+    ],
+    "scope": "Approximate raised southern roof bay, not the adjoining building or entire OSM polygon."
+  },
+  "footprint": [
+    [
+      -1.38,
+      -1.26
+    ],
+    [
+      1.38,
+      -1.26
+    ],
+    [
+      1.38,
+      1.28
+    ],
+    [
+      -1.38,
+      1.28
+    ]
+  ],
+  "roofWidth": 4.22,
+  "roofDepth": 3.78,
+  "nominalRidgeBeforeRidgeTiles": 4.11
+}

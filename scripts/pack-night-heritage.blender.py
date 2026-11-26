@@ -64,7 +64,11 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'yongjang-pagoda':'남산 용장사곡 삼층석탑과 노출 암반',
         'hwangnam-bread-main-exterior':'황남빵 본점 현존 두 공개 앞동',
         'wise-centennial-exterior':'동국대학교 WISE캠퍼스 100주년기념관',
-        'bomun-north-verge':'보문호 북안 수관과 잔풀 경계'}
+        'bomun-north-verge':'보문호 북안 수관과 잔풀 경계',
+        'hyangdan-gate':'양동 향단의 공개 외측 대문',
+        'hwangnam-sand-storefront':'황리단길 황남샌드 앞면',
+        'gyeongju-sports-center-exterior':'경주국민체육센터 현재 공개 외관',
+        'bomun-north-shore':'보문호 북안 원 수면의 지형 접합'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]

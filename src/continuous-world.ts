@@ -1,3 +1,4 @@
+import bomunNorthShoreCutData from './bomun-north-shore-cut.json';
 import {BufferGeometry,Float32BufferAttribute,Mesh,MeshStandardMaterial,Vector4, type Group, type Material, type Vector3} from 'three';
 import seocheonVisualInset from './seocheon-left-bank-cut.json';
 import wiseCutData from './wise-centennial-inset.json';
@@ -58,6 +59,7 @@ const gwangajeong:Rect=[3.657,-18.655,3.740,-18.575];
 const hwarang:Rect=[-2.981,-3.248,-2.863,-3.143];
 const yangnamFan:Rect=[23.6812403429,16.0665603792,24.0452403429,16.3585603792];
 const seocheonLocalCut:Rect=[seocheonVisualInset[0],seocheonVisualInset[1],seocheonVisualInset[2],seocheonVisualInset[3]];
+const bomunNorthShoreCut:Rect=[bomunNorthShoreCutData[0],bomunNorthShoreCutData[1],bomunNorthShoreCutData[2],bomunNorthShoreCutData[3]];
 const [kimMinX,kimMinZ,kimMaxX,kimMaxZ]=kimYusinTerrain.inlayRect;
 const kimYusinCut:Rect=[kimMinX,kimMinZ,kimMaxX,kimMaxZ];
 const [wiseX0,wiseZ0,wiseX1,wiseZ1]=wiseCutData;
@@ -153,6 +155,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('kim-yusin-tomb-exterior')&&terrain)cuts.push(kimYusinCut);
     if(has('wise-centennial-exterior-city')&&terrain)cuts.push(wiseCut);
     if(has('seocheon-left-bank')&&terrain)cuts.push(seocheonLocalCut);
+    if(has('bomun-north-shore')&&terrain)cuts.push(bomunNorthShoreCut);
     if(has('bomun-pavilion-exterior')&&terrain)cuts.push(bomunPavilion);
     if(has('gameunsa-pagodas')&&terrain)cuts.push(gameunsa);
     if(has('donggung-wolji')&&terrain)cuts.push(wolji);
@@ -184,6 +187,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   for(const tile of roadTiles)set(tile.slice(0,-4),name=>({
     visible:true,cuts:has('gampo')&&/^Surface_/.test(name)?[gampo]:[]
   }));
+  const hwangnamSand=layers.get('hwangnam-sand-storefront.glb');
+  if(hwangnamSand)hwangnamSand.visible=has('city-detail');
   const seongdongMarket=layers.get('seongdong-market-entrance.glb');
   if(seongdongMarket)seongdongMarket.visible=has('city-detail');
   const hwangnamCivic=layers.get('hwangnam-civic-exterior-city.glb');
