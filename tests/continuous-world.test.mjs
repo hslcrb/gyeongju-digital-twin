@@ -332,3 +332,12 @@ test('Oryu pine strips stay anchored to the mapped coast without replacing water
  assert.equal(pines.visible,true);
  assert.ok(coast.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
 });
+
+test('Najeong dry fringe waits for its physical coastline and never removes water or sand faces',()=>{
+ const fringe=groupWith('Najeong_LandwardSandFringe'),coast=groupWith('Terrain_GampoNature_남부','동해_수평면_자연해안_남부','BeachDry_Najeong','BeachWet_Najeong');
+ const m=new Map([['najeong-sand-fringe-city.glb',fringe]]);
+ applyWorldComposition(m);assert.equal(fringe.visible,false);
+ m.set('gampo-nature-coast.glb',coast);applyWorldComposition(m);
+ assert.equal(fringe.visible,true);
+ assert.ok(coast.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+});

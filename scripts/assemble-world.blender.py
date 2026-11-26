@@ -140,7 +140,7 @@ for path in paths:
         if path.stem=='east-historic-garden' and obj.type=='MESH' and obj.data.name.startswith('GardenFarPrototype_'):
             obj.hide_set(True)
             obj.hide_render=True
-        if path.stem=='oryu-pine-strips-city' and 'gampo-nature-coast' not in names:
+        if path.stem in {'oryu-pine-strips-city','najeong-sand-fringe-city'} and 'gampo-nature-coast' not in names:
             obj.hide_set(True)
             obj.hide_render=True
         if 'songdaemal-lighthouse-exterior' in names and (('gampo' not in names and path.stem=='songdaemal-lighthouse-exterior') or
