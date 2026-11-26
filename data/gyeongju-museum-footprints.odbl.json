@@ -1,0 +1,205 @@
+{
+  "sources": {
+    "museum": "https://gyeongju.museum.go.kr/kor/html/sub01/010401.html",
+    "photoAerial": "https://gyeongju.museum.go.kr/kor/img/sub01/sub_010401_img01_03.jpg",
+    "osm": "https://www.openstreetmap.org/copyright",
+    "bounds": [
+      129.2244,
+      35.824,
+      129.232,
+      35.831
+    ],
+    "osmResponseSha256": "7f1da0306ef8f99e8613e85d5a37443d0bbe03bd78ae419a52569b1e3b5090de"
+  },
+  "halls": [
+    {
+      "osm": 477216516,
+      "osmVersion": 2,
+      "node": "Museum_Historic",
+      "name": "신라역사관",
+      "photo": "https://gyeongju.museum.go.kr/kor/img/sub01/sub_010401_img02.jpg",
+      "center": [
+        1525.4023,
+        -284.7559
+      ],
+      "axes": [
+        -0.04040863,
+        0.99918324
+      ],
+      "width": 64.241,
+      "depth": 64.995,
+      "footprint": [
+        [
+          1491.663,
+          -254.726
+        ],
+        [
+          1554.406,
+          -251.436
+        ],
+        [
+          1559.171,
+          -315.537
+        ],
+        [
+          1494.227,
+          -318.104
+        ],
+        [
+          1491.663,
+          -254.726
+        ]
+      ]
+    },
+    {
+      "osm": 477216519,
+      "osmVersion": 2,
+      "node": "Museum_Special",
+      "name": "특별전시관",
+      "photo": "https://gyeongju.museum.go.kr/kor/img/sub01/sub_010401_img04.jpg",
+      "center": [
+        1595.1772,
+        -286.6706
+      ],
+      "axes": [
+        0.0500395,
+        -0.99874724
+      ],
+      "width": 44.762,
+      "depth": 29.719,
+      "footprint": [
+        [
+          1581.418,
+          -308.647
+        ],
+        [
+          1611.138,
+          -308.28
+        ],
+        [
+          1608.936,
+          -264.327
+        ],
+        [
+          1579.216,
+          -265.061
+        ],
+        [
+          1581.418,
+          -308.647
+        ]
+      ]
+    },
+    {
+      "osm": 477216515,
+      "osmVersion": 3,
+      "node": "Museum_Art",
+      "name": "신라미술관",
+      "photo": "https://gyeongju.museum.go.kr/kor/img/sub01/sub_010401_img05.jpg",
+      "center": [
+        1587.4268,
+        -355.3317
+      ],
+      "axes": [
+        -0.99871956,
+        -0.05058892
+      ],
+      "width": 40.978,
+      "depth": 59.863,
+      "footprint": [
+        [
+          1566.383,
+          -326.428
+        ],
+        [
+          1606.093,
+          -324.417
+        ],
+        [
+          1608.882,
+          -373.881
+        ],
+        [
+          1607.113,
+          -373.959
+        ],
+        [
+          1607.745,
+          -384.272
+        ],
+        [
+          1579.487,
+          -385.639
+        ],
+        [
+          1579.397,
+          -382.983
+        ],
+        [
+          1584.171,
+          -382.805
+        ],
+        [
+          1583.62,
+          -374.47
+        ],
+        [
+          1571.789,
+          -375.293
+        ],
+        [
+          1571.509,
+          -364.402
+        ],
+        [
+          1567.384,
+          -364.669
+        ],
+        [
+          1566.383,
+          -326.428
+        ]
+      ]
+    },
+    {
+      "osm": 477216518,
+      "osmVersion": 2,
+      "node": "Museum_Wolji",
+      "name": "월지관",
+      "photo": "https://gyeongju.museum.go.kr/kor/img/sub01/sub_010401_img07.jpg",
+      "center": [
+        1465.4726,
+        -342.8978
+      ],
+      "axes": [
+        -0.03952089,
+        0.99921874
+      ],
+      "width": 56.206,
+      "depth": 21.279,
+      "footprint": [
+        [
+          1453.731,
+          -315.237
+        ],
+        [
+          1473.911,
+          -314.504
+        ],
+        [
+          1477.214,
+          -370.559
+        ],
+        [
+          1455.933,
+          -370.914
+        ],
+        [
+          1453.731,
+          -315.237
+        ]
+      ]
+    }
+  ],
+  "scope": "Mapped exterior layout, representative facade and heights, no photo redistribution or interiors."
+}

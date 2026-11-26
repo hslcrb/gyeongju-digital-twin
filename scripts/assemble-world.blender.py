@@ -53,6 +53,7 @@ join_rects={p['asset'][:-4]:(1000*p['rect'][0],-1000*p['rect'][3],
 if 'bulguksa' in names:
     bounds=json.loads((root/'data/bulguksa-footprints.odbl.json').read_text())['blendBounds']
     join_rects['bulguksa']=tuple(bounds)
+if 'gyeongju-museum-exterior' in names:join_rects['gyeongju-museum-exterior']=(1393,-417,1651,-218)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:

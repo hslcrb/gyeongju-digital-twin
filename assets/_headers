@@ -107,3 +107,6 @@
 /bulguk-kindergarten-exterior.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/gyeongju-museum-exterior.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

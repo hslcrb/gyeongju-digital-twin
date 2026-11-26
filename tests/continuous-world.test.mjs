@@ -164,3 +164,13 @@ test('loaded highway and Gyeongju gate replace exclusively their own regional sy
  m.set('gyeongju-toll.glb',groupWith('Roof'));applyWorldComposition(m);
  assert.deepEqual(sample.children.map(c=>c.visible),[false,false,true,true,false,false,true]);
 });
+
+test('museum footprint switches just its courtyard terrain after the real mesh loads',()=>{
+ const base=groupWith('Copernicus_DSM','primary','동해_수평면');
+ const m=new Map([['gyeongju.glb',base]]);
+ applyWorldComposition(m);assert.ok(base.children.every(n=>n.visible));
+ m.set('gyeongju-museum-exterior.glb',groupWith('Terrain_Museum_Courtyard'));applyWorldComposition(m);
+ assert.deepEqual(base.getObjectByName('Copernicus_DSM').material.userData.cityCutWindows,[[1.393,.218,1.651,.417]]);
+ assert.deepEqual(base.getObjectByName('primary').material.userData.cityCutWindows,[]);
+ assert.deepEqual(base.getObjectByName('동해_수평면').material.userData.cityCutWindows,[]);
+});

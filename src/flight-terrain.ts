@@ -5,7 +5,7 @@ const up=1e-7;
 const idx=(v:number)=>Math.floor(v/span);
 const key=(x:number,z:number)=>x+':'+z;
 const priorityFor=(name:string)=>{
-  if(/^(Terrain_Bulguksa|Terrain_GampoNature|BeachWet_|BeachDry_)/.test(name))return 5;
+  if(/^(Terrain_Bulguksa|Terrain_Museum_Courtyard|Terrain_GampoNature|BeachWet_|BeachDry_)/.test(name))return 5;
   if(/^Blended terrain join/.test(name))return 2;
   if(/^01_Context_(Foreground|Terrace|Sill)/.test(name))return 3;
   if(/^terrain[/_ -]|^감포 일대.*DSM/.test(name))return 4;
