@@ -95,6 +95,8 @@ const nowButton=document.querySelector<HTMLButtonElement>('#street-now')!;
 const dateInput=document.querySelector<HTMLInputElement>('#street-date')!;
 const minuteInput=document.querySelector<HTMLInputElement>('#street-minute')!;
 const entry=new URLSearchParams(location.search);
+// Optional direct scene links can start without the navigator, without replacing the canvas.
+if(entry.get('quiet')==='1')setQuietView(true);
 let calendarDay=startOfKoreanDay(entry.get('date')??dateInKorea(Date.now()));
 if(!Number.isFinite(calendarDay))calendarDay=startOfKoreanDay(dateInKorea(Date.now()));
 let liveClock=!entry.has('date')&&!entry.has('light');
