@@ -14,30 +14,38 @@ sp=importlib.util.spec_from_file_location('ground',params.ground_script);ref=imp
 before=set(bpy.data.objects)
 bpy.ops.import_scene.gltf(filepath=str(params.terrain.resolve()))
 added=set(bpy.data.objects)-before
-verts=[]; faces=[]; face_colors=[]
+verts=[]; faces=[]; face_colors=[]; face_normals=[]
 for ob in sorted(added,key=lambda item:item.name):
  if ob.type!='MESH' or 'DSM' not in ob.name:continue
  mesh=ob.data; attr=mesh.color_attributes.active_color
  if attr is None and len(mesh.color_attributes):attr=mesh.color_attributes[0]
  if attr is None or attr.domain not in {'CORNER','POINT'}:raise ValueError('Regional DSM lacks its vertex colour')
  offset=len(verts);verts.extend((ob.matrix_world@v.co)*1000 for v in mesh.vertices)
- mesh.calc_loop_triangles()
+ mesh.calc_loop_triangles(); normal_matrix=ob.matrix_world.to_3x3().inverted().transposed()
  for tri in mesh.loop_triangles:
   faces.append(tuple(offset+i for i in tri.vertices))
   ids=tri.loops if attr.domain=='CORNER' else tri.vertices
   face_colors.append(tuple(tuple(attr.data[i].color[:3]) for i in ids))
+  face_normals.append(tuple((normal_matrix@mesh.corner_normals[i].vector).normalized() for i in tri.loops))
 for ob in added:bpy.data.objects.remove(ob,do_unlink=True)
 if not faces:raise ValueError('No regional DSM faces')
 base=ref.tree(verts,faces)
-def dsm_tint(x,y):
+surface_cache={}
+def dsm_surface(x,y):
+ key=(x,y)
+ if key in surface_cache:return surface_cache[key]
  hit,_,face,_=base.ray_cast((x,y,2500),(0,0,-1),4000)
  if hit is None:raise ValueError((x,y))
  a,b,c=(verts[i] for i in faces[face])
  det=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y)
- if abs(det)<1e-10:return face_colors[face][0]
+ if abs(det)<1e-10:return face_colors[face][0],face_normals[face][0]
  u=((b.y-c.y)*(hit.x-c.x)+(c.x-b.x)*(hit.y-c.y))/det
  v=((c.y-a.y)*(hit.x-c.x)+(a.x-c.x)*(hit.y-c.y))/det
- return tuple(sum(w*k[i] for w,k in zip((u,v,1-u-v),face_colors[face])) for i in range(3))
+ weights=(u,v,1-u-v)
+ rgb=tuple(sum(w*k[i] for w,k in zip(weights,face_colors[face])) for i in range(3))
+ normal=sum((k*w for w,k in zip(weights,face_normals[face])),Vector()).normalized()
+ surface_cache[key]=rgb,normal
+ return rgb,normal
 
 f=111194.926644559;mlon,mlat=d['originLonLat']
 def xy(lon,lat):return ((lon-mlon)*f*math.cos(math.radians(mlat)),(lat-mlat)*f)
@@ -68,7 +76,7 @@ class Batch:
   o=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(o);o.parent=root
   names=list(dict.fromkeys(c for c,_ in self.c))
   for k in names:me.materials.append(mat[k])
-  col=me.color_attributes.new(name='COLOR_0',type='BYTE_COLOR',domain='CORNER') 
+  col=me.color_attributes.new(name='COLOR_0',type='BYTE_COLOR',domain='CORNER'); rim_normals={}
   for q,(k,s) in zip(me.polygons,self.c):
    q.material_index=names.index(k);q.use_smooth=s
    for i in q.loop_indices:
@@ -82,9 +90,16 @@ class Batch:
     tint=tuple(min(1,p*q0) for p in c)
     if name=='Yusin_DSM_PhysicalInset':
      edge=ease((max(abs(x),abs(y))-8.90)/(Rcut-8.90))
-     rgb=dsm_tint(x0+x*cs-y*sn,y0+x*sn+y*cs)
-     tint=tuple((1-edge)*p+edge*b for p,b in zip(tint,rgb))
+     if edge>0:
+      rgb,normal=dsm_surface(x0+x*cs-y*sn,y0+x*sn+y*cs)
+      tint=tuple((1-edge)*p+edge*b for p,b in zip(tint,rgb))
+      local=Vector((cs*normal.x+sn*normal.y,cs*normal.y-sn*normal.x,normal.z))
+      rim_normals[i]=(local,edge)
     col.data[i].color=(*tint,1)
+  if rim_normals:
+   normals=[(item.vector.lerp(*rim_normals[i]).normalized() if i in rim_normals else item.vector)
+            for i,item in enumerate(me.corner_normals)]
+   me.normals_split_custom_set(normals)
   for k,v in ex.items():o[k]=v
   return o
 def clamp(x,lo=0,hi=1):return min(hi,max(lo,x))

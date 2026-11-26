@@ -93,3 +93,23 @@ test('the inset rim inherits original DSM vertex tint instead of leaving a color
  console.log('max linear RGB difference at four sides and corners:',max);
  assert.ok(max<.035,'local inset tint must meet the actual clipped regional DSM at its rim: '+max);
 });
+
+test('the precinct rim retains the regional light-facing ground orientation',async()=>{
+ const original=await parse(await get('assets/gyeongju.glb'));
+ const terrain=original.getObjectByName('경주시_전역_·_Copernicus_DSM');assert(terrain?.isMesh);
+ const [cx,cy]=m.centerXYM;
+ const normalAt=(mesh,e,n)=>{
+  const h=ray(mesh,e,n)[0];assert(h);
+  const p=h.object.worldToLocal(h.point.clone()),g=h.object.geometry,a=g.attributes.position,norm=g.attributes.normal;assert(norm);
+  const ids=[h.face.a,h.face.b,h.face.c],v=ids.map(i=>new Vector3().fromBufferAttribute(a,i)),w=Triangle.getBarycoord(p,...v,new Vector3());assert(w);
+  return [0,1,2].reduce((out,i)=>out.addScaledVector(new Vector3().fromBufferAttribute(norm,ids[i]),w.getComponent(i)),new Vector3()).transformDirection(h.object.matrixWorld);
+ };
+ let max=0;
+ for(const [e,n] of m.dsmBoundaryProbeM){
+  const x=cx+(e-cx)*.991,y=cy+(n-cy)*.991;
+  max=Math.max(max,normalAt(terrain,x,y).angleTo(normalAt(geo,x,y)));
+ }
+ const degrees=max*180/Math.PI;
+ console.log('max terrain rim normal angular difference:',degrees);
+ assert.ok(degrees<=3,'inset normal must follow existing DSM lighting at its rim: '+degrees);
+});
