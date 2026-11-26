@@ -1,0 +1,12 @@
+{
+ "centerLonLat":[129.21595841646194,35.84581293674523],
+ "originLonLat":[129.211,35.832],
+ "outwardBearingClockwiseFromNorthDeg":2.8,
+ "osmMarketWay":477075258,
+ "osmAdjacentParkingWay":1167341430,
+ "publicArchLabel":"경주성동시장",
+ "publicGreeting":["오이소!","사이소!"],
+ "portalWidthMEstimated":4.56,
+ "portalHeightMEstimated":5.54,
+ "maxInteriorReturnM":0.82
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "cheongun-pagodas",
+    "name": "천군동 · 동·서 삼층석탑",
+    "group": "보문 · 공개 문화유산",
+    "lon": 129.28119724988937,
+    "lat": 35.8315929110868,
+    "xy": [
+      6335.38897232,
+      -45.2406051
+    ],
+    "elevation": 106.75951664190501,
+    "zoom": 36,
+    "detail": "천군동 550-2·550-3 · 두 현존 삼층석탑 외관, 서탑 상륜 잔존 부재만 표현",
+    "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123701680000&pageNo=1_1_1_1",
+    "eyeOffsetMetres": [
+      -11,
+      9,
+      55
+    ]
+  }
+]
