@@ -43,3 +43,11 @@
 [![토함산의 성목 수관과 작은 식생을 구분한 Blender 검수 렌더](docs/renders/gyeongju-forest-tall-toham.jpg)](docs/GYEONGJU-FORESTS.ko.md)
 [![감포의 지도 기호 제거와 실제 도로를 비교한 Chromium 검수 장면](docs/renders/gampo-road-mesh-compare.jpg)](docs/GAMPO-ROAD-MESH.ko.md)
 
+
+### 감포 자연과 2차 불국사, 잎 기반 숲
+
+[행정 경계 켜서 보기](https://twin.gyeongju.rhee.life/?boundary=1&light=day) · [오류고아라해변](https://twin.gyeongju.rhee.life/?place=gampo-oryu-beach&light=day) · [전촌솔밭](https://twin.gyeongju.rhee.life/?place=gampo-jeonchon-beach&light=day) · [나정고운모래](https://twin.gyeongju.rhee.life/?place=gampo-najeong-beach&light=day) · [이번 회차의 편집용 Blender 한 파일](models/gyeongju-nature-edition.blend)
+
+[![겹침과 재질을 다시 검수한 불국사](docs/renders/bulguksa-twin-pagodas-v2.jpg)](docs/BULGUKSA.ko.md)
+[![Blender에서 검수한 감포 전촌 솔밭과 해변](docs/renders/gampo-nature-jeonchon.jpg)](docs/GAMPO-NATURE.ko.md)
+[![실제 잎 실루엣 검사](docs/renders/gyeongju-forest-leaf-sheet.jpg)](docs/GYEONGJU-FORESTS.ko.md)

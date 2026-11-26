@@ -106,3 +106,26 @@ test('mature canopy, saplings and brush remain distinct and retain one exact hei
   assert.deepEqual([...seen].sort(),['canopy','sapling','shrub']);
   assert.ok(tall>1000);
 });
+
+test('Blender packed alpha-leaf asset provides species tier meshes and a close replacement oak crown, not solids',()=>{
+  const glb=read('assets/forest-leaf-lod.glb');
+  assert.equal(glb.readUInt32LE(0),0x46546c67);
+  assert.ok(glb.length<120000);
+  const j=JSON.parse(glb.toString('utf8',20,20+glb.readUInt32LE(12)));
+  assert.equal(j.images.length,1);
+  assert.equal(j.images[0].mimeType,'image/png');
+  assert.ok(Number.isInteger(j.images[0].bufferView));
+  assert.equal(j.materials[0].alphaMode,'MASK');
+  assert.equal(j.materials[0].doubleSided,true);
+  assert.equal(j.nodes.length,17);
+  const closeOak=j.nodes.find(n=>n.name==='leaf_oak_close');
+  assert.equal(j.accessors[j.meshes[closeOak.mesh].primitives[0].indices].count,88*3);
+  for(const kind of treeSpecies)for(const [tier,tri] of Object.entries({far:4,mid:22,under:30,shrub:8})){
+    const node=j.nodes.find(n=>n.name===`leaf_${kind}_${tier}`);
+    assert.ok(node);
+    const [p]=j.meshes[node.mesh].primitives;
+    assert.equal(j.accessors[p.indices].count,tri*3);
+    assert.ok(Number.isInteger(p.attributes.TEXCOORD_0));
+    assert.ok(j.accessors[p.attributes.POSITION].max[1]>.9,'Blender mesh exports Y-up crowns');
+  }
+});

@@ -81,3 +81,7 @@
 /bulguksa.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+
+/gampo-nature-coast.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

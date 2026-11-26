@@ -48,6 +48,7 @@ export function createEastSea(){
         decorated.add(material);
         const compile=material.onBeforeCompile.bind(material);
         const key=material.customProgramCacheKey();
+        const shoreDepth=material.name.startsWith('Sea_GampoNature_ShoreDepth');
         material.onBeforeCompile=(shader,renderer)=>{
           compile(shader,renderer);
           shader.uniforms.seaClock=clock; shader.uniforms.seaDay=day;
@@ -61,7 +62,14 @@ vec2 p=(vSeaWorld.xz-vec2(25.,2.))*1000.;
 float grain=seaNoise(p*.019+vec2(seaClock*.03,-seaClock*.045));
 vec3 field=vec3(0.); float crest=0.;
 ${phaseCode}
-vec3 oceanN=normalize(vec3(-field.y,1.,-field.z));
+float shoal=0.;
+${shoreDepth?`#if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)
+  shoal=smoothstep(.122,.196,vColor.g);
+#endif`:''}
+float visibleDetail=1.-smoothstep(.35,5.8,length(cameraPosition-vSeaWorld));
+field*=visibleDetail;
+crest*=visibleDetail;
+vec3 oceanN=normalize(vec3(-field.y*(1.-shoal*.4),1.,-field.z*(1.-shoal*.4)));
 normal=normalize(mat3(viewMatrix)*oceanN);
 vec3 sight=normalize(cameraPosition-vSeaWorld);
 float fresnel=.025+.975*pow(1.-max(dot(oceanN,sight),0.),5.);
@@ -71,11 +79,15 @@ vec3 fres=mix(vec3(.025,.046,.083),vec3(.173,.325,.411),bright);
 float streak=seaNoise(p*.36+vec2(-seaClock*.47,seaClock*.18));
 float foam=smoothstep(.79,1.14,crest)*(1.-smoothstep(.055,.17,max(fwidth(p.x),fwidth(p.y))*.01));
 foam*=smoothstep(.39,.73,grain*.73+streak*.27)*seaDay;
-diffuseColor.rgb=mix(mix(deep*(.93+grain*.11+field.x*.072),fres,fresnel),vec3(.72,.82,.81),foam*.82);
-roughnessFactor=clamp(.23+grain*.22+foam*.4,.2,.82);
+deep=mix(deep,vec3(.035,.225,.216)*bright,shoal*.84);
+float irregular=seaNoise(p*.079+vec2(seaClock*.11,-seaClock*.076));
+float breakers=pow(max(0.,sin(shoal*17.8-seaClock*2.35+irregular*3.15+grain*1.1)),4.);
+foam=max(foam,visibleDetail*shoal*breakers*smoothstep(.32,.81,irregular*.55+grain*.40+streak*.21)*.44*seaDay);
+diffuseColor.rgb=mix(mix(deep*(.99+visibleDetail*grain*.069+field.x*.072),fres,fresnel),vec3(.72,.82,.81),foam*.82);
+roughnessFactor=clamp(.26+visibleDetail*grain*.22+foam*.4,.2,.82);
 `);
         };
-        material.customProgramCacheKey=()=>key+'|east-sea-waves-v1';
+        material.customProgramCacheKey=()=>key+(shoreDepth?'|east-sea-shoal-v2':'|east-sea-waves-v2');
         material.needsUpdate=true;
       }
     });

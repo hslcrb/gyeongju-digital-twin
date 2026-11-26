@@ -18,6 +18,8 @@ scene.unit_settings.system='METRIC'
 scene['source']='Existing Blender-derived GLBs georeferenced in km. Editable assembly scales them to metres.'
 scene['limits']='Ground layers use the same local surface substitution as the viewer.'
 names={p.stem for p in paths}
+coastal='gampo-nature-coast' in names
+coastal_rects=((25200,-5650,25750,-4600),(26780,-1650,27380,-700),(25820,-4540,26150,-4330))
 road_tiles={f'road-network-{name}' for name in ('central','northwest','northeast','southwest','southeast')}
 have_roads=road_tiles <= names
 fallback_roads={
@@ -105,6 +107,8 @@ if 'gampo' in names:
 for label in ('gyeongju','city-detail'):
     for obj in bpy.data.collections['City · '+label].objects:
         if obj.type!='MESH':continue
+        if label=='gyeongju' and coastal and ('DSM' in obj.name or re.match(r'^동해[ _]수평면',obj.name)):
+            for mask in coastal_rects:clip_ground(obj,mask)
         if label=='gyeongju' and 'DSM' in obj.name:
             for key,rect in [('city-detail',(-850,-330,1120,2390)),('gampo',(25000,-4000,27375,-1750)),*join_rects.items()]:
                 if key in names:clip_ground(obj,rect)
@@ -129,6 +133,16 @@ for p in ground_joins:
     mat=bpy.data.materials.new(p['asset']+' land')
     mat.diffuse_color=(*(c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4 for c in rgb),1)
     mesh.materials.append(mat)
+
+boundary=root/'models/gyeongju-admin-boundary-guides.blend'
+if boundary.is_file():
+    with bpy.data.libraries.load(str(boundary)) as (library,loaded):
+        loaded.collections=library.collections
+    for region in loaded.collections:
+        if region is not None and region.name.startswith('Administrative reference'):
+            scene.collection.children.link(region)
+            region.hide_viewport=True
+            region.hide_render=True
 
 if ktx_parts <= names and 'gyeongju-world-park' in names:
     runpy.run_path(str(root/'scripts/assemble-draken-ktx.py'))['add_draken_ktx'](root,source_dir)

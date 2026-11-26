@@ -21,16 +21,26 @@ test('Bulguksa outdoor model preserves distinct stone pagodas, axes and terraces
  assert.ok(hall.min.y>westHall.min.y+.001);
  assert.ok(Math.abs(hall.getCenter(new Vector3()).x-10.924)<.090);
  assert.ok(Math.abs(hall.getCenter(new Vector3()).z-4.7334)<.090);
- for(const n of ['Jahamun','Anyangmun','Cheongungyo_Baegungyo','Yeonhwagyo_Chilbogyo','Museoljeon','Terrain_Bulguksa_apron','Terrain_Bulguksa_courts_main'])box(n);
+ for(const n of ['Jahamun','Anyangmun','Cheongungyo_Baegungyo','Yeonhwagyo_Chilbogyo','Museoljeon','Terrain_Bulguksa_apron'])box(n);
  const named=new Set(),materials=new Map();
  scene.traverse(n=>{if(n.isMesh){
    named.add(n.name);
    for(const m of (Array.isArray(n.material)?n.material:[n.material]))materials.set(m.name,m.color);
  }});
  // The tint must survive Blender's unsupported procedural graph and GLB export.
- for(const [name,lo,hi] of [['tile',.04,.15],['grass',.08,.30],['granite',.25,.58],['sand',.32,.60]]){
+ for(const [name,lo,hi] of [['tile',.04,.15],['granite',.25,.58]]){
    const c=materials.get(name);assert.ok(c&&c.r>lo&&c.r<hi,name+' procedural export fallback');
  }
  assert.ok(named.size>=30);
  assert.ok(buf.byteLength<4_200_000);
+});
+
+test('temple precinct uses a single terrain shell, softly coloured ground and no primitive tree crowns',async()=>{
+ const glb=readFileSync(new URL('../assets/bulguksa.glb',import.meta.url));
+ const model=JSON.parse(glb.toString('utf8',20,20+glb.readUInt32LE(12)));
+ const terrain=model.nodes.filter(n=>/^Terrain_Bulguksa_/.test(n.name??'')&&n.mesh!==undefined);
+ assert.equal(terrain.length,1,'do not layer a second flat court over the ground');
+ assert.match(terrain[0].name,/apron$/);
+ assert.ok(model.meshes[terrain[0].mesh].primitives.every(p=>p.attributes.COLOR_0!==undefined),'ground uses baked Blender vertex colours');
+ assert.ok(!model.nodes.some(n=>/OutlineTrees|boundary foliage/.test(n.name??'')),'woodland trees come from leaf-based stock, never primitive site props');
 });

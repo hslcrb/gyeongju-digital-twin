@@ -62,24 +62,29 @@ try{
     writeFileSync(resolve(shot,name+'.jpg'),Buffer.from(data,'base64'));
   };
   for(const [width,height] of [[1280,850],[390,844]]){
+    const start=performance.now();
     const from=requestPaths.length;
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
     await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/?date=2026-11-26&light=day&forest-test='+width});
     await until(async()=>await panel('forest')==='mapped','mapped');
     assert.equal(await panel('forestCells'),'1625380');
+    assert.equal(requestPaths.slice(from).filter(p=>p==='/forest-leaf-lod.glb').length,1,'one Blender leaf LOD asset');
+    const firstMs=Math.round(performance.now()-start);
     assert.ok(Number((await panel('forestTrees')).split('/')[0])>30000);
-    assert.ok(!requestPaths.slice(from).some(p=>/^\/forest-.*\.glb$/.test(p)),'no near stock at city altitude');
+    assert.ok(!requestPaths.slice(from).some(p=>/^\/forest-(oak|pine|cherry|ginkgo)\.glb$/.test(p)),'no near stock at city altitude');
     // The test shows the scene, not a permanent clock setting: choose known
     // daytime using the same UI. Civil time in the Korean timezone is preserved.
     await js(`(()=>{const s=document.querySelector('#street-minute');if(s){s.value='850';s.dispatchEvent(new Event('input',{bubbles:true}));}})()`);
     if(width>500)await grab('gyeongju-forest-regional');
+    const beforeNear=performance.now();
     const found=await js(`(()=>{const b=[...document.querySelectorAll('#places button')].find(b=>b.textContent==='토함산');if(!b||b.disabled)return false;b.click();return true;})()`);
     assert.equal(found,true,'an actual peak shortcut');
     await until(async()=>await panel('forest')==='detailed','detailed');
+    const nearMs=Math.round(performance.now()-beforeNear);
     const detail=(await panel('forestTrees')).split('/').map(Number);
     assert.ok(Number(await panel('forestUnderstory'))>1000,'ground fill is present at same anchors');
     assert.ok(detail[2]>80&&detail[2]<=510);
-    assert.equal(requestPaths.slice(from).filter(p=>/^\/forest-.*\.glb$/.test(p)).length,4);
+    assert.equal(requestPaths.slice(from).filter(p=>/^\/forest-(oak|pine|cherry|ginkgo)\.glb$/.test(p)).length,4);
     assert.ok(requestPaths.slice(from).some(p=>p.endsWith('/basis_transcoder.wasm')));
     await grab(width>500?'gyeongju-forest-tohamsan':'gyeongju-forest-mobile');
     if(width>500){
@@ -94,7 +99,7 @@ try{
     }
     assert.equal(await js("document.querySelectorAll('canvas').length"),1);
     assert.deepEqual(errors,[]);
-    console.log(width+'px · far/mid/near '+detail.join('/')+' · four CC0 GLBs decoded, one canvas');
+    console.log(width+'px · far/mid/near '+detail.join('/')+' · one Blender leaf atlas GLB + four CC0 close stocks · mapped '+firstMs+'ms · close '+nearMs+'ms');
   }
 } finally {
   ws?.close();p.kill('SIGTERM');server.close();

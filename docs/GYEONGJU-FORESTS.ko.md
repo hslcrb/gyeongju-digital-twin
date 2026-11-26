@@ -62,3 +62,11 @@ blender -b --python-exit-code 1 --python scripts/gyeongju-forest.blender.py -- -
 먼 산에서 보이던 대표 성목은 가까이서도 같은 좌표·수종·높이를 유지한다. 중거리 교목은 땅에서 수관까지 줄기가 있고, 가까이서는 성목에 3D 메쉬를 우선 배정한다. 관목은 별도의 낮고 넓은 형태이며 전체 근경 메쉬 수 상한은 510개로 유지했다. 토함산 Blender 예시는 같은 수고 범위를 사용하되 웹과 개별 나무 위치까지 동일하지는 않다.
 
 [토함산 교목층 Cycles 렌더](renders/gyeongju-forest-tall-toham.jpg) · [크기 비교 Cycles 렌더](renders/gyeongju-forest-tall-species.jpg) · [토함산 지면 가까운 웹 비행](renders/gyeongju-forest-tall-flight.jpg)
+
+### 잎 사이가 보이는 거리별 Blender 메시
+
+웹에서 원경·중경·임상에 쓰던 불투명 다면체 수관을 제거했다. 소나무의 바늘잎과 층진 가지, 참나무의 넓은 잎 덩어리, 벚나무의 꽃잎 실루엣, 은행나무의 폭이 좁고 키가 긴 수관을 다른 패턴으로 제작했다. [Blender 원본](../models/gyeongju-forest-leaf-lod.blend)은 수종 4종 × 거리 단계 4개인 편집 가능한 거리별 메시 16개와 참나무 근접 수관 추가 메시, 그리고 알파가 있는 512×384 PNG를 내장한다. 잎과 가지 사이의 빈 공간은 투명하다. 먼 산의 얇은 교차 메시 4삼각형, 중경 22삼각형, 근거리 보조 수목 30삼각형, 관목 8삼각형이며, 바로 옆에서 보는 주요 성목은 기존 잎·줄기 CC0 입체 메쉬를 쓴다. 다만 기존 참나무의 불투명 수관은 없애고 동일한 줄기를 유지한 채 잎 사이가 보이는 88삼각형 근접 수관으로 교체했다. 별도 GPU 다운로드는 최초 잎 LOD GLB 약 90KiB이며, 네 원본 성목 모델은 가까워졌을 때만 읽는다.
+
+원경→중경은 220m, 중경→근처 수관은 82m 경계 띠 안에서 한 그루씩 거리 문턱이 달라진다. 고도가 높아지면 상세 범위 자체도 곡선으로 좁아진다. 같은 나무는 식재 좌표·높이·수종을 그대로 사용하고, 두 거리 단계의 교체 판단에 같은 식별자와 문턱을 써서 겹치거나 원형 띠 전체가 동시에 바뀌는 현상을 줄인다. 잎과 가지 윤곽은 시각용 모델이며 측정된 개별 잎 자료는 아니다.
+
+재생성: `blender -b --python-exit-code 1 --python scripts/build-forest-leaf-lod.blender.py -- --output /tmp/leaf-lod`. [Blender Cycles 검수 시트](renders/gyeongju-forest-leaf-sheet.jpg), [브라우저 토함산](renders/gyeongju-forest-leaf-toham.jpg), [브라우저 모바일](renders/gyeongju-forest-leaf-mobile.jpg). 검증: 단위 테스트 7개에 각 메시의 UV·삼각형·내장 PNG를 포함했고, 실제 Chromium에서는 1280px와 390px에서 원경 GLB 한 건과 근경의 지연 로딩을 확인했다.

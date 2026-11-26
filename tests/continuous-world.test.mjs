@@ -139,3 +139,18 @@ test('local Gampo asphalt survives even when all nationwide road tiles stream in
   assert.deepEqual(tile.children[0].material.userData.cityCutWindows,[[25,1.75,27.375,4]]);
   assert.deepEqual(tile.children[1].material.userData.cityCutWindows,[]);
 });
+
+test('beach insets replace only the matching regional ground and sea windows; harbour and roads remain',()=>{
+ const regional=groupWith('Copernicus_DSM','동해_수평면','primary');
+ const harbour=groupWith('동해_수심','감포_도로_아스팔트_폐합_볼륨');
+ const coast=groupWith('Terrain_GampoNature_남부','BeachDry_Oryu');
+ const layers=new Map([['gyeongju.glb',regional],['gampo.glb',harbour]]);
+ applyWorldComposition(layers);
+ assert.equal(regional.children[0].material.userData.cityCutWindows.length,1);
+ layers.set('gampo-nature-coast.glb',coast);applyWorldComposition(layers);
+ const expected=[[25,1.75,27.375,4],[25.20,4.60,25.75,5.65],[26.78,.70,27.38,1.65],[25.82,4.33,26.15,4.54]];
+ assert.deepEqual(regional.children[0].material.userData.cityCutWindows,expected);
+ assert.deepEqual(regional.children[1].material.userData.cityCutWindows,expected);
+ assert.deepEqual(regional.children[2].material.userData.cityCutWindows,expected.slice(0,1));
+ assert.ok(harbour.children.every(p=>p.visible));
+});
