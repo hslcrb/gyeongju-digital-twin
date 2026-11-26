@@ -1,0 +1,62 @@
+"""Build the editable city in Blender metres, with all sources as named collections."""
+import json
+import sys
+from pathlib import Path
+from mathutils import Matrix
+import bpy
+
+source_dir,destination=map(Path,sys.argv[sys.argv.index('--')+1:])
+root=Path(__file__).resolve().parent.parent
+paths=sorted(source_dir.glob('*.glb'))
+assert any(p.stem=='gyeongju' for p in paths),'regional GLB missing'
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene=bpy.context.scene
+scene.unit_settings.system='METRIC'
+scene['source']='Existing Blender-derived GLBs georeferenced in km. Editable assembly scales them to metres.'
+scene['limits']='Web compositing uses local surface substitution. Coarse terrain is retained here for editing.'
+names={p.stem for p in paths}
+for path in paths:
+    before=set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(path.resolve()))
+    added=set(bpy.data.objects)-before
+    collection=bpy.data.collections.new('City · '+path.stem)
+    scene.collection.children.link(collection)
+    for obj in added:
+        for old in tuple(obj.users_collection):old.objects.unlink(obj)
+        collection.objects.link(obj)
+        if obj.parent not in added:
+            obj.matrix_world=Matrix.Scale(1000,4) @ obj.matrix_world
+        if path.stem=='gyeongju' and ((obj.name.startswith('첨성대_') and 'cheomseongdae' in names) or (obj.name.startswith('월정교_') and 'woljeonggyo' in names)):
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='education-exteriors' and obj.name=='Education_geunhwa-girls-middle' and 'geunhwa-middle-exterior' in names:
+            obj.hide_set(True)
+            obj.hide_render=True
+collection=bpy.data.collections.new('City · local terrain joins')
+scene.collection.children.link(collection)
+for p in json.loads((root/'src/world-ground.json').read_text()):
+    if p['asset'][:-4] not in names:continue
+    x0,z0,x1,z1=p['rect']; nx,nz=p['nx'],p['nz']; hs=p['heights']
+    verts=[(1000*(x0+(x1-x0)*i/nx),-1000*(z0+(z1-z0)*j/nz),1000*hs[j*(nx+1)+i])
+           for j in range(nz+1) for i in range(nx+1)]
+    faces=[]
+    for j in range(nz):
+        for i in range(nx):
+            a=j*(nx+1)+i; b=a+nx+1
+            faces.extend(((a,b,b+1),(a,b+1,a+1)))
+    mesh=bpy.data.meshes.new(p['asset']+' join')
+    mesh.from_pydata(verts,[],faces)
+    obj=bpy.data.objects.new(p['asset']+' join',mesh); collection.objects.link(obj)
+
+for screen in bpy.data.screens:
+    for area in screen.areas:
+        if area.type=='VIEW_3D':
+            for space in area.spaces:
+                if space.type=='VIEW_3D':
+                    space.clip_end=450000
+                    space.region_3d.view_distance=80000
+bpy.context.view_layer.update()
+destination=destination.resolve()
+destination.parent.mkdir(parents=True,exist_ok=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(destination),compress=True)
+print('Editable world:',len(paths),'source layers,',len(bpy.data.objects),'objects')
