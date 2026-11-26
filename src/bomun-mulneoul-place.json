@@ -1,0 +1,13 @@
+[{
+  "id":"bomun-mulneoul",
+  "name":"보문호 물너울교",
+  "group":"보문·토함산",
+  "lat":35.8500679,
+  "lon":129.2658854,
+  "xy":[4953.4292,2007.91687],
+  "elevation":96.8903,
+  "zoom":95,
+  "detail":"곡선 보행 데크, 달 모양 철제 아치와 푸른 난간 · 시 공개 사진과 OSM 보행교",
+  "source":"https://www.openstreetmap.org/way/441854112",
+  "eyeOffsetMetres":[-60,43,96]
+}]

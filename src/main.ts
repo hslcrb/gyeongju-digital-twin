@@ -353,6 +353,12 @@ const world=createContinuousWorld(cityRoot,
           if(spec.asset==='road-streetscape.glb'&&/Kit|glyph|signal|plaque/i.test(node.name))node.castShadow=true;
         }});
       }
+      if(spec.asset==='bomun-mulneoul.glb')model.traverse(node=>{
+        if(node instanceof Mesh){
+          node.receiveShadow=true;
+          node.castShadow=/^Mulneoul_single_open_white/.test(node.name);
+        }
+      });
       if(spec.asset==='gyerim-woodland.glb'){
         forest?.setLocalWoodland(true);
         model.traverse(node=>{if(node instanceof Mesh){
