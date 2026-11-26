@@ -1,0 +1,281 @@
+{
+  "algorithm": "material seed + all three recorded XY(Z) vertices + owner elevation disambiguation + counts",
+  "positionToleranceMetres": 0.15,
+  "heightToleranceMetres": 0.02,
+  "cityDetailSha256": "d845fc685b6bf06a3ec2df9a5eab2fa169f8995ec5c7f8da2d2ee12883a16486",
+  "sequenceBasis": "Three.js GLTFLoader resolved index, 0-based triangle ordinal = index array offset / 3",
+  "modelBasename": "city-detail.glb",
+  "check": {
+    "1483493689": {
+      "sourceVertices": 9,
+      "wallTriangles": 18,
+      "roofTriangles": 7
+    },
+    "1483493690": {
+      "sourceVertices": 13,
+      "wallTriangles": 26,
+      "roofTriangles": 11
+    },
+    "1483493691": {
+      "sourceVertices": 4,
+      "wallTriangles": 8,
+      "roofTriangles": 2
+    },
+    "1483493692": {
+      "sourceVertices": 4,
+      "wallTriangles": 8,
+      "roofTriangles": 2
+    }
+  },
+  "neighborSourcesObservedButUnchanged": [
+    1157435578,
+    1483493688,
+    1483493693,
+    1483493694,
+    1483493697,
+    1483493698,
+    1483493699,
+    1483493700,
+    1483493701,
+    1483493702,
+    1483493704,
+    1483493705,
+    1483493708,
+    1483493710,
+    1483493711
+  ],
+  "ownerTriangles": {
+    "1483493689": {
+      "building-facadesfacade_ochre": [
+        7676,
+        7677,
+        7678,
+        7679,
+        7680,
+        7681,
+        7682,
+        7683,
+        7684,
+        7685,
+        7686,
+        7687,
+        7688,
+        7689,
+        7690,
+        7691,
+        7692,
+        7693
+      ],
+      "flat-roofsroof_warm": [
+        2508,
+        2509,
+        2510,
+        2511,
+        2512,
+        2513,
+        2514
+      ]
+    },
+    "1483493690": {
+      "building-facadesfacade_white": [
+        7240,
+        7241,
+        7242,
+        7243,
+        7244,
+        7245,
+        7246,
+        7247,
+        7248,
+        7249,
+        7250,
+        7251,
+        7252,
+        7253,
+        7254,
+        7255,
+        7256,
+        7257,
+        7258,
+        7259,
+        7260,
+        7261,
+        7262,
+        7263,
+        7264,
+        7265
+      ],
+      "flat-roofsroof_blue": [
+        2635,
+        2636,
+        2637,
+        2638,
+        2639,
+        2640,
+        2641,
+        2642,
+        2643,
+        2644,
+        2645
+      ]
+    },
+    "1483493691": {
+      "building-facadesfacade_ochre": [
+        7694,
+        7695,
+        7696,
+        7697,
+        7698,
+        7699,
+        7700,
+        7701
+      ],
+      "flat-roofsroof_blue": [
+        2646,
+        2647
+      ]
+    },
+    "1483493692": {
+      "building-facadesfacade_grey": [
+        7464,
+        7465,
+        7466,
+        7467,
+        7468,
+        7469,
+        7470,
+        7471
+      ],
+      "flat-roofsroof_blue": [
+        2648,
+        2649
+      ]
+    }
+  },
+  "meshCounts": {
+    "building-facadesfacade_ochre": {
+      "triangleCount": 9986,
+      "vertexCount": 19943,
+      "originalIndexSha256LE": "861d4aa735eeeaf7c19b10acb7838594eeee794e0d5590c5d9bdebe38168ca2d",
+      "retainedIndexSha256LE": "dd61ca7fd3b62ac445fea87d32e07b3b493a0f815757a7bffa12ec6a1a55da5b"
+    },
+    "flat-roofsroof_warm": {
+      "triangleCount": 3290,
+      "vertexCount": 5565,
+      "originalIndexSha256LE": "b9115f11c8a5fb8fbd6d1dc7ec4b7ec4a2980cb281ef926fb12d583974acd37b",
+      "retainedIndexSha256LE": "7934c592492baec272bbee1149a3211090f0f32be0f40cf716537de435155092"
+    },
+    "building-facadesfacade_white": {
+      "triangleCount": 9390,
+      "vertexCount": 18727,
+      "originalIndexSha256LE": "5d02b3add539a18a5895ef3b9ff8d143ab0c892a9bfe8e352193823bd730cbb7",
+      "retainedIndexSha256LE": "96de1dc6886dbc2c2fdf7fd1c14f7fd9c9bd72b3fbddf0ee8a318945d17d0c71"
+    },
+    "flat-roofsroof_blue": {
+      "triangleCount": 3393,
+      "vertexCount": 5759,
+      "originalIndexSha256LE": "eb6aebfcc0ba3b2ccdb7a053b9ac84422aa995f67bf65f5272f82f7c0da8a329",
+      "retainedIndexSha256LE": "c65fb0270ae7734a7b95cddb50b423860f355fc70dd672ca7cbe4aa5267a8941"
+    },
+    "building-facadesfacade_grey": {
+      "triangleCount": 9718,
+      "vertexCount": 19408,
+      "originalIndexSha256LE": "328296ceec76f78639603a1dc90b388d847063f5bf394b06282bcdd8731ae33a",
+      "retainedIndexSha256LE": "739aa3b03eae0249be5bc53281d7a64c8fee244a5f805f2ef7e59a4a1bff5f82"
+    }
+  },
+  "trianglesByMesh": {
+    "building-facadesfacade_ochre": [
+      7676,
+      7677,
+      7678,
+      7679,
+      7680,
+      7681,
+      7682,
+      7683,
+      7684,
+      7685,
+      7686,
+      7687,
+      7688,
+      7689,
+      7690,
+      7691,
+      7692,
+      7693,
+      7694,
+      7695,
+      7696,
+      7697,
+      7698,
+      7699,
+      7700,
+      7701
+    ],
+    "flat-roofsroof_warm": [
+      2508,
+      2509,
+      2510,
+      2511,
+      2512,
+      2513,
+      2514
+    ],
+    "building-facadesfacade_white": [
+      7240,
+      7241,
+      7242,
+      7243,
+      7244,
+      7245,
+      7246,
+      7247,
+      7248,
+      7249,
+      7250,
+      7251,
+      7252,
+      7253,
+      7254,
+      7255,
+      7256,
+      7257,
+      7258,
+      7259,
+      7260,
+      7261,
+      7262,
+      7263,
+      7264,
+      7265
+    ],
+    "flat-roofsroof_blue": [
+      2635,
+      2636,
+      2637,
+      2638,
+      2639,
+      2640,
+      2641,
+      2642,
+      2643,
+      2644,
+      2645,
+      2646,
+      2647,
+      2648,
+      2649
+    ],
+    "building-facadesfacade_grey": [
+      7464,
+      7465,
+      7466,
+      7467,
+      7468,
+      7469,
+      7470,
+      7471
+    ]
+  }
+}

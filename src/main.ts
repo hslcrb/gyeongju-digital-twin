@@ -2,6 +2,7 @@ import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-dat
 import {createEastSea} from './east-sea';
 import './style.css';
 import {retainStaticGLBTransforms} from './static-glb-transforms';
+import {prepareProxyExclusion,type ProxyFaceSpec} from './proxy-triangles';
 import './free-flight.css';
 import {createFlightTerrain} from './flight-terrain';
 import {createFreeFlight} from './free-flight';
@@ -27,6 +28,7 @@ declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
 declare const __BACKGROUND_LAYERS__:WorldLayer[];
 declare const __SHOP_CUTS__:Rect[];
+declare const __GYOCHON_PROXY__:ProxyFaceSpec|null;
 declare const __DRAKEN_RIDE__:{routeRevision:string;revision:string;ktx?:{power:string;coach:string}}|null;
 const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center',...__EXTRA_PLACES__.filter(p=>p.modelNode&&p.group.startsWith("황리단길")).map(p=>p.id)]);
 const replacements = new Map(__EXTRA_PLACES__.map(place=>[place.id,place]));
@@ -338,11 +340,17 @@ async function modelResponse(asset:string, revision:string) {
   }
   return {response,url};
 }
+const gyochonMasks=new WeakMap<Group, ReturnType<typeof prepareProxyExclusion>>();
 async function modelData(asset:string,revision:string,rigid=false):Promise<Group>{
   const {response,url}=await modelResponse(asset,revision);
   const data=await response.arrayBuffer();
   strictGlb(data);
   const {scene,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,url.href);
+  if(asset==='city-detail.glb'&&__GYOCHON_PROXY__&&globalThis.crypto?.subtle){
+    const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
+    const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
+    gyochonMasks.set(scene,prepareProxyExclusion(scene,__GYOCHON_PROXY__,sha));
+  }
   return rigid&&animations.length===0?retainStaticGLBTransforms(scene):scene;
 }
 const world=createContinuousWorld(cityRoot,
@@ -419,6 +427,15 @@ const world=createContinuousWorld(cityRoot,
         eastGardenLastEye.set(Infinity,Infinity,Infinity);
       }
       mounted.set(spec.asset,model);
+      if(spec.asset==='city-detail.glb'||spec.asset==='gyochon-choi-exterior.glb'){
+        const city=mounted.get('city-detail.glb'),replacement=mounted.get('gyochon-choi-exterior.glb');
+        const mask=city?gyochonMasks.get(city):undefined;
+        mask?.hide(!!replacement);
+        if(replacement){
+          replacement.visible=!!mask;
+          map.dataset.gyochonProxy=mask?String(mask.faceCount):'fallback';
+        }
+      }
       renderer.shadowMap.needsUpdate=true;
       failures.delete(spec.asset);
       applyWorldComposition(mounted,__SHOP_CUTS__);
