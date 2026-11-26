@@ -1,3 +1,5 @@
+import {createHwangseongParkLod} from './hwangseong-park-lod';
+import hwangseongParkWoodland from './hwangseong-park-forest-footprints.json';
 import {createOreungPineLod} from './oreung-pine-lod';
 import oreungForestFootprints from './oreung-forest-footprints.json';
 import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-data';
@@ -131,6 +133,7 @@ const flight=createFreeFlight({
 });
 const eastSea=createEastSea();
 const oreungPines=createOreungPineLod();
+const hwangseongPark=createHwangseongParkLod();
 const reducedSeaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 reducedSeaMotion.addEventListener('change',draw);
 document.addEventListener('visibilitychange',draw);
@@ -167,6 +170,11 @@ function draw(){
       if(oreung){
         const key=oreung.join('/');
         if(map.dataset.oreungPines!==key)map.dataset.oreungPines=key;
+      }
+      const parkCanopy=hwangseongPark.update(camera);
+      if(parkCanopy){
+        const key=parkCanopy.join('/');
+        if(map.dataset.hwangseongCanopy!==key)map.dataset.hwangseongCanopy=key;
       }
       renderer.render(scene,camera);
       if(seaMoving)draw();});
@@ -438,6 +446,10 @@ const world=createContinuousWorld(cityRoot,
         oreungPines.install(model);
         forest?.setLocalPlantingPolygons('oreung',oreungForestFootprints);
       }
+      if(spec.asset==='hwangseong-park-woodland.glb'){
+        hwangseongPark.install(model);
+        forest?.setLocalPlantingPolygons('hwangseong-woodland',hwangseongParkWoodland);
+      }
       mounted.set(spec.asset,model);
       if(spec.asset==='city-detail.glb'||spec.asset==='gyochon-choi-exterior.glb'){
         const city=mounted.get('city-detail.glb'),replacement=mounted.get('gyochon-choi-exterior.glb');
@@ -628,6 +640,7 @@ async function openModel(){
         forest.setLocalWoodland(mounted.has('gyerim-woodland.glb'));
         if(mounted.has('bomun-pavilion-exterior.glb'))forest.setLocalPlanting(bomunPavilion);
         if(mounted.has('oreung-exterior.glb'))forest.setLocalPlantingPolygons('oreung',oreungForestFootprints);
+        if(mounted.has('hwangseong-park-woodland.glb'))forest.setLocalPlantingPolygons('hwangseong-woodland',hwangseongParkWoodland);
         for(const layer of mounted.values())forest.decorate(layer);
         map.dataset.forestCells=String(forest.coverage);
         draw();
