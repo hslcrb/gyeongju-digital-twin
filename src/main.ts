@@ -133,6 +133,7 @@ const flight=createFreeFlight({
   },
 });
 const eastSea=createEastSea();
+const seaAssets=new Set(['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb','gampo-yonggul-exterior-city.glb']);
 const oreungPines=createOreungPineLod();
 const hwangseongPark=createHwangseongParkLod();
 const seocheonPlants=createSeocheonPlantLod();
@@ -472,9 +473,15 @@ const world=createContinuousWorld(cityRoot,
       }
       renderer.shadowMap.needsUpdate=true;
       failures.delete(spec.asset);
-      applyWorldComposition(mounted,__SHOP_CUTS__);
-      for(const name of ['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb','gampo-yonggul-exterior-city.glb']){const shore=mounted.get(name);if(shore)eastSea.install(shore);}
-      if(forest)for(const layer of mounted.values())forest.decorate(layer);
+      // New GLBs need a first pass. Previously decorated GLBs need another
+      // only when the composition clones their material object.
+      const shading=applyWorldComposition(mounted,__SHOP_CUTS__);
+      shading.add(spec.asset);
+      for(const name of shading){
+        const layer=mounted.get(name)!;
+        if(seaAssets.has(name))eastSea.install(layer);
+        forest?.decorate(layer);
+      }
     }else failures.set(spec.asset,error);
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
