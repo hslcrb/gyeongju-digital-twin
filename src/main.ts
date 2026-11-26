@@ -407,6 +407,7 @@ const proxyDataset:Record<string,string>={
   'gyochon-choi-exterior.glb':'gyochonProxy',
   'gyeongju-bus-terminals-exterior.glb':'busTerminalProxy',
   'gyeongju-eupseong-exterior.glb':'eupseongProxy',
+  'sorabol-cultural-hall-exterior.glb':'sorabolProxy',
 };
 async function modelData(asset:string,revision:string,rigid=false):Promise<Group>{
   const {response,url}=await modelResponse(asset,revision);
