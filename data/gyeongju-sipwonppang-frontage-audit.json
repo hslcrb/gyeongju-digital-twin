@@ -1,0 +1,91 @@
+{
+  "status": "hold-world-placement",
+  "existingPlaceID": "gyeongju-sipwonppang",
+  "existingLayer": "hwangridan-streetfronts.glb",
+  "candidateExactAddress": "포석로 1083 (황남동 278-1, 1층)",
+  "separateBranchDoNotUse": "포석로 1076-1",
+  "sources": {
+    "kbsOfficialAddress": "https://iaudience.kbs.co.kr/broadcast/10652",
+    "dated2026SameAddressReference": "https://m.blog.naver.com/lovim_/224351088737",
+    "publishedDate": "2026-07-22",
+    "currentNaverPlace": "https://map.naver.com/p/entry/place/1591589616",
+    "addressCenterRecord": "https://www.zimssa.com/real-estate/4713011000102780001009702",
+    "treatedPhotoCrossCheck": "https://d12zq4w4guyljn.cloudfront.net/750_750_20251017014323060_photo_118a3f3506f8.webp",
+    "osmBuilding": "https://www.openstreetmap.org/way/1480372693",
+    "osmAlley": "https://www.openstreetmap.org/way/1480372812",
+    "esriImagery": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+  },
+  "hostWay": 1480372693,
+  "adjacentAlleyWay": 1480372812,
+  "roadWay": 1000945164,
+  "mappedBuildingRingLonLat": [
+    [
+      129.2096036,
+      35.8377941
+    ],
+    [
+      129.2095951,
+      35.8376551
+    ],
+    [
+      129.2096781,
+      35.8376518
+    ],
+    [
+      129.2096866,
+      35.8377907
+    ],
+    [
+      129.2096036,
+      35.8377941
+    ]
+  ],
+  "nearAlleyWayLonLat": [
+    [
+      129.2097529,
+      35.8379032
+    ],
+    [
+      129.2093077,
+      35.8379215
+    ]
+  ],
+  "liveMapListingPinLonLat": [
+    129.209681,
+    35.8378436
+  ],
+  "fixturePlaceLonLat": [
+    129.2096825835,
+    35.8377251918
+  ],
+  "fixtureRootXYM": [
+    -118.8985,
+    636.252
+  ],
+  "fixtureRootLocalScale": 0.001,
+  "fixtureRootGLTFTranslation": [
+    -0.118898481,
+    0.0788827613,
+    -0.636252046
+  ],
+  "fixtureVisualYawQuaternion": [
+    0,
+    0.689494431,
+    0,
+    0.724291086
+  ],
+  "fixtureSourceSha256": "4b5856d7d8d491efa4d19da7d1cb08867726421c2cd8afec313b501ff69bc2b8",
+  "mapPinXYM": [
+    -119.04138791499159,
+    649.4109551998463
+  ],
+  "listingNorthOfExistingCentredPlaceM": 13.158940082656358,
+  "listingNorthOfExistingFootprintM": 5.50103399953511,
+  "publishedWorldOverlayAllowed": false,
+  "why": "Current street photo & business map pin support changed frontage north of the selected proxy; no unique confirmed owner/roof seam for 2026 sign; do not hide or move old building or road",
+  "requires": [
+    "precise 2026 shop wall endpoints matched to survey, aerial near date or usable street-level geocoding",
+    "only attach to authentic updated original footprint",
+    "do not treat shop map pin as façade-world origin"
+  ]
+}

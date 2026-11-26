@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'||process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1'||process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1'||process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTHWEST_MARKET_ONLY==='1'||process.env.GYEONGJU_SEA_STILL_PROOF==='1'||process.env.GYEONGJU_NIGHT_ANGANG_AND_RIDGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_GAMPO_AND_BUKCHEON_ONLY==='1'||process.env.GYEONGJU_NIGHT_DETAIL_AND_MARKINGS_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'||process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1'||process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1'||process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTHWEST_MARKET_ONLY==='1'||process.env.GYEONGJU_SEA_STILL_PROOF==='1'||process.env.GYEONGJU_NIGHT_ANGANG_AND_RIDGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_GAMPO_AND_BUKCHEON_ONLY==='1'||process.env.GYEONGJU_NIGHT_DETAIL_AND_MARKINGS_ONLY==='1'||process.env.GYEONGJU_NIGHT_FRONTAGES_AND_RIDGE_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -435,6 +435,38 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_FRONTAGES_AND_RIDGE_ONLY==='1'){
+      const visits=[
+        ['불국유치원','bulguk-kindergarten-exterior.glb','kindergarten'],
+        ['우양미술관 · 보문 공개 정면','wooyang-museum-exterior.glb','wooyang'],
+        ['토함산 수목경관숲 · 조항산 위쪽 식재대','toham-woody-slope.glb','ridge'],
+        ['토함산 수목경관숲 · 관목과 어린 수관','toham-woody-slope.glb','leaves']
+      ];
+      for(const [spot,asset,id] of visits){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(spot);
+        await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(id==='ridge'||id==='leaves'){
+          let batchCount=0;
+          for(let q=0;q<90&&batchCount!==49;q++){
+            const state=await evalJs("document.querySelector('#map').dataset.tohamWoodyLayers");
+            batchCount=(state??'').split('/').map(Number).reduce((a,b)=>a+b,0);
+            if(batchCount!==49)await nap(140);
+          }
+          assert.equal(batchCount,49);
+        }
+      }
+      if(process.env.GYEONGJU_CHEONBUK_REFERENCE_ONLY==='1'){
+        assert.equal(req.slice(first).includes('/cheonbuk-community-exterior-city.glb'),false);
+        assert.equal(await evalJs("Array.from(document.querySelectorAll('button')).some(b=>b.textContent.includes('천북커뮤니티센터'))"),false);
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: three sourced new exterior/forest frames plus close view in one canvas');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_DETAIL_AND_MARKINGS_ONLY==='1'){

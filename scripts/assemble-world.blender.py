@@ -152,6 +152,12 @@ for path in paths:
         collection.hide_viewport=True
         collection.hide_render=True
         collection['Missing host layer']=missing_host
+    if path.stem=='cheonbuk-community-exterior-city':
+        # The preview authoring scene is retained; the assembled city inputs
+        # are only the selected subset, not the full deployment road proof.
+        collection.hide_viewport=True
+        collection.hide_render=True
+        collection['Note']='Reference until the selected native road set certifies this envelope'
     if path.stem=='najeong-camp-info-exterior-city':
         public_places=root/'src/najeong-camp-info-places.json'
         if not public_places.is_file() or not json.loads(public_places.read_text()):

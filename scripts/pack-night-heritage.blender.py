@@ -88,7 +88,11 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'geunhwa-public-chevron':'근화여중 공개 외피의 흰 V자 부재',
         'bulguksa-terrain-seam-editable':'불국사 경내 이음 색·법선 편집 원본',
         'hwangnam-jjondeugi-sign':'포석로 황남쫀드기 흰 입체 현판',
-        'terminal-crossing-paint':'시외터미널 남쪽 강변로의 확인된 흰 도색'}
+        'terminal-crossing-paint':'시외터미널 남쪽 강변로의 확인된 흰 도색',
+        'bulguk-kindergarten-southwest':'불국유치원 서남쪽 곡면 창',
+        'cheonbuk-community-exterior':'천북면 주민자치센터 도로 대조 외관',
+        'wooyang-museum-exterior':'우양미술관 보문 공개 정면',
+        'toham-woody-slope':'조항산 수목경관숲 관목과 초지'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]
