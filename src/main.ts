@@ -195,11 +195,13 @@ function streetFov(width:number,distance:number){
 function setIllumination(){
   const temple=selected?.id.startsWith('bulguksa')&&!!__DETAIL_LAYERS__[selected.id];
   const toll=selected?.id.endsWith('toll')&&!!__DETAIL_LAYERS__[selected.id];
-  const local=(toll||selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'||temple)?selected:undefined;
+  const culturalSite=selected&&__DETAIL_LAYERS__[selected.id]&&
+    (selected.id==='hwangnyong-history-center'||selected.id==='solgeo-museum');
+  const local=(culturalSite||toll||selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'||temple)?selected:undefined;
   const center=local?new Vector3(local.xy[0]/1000,local.elevation*2/1000,-local.xy[1]/1000):new Vector3(0,0,0);
   if(temple&&selected?.id==='bulguksa')center.add(new Vector3(-.010,.018,-.089));
-  const shadowWidth=temple?.130:toll?.076:.022;
-  const shadowDistance=temple?.34:toll?.23:.12;
+  const shadowWidth=temple?.130:culturalSite?.073:toll?.076:.022;
+  const shadowDistance=temple?.34:culturalSite?.205:toll?.23:.12;
   if(sun.shadow.camera.right!==shadowWidth){
     sun.shadow.camera.left=sun.shadow.camera.bottom=-shadowWidth;
     sun.shadow.camera.right=sun.shadow.camera.top=shadowWidth;
@@ -239,9 +241,9 @@ function setIllumination(){
   sun.intensity=degree>-.8?(.43+1.67*astro.day)*(1-cover*.66):0;
   sun.color.setRGB(1,.97-warm*.28,.88-warm*.46);
   sun.target.position.copy(center);
-  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),temple?.155:toll?.114:local?.055:55);
+  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),temple?.155:culturalSite?.136:toll?.114:local?.055:55);
   sun.castShadow=!!local&&degree>.5;
-  lamp.visible=lamp.castShadow=!!local&&!temple&&!toll&&degree<4;
+  lamp.visible=lamp.castShadow=!!local&&!temple&&!toll&&!culturalSite&&degree<4;
   lamp.intensity=.00185*(1-astro.day);
   if(local){
     const v=__DETAIL_LAYERS__[local.id]?.frameDirection??[0,.1,1];
@@ -366,6 +368,12 @@ const world=createContinuousWorld(cityRoot,
         if(node instanceof Mesh){
           node.receiveShadow=true;
           node.castShadow=/^Mulneoul_single_open_white/.test(node.name);
+        }
+      });
+      if(spec.asset==='hwangnyong-history-center.glb'||spec.asset==='solgeo-museum-exterior.glb')model.traverse(node=>{
+        if(node instanceof Mesh){
+          node.receiveShadow=true;
+          node.castShadow=!/Immediate_Photographed_Paving|PhotoVisibleTactilePavers|published_pond|existing_public_park_path|apron|water|shore/i.test(node.name);
         }
       });
       if(spec.asset==='gyerim-woodland.glb'){

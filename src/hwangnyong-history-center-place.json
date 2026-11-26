@@ -1,0 +1,22 @@
+[
+  {
+    "id": "hwangnyong-history-center",
+    "name": "황룡사 역사문화관",
+    "group": "박물관·전시",
+    "lat": 35.83840455,
+    "lon": 129.23102488333333,
+    "xy": [
+      1809.0705874087635,
+      708.25045060004
+    ],
+    "elevation": 56.74567085259557,
+    "zoom": 88,
+    "detail": "현 황룡사 역사문화관 · 공개 외관과 정면 광장 · 옛 사찰 복원과 별개",
+    "source": "https://www.openstreetmap.org/way/1421035189",
+    "eyeOffsetMetres": [
+      50,
+      24,
+      67
+    ]
+  }
+]
