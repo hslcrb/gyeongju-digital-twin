@@ -11,7 +11,9 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'yangdong-gwangajeong':'양동마을 관가정','gampo-south-breakwater-lighthouse':'감포항 남방파제등대',
         'munmu-daewangam':'문무대왕릉 대왕암','gyeongju-arts-center-exterior':'경주예술의전당',
         'gameunsa-pagodas':'감은사지 동·서 삼층석탑','gyeongju-cityhall-exterior':'경주시청 본관',
-        'hwarang-village-hall':'화랑마을 화랑전시관','gampo-yonggul-exterior':'전촌 용굴 외부 암반'}
+        'hwarang-village-hall':'화랑마을 화랑전시관','gampo-yonggul-exterior':'전촌 용굴 외부 암반',
+        'old-gyeongju-station-exterior':'경주문화관1918 옛 도심역','gyeongju-civic-stadium-exterior':'경주시민운동장',
+        'bonghwangdae-exterior':'노동리 봉황대','yangnam-columnar-fan':'양남 부채꼴 주상절리'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]

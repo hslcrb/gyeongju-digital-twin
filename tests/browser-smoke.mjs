@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -89,7 +89,7 @@ try {
   assert.ok(scenarios.length,'requested size is a real smoke configuration');
   for(const [width,height] of scenarios){
     const first=req.length;
-    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_CIVIC_ONLY!=='1';
+    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_CIVIC_ONLY!=='1'&&process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY!=='1';
     const before=req.filter(x=>x==='/gyeongju.glb').length;
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
     await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/?date=2026-11-26&light=day&size='+width});
@@ -239,6 +239,25 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: civic exteriors, paired pagodas and both grotto heads share a verified canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'){
+      const visits=[
+        ['경주문화관1918 · 옛 경주역','old-gyeongju-station-exterior.glb'],
+        ['경주시민운동장','gyeongju-civic-stadium-exterior.glb'],
+        ['봉황대 · 노동리 고분군','bonghwangdae-exterior.glb'],
+        ['양남 부채꼴 주상절리','yangnam-columnar-fan-city.glb'],
+      ];
+      for(const [spot,asset] of visits){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(spot);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+      }
+      assert.ok(mountedBefore.includes('gyeongju-station-exterior.glb'),'old station must not replace current KTX terminal');
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: old station, stadium, Bonghwangdae and Yangnam share the same compiled WebGL viewer; OK');
       continue;
     }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){

@@ -30,4 +30,4 @@ blender -b out/old-gyeongju-station-exterior.blend -P scripts/render-old-gyeongj
  --terrain out/world-editable/city-detail.glb --metrics data/old-gyeongju-station-exterior-metrics.json --out docs/renders
 ```
 
-도심 GLB 안에는 예전 OSM 스냅샷에 따라 같은 역사 외곽을 단순 건물로 만든 메시가 있었다. 새 외관이 들어오면 정확히 이 구획에 겹치는 기존 벽·지붕만 제외한다. 스냅샷의 건물 외곽과 광고된 월드 창을 교차해 인접 건물은 해당 창과 겹치지 않음을 확인했다. 같은 도심의 도로와 땅은 그대로이고, 현 KTX 경주역의 모델은 다른 지점이다.
+도심 GLB 안에는 예전 OSM 스냅샷에 따라 같은 역사 외곽을 단순 건물로 만든 메시가 있었다. 새 외관이 들어오면 정확히 이 구획에 겹치는 기존 벽·지붕만 제외한다. 스냅샷의 건물 외곽과 설정한 월드 창을 교차해 인접 건물은 해당 창과 겹치지 않음을 확인했다. 같은 도심의 도로와 땅은 그대로이고, 현 KTX 경주역의 모델은 다른 지점이다.

@@ -26,3 +26,8 @@ node --test tests/bonghwangdae-exterior.test.mjs
 ```
 
 항공 원본을 다시 대조하려면 scripts/reference-bonghwangdae-ortho.py로 타일을 로컬에만 읽는다. 추출·렌더 전용 임시 파일과 참조 사진은 웹 자산에 포함하지 않는다.
+
+[편집용 Blender 묶음의 봉황대 장면](../models/gyeongju-night-facilities-05.blend)
+
+![봉황대 동쪽 열린 광장과 고목 Blender 렌더](renders/bonghwangdae-plaza.jpg)
+![닫힌 정상 함몰 표현과 고목 Blender 렌더](renders/bonghwangdae-crest.jpg)

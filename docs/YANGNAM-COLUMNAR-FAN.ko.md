@@ -15,3 +15,10 @@
 - 기존 `gyeongju.glb`의 거친 DSM은 공개 사진상 물과 노출암이 있는 곳을 높이 약 8.5m의 매끈한 사면으로 덮는다. 새 GLB가 로딩된 경우에만 해당 노출 구역에 한해 `경주시_전역_·_Copernicus_DSM`에 `[23.6812403429,16.0665603792,24.0452403429,16.3585603792]`를 적용한다. 바깥 경계는 배포된 기존 지역 GLB의 삼각형들을 읽어 그대로 맞췄고, 육지 깊숙한 지형은 그대로 유지한다. 기존 바다·도로에 대한 컷은 없다. 조형 아래에서 기존 수면이 보이는 것은 시각적 절개일 뿐, 수심 데이터가 아니다.
 - 재생성: `python extract-yangnam-yard.py public-osm.xml outcrop.json`, `node extract-yangnam-regional-dsm.mjs assets/gyeongju.glb packed-terrain.json`, `blender -b --python-exit-code 1 --python build-yangnam-fan.py -- outcrop.json packed-terrain.json out`, `gltfpack -i out/yangnam-columnar-fan-city-raw.glb -o out/yangnam-columnar-fan-city.glb -cc -kn -ke -noq`. 필요하면 Node 스크립트에서 `YANGNAM_REPO`로 Three.js가 설치된 프로젝트 디렉토리를 지정한다.
 - QA는 Blender 네이티브의 닫힌 단면, 실제 방사 방향·기울기, 육지 보존과 해면 아래 시각적 절개를 검사한다. Three.js GLTFLoader + MeshoptDecoder로 최종 에셋 및 기존 베이스를 열어 이음 높이와 수면·지형의 관계를 다시 검사한다. 메시 이음 오차는 현장 형상 오차가 아니다.
+
+[편집용 Blender 묶음의 양남 장면](../models/gyeongju-night-facilities-05.blend)
+
+![양남 해안에서 본 부채꼴 바위 Cycles 렌더](renders/yangnam-columnar-fan-oblique.jpg)
+![다각형 단면과 방사형 기둥이 맞닿은 실제 Blender 렌더](renders/yangnam-columnar-fan-cross-sections.jpg)
+
+입력 형상·시각 지형 자료는 [공개 OSM에서 추린 암반](../data/yangnam-outcrop.odbl.json), [지역 DSM 접합용 추출](../data/yangnam-reference-dsm.json), [축·단면 수 검수 데이터](../data/yangnam-columnar-fan-axes.json.gz)에 남겼다. 실제 암석 전수 실측·수중 모델은 아니다.

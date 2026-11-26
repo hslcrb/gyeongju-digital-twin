@@ -11,7 +11,7 @@
 
 ## 결과와 검증
 
-- [편집용 Blender](renders/gyeongju-civic-stadium-exterior.blend) · [외곽 전체 Cycles 렌더](renders/gyeongju-civic-stadium-exterior.jpg) · [서쪽 외벽 Cycles 상세](renders/gyeongju-civic-stadium-exterior-detail.jpg) · [실제 Chromium 지도 캡처](renders/gyeongju-civic-stadium-exterior-browser.jpg). Blender 문서의 단색 지면은 외곽을 검토하기 위한 지형 미리보기이며 GLB에 포함되지 않는다.
+- [편집용 Blender](../models/gyeongju-night-facilities-05.blend) · [외곽 전체 Cycles 렌더](renders/gyeongju-civic-stadium-exterior.jpg) · [서쪽 외벽 Cycles 상세](renders/gyeongju-civic-stadium-exterior-detail.jpg) · [실제 Chromium 지도 캡처](renders/gyeongju-civic-stadium-exterior-browser.jpg). Blender 문서의 단색 지면은 외곽을 검토하기 위한 지형 미리보기이며 GLB에 포함되지 않는다.
 - Web GLB는 원시 357,620 B에서 Meshopt 167,756 B로 압축했다(좌표 재양자화·삼각형 간소화 없음). Cycles의 절차적 콘크리트 요철은 Blender에만 있고, 웹은 같은 3D 매스와 색상으로 표시된다.
 - 실제 로컬 앱에서 `?place=civic-stadium` 딥링크를 열어 전용 외관 GLB가 내려받아지고 지도에 표시되는 것을 확인했다. 배포 완료를 뜻하지 않는다.
 

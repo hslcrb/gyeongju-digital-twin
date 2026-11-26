@@ -87,3 +87,9 @@
 | 경주예술의전당 · Blender Cycles | 전촌 사룡굴 · Blender Cycles |
 | --- | --- |
 | [![곡선 지붕과 분수 앞마당](docs/renders/gyeongju-arts-center-exterior.jpg)](docs/GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md) | [![바다에서 보이는 사룡굴의 공개 외부 암반](docs/renders/gampo-yonggul-saryong.jpg)](docs/GAMPO-YONGGUL.ko.md) |
+
+[경주문화관1918 · 옛 도심역](docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md) · [경주시민운동장](docs/GYEONGJU-CIVIC-STADIUM-EXTERIOR.ko.md) · [노동리 봉황대](docs/BONGHWANGDAE-EXTERIOR.ko.md) · [양남 부채꼴 주상절리](docs/YANGNAM-COLUMNAR-FAN.ko.md) · [다섯 번째 Blender 원본](models/gyeongju-night-facilities-05.blend) · [지형 합성 CPU 검수](docs/WORLD-COMPOSITION-PERF.ko.md)
+
+| 옛 도심 경주역 · Blender Cycles | 양남 주상절리 · Blender Cycles |
+| --- | --- |
+| [![공개 문화관으로 쓰는 옛 역사와 잔디광장](docs/renders/old-gyeongju-station-exterior.jpg)](docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md) | [![다각 노출암이 만나는 양남 해안](docs/renders/yangnam-columnar-fan-cross-sections.jpg)](docs/YANGNAM-COLUMNAR-FAN.ko.md) |
