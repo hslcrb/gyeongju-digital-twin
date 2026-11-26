@@ -304,3 +304,22 @@ Blender 4.3.2에서 5개 편집 장면을 다시 열고, 위치·수면·비행 
 ![감포 원 지형 위에 접지한 척사 북측, 실제 WebGL](renders/cheoksa-north-rock-browser-desktop.jpg)
 
 [20회차 네 장면](../models/gyeongju-night-facilities-20.blend), 전체 통합 **86개 장면·메시 객체 18,580개·내장 이미지 9개**를 Blender 4.3.2에서 다시 열었다. 관련 Node 191개 및 TypeScript/Vite를 통과했다. 실제 Chromium 두 폭에서 여섯 뷰가 같은 캔버스에 남고 네 새 GLB를 각각 한 번 요청했으며 기존 도시와 감포 지형이 함께 로드된다. 사진 기반 외형과 앱의 DSM 접합을 검증했지만 시설 내부, 광역 실측·실기기 속도, 인증이 필요한 운영 브라우저를 검증한 것은 아니다.
+
+## 스물한 번째 작업 묶음 · 서부 산내, 외동 장옥, 황리단길, 감포항
+
+| 위치 | 실제 확인한 범위와 기존 환경 | 작업 기록 |
+| --- | --- | --- |
+| 산내면 행정복지센터 | 문복로 1822의 현 2층 행정동, 석재 정면·유리 캐노피. 옛 청사 위치나 옆 복지동과 구별. | [공식 사진·항공·실제 Cycles](SANNAE-OFFICE.ko.md) |
+| 외동공설시장 | 입실시장길 8-6의 현 공개 장옥. 흰 곡면 막 두 겹과 여덟 기둥, 원형 덮개. 기존 도로와 수관 교차 0. | [지형 레이와 지붕](OEDONG-MARKET.ko.md) |
+| 카페 미실 | 사정로57번길 19의 목간판·금색 문·기와 378장. 원 ㄱ자 건물과 원래 도로는 유지. | [두 Cycles와 도로 삼각면 겹침 검사](MISIL-CAFE-FRONTAGE.ko.md) |
+| 감포항 용오름광장 | 현재 사진에 보이는 육상 3,726㎡의 다섯 포장색과 약 60.87m 난간. 원 물길·바다·도로는 그대로. | [3,257 실제 지면 쌍과 상세 화면](GAMPO-YONGOREUM-PLAZA.ko.md) |
+
+![산내면 현재 행정동의 실제 Blender Cycles](renders/sannae-office-front.jpg)
+
+![외동공설시장 장옥의 실제 Blender Cycles](renders/oedong-market-lantern.jpg)
+
+![용오름광장 물결색 포장의 실제 Chromium 화면](renders/gampo-yongoreum-plaza-browser-desktop.jpg)
+
+[21회차 네 새 Blender 장면](../models/gyeongju-night-facilities-21.blend)과 원본 유지 규칙은 함께 배포한다. 두 폭의 실제 Chromium은 한 캔버스의 여섯 뷰와 각 GLB의 한 번 로드를 확인했다. 관련 Node 206개, TypeScript와 Vite가 통과했다. Blender에서 호스트를 뺀 13개 GLB의 경우 480개 도시 메시, 포함한 19개 GLB의 경우 651개 메시를 재개봉해 도심·감포 기반 컬렉션과 세 학교·학원 원형이 맞는 상황에서만 전환됨을 확인했다.
+
+[자유 비행 지면](FREE-FLIGHT.ko.md)은 원성왕릉 최적화 원본의 실제 잔디 봉분과 척사·전촌의 바위 윗면을 검사한다. 봉분 중심의 원 DSM보다 약 6m 높은 새 잔디 표면 위로 표시 3.2m만큼 카메라를 남긴다. 척사 자세한 지형이 없는 경우에는 비행 고도를 바꾸지 않는다.

@@ -10,6 +10,9 @@ import bmesh
 import bpy
 
 source_dir,destination=map(Path,sys.argv[sys.argv.index('--')+1:])
+destination=destination.resolve()
+if destination.suffix.lower()!='.blend':raise ValueError('Output needs the .blend extension')
+if destination.exists():raise FileExistsError(destination)
 root=Path(__file__).resolve().parent.parent
 paths=sorted(source_dir.glob('*.glb'))
 assert any(p.stem=='gyeongju' for p in paths),'regional GLB missing'
@@ -36,6 +39,23 @@ coastal='gampo-nature-coast' in names
 coastal_rects=((25200,-5650,25750,-4600),(26780,-1650,27380,-700),(25820,-4540,26150,-4330))
 road_tiles={f'road-network-{name}' for name in ('central','northwest','northeast','southwest','southeast')}
 have_roads=road_tiles <= names
+# Keep the original city/ground visible, but retain hidden overlays as editable
+# collections if a user assembles a focused subset without the host GLB.
+host_dependency={
+    'ryomi-hanok-front':'city-detail',
+    'misil-cafe-frontage':'city-detail',
+    'hwangnam-sand-storefront':'city-detail',
+    'seongdong-market-entrance':'city-detail',
+    'hwangnam-civic-exterior-city':'city-detail',
+    'cheoksa-north-rock':'gampo',
+    'gampo-yongoreum-plaza':'gampo',
+    'gampo-south-breakwater-lighthouse-city':'gampo',
+    'gampo-public-market-exterior-city':'gampo',
+    'oryu-pine-strips-city':'gampo-nature-coast',
+    'najeong-sand-fringe-city':'gampo-nature-coast',
+    'jeonchon-pine-grove-city':'gampo-nature-coast',
+    'gampo-yonggul-exterior-city':'gampo-nature-coast',
+}
 fallback_roads={
     'gyeongju':r'^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|footway|service|pedestrian|living_street)',
     'city-detail':r'^(streets|street-joints)',
@@ -113,6 +133,11 @@ for path in paths:
         added=set(bpy.data.objects)-before
     collection=bpy.data.collections.new('City · '+path.stem)
     scene.collection.children.link(collection)
+    missing_host=host_dependency.get(path.stem)
+    if missing_host is not None and missing_host not in names:
+        collection.hide_viewport=True
+        collection.hide_render=True
+        collection['Missing host layer']=missing_host
     if path.stem=='road-below-grade':
         # Preserve the ground and underground separately; artists may enable this
         # collection and isolate it for a sectional view.
@@ -141,7 +166,14 @@ for path in paths:
         if path.stem=='gyeongju'  and ((obj.name.startswith('첨성대_') and 'cheomseongdae' in names) or (obj.name.startswith('월정교_') and 'woljeonggyo' in names) or (re.match(r'^불국사[ _]',obj.name) and 'bulguksa' in names)):
             obj.hide_set(True)
             obj.hide_render=True
-        if path.stem=='education-exteriors' and obj.name=='Education_geunhwa-girls-middle' and 'geunhwa-middle-exterior' in names:
+        if path.stem=='education-exteriors' and {
+                'Education_geunhwa-girls-middle':'geunhwa-middle-exterior',
+                'Education_hwangseong-elementary':'hwangseong-elementary-exterior',
+                'Education_bulguk-kindergarten':'bulguk-kindergarten-exterior',
+                }.get(obj.name) in names:
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='hwangridan-streetfronts' and obj.name=='shop_premium-dance-studio' and 'premium-dance-building' in names:
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='gampo-nature-coast' and 'gampo-yonggul-exterior-city' in names and re.match(r'^RockGrotto_(Saryong|Danyong)$',obj.name):
@@ -183,12 +215,6 @@ for path in paths:
         if path.stem=='east-historic-garden' and obj.type=='MESH' and obj.data.name.startswith('GardenFarPrototype_'):
             obj.hide_set(True)
             obj.hide_render=True
-        if path.stem in {'oryu-pine-strips-city','najeong-sand-fringe-city','jeonchon-pine-grove-city'} and 'gampo-nature-coast' not in names:
-            obj.hide_set(True)
-            obj.hide_render=True
-        if path.stem=='gampo-public-market-exterior-city' and 'gampo' not in names:
-            obj.hide_set(True)
-            obj.hide_render=True
         if 'songdaemal-lighthouse-exterior' in names and (('gampo' not in names and path.stem=='songdaemal-lighthouse-exterior') or
                 ('gampo' in names and (path.stem=='gampo' and re.match(r'^송대말등대[ _]',obj.name) or path.stem=='gampo-nature-coast' and obj.name=='RockShelf_Songdaemal'))):
             obj.hide_set(True)
@@ -206,7 +232,9 @@ if 'gampo' in names:
                 if max(p.x for p in bb)>25000 and min(p.x for p in bb)<27375 and max(p.y for p in bb)>-4000 and min(p.y for p in bb)<-1750:
                     clip_ground(obj,(25000,-4000,27375,-1750))
 for label in ('gyeongju','city-detail'):
-    for obj in bpy.data.collections['City · '+label].objects:
+    city_layer=bpy.data.collections.get('City · '+label)
+    if not city_layer:continue
+    for obj in city_layer.objects:
         if obj.type!='MESH':continue
         if label=='gyeongju' and coastal and ('DSM' in obj.name or re.match(r'^동해[ _]수평면',obj.name)):
             for mask in coastal_rects:clip_ground(obj,mask)
@@ -264,7 +292,6 @@ for screen in bpy.data.screens:
                     space.clip_end=450000
                     space.region_3d.view_distance=80000
 bpy.context.view_layer.update()
-destination=destination.resolve()
 destination.parent.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(destination),compress=True)
 print('Editable world:',len(paths),'source layers,',len(bpy.data.objects),'objects')

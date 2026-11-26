@@ -464,7 +464,9 @@ const world=createContinuousWorld(cityRoot,
         cityRoot.add(mesh);
         addedGround=flightTerrain.add(mesh);
       }
-      if(flightTerrain.add(model)||addedGround){
+      const groundSource={asset:spec.asset,active:spec.asset==='cheoksa-north-rock.glb'
+        ?()=>mounted.has('gampo.glb')&&model.visible:undefined};
+      if(flightTerrain.add(model,groundSource)||addedGround){
         redrapeAdministrative();
         flight.sync();
       }
@@ -597,6 +599,7 @@ const world=createContinuousWorld(cityRoot,
       // New GLBs need a first pass. Previously decorated GLBs need another
       // only when the composition clones their material object.
       const shading=applyWorldComposition(mounted,__SHOP_CUTS__);
+      if(spec.asset==='gampo.glb'||spec.asset==='cheoksa-north-rock.glb')flight.sync();
       shading.add(spec.asset);
       for(const name of shading){
         const layer=mounted.get(name)!;
@@ -620,6 +623,7 @@ const world=createContinuousWorld(cityRoot,
     }
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
+    if(mounted.has('gampo-yongoreum-plaza.glb'))map.dataset.yongoreumGround=mounted.get('gampo-yongoreum-plaza.glb')?.visible?'ready':'ground-missing';
     if(mounted.has('cheoksa-north-rock.glb'))map.dataset.cheoksaGround=mounted.get('cheoksa-north-rock.glb')?.visible?'ready':'ground-missing';
     draw();
   });

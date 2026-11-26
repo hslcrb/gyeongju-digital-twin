@@ -1,0 +1,70 @@
+{
+  "site": "산내면행정복지센터",
+  "address": "경주시 산내면 문복로 1822",
+  "parcel": "의곡리 182-5",
+  "officialMapPin": [
+    35.755787,
+    129.04407
+  ],
+  "supersededOsmWay": {
+    "id": 175377159,
+    "street": "의곡2길 5"
+  },
+  "latitudeLongitude": [
+    35.75577761395989,
+    129.0443572551012
+  ],
+  "projectedCenter": [
+    -15039.714661382142,
+    -8470.74620540927
+  ],
+  "orientationDegrees": -6.4630524688291935,
+  "footprint": [
+    [
+      -19.388265464215706,
+      -7.9496100008927035
+    ],
+    [
+      19.558265464215708,
+      -7.9496100008927035
+    ],
+    [
+      19.558265464215708,
+      7.8696100008927035
+    ],
+    [
+      -19.388265464215706,
+      7.8696100008927035
+    ]
+  ],
+  "roofHalfWidth": 20.688265464215707,
+  "roofHalfDepth": 8.989610000892704,
+  "levels": 2,
+  "frontOnly": true,
+  "imagery": {
+    "z": 18,
+    "tile": [
+      225039,
+      103159
+    ],
+    "roofOutlinePixels": [
+      [
+        20.7,
+        152.7
+      ],
+      [
+        104.2,
+        162.1
+      ],
+      [
+        98.9,
+        198.9
+      ],
+      [
+        15.1,
+        189.4
+      ]
+    ],
+    "source": "Esri World Imagery, estimate from observed slate-colored roofline; no current OSM building outline claimed."
+  }
+}
