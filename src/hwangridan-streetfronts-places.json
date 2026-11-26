@@ -1,0 +1,103 @@
+[
+  {
+    "id": "hwangnam-jjondeugi",
+    "name": "황남쫀드기 · 포석로 1078",
+    "group": "황리단길 · 상점 외관",
+    "lon": 129.2097526031,
+    "lat": 35.8372053747,
+    "zoom": 13,
+    "detail": "한국관광공사 외관 사진 기반 · 목제 창호, 청회색 처마, 붉은 하부",
+    "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=a8264a27-3b43-4d3a-9f9b-d1312b293148",
+    "osm": "https://www.openstreetmap.org/way/1480931697",
+    "xy": [
+      -112.5791,
+      578.4837
+    ],
+    "elevation": 39.53933,
+    "mapPoint": [
+      35.8372026,
+      129.2098217
+    ],
+    "address": "포석로 1078 (황남동 283-2)",
+    "modelNode": "shop_hwangnam-jjondeugi",
+    "frameDirection": [
+      -0.9988,
+      0.15,
+      0.0706
+    ],
+    "cut": [
+      -0.11353,
+      -0.58908,
+      -0.10542,
+      -0.56471
+    ],
+    "buildingNumber": "4713011000102830002009809"
+  },
+  {
+    "id": "gyeongju-sipwonppang",
+    "name": "경주 황금십원빵 · 포석로 1083",
+    "group": "황리단길 · 상점 외관",
+    "lon": 129.2096825835,
+    "lat": 35.8377251918,
+    "zoom": 13,
+    "detail": "포석로 1083 외관 사진 및 공개 주소 데이터 · 노란 간판과 목재 박공",
+    "source": "https://www.diningcode.com/profile.php?rid=6gSqby0EyG05",
+    "osm": "https://www.openstreetmap.org/way/1480372693",
+    "xy": [
+      -118.8985,
+      636.252
+    ],
+    "elevation": 39.44138,
+    "mapPoint": [
+      35.83772912128946,
+      129.20958434423258
+    ],
+    "address": "포석로 1083 (황남동 278-1)",
+    "modelNode": "shop_gyeongju-sipwonppang",
+    "frameDirection": [
+      0.9988,
+      0.15,
+      0.1692
+    ],
+    "cut": [
+      -0.12709,
+      -0.64421,
+      -0.11824,
+      -0.6278
+    ],
+    "buildingNumber": "4713011000102780001009702"
+  },
+  {
+    "id": "gabae-hyangju",
+    "name": "가배향주 · 포석로 1063",
+    "group": "황리단길 · 상점 외관",
+    "lon": 129.2095198788,
+    "lat": 35.8360172037,
+    "zoom": 13,
+    "detail": "경주시 관광자료 기반 · 벽돌과 넓은 유리창",
+    "source": "https://search.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=6866&mnu_uid=2287",
+    "osm": "https://www.openstreetmap.org/way/1483599815",
+    "xy": [
+      -133.5828,
+      446.4399
+    ],
+    "elevation": 39.61828,
+    "mapPoint": [
+      35.8360202365618,
+      129.209468698177
+    ],
+    "address": "포석로 1063 (황남동 303-9)",
+    "modelNode": "shop_gabae-hyangju",
+    "frameDirection": [
+      0.9973,
+      0.15,
+      0.1928
+    ],
+    "cut": [
+      -0.14253,
+      -0.45523,
+      -0.13271,
+      -0.44097
+    ]
+  }
+]
