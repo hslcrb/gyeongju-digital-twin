@@ -63,6 +63,8 @@
 
 ### 주요 시설 야간 보강
 
+[야간 Blender 저작 묶음을 한 파일로 여는 방법](docs/NIGHT-BLENDER-MASTER.ko.md)
+
 [황성초 본관](docs/HWANGSEONG-ELEMENTARY-EXTERIOR.ko.md) · [불국유치원](docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md) · [프리미엄댄스학원 건물](docs/PREMIUM-DANCE-BUILDING.ko.md) · [국립경주박물관](docs/GYEONGJU-MUSEUM-EXTERIOR.ko.md) · [신라대종 종각](docs/SILLA-GREAT-BELL.ko.md) · [감포 쇄파 개선](docs/GAMPO-BREAKERS.ko.md)
 
 [야간 진행표와 검증](docs/NIGHT-PROGRESS-20261127.ko.md) · [첫 회차 편집용 Blender](models/gyeongju-night-facilities-01.blend)
