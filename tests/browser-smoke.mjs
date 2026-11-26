@@ -1,19 +1,25 @@
 /* Real GLB rendering check using local Chromium's DevTools test protocol. */
 import {createServer} from 'node:http';
 import {spawn} from 'node:child_process';
-import {mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
 const dir=mkdtempSync(resolve(tmpdir(),'gyeongju-browser-'));
 const root=resolve('dist');
 const req=[];
+let denyGampo=false;
 const server=createServer((request,res)=>{
   try{
     const uv=new URL(request.url,'http://localhost');
     const f=resolve(root,'.'+(uv.pathname==='/'?'/index.html':uv.pathname));
     if(!f.startsWith(root+sep)){res.writeHead(404).end();return;}
     const bytes=readFileSync(f); req.push(uv.pathname);
+    if(denyGampo && uv.pathname==='/gampo.glb'){
+      denyGampo=false;
+      res.writeHead(403,{'Content-Type':'text/html'}).end('Access expired');
+      return;
+    }
     res.writeHead(200,{'Content-Type':({'js':'text/javascript','css':'text/css','html':'text/html','glb':'model/gltf-binary'})[extname(f).slice(1)]??'application/octet-stream'}).end(bytes);
   }catch{res.writeHead(404).end();}
 });
@@ -42,7 +48,17 @@ try {
     return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});ws.send(JSON.stringify({method,params,id}));});
   }
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
+  const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
+  const hasModel=file=>existsSync(resolve(root,file));
+  async function waitForDetail(which) {
+    for(let i=0;i<120;i++){
+      if(await evalJs(`document.querySelector('#map')?.dataset.detail===${JSON.stringify(which)}`))return;
+      await nap(125);
+    }
+    assert.fail('Detail state not reached: '+which);
+  }
   for(const [width,height] of [[1280,850],[390,844]]){
+    const first=req.length;
     const before=req.filter(x=>x==='/gyeongju.glb').length;
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
     await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/?size='+width});
@@ -53,22 +69,75 @@ try {
     }
     assert.ok(ok,'real GLB did not render at '+width);
     assert.equal(req.filter(x=>x==='/gyeongju.glb').length-before,1);
+    assert.deepEqual(req.slice(first).filter(x=>x.endsWith('.glb')),['/gyeongju.glb']);
     const cameraCanv=await evalJs("document.querySelector('canvas').getBoundingClientRect().width");
     assert.ok(cameraCanv>250&&cameraCanv<=width);
     for(const [spot,file] of [['황리단길','district'],['경주 요금소','toll']]){
       const result=await evalJs(`(()=>{const b=[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)});b?.click();return {active:document.querySelector('#active').textContent,selected:b?.getAttribute('aria-current')};})()`);
       assert.equal(result.selected,'true');
       assert.ok(result.active.startsWith(spot));
-      await nap(350);
+      if(spot==='황리단길'&&hasModel('city-detail.glb'))await waitForDetail('city-detail.glb');
+      await nap(250);
       if(process.env.SHOT_DIR){
         const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:86});
         writeFileSync(resolve(process.env.SHOT_DIR,width+'-'+file+'.jpg'),Buffer.from(shot.data,'base64'));
       }
     }
+    if(hasModel('city-detail.glb')){
+      await click('성동시장·황오동');await waitForDetail('city-detail.glb');
+      assert.equal(req.slice(first).filter(x=>x==='/city-detail.glb').length,1);
+    }
+    if(hasModel('gampo.glb')){
+      denyGampo=true;
+      await click('감포항');await waitForDetail('error');
+      assert.match(await evalJs("document.querySelector('#status').textContent"),/인증이 만료/);
+      await click('감포항');await waitForDetail('gampo.glb');
+      assert.equal(req.slice(first).filter(x=>x==='/gampo.glb').length,2);
+    }
+    if(hasModel('education-exteriors.glb')){
+      await click('황성초등학교');await waitForDetail('education-exteriors.glb');
+      await click('근화여자중학교');await waitForDetail('education-exteriors.glb');
+      assert.equal(req.slice(first).filter(x=>x==='/education-exteriors.glb').length,1);
+    }
+    if(hasModel('gampo-corridor.glb')){
+      await click('경주 도심–감포항 연결축');await waitForDetail('gampo-corridor.glb');
+      assert.match(await evalJs("document.querySelector('#status').textContent"),/통행 안내 아님/);
+      assert.equal(req.slice(first).filter(x=>x==='/gampo-corridor.glb').length,1);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:86});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-corridor.jpg'),Buffer.from(shot.data,'base64'));
+      }
+    }
+    if(hasModel('hwangnamgwan.glb')){
+      await click('황남관 · 포석로 정면');await waitForDetail('hwangnamgwan.glb');
+      assert.match(await evalJs("document.querySelector('#status').textContent"),/실사진으로 재구성/);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-hwangnamgwan.jpg'),Buffer.from(shot.data,'base64'));
+      }
+      await click('황리단길');
+      await click('황남관 · 포석로 정면');await waitForDetail('hwangnamgwan.glb');
+      assert.equal(req.slice(first).filter(x=>x==='/hwangnamgwan.glb').length,1);
+    }
+    for(const [name,file,note] of [
+      ['황리단길 생활문화센터','hwangridan-center.glb','경사로'],
+      ['첨성대','cheomseongdae.glb','국가유산'],
+      ['월정교','woljeonggyo.glb','복원 자료'],
+    ]){
+      if(!hasModel(file))continue;
+      await click(name);await waitForDetail(file);
+      assert.ok((await evalJs("document.querySelector('#status').textContent")).includes(note));
+      assert.equal(req.slice(first).filter(x=>x==='/'+file).length,1);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-'+file.replace('.glb','.jpg')),Buffer.from(shot.data,'base64'));
+      }
+    }
     assert.equal(await evalJs("document.querySelectorAll('canvas').length"),1);
     await evalJs("document.querySelector('#reset').click()");
     assert.equal(await evalJs("document.querySelector('#active').hidden"),true);
-    console.log(width+'px: initial model, one GLB request, two locations, reset; OK');
+    await waitForDetail('regional');
+    console.log(width+'px: initial regional load, optional detail cache and Access retry, reset; OK');
   }
 }finally{
   ws?.close();p.kill('SIGTERM');server.close();await Promise.race([new Promise(r=>p.once('exit',r)),nap(500)]);

@@ -5,3 +5,27 @@
 /gyeongju.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/city-detail.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/gampo.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/education-exteriors.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/gampo-corridor.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/hwangnamgwan.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/hwangridan-center.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/cheomseongdae.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/woljeonggyo.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

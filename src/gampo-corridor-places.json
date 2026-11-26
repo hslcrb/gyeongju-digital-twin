@@ -1,0 +1,17 @@
+[
+  {
+    "id": "gampo-corridor",
+    "name": "경주 도심–감포항 연결축",
+    "group": "동서 연결",
+    "lon": 129.3559842,
+    "lat": 35.8077046,
+    "xy": [
+      13085,
+      -2700
+    ],
+    "elevation": 388.1,
+    "zoom": 15100,
+    "detail": "공개 도로 연결망 개관 · 실제 길찾기 아님",
+    "source": "https://www.openstreetmap.org/relation/10727386"
+  }
+]
