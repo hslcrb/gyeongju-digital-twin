@@ -12,6 +12,7 @@ const phaseCode=EAST_SEA_SWELLS.map(([x,z,len,period,amp,phase],i)=>
 const source=`
 uniform float seaClock;
 uniform float seaDay;
+uniform float seaFineDetail;
 varying vec3 vSeaWorld;
 void swell(vec2 d,float len,float rate,float amp,float seed,float family,vec2 p,float grain,inout vec3 f,inout float crest){
   float k=6.2831853/len;
@@ -60,7 +61,7 @@ export function shouldAnimateEastSea(visible:boolean,intersects:boolean,distance
   return visible&&intersects&&distanceKm<5.8&&!hidden&&!reducedMotion;
 }
 export function createEastSea(){
-  const clock={value:0},day={value:1};
+  const clock={value:0},day={value:1},fineDetail={value:0};
   const decorated=new WeakSet<MeshStandardMaterial>(),bounds=new Map<Mesh,Box3>();
   const frustum=new Frustum(),matrix=new Matrix4(),nearest=new Vector3();
   function install(root:Group){
@@ -80,7 +81,7 @@ export function createEastSea(){
         if(detachedRockWash){material.transparent=true;material.depthWrite=false;}
         material.onBeforeCompile=(shader,renderer)=>{
           compile(shader,renderer);
-          shader.uniforms.seaClock=clock; shader.uniforms.seaDay=day;
+          shader.uniforms.seaClock=clock; shader.uniforms.seaDay=day; shader.uniforms.seaFineDetail=fineDetail;
           shader.vertexShader=shader.vertexShader
             .replace('#include <common>','#include <common>\nvarying vec3 vSeaWorld;')
             .replace('#include <begin_vertex>','#include <begin_vertex>\nvSeaWorld=(modelMatrix*vec4(position,1.)).xyz;');
@@ -90,7 +91,10 @@ export function createEastSea(){
 vec2 p=(vSeaWorld.xz-vec2(25.,2.))*1000.;
 float grain=seaNoise(p*.019+vec2(seaClock*.03,-seaClock*.045));
 vec3 field=vec3(0.); float crest=0.;
+// A frame-wide uniform keeps screen-space derivatives well-defined.
+if(seaFineDetail>0.5){
 ${phaseCode}
+}
 float shore=0.;
 ${shoreDepth?`#if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)
   shore=clamp((vColor.g-.116)/.081,0.,1.);
@@ -127,7 +131,7 @@ roughnessFactor=clamp(.26+visibleDetail*grain*.22+foam*.4,.2,.82);
 ${detachedRockWash?'diffuseColor.a*=smoothstep(.015,.22,shore);':''}
 `);
         };
-        material.customProgramCacheKey=()=>key()+(detachedRockWash?'|east-sea-rock-wash-v1':shoreDepth?'|east-sea-shoal-v3':'|east-sea-waves-v2');
+        material.customProgramCacheKey=()=>key()+(detachedRockWash?'|east-sea-rock-wash-v2':shoreDepth?'|east-sea-shoal-v4':'|east-sea-waves-v3');
         material.needsUpdate=true;
       }
     });
@@ -137,14 +141,19 @@ ${detachedRockWash?'diffuseColor.a*=smoothstep(.015,.22,shore);':''}
     frame(now:number,camera:Camera,background:boolean,reduced:boolean){
       matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
       frustum.setFromProjectionMatrix(matrix);
-      let animate=false;
+      let nearby=false;
       for(const [mesh,b] of bounds){
         let visible=true;
         for(let node=mesh as import('three').Object3D|null;node;node=node.parent)if(!node.visible){visible=false;break;}
-        if(shouldAnimateEastSea(visible,frustum.intersectsBox(b),b.clampPoint(camera.position,nearest).distanceTo(camera.position),background,reduced)){
-          animate=true; break;
+        if(visible&&frustum.intersectsBox(b)&&b.clampPoint(camera.position,nearest).distanceTo(camera.position)<5.8){
+          nearby=true; break;
         }
       }
+      // If the minimum distance to every rendered ocean mesh exceeds the
+      // optical LOD radius, all wave derivatives would be multiplied by 0.
+      // Preserve the shore wash and low-frequency static color in that case.
+      fineDetail.value=nearby?1:0;
+      const animate=shouldAnimateEastSea(nearby,true,0,background,reduced);
       // Do not jump by elapsed wall time when the scene was idle or the tab resumes.
       if(animate&&last!==undefined)phase+=Math.min(.18,(now-last)/1000);
       last=animate?now:undefined;

@@ -17,7 +17,7 @@ test('only genuine water GLB nodes receive the shader; no second shoreline mesh 
  const sea=createEastSea();sea.install(g);sea.install(g);
  assert.equal(g.children.length,2);
  assert.equal(water.geometry,original);
- assert.match(water.material.customProgramCacheKey(),/east-sea-waves-v2$/);
+ assert.match(water.material.customProgramCacheKey(),/east-sea-waves-v3$/);
  assert.doesNotMatch(terrain.material.customProgramCacheKey(),/east-sea/);
 });
 
@@ -28,7 +28,7 @@ test('regional cut shader and water waves coexist after material replacement',()
  clipped.customProgramCacheKey=()=> 'regional-cut';
  clipped.onBeforeCompile=shader=>{shader.uniforms.cityWindows={value:[]};};
  mesh.material=clipped;sea.install(g);
- assert.equal(clipped.customProgramCacheKey(),'regional-cut|east-sea-waves-v2');
+ assert.equal(clipped.customProgramCacheKey(),'regional-cut|east-sea-waves-v3');
  const shader={uniforms:{},vertexShader:'#include <common>\n#include <begin_vertex>',fragmentShader:'#include <common>\n#include <normal_fragment_maps>'};
  clipped.onBeforeCompile(shader,{});
  assert.ok('cityWindows' in shader.uniforms&&'seaClock' in shader.uniforms);
@@ -54,7 +54,7 @@ test('Blender optical shoreline vertex colours activate only the shallow-water w
  const sea=createEastSea();sea.install(group);
  const shader={vertexShader:'#include <common>\n#include <begin_vertex>',fragmentShader:'#include <common>\n#include <normal_fragment_maps>',uniforms:{}};
  m.onBeforeCompile(shader);
- assert.match(m.customProgramCacheKey(),/east-sea-shoal-v3/);
+ assert.match(m.customProgramCacheKey(),/east-sea-shoal-v4/);
  assert.match(shader.fragmentShader,/vColor\.g/);
  assert.match(shader.fragmentShader,/coastPacket\(event-1\./);
  assert.doesNotMatch(shader.fragmentShader,/sin\(shoal/);
@@ -87,7 +87,7 @@ test('detached rock wash blends out instead of replacing the regional sea with a
  mat.onBeforeCompile(shader);
  assert.equal(mat.transparent,true);
  assert.equal(mat.depthWrite,false);
- assert.match(mat.customProgramCacheKey(),/rock-wash-v1/);
+ assert.match(mat.customProgramCacheKey(),/rock-wash-v2/);
  assert.match(shader.fragmentShader,/diffuseColor\.a\*=smoothstep\(\.015,\.22,shore\)/);
 });
 
@@ -96,7 +96,26 @@ test('water decoration preserves a changing base shader capacity key',()=>{
  let capacity=4;mat.customProgramCacheKey=()=> 'cut/'+capacity;
  const surface=new Mesh(new PlaneGeometry(),mat);surface.name='동해_수평면';g.add(surface);
  createEastSea().install(g);
- assert.equal(mat.customProgramCacheKey(),'cut/4|east-sea-waves-v2');
+ assert.equal(mat.customProgramCacheKey(),'cut/4|east-sea-waves-v3');
  capacity=20;
- assert.equal(mat.customProgramCacheKey(),'cut/20|east-sea-waves-v2');
+ assert.equal(mat.customProgramCacheKey(),'cut/20|east-sea-waves-v3');
+});
+
+test('far ocean skips the six fine wave terms, but reduced motion does not flatten nearby still water',()=>{
+ const g=new Group(),m=new MeshStandardMaterial(),seaMesh=new Mesh(new PlaneGeometry(),m);
+ seaMesh.name='동해_수평면';g.add(seaMesh);
+ const sea=createEastSea();sea.install(g);
+ const shader={uniforms:{},vertexShader:'#include <common>\n#include <begin_vertex>',fragmentShader:'#include <common>\n#include <normal_fragment_maps>'};
+ m.onBeforeCompile(shader);
+ assert.match(shader.fragmentShader,/if\(seaFineDetail>0\.5\)\{\s*swell\(vec2/);
+ const cam=new PerspectiveCamera();cam.position.set(0,10,10);cam.lookAt(0,0,0);cam.updateMatrixWorld();
+ assert.equal(sea.frame(100,cam,false,false),false);
+ assert.equal(shader.uniforms.seaFineDetail.value,0);
+ cam.position.set(0,1,1);cam.lookAt(0,0,0);cam.updateMatrixWorld();
+ assert.equal(sea.frame(200,cam,false,true),false);
+ assert.equal(shader.uniforms.seaFineDetail.value,1);
+ assert.equal(shader.uniforms.seaClock.value,0);
+ seaMesh.visible=false;
+ assert.equal(sea.frame(300,cam,false,false),false);
+ assert.equal(shader.uniforms.seaFineDetail.value,0);
 });
