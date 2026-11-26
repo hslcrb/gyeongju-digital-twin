@@ -104,6 +104,11 @@ export async function deriveBusCurrentProxy(city){
   return deriveExactFacadeProxy(city,data.candidates,data.owners,{focuses:data.focuses,radius:85});
 }
 
+export async function deriveEupseongCurrentProxy(city){
+  const data=JSON.parse(await readFile(new URL('../data/eupseong-proxy-source.json',import.meta.url),'utf8'));
+  return deriveExactFacadeProxy(city,data.candidates,data.owners,{focuses:data.focuses,radius:85});
+}
+
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [, , cityGLB,candidatesJSON,output]=process.argv;
   const city=await readFile(cityGLB);

@@ -368,6 +368,11 @@ async function modelResponse(asset:string, revision:string) {
 }
 const cityMasks=new WeakMap<Group,ReturnType<typeof prepareLayeredProxyExclusion>>();
 const cityProxyAssets=Object.keys(__CITY_PROXY_OWNERS__);
+const proxyDataset:Record<string,string>={
+  'gyochon-choi-exterior.glb':'gyochonProxy',
+  'gyeongju-bus-terminals-exterior.glb':'busTerminalProxy',
+  'gyeongju-eupseong-exterior.glb':'eupseongProxy',
+};
 async function modelData(asset:string,revision:string,rigid=false):Promise<Group>{
   const {response,url}=await modelResponse(asset,revision);
   const data=await response.arrayBuffer();
@@ -472,8 +477,8 @@ const world=createContinuousWorld(cityRoot,
         mask?.showOwners(ready);
         for(const asset of ready){
           mounted.get(asset)!.visible=!!mask;
-          const label=asset==='gyochon-choi-exterior.glb'?'gyochonProxy':'busTerminalProxy';
-          map.dataset[label]=mask?String(mask.counts[asset]):'fallback';
+          const label=proxyDataset[asset];
+          if(label)map.dataset[label]=mask?String(mask.counts[asset]):'fallback';
         }
       }
       renderer.shadowMap.needsUpdate=true;

@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {existsSync, readFileSync} from 'node:fs';
 import {defineConfig} from 'vite';
 import regionalPlaces from './src/places.json';
-import {deriveBusCurrentProxy,deriveGyochonCurrentProxy} from './scripts/derive-gyochon-proxy-triangles.mjs';
+import {deriveBusCurrentProxy,deriveEupseongCurrentProxy,deriveGyochonCurrentProxy} from './scripts/derive-gyochon-proxy-triangles.mjs';
 
 function bytes(path: string) {
   const url = new URL(path, import.meta.url);
@@ -264,8 +264,14 @@ const transitProxy=citySource&&busAsset?await deriveBusCurrentProxy(citySource):
 const busPlaces=busData&&transitProxy
   ? JSON.parse(busData.toString('utf8')) as {id:string;detail:string;frameDirection?:[number,number,number]}[]:[];
 for(const place of busPlaces)detail([place.id],'gyeongju-bus-terminals-exterior.glb',4,place.detail,false,place.frameDirection??[.5,.26,.82]);
+const eupseongData=bytes('./src/gyeongju-eupseong-place.json');
+const eupseongAsset=eupseongData&&bytes('./assets/gyeongju-eupseong-exterior.glb');
+const eupseongProxy=citySource&&eupseongAsset?await deriveEupseongCurrentProxy(citySource):null;
+const eupseongPlaces=eupseongData&&eupseongProxy
+  ? JSON.parse(eupseongData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of eupseongPlaces)detail([place.id],'gyeongju-eupseong-exterior.glb',5,place.detail,false,place.frameDirection);
 const proxyOwners=Object.fromEntries(Object.entries({
-  'gyochon-choi-exterior.glb':gyochonProxy,'gyeongju-bus-terminals-exterior.glb':transitProxy,
+  'gyochon-choi-exterior.glb':gyochonProxy,'gyeongju-bus-terminals-exterior.glb':transitProxy,'gyeongju-eupseong-exterior.glb':eupseongProxy,
 }).flatMap(([asset,p])=>p?[[asset,{cityDetailSha256:p.cityDetailSha256,meshCounts:p.meshCounts,trianglesByMesh:p.trianglesByMesh}]]:[]));
 const tongiljeonData=bytes('./src/tongiljeon-place.json');
 const tongiljeonPlaces=tongiljeonData&&bytes('./assets/tongiljeon-exterior.glb')
@@ -382,7 +388,7 @@ export default defineConfig({
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
     __CITY_PROXY_OWNERS__:JSON.stringify(proxyOwners),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...najeongFringePlaces,...gyochonPlaces,...oreungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...tongiljeonPlaces,...hicoPlaces,...gampoMarketPlaces,...seocheonPlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...najeongFringePlaces,...gyochonPlaces,...oreungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...tongiljeonPlaces,...hicoPlaces,...gampoMarketPlaces,...seocheonPlaces,...eupseongPlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 
