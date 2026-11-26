@@ -19,7 +19,7 @@ scene.unit_settings.system='METRIC'
 scene['source']='Existing Blender-derived GLBs georeferenced in km. Editable assembly scales them to metres.'
 scene['limits']='Ground layers use the same local surface substitution as the viewer.'
 names={p.stem for p in paths}
-proxy_expected={'gyochon-choi-exterior':82,'gyeongju-bus-terminals-exterior':47,'gyeongju-eupseong-exterior':22,'sorabol-cultural-hall-exterior':22}
+proxy_expected={'gyochon-choi-exterior':82,'gyeongju-bus-terminals-exterior':47,'gyeongju-eupseong-exterior':22,'sorabol-cultural-hall-exterior':22,'hyanggyo-daeseongjeon-exterior':16}
 proxy_ready=set()
 if names.intersection(proxy_expected) and 'city-detail' in names:
     with (source_dir/'city-detail.glb').open('rb') as raw:
@@ -161,6 +161,10 @@ for path in paths:
             obj.hide_render=True
         if path.stem=='bomun-woodland' and obj.type=='MESH' and (
                 obj.name.startswith('BomunWoodlandPineFar_') or obj.data.name in {'BomunWoodlandPine_0.001','BomunWoodlandPine_1.001'}):
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='gwanseong-pine-edge' and obj.type=='MESH' and (
+                obj.name.startswith('GwanseongPineFar_') or obj.data.name in {'GwanseongPine_0.001','GwanseongPine_1.001'}):
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='east-historic-garden' and obj.type=='MESH' and obj.data.name.startswith('GardenFarPrototype_'):

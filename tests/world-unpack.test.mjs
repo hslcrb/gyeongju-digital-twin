@@ -102,3 +102,19 @@ test('native preparation and runtime can use four independently verified facade 
  deepEqual(doc.extras.cityOwnerExcludedFaceCount,g.counts);
  equal(g.counts['sorabol-cultural-hall-exterior'],22);
 });
+
+test('fifth city owner matches the historic gable independently and all 189 indices stay disjoint',async()=>{
+ const base=await read('city-detail');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {deriveBusCurrentProxy,deriveEupseongCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.mjs');
+ const {deriveSorabolCurrentProxy}=await import('../scripts/derive-sorabol-current-proxy.mjs');
+ const {deriveHyanggyoCurrentProxy}=await import('../scripts/derive-hyanggyo-current-proxy.mjs');
+ const [a,b,c]=await Promise.all([deriveGyochonCurrentProxy(base),deriveBusCurrentProxy(base),deriveEupseongCurrentProxy(base)]);
+ const d=await deriveSorabolCurrentProxy(base,[a,b,c]);ok(d);
+ const e=await deriveHyanggyoCurrentProxy(base,[a,b,c,d]);ok(e);
+ const g=uniteEditableFaceSpecs({'gyochon-choi-exterior':a,'gyeongju-bus-terminals-exterior':b,'gyeongju-eupseong-exterior':c,'sorabol-cultural-hall-exterior':d,'hyanggyo-daeseongjeon-exterior':e});
+ equal(Object.values(g.spec.trianglesByMesh).flat().length,189);
+ const doc=json(await applyEditableFaceExclusion(base,g.spec,g.counts));
+ deepEqual(doc.extras.cityOwnerExcludedFaceCount,g.counts);
+ equal(g.counts['hyanggyo-daeseongjeon-exterior'],16);
+});
