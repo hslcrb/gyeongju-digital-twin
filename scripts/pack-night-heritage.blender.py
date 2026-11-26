@@ -72,7 +72,11 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'wonseong-tomb':'외동 원성왕릉 봉분과 난간',
         'ryomi-hanok-front':'포석로 료미 한옥 공개 외관',
         'songhwa-library-exterior-city':'충효동 송화도서관 현존 분관',
-        'cheoksa-north-rock':'척사마을 북쪽의 노출 층리 암반'}
+        'cheoksa-north-rock':'척사마을 북쪽의 노출 층리 암반',
+        'sannae-office':'산내면 현 청사의 공개 행정동',
+        'oedong-market-exterior-city':'외동공설시장 장옥의 공개 외장',
+        'misil-cafe-frontage':'사정로57번길 카페 미실 공개 앞면',
+        'gampo-yongoreum-plaza':'감포항 용오름광장 물결색 지표'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]
