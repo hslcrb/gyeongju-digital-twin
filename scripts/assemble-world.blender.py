@@ -56,6 +56,7 @@ if 'bulguksa' in names:
 if 'bulguk-kindergarten-exterior' in names:join_rects['bulguk-kindergarten-exterior']=(2516,2017,2575,2081)
 if 'gyeongju-museum-exterior' in names:join_rects['gyeongju-museum-exterior']=(1393,-417,1651,-218)
 if 'donggung-wolji' in names:join_rects['donggung-wolji']=(1225,162,1556,455)
+if 'yangdong-gwangajeong' in names:join_rects['yangdong-gwangajeong']=(3657,18575,3740,18655)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:
