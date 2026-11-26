@@ -56,6 +56,7 @@ if 'bulguksa' in names:
 if 'bulguk-kindergarten-exterior' in names:join_rects['bulguk-kindergarten-exterior']=(2516,2017,2575,2081)
 if 'gyeongju-museum-exterior' in names:join_rects['gyeongju-museum-exterior']=(1393,-417,1651,-218)
 if 'donggung-wolji' in names:join_rects['donggung-wolji']=(1225,162,1556,455)
+if 'yangdong-gwangajeong' in names:join_rects['yangdong-gwangajeong']=(3657,18575,3740,18655)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:
@@ -89,7 +90,8 @@ for path in paths:
         if path.stem=='gyeongju' and (('gyeongju-toll' in names and re.match(r'^(?:요금소|경주[ _]요금소)[ _]',obj.name)) or
                  ('gyeongju-expressways' in names and re.match(r'^motorway(?:_link)?$',obj.name)) or
                  ('gyeongju-station-exterior' in names and re.match(r'^경주역[ _](?:역동|지붕)[ _]개념',obj.name)) or
-                 ('donggung-wolji' in names and re.match(r'^동궁과[ _]월지[ _]',obj.name))):
+                 ('donggung-wolji' in names and re.match(r'^동궁과[ _]월지[ _]',obj.name)) or
+                 ('daereungwon-exterior' in names and re.match(r'^대릉원[ _]고분[ _]개념',obj.name))):
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='gyeongju' and re.match(r'^경주시[ _]외곽선$',obj.name):

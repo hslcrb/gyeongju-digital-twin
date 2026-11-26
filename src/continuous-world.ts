@@ -50,6 +50,7 @@ const gates:Rect=[.63247,.26099,.65345,.34856];
 const kindergarten:Rect=[2.516,-2.081,2.575,-2.017];
 const sila:Rect=[.0712116449,-.9446195560,.0952116449,-.9186195560];
 const wolji:Rect=[1.225,-.455,1.556,-.162];
+const gwangajeong:Rect=[3.657,-18.655,3.740,-18.575];
 const centralMarket:Rect=[-.46113,-1.40388,-.39811,-1.39560];
 const museum:Rect=[1.393,.218,1.651,.417];
 const bulguksa:Rect=[10.792,4.522,11.026,4.746];
@@ -100,11 +101,13 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('bulguksa')&&terrain)cuts.push(bulguksa);
     if(has('gyeongju-museum-exterior')&&terrain)cuts.push(museum);
     const proxyToll=has('gyeongju-toll')&&/^(?:요금소|경주[ _]요금소)[ _]/.test(name);
+    if(has('yangdong-gwangajeong')&&terrain)cuts.push(gwangajeong);
     if(has('donggung-wolji')&&terrain)cuts.push(wolji);
+    const proxyDaereungwon=has('daereungwon-exterior')&&/^대릉원[ _]고분[ _]개념/.test(name);
     const proxyWolji=has('donggung-wolji')&&/^동궁과[ _]월지[ _]/.test(name);
     const proxyStation=has('gyeongju-station-exterior')&&/^경주역[ _](?:역동|지붕)[ _]개념/.test(name);
     const proxyExpress=has('gyeongju-expressways')&&/^motorway(?:_link)?$/.test(name);
-    return {cuts,visible:!(proxyToll||proxyWolji||proxyStation||proxyExpress||haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_')||has('bulguksa')&&/^불국사[ _]/.test(name))};
+    return {cuts,visible:!(proxyToll||proxyDaereungwon||proxyWolji||proxyStation||proxyExpress||haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_')||has('bulguksa')&&/^불국사[ _]/.test(name))};
   });
   set('city-detail',name=>{
     const cuts:Rect[]=[];
@@ -129,6 +132,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   const storefront=layers.get('hwangridan-streetfronts.glb');
   const dance=storefront?.getObjectByName('shop_premium-dance-studio');
   if(dance)dance.visible=!has('premium-dance-building');
+  const lighthouse=layers.get('gampo-south-breakwater-lighthouse-city.glb');
+  if(lighthouse)lighthouse.visible=has('gampo');
   set('gampo',name=>({visible:!(haveRoadNetwork&&/^간선_중심선/.test(name)),cuts:[]}));
   const education=layers.get('education-exteriors.glb');
   const schoolMarker=education?.getObjectByName('Education_geunhwa-girls-middle');

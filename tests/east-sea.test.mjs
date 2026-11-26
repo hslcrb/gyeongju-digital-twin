@@ -78,3 +78,15 @@ test('shore packets stay out of regional ocean shader and use a finite wake on t
  assert.match(source,/pulseHash\(event\+55\.1\)/);
  assert.match(source,/fwidth\(shore\)/);
 });
+
+test('detached rock wash blends out instead of replacing the regional sea with a rectangle',()=>{
+ const g=new Group(),mat=new MeshStandardMaterial();mat.name='Sea_Munmu_Shore optical fade';
+ const m=new Mesh(new PlaneGeometry(),mat);m.name='동해_·_수심_·_Daewangam_visible_rock_wash';g.add(m);
+ createEastSea().install(g);
+ const shader={vertexShader:'#include <common>\n#include <begin_vertex>',fragmentShader:'#include <common>\n#include <normal_fragment_maps>',uniforms:{}};
+ mat.onBeforeCompile(shader);
+ assert.equal(mat.transparent,true);
+ assert.equal(mat.depthWrite,false);
+ assert.match(mat.customProgramCacheKey(),/rock-wash-v1/);
+ assert.match(shader.fragmentShader,/diffuseColor\.a\*=smoothstep\(\.015,\.22,shore\)/);
+});

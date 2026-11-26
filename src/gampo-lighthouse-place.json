@@ -1,0 +1,13 @@
+[{
+  "id":"gampo-south-breakwater",
+  "name":"감포항 남방파제등대",
+  "group":"감포 · 해안 경관",
+  "lat":35.8040522,
+  "lon":129.5092362,
+  "xy":[26916.1873949,-3105.894910],
+  "elevation":5.4,
+  "zoom":28,
+  "source":"https://www.openstreetmap.org/node/13739109729",
+  "detail":"공개 사진·항로표지 자료와 OSM 기준 흰 등대 외관 · 내부·등화 운영 제외",
+  "eyeOffsetMetres":[-22.7874,-2.9,12.5051]
+}]

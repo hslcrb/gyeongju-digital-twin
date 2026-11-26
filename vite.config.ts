@@ -112,6 +112,13 @@ const marketPlaces=marketData&&bytes('./assets/gyeongju-central-market-city.glb'
   ? JSON.parse(marketData.toString('utf8')) as {id:string;detail:string}[]:[];
 for(const place of marketPlaces)detail([place.id],'gyeongju-central-market-city.glb',4,place.detail,false,[.08,.22,-1]);
 const localViewMetadata=regionalPlaces.flatMap(p=>{
+  if(p.id==='daereungwon'&&bytes('./assets/daereungwon-exterior.glb'))return [{
+    ...p,xy:[108,685],zoom:235,elevation:41.749,detail:'지도에 기록된 봉분 16곳과 야외 보행선 17구간'
+  }];
+  if(p.id==='munmu'&&bytes('./assets/munmu-daewangam.glb'))return [{
+    ...p,xy:[24891.75,-10414],zoom:74,eyeOffsetMetres:[-73,50,77],
+    detail:'봉길리 앞 대왕암의 보이는 암초와 주변 물결 · 구체 치수는 근사'
+  }];
   if(p.id==='donggung'&&bytes('./assets/donggung-wolji.glb'))return [{
     ...p,zoom:185,detail:'실제 연못과 두 섬 · 복원 누각 세 동과 물가 석축'
   }];
@@ -120,6 +127,22 @@ const localViewMetadata=regionalPlaces.flatMap(p=>{
   }];
   return [];
 });
+detail(['daereungwon'],'daereungwon-exterior.glb',3,
+  '대릉원 외부 · OSM 봉분 16곳과 산책로 · 천마총·황남대총의 기록 치수 참고',false,[.55,.66,1]);
+const seokguramData=bytes('./src/seokguram-exterior-place.json');
+const seokguramPlaces=seokguramData&&bytes('./assets/seokguram-exterior.glb')
+  ? JSON.parse(seokguramData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of seokguramPlaces)detail([place.id],'seokguram-exterior.glb',4,place.detail,false,[.88,.26,.46]);
+const yangdongData=bytes('./src/yangdong-gwangajeong-place.json');
+const yangdongPlaces=yangdongData&&bytes('./assets/yangdong-gwangajeong.glb')
+  ? JSON.parse(yangdongData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of yangdongPlaces)detail([place.id],'yangdong-gwangajeong.glb',5,place.detail,false,place.frameDirection);
+const lighthouseData=bytes('./src/gampo-lighthouse-place.json');
+const lighthousePlaces=lighthouseData&&bytes('./assets/gampo-south-breakwater-lighthouse-city.glb')&&bytes('./assets/gampo.glb')
+  ? JSON.parse(lighthouseData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of lighthousePlaces)detail([place.id],'gampo-south-breakwater-lighthouse-city.glb',5,place.detail,false,[-1,.22,.5]);
+detail(['munmu'],'munmu-daewangam.glb',6,
+  '문무대왕릉 대왕암 · 실제 노출 규모와 공개 사진 기반 암초·포말 · 수중 제외',false,[-.72,.43,.76]);
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
@@ -208,7 +231,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "seokguram",
+    "name": "석굴암",
+    "group": "보문·토함산",
+    "lon": 129.349249363,
+    "lat": 35.794787912,
+    "detail": "목조 보호각의 공개 외관 · 실제 건물 외곽 기준, 높이·부재는 근사",
+    "source": "https://www.openstreetmap.org/way/372401044",
+    "zoom": 40,
+    "xy": [
+      12477.177,
+      -4135.454
+    ],
+    "elevation": 611.36707,
+    "eyeOffsetMetres": [
+      19,
+      5.7,
+      10
+    ]
+  }
+]

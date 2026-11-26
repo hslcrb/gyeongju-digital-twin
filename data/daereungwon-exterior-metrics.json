@@ -1,0 +1,150 @@
+{
+  "centerXYM": [
+    108,
+    685
+  ],
+  "modelBaseM": 83.498,
+  "viewNode": "daereungwon-focus",
+  "openTrailParts": 17,
+  "openTrailLengthM": 2531.1,
+  "moundFootprints": 16,
+  "waterPolygons": 1,
+  "meshes": {
+    "tumulus-382249563 \u00b7 solid mound": {
+      "vertices": 353,
+      "faces": 353
+    },
+    "tumulus-382249566 \u00b7 solid mound": {
+      "vertices": 485,
+      "faces": 485
+    },
+    "tumulus-382249567 \u00b7 solid mound": {
+      "vertices": 485,
+      "faces": 485
+    },
+    "tumulus-382249571 \u00b7 solid mound": {
+      "vertices": 617,
+      "faces": 617
+    },
+    "tumulus-382249572 \u00b7 solid mound": {
+      "vertices": 705,
+      "faces": 705
+    },
+    "geomchong \u00b7 solid mound": {
+      "vertices": 331,
+      "faces": 331
+    },
+    "tumulus-382249580 \u00b7 solid mound": {
+      "vertices": 617,
+      "faces": 617
+    },
+    "tumulus-382249584 \u00b7 solid mound": {
+      "vertices": 705,
+      "faces": 705
+    },
+    "tumulus-382249585 \u00b7 solid mound": {
+      "vertices": 661,
+      "faces": 661
+    },
+    "tumulus-382249587 \u00b7 solid mound": {
+      "vertices": 705,
+      "faces": 705
+    },
+    "tumulus-382249588 \u00b7 solid mound": {
+      "vertices": 397,
+      "faces": 397
+    },
+    "tumulus-382249590 \u00b7 solid mound": {
+      "vertices": 419,
+      "faces": 419
+    },
+    "michuwangneung \u00b7 solid mound": {
+      "vertices": 705,
+      "faces": 705
+    },
+    "tumulus-382249595 \u00b7 solid mound": {
+      "vertices": 485,
+      "faces": 485
+    },
+    "hwangnamdaechong \u00b7 coupled north and south mound": {
+      "vertices": 3170,
+      "faces": 3105
+    },
+    "cheonmachong \u00b7 solid mound": {
+      "vertices": 1937,
+      "faces": 1937
+    },
+    "open-trail-01 \u00b7 mapped pavers": {
+      "vertices": 256,
+      "faces": 254
+    },
+    "open-trail-02 \u00b7 surface unspecified": {
+      "vertices": 224,
+      "faces": 222
+    },
+    "open-trail-03 \u00b7 surface unspecified": {
+      "vertices": 320,
+      "faces": 318
+    },
+    "open-trail-04 \u00b7 surface unspecified": {
+      "vertices": 420,
+      "faces": 418
+    },
+    "open-trail-05 \u00b7 mapped pavers": {
+      "vertices": 112,
+      "faces": 110
+    },
+    "open-trail-06 \u00b7 surface unspecified": {
+      "vertices": 304,
+      "faces": 302
+    },
+    "open-trail-07 \u00b7 surface unspecified": {
+      "vertices": 124,
+      "faces": 122
+    },
+    "open-trail-08 \u00b7 surface unspecified": {
+      "vertices": 204,
+      "faces": 202
+    },
+    "open-trail-09 \u00b7 surface unspecified": {
+      "vertices": 636,
+      "faces": 634
+    },
+    "open-trail-10 \u00b7 surface unspecified": {
+      "vertices": 772,
+      "faces": 770
+    },
+    "open-trail-11 \u00b7 mapped pavers": {
+      "vertices": 1084,
+      "faces": 1082
+    },
+    "open-trail-12 \u00b7 surface unspecified": {
+      "vertices": 40,
+      "faces": 38
+    },
+    "open-trail-13 \u00b7 surface unspecified": {
+      "vertices": 144,
+      "faces": 142
+    },
+    "open-trail-14 \u00b7 surface unspecified": {
+      "vertices": 484,
+      "faces": 482
+    },
+    "open-trail-15 \u00b7 surface unspecified": {
+      "vertices": 96,
+      "faces": 94
+    },
+    "open-trail-16 \u00b7 surface unspecified": {
+      "vertices": 16,
+      "faces": 14
+    },
+    "open-trail-17 \u00b7 surface unspecified": {
+      "vertices": 40,
+      "faces": 38
+    },
+    "Mapped pond \u00b7 draped visual water": {
+      "vertices": 16,
+      "faces": 14
+    }
+  }
+}
