@@ -1,0 +1,1320 @@
+{
+  "osmWay": 1200047854,
+  "name": "경감로",
+  "source": "Existing corridor DSM; model applies 2× vertical exaggeration, not a grade survey",
+  "dsmSampleMetres": 250,
+  "sections": [
+    {
+      "eastNorthMetres": [
+        4750.27,
+        1603.29
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 213.604,
+      "field_crossfall_percent": -43.739,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.366,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.972,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": null
+    },
+    {
+      "eastNorthMetres": [
+        4753.8,
+        1606.72
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 212.912,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 10.0
+    },
+    {
+      "eastNorthMetres": [
+        4757.32,
+        1610.16
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 212.009,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4760.84,
+        1613.6
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 211.106,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4764.37,
+        1617.03
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 210.203,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4767.89,
+        1620.47
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 209.3,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4771.41,
+        1623.91
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 208.397,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4774.94,
+        1627.34
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 207.494,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4778.46,
+        1630.78
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 206.591,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4781.98,
+        1634.22
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 205.688,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4785.51,
+        1637.65
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 204.785,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4789.03,
+        1641.09
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 203.882,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4792.55,
+        1644.53
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 202.98,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4796.08,
+        1647.96
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 202.077,
+      "field_crossfall_percent": -35.077,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.155,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.455,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4799.6,
+        1651.4
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 201.174,
+      "field_crossfall_percent": -37.422,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.254,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.554,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.5
+    },
+    {
+      "eastNorthMetres": [
+        4802.8,
+        1653.7
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 200.665,
+      "field_crossfall_percent": -37.422,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.254,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.554,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.5
+    },
+    {
+      "eastNorthMetres": [
+        4806.0,
+        1656.0
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 200.156,
+      "field_crossfall_percent": -37.422,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.254,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.554,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.5
+    },
+    {
+      "eastNorthMetres": [
+        4809.2,
+        1658.3
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 199.648,
+      "field_crossfall_percent": -37.422,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.254,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.554,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.5
+    },
+    {
+      "eastNorthMetres": [
+        4812.4,
+        1660.6
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 199.139,
+      "field_crossfall_percent": -38.198,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.286,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.586,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.75
+    },
+    {
+      "eastNorthMetres": [
+        4815.77,
+        1662.7
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 198.726,
+      "field_crossfall_percent": -38.198,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.286,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.586,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.75
+    },
+    {
+      "eastNorthMetres": [
+        4819.15,
+        1664.8
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 198.313,
+      "field_crossfall_percent": -38.198,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.286,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.586,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.75
+    },
+    {
+      "eastNorthMetres": [
+        4822.52,
+        1666.9
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 197.9,
+      "field_crossfall_percent": -38.198,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.286,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.586,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.75
+    },
+    {
+      "eastNorthMetres": [
+        4825.9,
+        1669.0
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 197.487,
+      "field_crossfall_percent": -38.914,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.316,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.616,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4829.25,
+        1670.72
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 197.214,
+      "field_crossfall_percent": -38.914,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.316,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.616,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4832.6,
+        1672.45
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 196.94,
+      "field_crossfall_percent": -38.914,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.316,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.616,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4835.95,
+        1674.18
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 196.667,
+      "field_crossfall_percent": -38.914,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.316,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.616,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4839.3,
+        1675.9
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 196.393,
+      "field_crossfall_percent": -39.573,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.344,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.644,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.25
+    },
+    {
+      "eastNorthMetres": [
+        4843.12,
+        1677.15
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 196.354,
+      "field_crossfall_percent": -39.573,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.344,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.644,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.25
+    },
+    {
+      "eastNorthMetres": [
+        4846.95,
+        1678.4
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 196.314,
+      "field_crossfall_percent": -39.573,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.344,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.644,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.25
+    },
+    {
+      "eastNorthMetres": [
+        4850.78,
+        1679.65
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 196.275,
+      "field_crossfall_percent": -39.573,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.344,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.644,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.25
+    },
+    {
+      "eastNorthMetres": [
+        4854.6,
+        1680.9
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 196.235,
+      "field_crossfall_percent": -39.231,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.33,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.63,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4859.43,
+        1681.67
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 196.494,
+      "field_crossfall_percent": -39.231,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.33,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.63,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4864.27,
+        1682.43
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 196.752,
+      "field_crossfall_percent": -39.231,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.33,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.63,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4869.1,
+        1683.2
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 197.01,
+      "field_crossfall_percent": -38.788,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.311,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.611,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4873.25,
+        1683.58
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 197.34,
+      "field_crossfall_percent": -38.788,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.311,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.611,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4877.4,
+        1683.95
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 197.669,
+      "field_crossfall_percent": -38.788,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.311,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.611,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4881.55,
+        1684.33
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 197.998,
+      "field_crossfall_percent": -38.788,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.311,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.611,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 6.0
+    },
+    {
+      "eastNorthMetres": [
+        4885.7,
+        1684.7
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 198.327,
+      "field_crossfall_percent": -37.616,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.262,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.562,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.5
+    },
+    {
+      "eastNorthMetres": [
+        4890.38,
+        1684.58
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 198.904,
+      "field_crossfall_percent": -37.616,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.262,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.562,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.5
+    },
+    {
+      "eastNorthMetres": [
+        4895.06,
+        1684.46
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 199.482,
+      "field_crossfall_percent": -37.616,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.262,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.562,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.5
+    },
+    {
+      "eastNorthMetres": [
+        4899.74,
+        1684.34
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 200.059,
+      "field_crossfall_percent": -37.616,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.262,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.562,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.5
+    },
+    {
+      "eastNorthMetres": [
+        4904.42,
+        1684.22
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 200.636,
+      "field_crossfall_percent": -37.616,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.262,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.562,
+      "tie_out_left_m": 2.25,
+      "tie_out_right_m": 5.5
+    },
+    {
+      "eastNorthMetres": [
+        4909.1,
+        1684.1
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 201.213,
+      "field_crossfall_percent": -36.687,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.223,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.523,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 5.25
+    },
+    {
+      "eastNorthMetres": [
+        4913.98,
+        1683.64
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 201.942,
+      "field_crossfall_percent": -36.687,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.223,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.523,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 5.25
+    },
+    {
+      "eastNorthMetres": [
+        4918.86,
+        1683.18
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 202.671,
+      "field_crossfall_percent": -36.687,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.223,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.523,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 5.25
+    },
+    {
+      "eastNorthMetres": [
+        4923.74,
+        1682.72
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 203.399,
+      "field_crossfall_percent": -36.687,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.223,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.523,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 5.25
+    },
+    {
+      "eastNorthMetres": [
+        4928.62,
+        1682.26
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 204.129,
+      "field_crossfall_percent": -36.705,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.224,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.523,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 5.25
+    },
+    {
+      "eastNorthMetres": [
+        4933.5,
+        1681.8
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 204.878,
+      "field_crossfall_percent": -35.803,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.191,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.481,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4937.98,
+        1680.96
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 205.758,
+      "field_crossfall_percent": -36.008,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.194,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.494,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 5.0
+    },
+    {
+      "eastNorthMetres": [
+        4942.46,
+        1680.12
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 206.64,
+      "field_crossfall_percent": -36.008,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.194,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.494,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 5.0
+    },
+    {
+      "eastNorthMetres": [
+        4946.94,
+        1679.28
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 207.523,
+      "field_crossfall_percent": -36.008,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.194,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.494,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 5.0
+    },
+    {
+      "eastNorthMetres": [
+        4951.42,
+        1678.44
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 208.406,
+      "field_crossfall_percent": -36.008,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.194,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.494,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 5.0
+    },
+    {
+      "eastNorthMetres": [
+        4955.9,
+        1677.6
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 209.289,
+      "field_crossfall_percent": -35.123,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.157,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.457,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4959.9,
+        1676.67
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 210.148,
+      "field_crossfall_percent": -35.123,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.157,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.457,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4963.9,
+        1675.73
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 211.008,
+      "field_crossfall_percent": -35.123,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.157,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.457,
+      "tie_out_left_m": 2.0,
+      "tie_out_right_m": 4.75
+    },
+    {
+      "eastNorthMetres": [
+        4967.9,
+        1674.8
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 211.868,
+      "field_crossfall_percent": -31.857,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.02,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.32,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 4.0
+    },
+    {
+      "eastNorthMetres": [
+        4972.03,
+        1673.2
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 213.003,
+      "field_crossfall_percent": -31.857,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.02,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.32,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 4.0
+    },
+    {
+      "eastNorthMetres": [
+        4976.17,
+        1671.6
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 214.139,
+      "field_crossfall_percent": -31.857,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 1.02,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.32,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 4.0
+    },
+    {
+      "eastNorthMetres": [
+        4980.3,
+        1670.0
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 215.275,
+      "field_crossfall_percent": -30.255,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.953,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.253,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 3.5
+    },
+    {
+      "eastNorthMetres": [
+        4984.36,
+        1668.14
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 216.503,
+      "field_crossfall_percent": -30.255,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.953,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.253,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 3.5
+    },
+    {
+      "eastNorthMetres": [
+        4988.42,
+        1666.28
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 217.731,
+      "field_crossfall_percent": -30.255,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.953,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.253,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 3.5
+    },
+    {
+      "eastNorthMetres": [
+        4992.48,
+        1664.42
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 218.959,
+      "field_crossfall_percent": -30.255,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.953,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.253,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 3.5
+    },
+    {
+      "eastNorthMetres": [
+        4996.54,
+        1662.56
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 220.188,
+      "field_crossfall_percent": -30.255,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.953,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.253,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 3.5
+    },
+    {
+      "eastNorthMetres": [
+        5000.6,
+        1660.7
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 221.317,
+      "field_crossfall_percent": -28.803,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.854,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.23,
+      "tie_out_left_m": 1.25,
+      "tie_out_right_m": 3.5
+    },
+    {
+      "eastNorthMetres": [
+        5003.96,
+        1658.46
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 222.334,
+      "field_crossfall_percent": -30.73,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.973,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.273,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 3.75
+    },
+    {
+      "eastNorthMetres": [
+        5007.32,
+        1656.22
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 223.309,
+      "field_crossfall_percent": -30.73,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.973,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.273,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 3.75
+    },
+    {
+      "eastNorthMetres": [
+        5010.68,
+        1653.98
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 224.284,
+      "field_crossfall_percent": -30.73,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.973,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.273,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 3.75
+    },
+    {
+      "eastNorthMetres": [
+        5014.04,
+        1651.74
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 225.259,
+      "field_crossfall_percent": -30.73,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.973,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.273,
+      "tie_out_left_m": 1.5,
+      "tie_out_right_m": 3.75
+    },
+    {
+      "eastNorthMetres": [
+        5017.4,
+        1649.5
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 226.234,
+      "field_crossfall_percent": -26.315,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.787,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.087,
+      "tie_out_left_m": 1.25,
+      "tie_out_right_m": 2.75
+    },
+    {
+      "eastNorthMetres": [
+        5020.7,
+        1646.4
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 227.542,
+      "field_crossfall_percent": -26.315,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.787,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.087,
+      "tie_out_left_m": 1.25,
+      "tie_out_right_m": 2.75
+    },
+    {
+      "eastNorthMetres": [
+        5024.0,
+        1643.3
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 228.85,
+      "field_crossfall_percent": -26.315,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.787,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.087,
+      "tie_out_left_m": 1.25,
+      "tie_out_right_m": 2.75
+    },
+    {
+      "eastNorthMetres": [
+        5027.3,
+        1640.2
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 230.158,
+      "field_crossfall_percent": -26.315,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.787,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.087,
+      "tie_out_left_m": 1.25,
+      "tie_out_right_m": 2.75
+    },
+    {
+      "eastNorthMetres": [
+        5030.6,
+        1637.1
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 231.466,
+      "field_crossfall_percent": -26.315,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.787,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 1.087,
+      "tie_out_left_m": 1.25,
+      "tie_out_right_m": 2.75
+    },
+    {
+      "eastNorthMetres": [
+        5033.9,
+        1634.0
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 232.774,
+      "field_crossfall_percent": -22.131,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.612,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 0.912,
+      "tie_out_left_m": 1.0,
+      "tie_out_right_m": 2.25
+    },
+    {
+      "eastNorthMetres": [
+        5036.94,
+        1630.24
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 234.331,
+      "field_crossfall_percent": -22.131,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.612,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 0.912,
+      "tie_out_left_m": 1.0,
+      "tie_out_right_m": 2.25
+    },
+    {
+      "eastNorthMetres": [
+        5039.98,
+        1626.48
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 235.889,
+      "field_crossfall_percent": -22.131,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.612,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 0.912,
+      "tie_out_left_m": 1.0,
+      "tie_out_right_m": 2.25
+    },
+    {
+      "eastNorthMetres": [
+        5043.02,
+        1622.72
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 237.446,
+      "field_crossfall_percent": -22.131,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.612,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 0.912,
+      "tie_out_left_m": 1.0,
+      "tie_out_right_m": 2.25
+    },
+    {
+      "eastNorthMetres": [
+        5046.06,
+        1618.96
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 239.003,
+      "field_crossfall_percent": -22.131,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.612,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 0.912,
+      "tie_out_left_m": 1.0,
+      "tie_out_right_m": 2.25
+    },
+    {
+      "eastNorthMetres": [
+        5049.1,
+        1615.2
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 240.561,
+      "field_crossfall_percent": -18.17,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.445,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 0.745,
+      "tie_out_left_m": 0.75,
+      "tie_out_right_m": 1.75
+    },
+    {
+      "eastNorthMetres": [
+        5051.64,
+        1611.16
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 242.213,
+      "field_crossfall_percent": -18.17,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.445,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 0.745,
+      "tie_out_left_m": 0.75,
+      "tie_out_right_m": 1.75
+    },
+    {
+      "eastNorthMetres": [
+        5054.19,
+        1607.11
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 243.866,
+      "field_crossfall_percent": -18.17,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.445,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 0.745,
+      "tie_out_left_m": 0.75,
+      "tie_out_right_m": 1.75
+    },
+    {
+      "eastNorthMetres": [
+        5056.73,
+        1603.07
+      ],
+      "design_review_required": true,
+      "centre_deck_m": 245.518,
+      "field_crossfall_percent": -18.17,
+      "design_crossfall_percent": -4.0,
+      "left_cut_m": 0.445,
+      "right_cut_m": 0,
+      "left_fill_m": 0,
+      "right_fill_m": 0.745,
+      "tie_out_left_m": 0.75,
+      "tie_out_right_m": 1.75
+    }
+  ]
+}
