@@ -1,0 +1,73 @@
+{
+  "source": {
+    "way": 1138401440,
+    "url": "https://www.openstreetmap.org/way/1138401440",
+    "revision": "2025-02-05T07:48:33Z",
+    "licence": "ODbL-1.0",
+    "officialAerial": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=1584",
+    "coverage": "Public main facade and visible west wing only; divide aggregate OSM outline by official campus aerial, not a survey."
+  },
+  "main": {
+    "center": [
+      1249.4177,
+      2693.1673
+    ],
+    "datum": 96.24335,
+    "angle": -0.01140869,
+    "frontWidth": 53.5766,
+    "coreDepth": 18.5602,
+    "outline": [
+      [
+        -26.7883,
+        -9.2801
+      ],
+      [
+        26.7883,
+        -9.2801
+      ],
+      [
+        26.7899,
+        -3.0896
+      ],
+      [
+        24.7895,
+        2.1556
+      ],
+      [
+        24.7987,
+        9.2575
+      ],
+      [
+        -27.7314,
+        9.3027
+      ]
+    ],
+    "westWing": [
+      [
+        -40.0311,
+        -26.5022
+      ],
+      [
+        -26.7905,
+        -26.4956
+      ],
+      [
+        -26.7883,
+        -9.2801
+      ],
+      [
+        -27.7314,
+        9.3027
+      ],
+      [
+        -27.7298,
+        13.9039
+      ],
+      [
+        -40.0228,
+        13.9081
+      ]
+    ],
+    "forecourt": "photo-informed public paved strip; approximate limits only"
+  }
+}
