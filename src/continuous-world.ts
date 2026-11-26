@@ -307,3 +307,12 @@ export function presentationFor(
   };
 }
 
+
+
+/** A far view may still be framed through a nearby colonnade. Heights are in view metres. */
+export function detailCameraNear(distanceKm:number,nearMetres?:number){
+  if(nearMetres!==undefined&&Number.isFinite(nearMetres)&&nearMetres>0){
+    return Math.max(.0002,Math.min(.012,nearMetres/1000));
+  }
+  return Math.max(.0002,Math.min(.012,distanceKm*.025));
+}

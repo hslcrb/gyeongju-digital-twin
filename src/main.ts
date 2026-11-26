@@ -30,8 +30,8 @@ import {dressStreetfront,setStreetDampness} from './street-material';
 import {chooseWeatherPreset,sampleForecast,readForecast} from './street-weather';
 import {createDrakenScene} from './draken-scene';
 import type {CircuitSource} from './draken-ride';
-import {applyWorldComposition,bomunPavilion,nawonClearing,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
-type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,number];modelNode?:string; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
+import {applyWorldComposition,bomunPavilion,nawonClearing,createContinuousWorld,detailCameraNear,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
+type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,number];modelNode?:string;frameFovDegrees?:number;frameNearMetres?:number; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
@@ -514,9 +514,10 @@ const world=createContinuousWorld(cityRoot,
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
     draw();
   });
-function setCamera(center:Vector3,direction:Vector3,distance:number,fov=42){
+function setCamera(center:Vector3,direction:Vector3,distance:number,fov=42,nearMetres?:number){
   camera.fov=fov;
-  camera.near = Math.max(.00020, Math.min(.012,distance*.025));
+  camera.near=detailCameraNear(distance,nearMetres);
+  map.dataset.cameraNearMetres=(camera.near*1000).toFixed(2);
   camera.far=300;
   camera.updateProjectionMatrix();
   controls.target.copy(center);
@@ -559,7 +560,7 @@ function show(p:Place){
     const center=new Vector3(p.xy[0]/1000,p.elevation*2/1000,-p.xy[1]/1000);
     if(p.eyeOffsetMetres&&model){
       const delta=new Vector3(...p.eyeOffsetMetres);
-      setCamera(center,delta,delta.length()/1000,p.id==='bulguksa-court'?Math.min(113,2*Math.atan(Math.tan(Math.PI*47/180)/camera.aspect)*180/Math.PI):51);
+      setCamera(center,delta,delta.length()/1000,p.frameFovDegrees??(p.id==='bulguksa-court'?Math.min(113,2*Math.atan(Math.tan(Math.PI*47/180)/camera.aspect)*180/Math.PI):51),p.frameNearMetres);
     }else if(spec?.frameNode){
       // Keep the eye inside Poseok-ro's street section, not across it in the next building.
       // Metadata xy lies on the façade edge, unlike the origin used for whole buildings.
