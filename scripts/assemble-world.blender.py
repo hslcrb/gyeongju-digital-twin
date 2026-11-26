@@ -43,10 +43,12 @@ have_roads=road_tiles <= names
 # collections if a user assembles a focused subset without the host GLB.
 host_dependency={
     'ryomi-hanok-front':'city-detail',
+    'misil-cafe-frontage':'city-detail',
     'hwangnam-sand-storefront':'city-detail',
     'seongdong-market-entrance':'city-detail',
     'hwangnam-civic-exterior-city':'city-detail',
     'cheoksa-north-rock':'gampo',
+    'gampo-yongoreum-plaza':'gampo',
     'gampo-south-breakwater-lighthouse-city':'gampo',
     'gampo-public-market-exterior-city':'gampo',
     'oryu-pine-strips-city':'gampo-nature-coast',

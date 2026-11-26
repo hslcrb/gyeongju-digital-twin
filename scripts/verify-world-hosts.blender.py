@@ -13,6 +13,7 @@ def visible_roles(has_hosts):
     for name,host in [
         ('ryomi-hanok-front','city-detail'),('hwangnam-sand-storefront','city-detail'),
         ('cheoksa-north-rock','gampo'),('gampo-south-breakwater-lighthouse-city','gampo'),
+        ('misil-cafe-frontage','city-detail'),('gampo-yongoreum-plaza','gampo'),
     ]:
         c=layer(name)
         assert any(o.type=='MESH' for o in c.objects),name
