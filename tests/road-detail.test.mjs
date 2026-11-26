@@ -58,5 +58,30 @@ test('source-derived paint and mapped lamps are separate from estimated lit-way 
   assert.ok(names.some(name=>name.startsWith('Marking_LaneTagged_')));
   assert.ok(names.some(name=>name.startsWith('Lamp_LitWay_Estimate_')));
   assert.equal(names.some(name=>name.startsWith('Lamp_OSM_Node_')),Boolean(metrics.mapped_poles));
-  assert.ok(metrics.underground_source_only>0);
+});
+
+test('every pinned road part produces a Blender face and grade-separated roads remain distinct',async()=>{
+  const source=JSON.parse(gunzipSync(readFileSync(file('data/road-detail.osm.odbl.json.gz'))));
+  const coverage=JSON.parse(readFileSync(file('data/road-mesh-coverage.json')));
+  const entries=new Map(coverage.ways.map(([id,parts])=>[id,parts]));
+  assert.equal(entries.size,source.ways.length);
+  assert.equal(coverage.pbf_sha256,source.pbf_sha256);
+  for (const [id,t,parts] of source.ways) {
+    const passage=t.tunnel==='building_passage' && !(Number(t.layer)<0);
+    const covered=!passage && ((t.tunnel && !['no','false','0'].includes(t.tunnel)) || Number(t.layer)<0);
+    const label=passage?'passage':covered?'below-grade':'surface';
+    const baked=entries.get(id);
+    assert.equal(baked?.length,parts.length,'parts for OSM way '+id);
+    for (const [kind,faces] of baked) {
+      assert.equal(kind,label,'grade for way '+id);
+      assert.ok(Number.isInteger(faces) && faces>0,'faces for way '+id);
+    }
+  }
+  const underground=await asset('road-below-grade',750_000);
+  assert.ok(underground.children.some(n=>n.name.startsWith('Underground_')));
+  let triangles=0;
+  underground.traverse(n=>{if(n.isMesh)triangles+=(n.geometry.index?.count??n.geometry.attributes.position.count)/3});
+  assert.ok(triangles>1000);
+  const runtime=readFileSync(file('src/continuous-world.ts'),'utf8');
+  assert.doesNotMatch(runtime,/road-below-grade/,'buried roadway cannot leak through terrain in the default surface view');
 });

@@ -87,6 +87,8 @@ try {
     }
     assert.ok(streamed,'passive loading must finish without clicks');
     const mountedBefore=await modelList();
+    assert.ok(!mountedBefore.includes('road-below-grade.glb'));
+    assert.ok(!req.slice(first).includes('/road-below-grade.glb'),'street view never downloads the inspection-only roadbeds');
     for(const m of ['gyeongju.glb','city-detail.glb','geunhwa-middle-exterior.glb','cheomseongdae.glb','woljeonggyo.glb','hwangnamgwan.glb','hwangridan-center.glb','education-exteriors.glb','gampo-corridor.glb']){
       if(hasModel(m))assert.ok(mountedBefore.includes(m),m+' must be present before place click');
     }

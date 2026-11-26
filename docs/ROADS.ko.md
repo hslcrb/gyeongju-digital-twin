@@ -7,8 +7,9 @@ Geofabrik 대한민국 OSM 추출의 **복제 순번 4503**, **2026-11-24 21:21:
 | 수치 | 기준 |
 | --- | --- |
 | 21,152 | 도시 경계와 교차하는 추출 도로·보행로 way의 고유 ID. `access=private/no` 제외. |
-| 21,108 | 실제 Blender에서 도로 표면 메시로 그려진 조각. 여러 조각으로 잘라진 way가 있다. |
-| 386 | 터널·음수층으로 분류해 지상 도색을 피한 원자료 way. 원자료에는 보존했다. |
+| 21,494 | 지상과 지하를 포함해 Blender에서 도로 면을 생성한 조각. 모든 입력 ID와 조각을 검산했다. |
+| 21,116 | 현재 직접 표시하는 지상 노면 조각. 이 중 8개는 같은 지표 높이의 건물 통과로다. |
+| 378 | 터널 또는 지하차도 노면 조각. Blender 별도 레이어에 있으며 기본 웹 화면에서는 요청하지 않는다. |
 | 1,371 | 교량/양수층으로 분류한 way. 표고는 설계도나 실측이 아닌 지형 위 높이 근사다. |
 | 885 | 원자료에 `lanes`가 있는 way. 이 중 길이·방식 조건을 통과한 781조각만 도색했다. |
 | 162 / 30 | 공개 횡단보도 노드 / 도색 태그 근거가 있고 도로에 안정적으로 붙인 횡단보도. |
@@ -61,3 +62,22 @@ blender out/road-detail.blend
 ```
 
 [연속 장면](CONTINUOUS-WORLD.ko.md)에서는 노면 다섯 타일이 모두 준비되기 전까지 이전 도로를 유지한다. 이후 외곽에만 도로가 있던 구역까지 새 노면이 동시에 교체되며, 철도·요금소·방파제는 기존 장면에 남는다. 차선과 조명 위치는 표와 같은 분류를 따른다.
+
+
+## 후속 작업: 빠진 도로까지 전부 메시화
+
+초기 버전은 도로의 지표면을 안전하게 그리기 위해 터널과 음수 레이어 386개를 건너뛰었다. 그러면 목록의 21,152개 ID를 실제 메시와 일대일로 대응시킬 수 없다. 같은 원본 스냅샷으로 되돌아가 각 ID의 경계 절단 조각을 하나씩 검사했다. 길이가 너무 짧거나 점이 겹쳐 채울 수 없는 조각을 조용히 넘기는 대신, 오류에 OSM ID와 조각 번호를 남기고 전체 생성을 실패시키도록 했다. 아래 수치는 2026-11-24 Geofabrik 공개 추출 중 적용 대상인 **21개 도로·보행로 분류**와 기존 접근 태그 제외 조건을 유지한 결과다. OSM에 없는 길, `access=private/no`, 행정 경계 밖, 공사 예정 선형까지 모두 포착했다는 뜻은 아니다.
+
+`tunnel=building_passage`이면서 음수층이 아닌 8개는 지표 높이의 건물 통과로로, 그 외 터널 및 음수층 378개는 지하 노면으로 분리했다. [OSM 터널 태그](https://wiki.openstreetmap.org/wiki/Key:tunnel) 및 [레이어 태그](https://wiki.openstreetmap.org/wiki/Key:layer)에서 높이 관계를 읽되 이를 실측 깊이로 해석하지 않았다. 지하 노면 표고는 같은 지표 보간에서 층당 3.2m를 빼는 단순 검토용 근사다. 터널 단면·포털·경사·내벽을 측량한 모델이나 주행 시뮬레이션이 아니다. 확인 근거 없이 지하 도색·가로등을 추가하지 않았다.
+
+`road-mesh-coverage.json`은 원본 PBF 해시와 각 way ID의 원본 순서별 `[분류, 면 수]`를 남긴다. 전체 21,152개 ID와 21,494개 조각이 대응하고, 모든 조각이 적어도 한 면을 생성했다. 378개 지하 조각의 `road-below-grade.glb`는 원본과 같은 좌표로 따로 내보냈다. 통합 Blender에서는 같은 도시 파일의 `City · road-below-grade` 컬렉션에 있으며 기본적으로 숨겨져 있다. 지하 노면만 볼 때 Blender Outliner에서 이 컬렉션을 켜고 지형을 숨긴다. 옛 지상 대체 도로 메시도 삭제하지 않고, 새 타일이 모두 있을 때 기본 표시에서 숨겼다. 웹은 지하 GLB를 기본 도로망 목록에 넣지 않아 지표가 비거나 카메라가 아래를 돌아도 불필요하게 내려받거나 표면에 드러나지 않는다.
+
+![Blender 도로망 전수검사 렌더. 청색은 지상, 주황은 일부러 위로 띄워 표시한 지하 노면](renders/gyeongju-road-coverage.jpg)
+
+검토 렌더만 지하 노면을 위로 띄운 평면도다. 실제 원본이나 운영 뷰어에는 높이 보정이 적용되지 않는다. 압축 뒤 지상 다섯 타일 중 중앙·남동 타일만 달라졌고, 차선·가로등 GLB와 나머지 세 타일은 바이트까지 동일하다. 도로 Blender 이진 조각은 6개, SHA-256 `9941874110fe104da33265067aa07cc06d7ecddffe02c050c8bd214fd0484e5c`로 복원된다.
+
+```sh
+node scripts/unpack-world-glbs.mjs out/world-editable
+blender -b --python-exit-code 1 --python scripts/assemble-world.blender.py -- out/world-editable out/gyeongju-world.blend
+blender -b --python-exit-code 1 --python scripts/render-road-coverage.py -- out/roads/road-detail.blend docs/renders/gyeongju-road-coverage.jpg
+```

@@ -1,4 +1,4 @@
-"""Bake the pinned OSM road survey into Blender and two static, georeferenced GLBs."""
+"""Bake the pinned OSM road survey into Blender and static, georeferenced GLBs."""
 import argparse
 from collections import Counter, defaultdict
 import gzip
@@ -54,9 +54,14 @@ def contains(box,x,y):
     a,b,c,d=box
     return a<=x<=c and b<=y<=d
 
-def underground(tags):
-    return (tags.get('tunnel','no') not in {'no','false','0'}
-            or finite_num(tags.get('layer'),0,-9,9)<0)
+def grade(tags):
+    layer=finite_num(tags.get('layer'),0,-9,9)
+    tunnel=tags.get('tunnel','no')
+    if tunnel=='building_passage' and layer>=0:
+        return 'passage'
+    if tunnel not in {'no','false','0'} or layer<0:
+        return 'below-grade'
+    return 'surface'
 
 def elevated(tags):
     return tags.get('bridge','no') not in {'no','false','0'} or finite_num(tags.get('layer'),0,-9,9)>0
@@ -130,6 +135,7 @@ def main():
     parser.add_argument('--out',type=Path,required=True)
     a=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     a.out.mkdir(parents=True,exist_ok=True)
+    stats.clear()
     data,region,gampo=map(read,(a.input,a.region,a.gampo))
     if data['boundary_code']!='47130' or data['projection_origin']!=gampo['origin']:
         raise ValueError('road source does not use project coordinates')
@@ -146,7 +152,8 @@ def main():
     collections={}
     for key,label in (('Surface','01 · OSM draped road surfaces'),
                       ('Marking','02 · Lane and crossing visualization'),
-                      ('Lamp','03 · Mapped and estimated poles')):
+                      ('Lamp','03 · Mapped and estimated poles'),
+                      ('Underground','04 · Roadbeds below grade (estimated heights)')):
         c=bpy.data.collections.new(label); scene.collection.children.link(c); collections[key]=c
     materials={}
     for key,c in PALETTE.items():
@@ -174,19 +181,24 @@ def main():
             indices.append(i)
         if len(set(indices))>=3:
             faces.append(tuple(indices))
+            return 1
+        return 0
     def strip(category,what,color,pts,ms,start,stop,delta,width,t,lift):
-        if stop-start<.04:return
-        sampled=resample(pts,ms,start,stop,36 if category=='Surface' else 7)
+        if stop-start<.04:return 0
+        sampled=resample(pts,ms,start,stop,36 if category in {'Surface','Underground'} else 7)
+        depth=3.2*max(1,-finite_num(t.get('layer'),0,-9,9))
         def edges(row):
             x,y,tx,ty,_=row
             # A single cross section avoids draped paint leaking through the road.
-            z=deck(t,x,y)+lift
+            z=(level(x,y)-depth if category=='Underground' else deck(t,x,y))+lift
             return [(x-ty*(delta+half),y+tx*(delta+half),z) for half in (-width*.5,width*.5)]
         old=edges(sampled[0])
+        faces=0
         for point in sampled[1:]:
             pair=edges(point)
-            face(category,what,color,[old[0],pair[0],pair[1],old[1]])
+            faces+=face(category,what,color,[old[0],pair[0],pair[1],old[1]])
             old=pair
+        return faces
     def block(what,color,xy,z,h,lo,hi,angle=0):
         ux,uy=math.cos(angle),math.sin(angle)
         x,y=xy
@@ -209,22 +221,40 @@ def main():
         block(what,'Lens',tip,z+height-.04,.045,.40,.22,angle)
     road_cells=defaultdict(list)
     lit=[]
+    coverage=[]
     for oid,t,routes in data['ways']:
         kind=t['highway']
-        if underground(t):
-            stats['underground_source_only']+=1
-            continue
+        placement=grade(t)
+        buried=placement=='below-grade'
         w,mat=road_params(t)
-        if elevated(t):stats['elevated_approximation']+=1
+        stats['meshed_ways']+=1
+        if buried: stats['below_grade_ways']+=1
+        if placement=='passage': stats['building_passage_ways']+=1
+        if not buried and elevated(t):stats['elevated_approximation']+=1
         n=count(t.get('lanes'))
-        for points in routes:
+        part_coverage=[]
+        coverage.append([oid,part_coverage])
+        for part,points in enumerate(routes):
             pts=[p for i,p in enumerate(points) if not i or math.dist(points[i-1],p)>.005]
-            if len(pts)<2: continue
+            if len(pts)<2:
+                raise ValueError(f'road {oid} part {part} has no usable segment')
             ms=members(pts)
             end=ms[-1]
-            if end<.08:continue
-            strip('Surface','Public',mat,pts,ms,0,end,0,w,t,0)
-            stats['rendered_surface_parts']+=1
+            if buried:
+                faces=strip('Underground','Roadbed',mat,pts,ms,0,end,0,w,t,0)
+                stats['below_grade_parts']+=1
+            else:
+                label='BuildingPassage' if placement=='passage' else 'Public'
+                faces=strip('Surface',label,mat,pts,ms,0,end,0,w,t,0)
+                stats['rendered_surface_parts']+=1
+                if placement=='passage': stats['building_passage_parts']+=1
+            if faces==0:
+                raise ValueError(f'road {oid} part {part} did not produce a roadbed face')
+            part_coverage.append([placement,faces])
+            stats['meshed_parts']+=1
+            if buried or placement=='passage':
+                # Do not infer open-air crossings or lamps in covered space.
+                continue
             if kind in MOTOR and not elevated(t):
                 for p,q in zip(pts,pts[1:]):
                     for i in range(math.floor(min(p[0],q[0])/35),math.floor(max(p[0],q[0])/35)+1):
@@ -317,7 +347,7 @@ def main():
         n=f'{cat}_{what}_{palette}_{tx}_{ty}'
         mesh=bpy.data.meshes.new(n)
         mesh.from_pydata(v,[],f)
-        if cat in {'Surface','Marking'}:
+        if cat in {'Surface','Marking','Underground'}:
             for polygon in mesh.polygons:polygon.use_smooth=True
         mesh.update()
         obj=bpy.data.objects.new(n,mesh)
@@ -329,6 +359,8 @@ def main():
             else:
                 sector=('north' if ty>=0 else 'south')+('west' if tx<0 else 'east')
             targets['road-network-'+sector].append(obj)
+        elif cat == 'Underground':
+            targets['road-below-grade'].append(obj)
         else:
             targets['road-detail'].append(obj)
     scene['source']='Geofabrik South Korea · © OpenStreetMap contributors · ODbL'
@@ -341,6 +373,7 @@ def main():
         for obj in objs: obj.select_set(True)
         bpy.ops.export_scene.gltf(filepath=str(a.out/(name+'-raw.glb')),export_format='GLB',use_selection=True)
     (a.out/'road-detail-metrics.json').write_text(json.dumps(dict(stats),indent=2)+'\n')
+    (a.out/'road-mesh-coverage.json').write_text(json.dumps({'pbf_sha256':data['pbf_sha256'],'ways':coverage},separators=(',',':'))+'\n')
     print(dict(stats))
 
 if __name__=='__main__':

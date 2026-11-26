@@ -1,9 +1,14 @@
 {
-  "rendered_surface_parts": 21108,
+  "meshed_ways": 21152,
+  "rendered_surface_parts": 21116,
+  "meshed_parts": 21494,
   "lane_tagged_rendered_parts": 781,
   "elevated_approximation": 1371,
-  "underground_source_only": 386,
+  "below_grade_ways": 378,
+  "below_grade_parts": 378,
   "lit_yes_rendered_parts": 24,
+  "building_passage_ways": 8,
+  "building_passage_parts": 8,
   "crossings_with_marking_evidence": 30,
   "estimated_poles": 546
 }
