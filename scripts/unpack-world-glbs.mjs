@@ -3,7 +3,7 @@ import {readdir,readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {applyEditableFaceExclusion,decodeEditableGlb,uniteEditableFaceSpecs} from './world-editable-glb.mjs';
-import {deriveBusCurrentProxy,deriveGyochonCurrentProxy} from './derive-gyochon-proxy-triangles.mjs';
+import {deriveBusCurrentProxy,deriveEupseongCurrentProxy,deriveGyochonCurrentProxy} from './derive-gyochon-proxy-triangles.mjs';
 
 const source=fileURLToPath(new URL('../assets/',import.meta.url));
 const [output='out/world-editable',...only]=process.argv.slice(2);
@@ -14,6 +14,7 @@ if(only.some(n=>!safe(n)))throw Error('Use embedded city-layer .glb basenames on
 const ownerDerivations=[
  ['gyochon-choi-exterior',deriveGyochonCurrentProxy],
  ['gyeongju-bus-terminals-exterior',deriveBusCurrentProxy],
+ ['gyeongju-eupseong-exterior',deriveEupseongCurrentProxy],
 ].filter(([name])=>files.includes(name+'.glb'));
 await mkdir(dest,{recursive:true});
 for(const file of files){

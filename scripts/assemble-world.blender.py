@@ -19,7 +19,7 @@ scene.unit_settings.system='METRIC'
 scene['source']='Existing Blender-derived GLBs georeferenced in km. Editable assembly scales them to metres.'
 scene['limits']='Ground layers use the same local surface substitution as the viewer.'
 names={p.stem for p in paths}
-proxy_expected={'gyochon-choi-exterior':82,'gyeongju-bus-terminals-exterior':47}
+proxy_expected={'gyochon-choi-exterior':82,'gyeongju-bus-terminals-exterior':47,'gyeongju-eupseong-exterior':22}
 proxy_ready=set()
 if names.intersection(proxy_expected) and 'city-detail' in names:
     with (source_dir/'city-detail.glb').open('rb') as raw:
@@ -155,7 +155,7 @@ for path in paths:
         if path.stem=='east-historic-garden' and obj.type=='MESH' and obj.data.name.startswith('GardenFarPrototype_'):
             obj.hide_set(True)
             obj.hide_render=True
-        if path.stem in {'oryu-pine-strips-city','najeong-sand-fringe-city'} and 'gampo-nature-coast' not in names:
+        if path.stem in {'oryu-pine-strips-city','najeong-sand-fringe-city','jeonchon-pine-grove-city'} and 'gampo-nature-coast' not in names:
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='gampo-public-market-exterior-city' and 'gampo' not in names:

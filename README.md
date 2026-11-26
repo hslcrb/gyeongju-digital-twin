@@ -125,3 +125,9 @@
 | 통일전 · 중앙 계단과 회랑 | HICO · 비대칭 지붕과 정면 금속 핀 |
 | --- | --- |
 | [![통일전 실제 Cycles 정면](docs/renders/tongiljeon-facade.jpg)](docs/TONGILJEON-EXTERIOR.ko.md) | [![경주화백컨벤션센터 실제 Cycles](docs/renders/gyeongju-hico-exterior-overview.jpg)](docs/GYEONGJU-HICO-EXTERIOR.ko.md) |
+
+[경주읍성 향일문·동성벽](docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md) · [경주시립도서관 본관](docs/GYEONGJU-CITY-LIBRARY-EXTERIOR.ko.md) · [전촌솔밭해변의 해송](docs/JEONCHON-PINE-GROVE.ko.md) · [서천 남쪽 실제 연결](docs/SEOCHEON-SOUTH-CORRIDOR.ko.md) · [11회차 Blender 원본](models/night11-full/README.md)
+
+| 향일문 · 외부 Cycles | 경주시립도서관 · 본관 Cycles |
+| --- | --- |
+| [![복원 향일문과 돌담](docs/renders/gyeongju-eupseong-hyangilmun.jpg)](docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md) | [![현존 도서관의 세 기와지붕과 돌기단](docs/renders/gyeongju-city-library-exterior-facade.jpg)](docs/GYEONGJU-CITY-LIBRARY-EXTERIOR.ko.md) |

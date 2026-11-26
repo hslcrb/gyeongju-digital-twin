@@ -1,0 +1,251 @@
+{
+  "algorithm": "material seed + all three recorded XY(Z) vertices + owner elevation disambiguation + counts",
+  "positionToleranceMetres": 0.15,
+  "heightToleranceMetres": 0.02,
+  "cityDetailSha256": "d845fc685b6bf06a3ec2df9a5eab2fa169f8995ec5c7f8da2d2ee12883a16486",
+  "sequenceBasis": "Three.js GLTFLoader resolved index, 0-based triangle ordinal = index array offset / 3",
+  "modelBasename": "city-detail.glb",
+  "check": {
+    "1136622202": {
+      "sourceVertices": 8,
+      "wallTriangles": 16,
+      "roofTriangles": 6
+    }
+  },
+  "validatedIsolatedCutKm": [
+    0.2298,
+    -1.7026,
+    0.24259999999999998,
+    -1.6835
+  ],
+  "bboxHits": [
+    [
+      "building-facadesfacade_cream",
+      110,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      111,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      112,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      113,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      114,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      115,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      116,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      117,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      118,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      119,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      120,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      121,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      122,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      123,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      124,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "building-facadesfacade_cream",
+      125,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "flat-roofsroof_warm",
+      65,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "flat-roofsroof_warm",
+      66,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "flat-roofsroof_warm",
+      67,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "flat-roofsroof_warm",
+      68,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "flat-roofsroof_warm",
+      69,
+      [
+        1136622202
+      ]
+    ],
+    [
+      "flat-roofsroof_warm",
+      70,
+      [
+        1136622202
+      ]
+    ]
+  ],
+  "bboxPartial": [],
+  "neighborSourcesObservedButUnchanged": [],
+  "ownerTriangles": {
+    "1136622202": {
+      "building-facadesfacade_cream": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125
+      ],
+      "flat-roofsroof_warm": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ]
+    }
+  },
+  "meshCounts": {
+    "building-facadesfacade_cream": {
+      "triangleCount": 9426,
+      "vertexCount": 18803,
+      "originalIndexSha256LE": "d9039d03bebd317d62e6533b5c398c87b36a5b04d96b44ef9f4b94e2c59db448",
+      "retainedIndexSha256LE": "1e5df9e0a8c1758bd6f38833d46651b9eaac4ae05c3552e156d343deb872901f"
+    },
+    "flat-roofsroof_warm": {
+      "triangleCount": 3290,
+      "vertexCount": 5565,
+      "originalIndexSha256LE": "b9115f11c8a5fb8fbd6d1dc7ec4b7ec4a2980cb281ef926fb12d583974acd37b",
+      "retainedIndexSha256LE": "282964a8e74263f83e5f47a45f8e1b3d986571114519db518494568f8ee3f124"
+    }
+  },
+  "trianglesByMesh": {
+    "building-facadesfacade_cream": [
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125
+    ],
+    "flat-roofsroof_warm": [
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ]
+  }
+}

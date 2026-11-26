@@ -75,3 +75,15 @@ test('native preparation applies both checked facade owners on shared existing m
  deepEqual(doc.extras.cityOwnerExcludedFaceCount,g.counts);
  equal(doc.extras.cityOwnerOriginalSha256,g.spec.cityDetailSha256);
 });
+
+test('native and web agree on all three independent city facade owners',async()=>{
+ const base=await read('city-detail');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {deriveBusCurrentProxy,deriveEupseongCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.mjs');
+ const [a,b,c]=await Promise.all([deriveGyochonCurrentProxy(base),deriveBusCurrentProxy(base),deriveEupseongCurrentProxy(base)]);
+ const g=uniteEditableFaceSpecs({'gyochon-choi-exterior':a,'gyeongju-bus-terminals-exterior':b,'gyeongju-eupseong-exterior':c});
+ deepEqual(g.counts,{'gyochon-choi-exterior':82,'gyeongju-bus-terminals-exterior':47,'gyeongju-eupseong-exterior':22});
+ equal(Object.values(g.spec.trianglesByMesh).flat().length,151);
+ const doc=json(await applyEditableFaceExclusion(base,g.spec,g.counts));
+ deepEqual(doc.extras.cityOwnerExcludedFaceCount,g.counts);
+});

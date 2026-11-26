@@ -81,6 +81,7 @@ const appliedRules=new WeakMap<Group,Map<string,RuleSnapshot>>();
  * remove proxy walls/roofs without removing the rest of the road network.
  */
 export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:readonly Rect[] = []) {
+  const replacedMaterials=new Set<string>();
   let reads:Map<string,boolean>|undefined;
   const has=(f:string)=>{
     const asset=f+'.glb',seen=layers.has(asset);
@@ -111,7 +112,9 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
         if(!mesh.isMesh)return;
         const {visible,cuts}=rule(node.name);
         mesh.visible=visible;
+        const oldMaterial=mesh.material;
         updateCuts(mesh,cuts);
+        if(mesh.material!==oldMaterial)replacedMaterials.add(asset+'.glb');
       });
       states.set(asset,{variant,dependencies});
     }finally{reads=undefined;}
@@ -210,6 +213,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     // At street scale they used to cover the sky above Poseok-ro.
     return {visible:!(/^(도심_연결축_시작|감포항_연결축_끝)/.test(name)||has('gampo')&&name==='감포읍'),cuts};
   });
+  return replacedMaterials;
 }
 
 const materialStates=new WeakMap<Mesh, {vectors:Vector4[]; materials:Material[]; key:string}|null>();

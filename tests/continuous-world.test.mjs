@@ -375,3 +375,43 @@ test('the mapped Seocheon inset cuts regional DSM alone and keeps Namcheon, Wolj
  assert.equal(only.length,1);assert.ok(only[0][2]<-.850);
  assert.ok(base.children.slice(1).every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
 });
+
+test('render decoration invalidation identifies only GLB groups whose actual material objects changed',()=>{
+ const region=groupWith('Copernicus_DSM','동해_수평면','primary');
+ const m=new Map([['gyeongju.glb',region]]);
+ assert.deepEqual([...applyWorldComposition(m)],[]);
+ m.set('gampo.glb',groupWith('감포 DSM'));
+ assert.deepEqual([...applyWorldComposition(m)],['gyeongju.glb']);
+ const coast=new Map(region.children.map(o=>[o.name,o.material]));
+ m.set('gampo-nature-coast.glb',groupWith('Terrain_GampoNature_암벽','동해_수평면_자연해안_암벽'));
+ assert.deepEqual([...applyWorldComposition(m)],[]);
+ assert.ok(region.children.every(o=>o.material===coast.get(o.name)));
+ m.set('hico.glb',groupWith('venue'));
+ assert.deepEqual([...applyWorldComposition(m)],[]);
+ m.delete('gampo.glb');m.delete('gampo-nature-coast.glb');
+ assert.deepEqual([...applyWorldComposition(m)],[]);
+ assert.ok(region.children.every(o=>o.material===coast.get(o.name)));
+});
+
+test('late unrelated layers no longer revisit every old forest and sea subtree',()=>{
+ const layers=new Map([['gyeongju.glb',groupWith('Copernicus_DSM','동해_수평면')]]);
+ const sea=new Set(['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb','gampo-yonggul-exterior-city.glb']);
+ let previousAll=0,incrementalAll=0,previousSea=0,incrementalSea=0;
+ const arrivals=[
+  ['gampo.glb',groupWith('감포 DSM')],
+  ['gampo-nature-coast.glb',groupWith('Terrain_GampoNature_암벽','동해_수평면_풍경')],
+  ['munmu-daewangam.glb',groupWith('동해_수심_대왕암')],
+  ['gampo-yonggul-exterior-city.glb',groupWith('Terrain_Yonggul')],
+  ...Array.from({length:56},(_,i)=>['venue-'+i+'.glb',groupWith('venue')]),
+ ];
+ for(const [name,group] of arrivals){
+  layers.set(name,group);
+  previousAll+=layers.size;
+  previousSea+=[...layers.keys()].filter(k=>sea.has(k)).length;
+  const needed=applyWorldComposition(layers);needed.add(name);
+  incrementalAll+=needed.size;
+  incrementalSea+=[...needed].filter(k=>sea.has(k)).length;
+ }
+ assert.deepEqual({previousAll,incrementalAll,previousSea,incrementalSea},
+                  {previousAll:1890,incrementalAll:62,previousSea:294,incrementalSea:6});
+});

@@ -1,3 +1,5 @@
+import {JEONCHON_COAST,JEONCHON_GROVE,syncJeonchonPines} from './jeonchon-readiness';
+import jeonchonPolygons from './jeonchon-pine-grove-footprints.json';
 import {createSeocheonPlantLod} from './seocheon-plant-lod';
 import {createHwangseongParkLod} from './hwangseong-park-lod';
 import hwangseongParkWoodland from './hwangseong-park-forest-footprints.json';
@@ -133,6 +135,7 @@ const flight=createFreeFlight({
   },
 });
 const eastSea=createEastSea();
+const seaAssets=new Set(['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb','gampo-yonggul-exterior-city.glb']);
 const oreungPines=createOreungPineLod();
 const hwangseongPark=createHwangseongParkLod();
 const seocheonPlants=createSeocheonPlantLod();
@@ -365,6 +368,11 @@ async function modelResponse(asset:string, revision:string) {
 }
 const cityMasks=new WeakMap<Group,ReturnType<typeof prepareLayeredProxyExclusion>>();
 const cityProxyAssets=Object.keys(__CITY_PROXY_OWNERS__);
+const proxyDataset:Record<string,string>={
+  'gyochon-choi-exterior.glb':'gyochonProxy',
+  'gyeongju-bus-terminals-exterior.glb':'busTerminalProxy',
+  'gyeongju-eupseong-exterior.glb':'eupseongProxy',
+};
 async function modelData(asset:string,revision:string,rigid=false):Promise<Group>{
   const {response,url}=await modelResponse(asset,revision);
   const data=await response.arrayBuffer();
@@ -460,21 +468,30 @@ const world=createContinuousWorld(cityRoot,
       }
       if(spec.asset==='seocheon-left-bank.glb')seocheonPlants.install(model);
       mounted.set(spec.asset,model);
+      if(spec.asset===JEONCHON_COAST||spec.asset===JEONCHON_GROVE){
+        map.dataset.jeonchonGrove=syncJeonchonPines(mounted,forest,jeonchonPolygons)?'ready':'fallback';
+      }
       if(spec.asset==='city-detail.glb'||Object.hasOwn(__CITY_PROXY_OWNERS__,spec.asset)){
         const city=mounted.get('city-detail.glb'),mask=city?cityMasks.get(city):undefined;
         const ready=cityProxyAssets.filter(asset=>mounted.has(asset));
         mask?.showOwners(ready);
         for(const asset of ready){
           mounted.get(asset)!.visible=!!mask;
-          const label=asset==='gyochon-choi-exterior.glb'?'gyochonProxy':'busTerminalProxy';
-          map.dataset[label]=mask?String(mask.counts[asset]):'fallback';
+          const label=proxyDataset[asset];
+          if(label)map.dataset[label]=mask?String(mask.counts[asset]):'fallback';
         }
       }
       renderer.shadowMap.needsUpdate=true;
       failures.delete(spec.asset);
-      applyWorldComposition(mounted,__SHOP_CUTS__);
-      for(const name of ['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb','gampo-yonggul-exterior-city.glb']){const shore=mounted.get(name);if(shore)eastSea.install(shore);}
-      if(forest)for(const layer of mounted.values())forest.decorate(layer);
+      // New GLBs need a first pass. Previously decorated GLBs need another
+      // only when the composition clones their material object.
+      const shading=applyWorldComposition(mounted,__SHOP_CUTS__);
+      shading.add(spec.asset);
+      for(const name of shading){
+        const layer=mounted.get(name)!;
+        if(seaAssets.has(name))eastSea.install(layer);
+        forest?.decorate(layer);
+      }
     }else failures.set(spec.asset,error);
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
@@ -651,6 +668,7 @@ async function openModel(){
         if(mounted.has('bomun-pavilion-exterior.glb'))forest.setLocalPlanting(bomunPavilion);
         if(mounted.has('oreung-exterior.glb'))forest.setLocalPlantingPolygons('oreung',oreungForestFootprints);
         if(mounted.has('hwangseong-park-woodland.glb'))forest.setLocalPlantingPolygons('hwangseong-woodland',hwangseongParkWoodland);
+        if(mounted.has(JEONCHON_GROVE))syncJeonchonPines(mounted,forest,jeonchonPolygons);
         for(const layer of mounted.values())forest.decorate(layer);
         map.dataset.forestCells=String(forest.coverage);
         draw();
