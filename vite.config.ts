@@ -132,6 +132,10 @@ detail(['hwangnamgwan-frontage'], 'hwangnamgwan.glb', 3,
 
 detail(['hwangridan-center'], 'hwangridan-center.glb', 4,
   '생활문화센터 · 2026년 외관 사진과 경사로 자료 · 치수 근사', true, [.35,.24,1]);
+const bunhwangPlacesData=bytes('./src/bunhwangsa-place.json');
+const bunhwangPlaces=bunhwangPlacesData&&bytes('./assets/bunhwangsa.glb')
+  ? JSON.parse(bunhwangPlacesData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of bunhwangPlaces)detail([place.id], 'bunhwangsa.glb', 3, place.detail, false, [-.45,.34,1]);
 detail(['cheomseongdae'], 'cheomseongdae.glb', 2,
   '첨성대 · 국가유산·공개 실측 자료 기반 · 풍화와 이음은 근사', true, [.37,.20,.98]);
 
@@ -185,7 +189,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

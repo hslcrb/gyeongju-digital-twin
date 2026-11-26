@@ -1,0 +1,22 @@
+[
+  {
+    "id": "bunhwangsa",
+    "name": "분황사",
+    "group": "역사 도심",
+    "lon": 129.233631,
+    "lat": 35.84055403,
+    "xy": [
+      2042.4758,
+      950.6258
+    ],
+    "zoom": 55,
+    "detail": "모전석탑 현존 3층 · 공개 외관과 OSM 외곽을 참고한 근사",
+    "elevation": 58.0493,
+    "source": "https://www.openstreetmap.org/way/1421237327",
+    "eyeOffsetMetres": [
+      -12,
+      8.4,
+      24
+    ]
+  }
+]
