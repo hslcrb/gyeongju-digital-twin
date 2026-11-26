@@ -125,6 +125,10 @@ const localViewMetadata=regionalPlaces.flatMap(p=>{
 });
 detail(['daereungwon'],'daereungwon-exterior.glb',3,
   '대릉원 외부 · OSM 봉분 16곳과 산책로 · 천마총·황남대총의 기록 치수 참고',false,[.55,.66,1]);
+const seokguramData=bytes('./src/seokguram-exterior-place.json');
+const seokguramPlaces=seokguramData&&bytes('./assets/seokguram-exterior.glb')
+  ? JSON.parse(seokguramData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of seokguramPlaces)detail([place.id],'seokguram-exterior.glb',4,place.detail,false,[.88,.26,.46]);
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
@@ -213,7 +217,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces, ...museumPlaces, ...civicPlaces, ...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 
