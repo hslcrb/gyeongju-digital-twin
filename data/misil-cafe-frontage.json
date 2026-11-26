@@ -1,0 +1,10 @@
+{
+ "originLonLat":[129.211,35.832],
+ "publicAddress":"경주시 사정로57번길 19 (사정동)",
+ "osmPlaceNode":11513435022,
+ "osmHostWay":1480372764,
+ "courtyardWestWingFaceXYM":[[-163.5,682.17],[-164.18,689.42]],
+ "mainSign":"미실",
+ "windowText":"MISIL CAFE",
+ "scope":"east-facing exterior, west wing; original L-shaped host and other wing retained"
+}
