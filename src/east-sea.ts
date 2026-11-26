@@ -73,7 +73,11 @@ export function createEastSea(){
         decorated.add(material);
         const compile=material.onBeforeCompile.bind(material);
         const key=material.customProgramCacheKey();
-        const shoreDepth=/^Sea_(?:GampoNature_ShoreDepth|Munmu_Shore)/.test(material.name);
+        const detachedRockWash=material.name.startsWith('Sea_Munmu_Shore');
+        const shoreDepth=detachedRockWash||material.name.startsWith('Sea_GampoNature_ShoreDepth');
+        // The regional DEM has a zero-height sea surface above its global sea
+        // plane. Blend an overlay above that datum, never a coloured rectangle.
+        if(detachedRockWash){material.transparent=true;material.depthWrite=false;}
         material.onBeforeCompile=(shader,renderer)=>{
           compile(shader,renderer);
           shader.uniforms.seaClock=clock; shader.uniforms.seaDay=day;
@@ -120,9 +124,10 @@ foam=max(foam,(packets*.57+film*.13)*smoothstep(.045,.19,shoal)*seaDay);
 `:''}
 diffuseColor.rgb=mix(mix(deep*(.99+visibleDetail*grain*.069+field.x*.072),fres,fresnel),vec3(.72,.82,.81),foam*.82);
 roughnessFactor=clamp(.26+visibleDetail*grain*.22+foam*.4,.2,.82);
+${detachedRockWash?'diffuseColor.a*=smoothstep(.015,.22,shore);':''}
 `);
         };
-        material.customProgramCacheKey=()=>key+(shoreDepth?'|east-sea-shoal-v3':'|east-sea-waves-v2');
+        material.customProgramCacheKey=()=>key+(detachedRockWash?'|east-sea-rock-wash-v1':shoreDepth?'|east-sea-shoal-v3':'|east-sea-waves-v2');
         material.needsUpdate=true;
       }
     });

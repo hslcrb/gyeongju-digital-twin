@@ -112,7 +112,7 @@ maskmat=material('Sea_Munmu_Shore optical fade',(1.,1.,1.),.45)
 vertex=maskmat.node_tree.nodes.new('ShaderNodeVertexColor');vertex.layer_name='Shore optics'
 maskmat.node_tree.links.new(vertex.outputs['Color'],maskmat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
 step=1.0;nx=110;ny=94
-wv=[(-50+i*step,-53+j*step,-.760) for j in range(ny+1) for i in range(nx+1)]
+wv=[(-50+i*step,-53+j*step,.077) for j in range(ny+1) for i in range(nx+1)]
 wf=[]
 for j in range(ny):
     for i in range(nx):
