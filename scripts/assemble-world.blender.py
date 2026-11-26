@@ -76,6 +76,9 @@ if 'hwarang-village-hall' in names:join_rects['hwarang-village-hall']=(-2981,314
 if 'yangnam-columnar-fan-city' in names:join_rects['yangnam-columnar-fan-city']=(23681.2403429,-16358.5603792,24045.2403429,-16066.5603792)
 if 'gyeongju-tower-city' in names:join_rects['gyeongju-tower-city']=(7032.1307242,-98.067598,7100.1307242,-30.067598)
 if 'bomun-pavilion-exterior' in names:join_rects['bomun-pavilion-exterior']=(7011.309504,974.374932,7099.309504,1028.374932)
+if 'tongiljeon-exterior' in names:
+    x0,z0,x1,z1=json.loads((root/'data/tongiljeon-exterior-metrics.json').read_text())['terrainCutKm']
+    join_rects['tongiljeon-exterior']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:

@@ -341,3 +341,17 @@ test('Najeong dry fringe waits for its physical coastline and never removes wate
  assert.equal(fringe.visible,true);
  assert.ok(coast.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
 });
+
+test('Tongiljeon terrace hides only its exact existing regional DSM window on successful load',()=>{
+ const old=groupWith('Copernicus_DSM','도심 월성','primary');
+ const m=new Map([['gyeongju.glb',old]]);
+ applyWorldComposition(m);assert.ok(old.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+ const terrain=groupWith('Tongiljeon_DSM_PhysicalInset');
+ m.set('tongiljeon-exterior.glb',terrain);applyWorldComposition(m);
+ const [cut]=old.children[0].material.userData.cityCutWindows;
+ assert.ok(Math.abs((cut[2]-cut[0])*1000-104)<1e-6);
+ assert.ok(Math.abs((cut[3]-cut[1])*1000-84)<1e-6);
+ assert.ok(old.children.slice(1).every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+ m.delete('tongiljeon-exterior.glb');applyWorldComposition(m);
+ assert.equal(old.children[0].material.userData.cityCutWindows.length,0);
+});

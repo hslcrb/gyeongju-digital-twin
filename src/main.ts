@@ -231,7 +231,7 @@ function setIllumination(){
   const temple=selected?.id.startsWith('bulguksa')&&!!__DETAIL_LAYERS__[selected.id];
   const toll=selected?.id.endsWith('toll')&&!!__DETAIL_LAYERS__[selected.id];
   const culturalSite=selected&&__DETAIL_LAYERS__[selected.id]&&
-    (selected.id==='hwangnyong-history-center'||selected.id==='solgeo-museum');
+    (selected.id==='hwangnyong-history-center'||selected.id==='solgeo-museum'||selected.id==='tongiljeon');
   const local=(culturalSite||toll||selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'||temple)?selected:undefined;
   const center=local?new Vector3(local.xy[0]/1000,local.elevation*2/1000,-local.xy[1]/1000):new Vector3(0,0,0);
   if(temple&&selected?.id==='bulguksa')center.add(new Vector3(-.010,.018,-.089));
@@ -412,10 +412,10 @@ const world=createContinuousWorld(cityRoot,
           node.castShadow=/^Mulneoul_single_open_white/.test(node.name);
         }
       });
-      if(spec.asset==='hwangnyong-history-center.glb'||spec.asset==='solgeo-museum-exterior.glb')model.traverse(node=>{
+      if(spec.asset==='hwangnyong-history-center.glb'||spec.asset==='solgeo-museum-exterior.glb'||spec.asset==='tongiljeon-exterior.glb')model.traverse(node=>{
         if(node instanceof Mesh){
           node.receiveShadow=true;
-          node.castShadow=!/Immediate_Photographed_Paving|PhotoVisibleTactilePavers|published_pond|existing_public_park_path|apron|water|shore/i.test(node.name);
+          node.castShadow=!/Immediate_Photographed_Paving|PhotoVisibleTactilePavers|published_pond|existing_public_park_path|apron|water|shore|DSM|foreground|lawn|surface/i.test(node.name);
         }
       });
       if(spec.asset==='gyerim-woodland.glb'){
