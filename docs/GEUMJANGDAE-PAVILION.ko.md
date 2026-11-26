@@ -18,3 +18,7 @@
 - 재현: `scripts/derive-geumjangdae-pavilion.py`로 공개 항공·OSM 도형을 바탕으로 앵커 배치, `scripts/sample-geumjangdae-pavilion.mjs`로 실제 기존 지표 접점을 추출, Blender의 `scripts/build-geumjangdae-pavilion.py`가 editable .blend와 Cycles 2컷을 만든다. 웹 GLB는 gltfpack -cc -kn -ke -vpf -vn 12로 압축한다. `scripts/verify-geumjangdae-pavilion.blender.py`와 `tests/geumjangdae-pavilion.test.mjs`는 Blender 재열기 및 Meshopt 재로딩에서 열린 기둥·지붕·앵커·기단 접지를 확인한다.
 
 ![공개 누각 기둥 사이에서 형산강 방향을 바라본 고정 시점, Blender Cycles](renders/geumjangdae-pavilion-vista.jpg)
+
+[13회차 Blender 편집 원본의 누각과 고정 카메라](../models/gyeongju-night-facilities-13.blend). 지역 높이를 두 배 표시하는 웹의 장소 메타데이터와 이미 표시된 높이를 담는 Blender 카메라를 분리했다. 실제 브라우저에서 기둥·난간이 사진 시점에 보이는 것을 확인하고 회귀 검사에 두 카메라의 원래 눈높이와 표적을 포함했다.
+
+![고정 시점 WebGL 검수, 1280px Chromium](renders/geumjangdae-vista-browser.jpg)

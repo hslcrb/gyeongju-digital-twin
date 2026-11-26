@@ -27,3 +27,11 @@ CHROMIUM=chromium SHOT_DIR=build-jungdo node tests/browser-gyeongju-jungdo-tower
 ```
 
 실제 Chromium의 `?place=jungdo-tower`와 독립 Cycles 전체·높은 외관을 올려보는 공개 사진 각도의 두 결과를 확인했다. Blender 재개방 50개 편집 메시(미리보기 지형 1개 포함), 좌표·지형·GLB 2개 테스트 통과.
+
+[13회차 편집용 Blender의 중도타워 장면](../models/gyeongju-night-facilities-13.blend)
+
+| 외관 전경 · Blender Cycles | 공개 사선 · Blender Cycles |
+| --- | --- |
+| ![구층 처마 전체](renders/gyeongju-jungdo-tower-exterior-overview.jpg) | ![구층 처마와 상륜을 올려본 각도](renders/gyeongju-jungdo-tower-exterior-public-angle.jpg) |
+
+[실제 Chromium 화면](renders/gyeongju-jungdo-tower-exterior-browser.jpg)
