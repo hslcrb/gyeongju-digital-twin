@@ -1,0 +1,56 @@
+[
+  {
+    "id": "jeonchon-outer-rock",
+    "name": "전촌항 바깥 · 노출 암반",
+    "group": "감포 · 전촌항 바깥 자연",
+    "xy": [
+      25853.27458431988,
+      -4549.626349151838
+    ],
+    "lat": 35.79106105937847,
+    "lon": 129.49745893478394,
+    "elevation": 4.332195434570313,
+    "zoom": 50.19960159204453,
+    "frameDirection": [
+      26,
+      20,
+      38
+    ],
+    "eyeOffsetMetres": [
+      26,
+      20,
+      38
+    ],
+    "frameFovDegrees": 48,
+    "frameNearMetres": 0.16,
+    "detail": "항구 바깥에서 항공으로 확인한 낮고 갈라진 암반 · 용굴과 방파제는 기존 그대로",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4742"
+  },
+  {
+    "id": "jeonchon-outer-rock-detail",
+    "name": "전촌항 바깥 · 암반 결 가까이",
+    "group": "감포 · 전촌항 바깥 자연",
+    "xy": [
+      25851.82214815397,
+      -4548.659195216842
+    ],
+    "lat": 35.79106976212777,
+    "lon": 129.49744284152985,
+    "elevation": 4.436199340820313,
+    "zoom": 12.5440224808472,
+    "frameDirection": [
+      7.1,
+      4.2,
+      9.45
+    ],
+    "eyeOffsetMetres": [
+      7.1,
+      4.2,
+      9.45
+    ],
+    "frameFovDegrees": 52,
+    "frameNearMetres": 0.16,
+    "detail": "세 암반의 육지 쪽 굴곡과 틈 · 개별 암석 높이는 근사, 접근로 표시 아님",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4742"
+  }
+]
