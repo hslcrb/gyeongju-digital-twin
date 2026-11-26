@@ -1,0 +1,56 @@
+[
+  {
+    "id": "danseok-hill-wood-edge",
+    "name": "화랑의 언덕 · 단석산 남쪽 초지 수관",
+    "group": "산 · 숲",
+    "xy": [
+      -10892.392122347432,
+      -6836.758006431917
+    ],
+    "lat": 35.770480743562324,
+    "lon": 129.0903103351593,
+    "elevation": 518.5444946289062,
+    "zoom": 110,
+    "frameDirection": [
+      68,
+      92,
+      105
+    ],
+    "eyeOffsetMetres": [
+      68,
+      92,
+      105
+    ],
+    "frameFovDegrees": 53,
+    "frameNearMetres": 0.07,
+    "detail": "경주시 사진과 항공에서 확인한 단석산 남쪽 초지의 흩어진 수관 · 개별 수종과 높이는 근사",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4870"
+  },
+  {
+    "id": "danseok-hill-wood-needle",
+    "name": "화랑의 언덕 · 솔잎과 나무껍질",
+    "group": "산 · 숲",
+    "xy": [
+      -10884.161650740625,
+      -6838.209113140048
+    ],
+    "lat": 35.77046768605676,
+    "lon": 129.0904015302658,
+    "elevation": 518.4156005859375,
+    "zoom": 14,
+    "frameDirection": [
+      11,
+      6,
+      -15
+    ],
+    "eyeOffsetMetres": [
+      11,
+      6,
+      -15
+    ],
+    "frameFovDegrees": 54,
+    "frameNearMetres": 0.07,
+    "detail": "오래된 소나무의 굴곡 줄기·솔잎과 낮은 관목 · 기존 DSM/탐방로 불변",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4870"
+  }
+]
