@@ -317,6 +317,33 @@ try {
       console.log(width+'px: five eastern/Expo viewpoints, one WebGL canvas and the same administrative layer; OK');
       continue;
     }
+    if(process.env.GYEONGJU_NIGHT_ORIENTED_SITES_ONLY==='1'){
+      const scenes=[
+        ['송대말 · 구등대와 신등대','songdaemal-lighthouse-exterior.glb'],
+        ['오류고아라해변 · 해송 두 숲','oryu-pine-strips-city.glb'],
+        ['경주 최부자댁','gyochon-choi-exterior.glb'],
+        ['경주 오릉 · 다섯 봉분','oreung-exterior.glb'],
+        ['경주 오릉 · 송림 산책로','oreung-exterior.glb'],
+      ];
+      for(const [name,asset] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(asset==='gyochon-choi-exterior.glb')
+          assert.equal(await evalJs("document.querySelector('#map').dataset.gyochonProxy"),'82');
+      }
+      const lod=()=>evalJs("document.querySelector('#map').dataset.oreungPines");
+      for(let i=0;i<35&&!Number((await lod())?.split('/')[0]);i++)await nap(100);
+      assert.ok(Number((await lod()).split('/')[0])>0,'the pine trail brings some branches and needles into detail');
+      await evalJs("document.querySelector('#reset').click()");
+      for(let i=0;i<35&&await lod()!=='0/0';i++)await nap(100);
+      assert.equal(await lod(),'0/0');
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: five real coastal/heritage viewpoints, precise owner replacement, same city and stable pine detail; OK');
+      continue;
+    }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){
       const views=[
         ['경주 요금소','gyeongju-toll.glb','toll'],

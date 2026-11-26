@@ -18,6 +18,18 @@ scene.unit_settings.system='METRIC'
 scene['source']='Existing Blender-derived GLBs georeferenced in km. Editable assembly scales them to metres.'
 scene['limits']='Ground layers use the same local surface substitution as the viewer.'
 names={p.stem for p in paths}
+gyochon_ready=False
+if {'gyochon-choi-exterior','city-detail'} <= names:
+    mask=json.loads((root/'data/gyochon-choi-proxy-triangles.json').read_text())
+    with (source_dir/'city-detail.glb').open('rb') as raw:
+        head=raw.read(20)
+        assert head[:4]==b'glTF' and len(head)==20,'invalid city detail GLB'
+        prepared=json.loads(raw.read(int.from_bytes(head[12:16],'little')))
+    tags=prepared.get('extras',{})
+    expected=sum(len(a) for a in mask['trianglesByMesh'].values())
+    gyochon_ready=tags.get('gyochonOriginalSha256')==mask['cityDetailSha256'] and tags.get('gyochonExcludedFaceCount')==expected
+    if not gyochon_ready:print('Gyochon detail hidden: regenerate matching city-detail and Gyochon exports together.')
+
 coastal='gampo-nature-coast' in names
 coastal_rects=((25200,-5650,25750,-4600),(26780,-1650,27380,-700),(25820,-4540,26150,-4330))
 road_tiles={f'road-network-{name}' for name in ('central','northwest','northeast','southwest','southeast')}
@@ -113,6 +125,25 @@ for path in paths:
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='gampo-nature-coast' and 'gampo-yonggul-exterior-city' in names and re.match(r'^RockGrotto_(Saryong|Danyong)$',obj.name):
+            obj.hide_set(True)
+            obj.hide_render=True
+        # Keep both web distance tiers editable but never draw them in the same
+        # Blender view; the detailed plants occupy the same roots.
+        if path.stem=='gyochon-choi-exterior' and not gyochon_ready:
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='oreung-exterior' and obj.type=='MESH' and (
+                obj.name.startswith('OreungPineFar_') or obj.data.name in {'OreungPine_0.001','OreungPine_1.001'}):
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='east-historic-garden' and obj.type=='MESH' and obj.data.name.startswith('GardenFarPrototype_'):
+            obj.hide_set(True)
+            obj.hide_render=True
+        if path.stem=='oryu-pine-strips-city' and 'gampo-nature-coast' not in names:
+            obj.hide_set(True)
+            obj.hide_render=True
+        if 'songdaemal-lighthouse-exterior' in names and (('gampo' not in names and path.stem=='songdaemal-lighthouse-exterior') or
+                ('gampo' in names and (path.stem=='gampo' and re.match(r'^송대말등대[ _]',obj.name) or path.stem=='gampo-nature-coast' and obj.name=='RockShelf_Songdaemal'))):
             obj.hide_set(True)
             obj.hide_render=True
 bpy.context.view_layer.update()

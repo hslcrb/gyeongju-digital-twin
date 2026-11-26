@@ -169,13 +169,21 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   if(dance)dance.visible=!has('premium-dance-building');
   const lighthouse=layers.get('gampo-south-breakwater-lighthouse-city.glb');
   if(lighthouse)lighthouse.visible=has('gampo');
+  const oryuPines=layers.get('oryu-pine-strips-city.glb');
+  if(oryuPines)oryuPines.visible=has('gampo-nature-coast');
+  const songdaemal=layers.get('songdaemal-lighthouse-exterior.glb');
+  const songdaemalReady=!!songdaemal&&has('gampo');
+  if(songdaemal)songdaemal.visible=songdaemalReady;
   const gorge=layers.get('gampo-yonggul-exterior-city.glb');
   if(gorge)gorge.visible=has('gampo-nature-coast');
   set('gampo-nature-coast',name=>({
-    visible:!gorge?.visible||!/^RockGrotto_(?:Saryong|Danyong)$/.test(name),
+    visible:!(gorge?.visible&&/^RockGrotto_(?:Saryong|Danyong)$/.test(name)||songdaemalReady&&name==='RockShelf_Songdaemal'),
     cuts:gorge?.visible&&/^Terrain_GampoNature_암벽$/.test(name)?[yonggul]:[],
-  }),gorge?.visible?'precise-cliff':'fallback-cliff');
-  set('gampo',name=>({visible:!(haveRoadNetwork&&/^간선_중심선/.test(name)),cuts:[]}),roadVariant);
+  }),[gorge?.visible,songdaemalReady].join('|'));
+  set('gampo',name=>({
+    visible:!(haveRoadNetwork&&/^간선_중심선/.test(name)||songdaemalReady&&/^송대말등대[ _]/.test(name)),
+    cuts:[],
+  }),roadVariant+'|'+songdaemalReady);
   const education=layers.get('education-exteriors.glb');
   const schoolMarker=education?.getObjectByName('Education_geunhwa-girls-middle');
   if(schoolMarker)schoolMarker.visible=!has('geunhwa-middle-exterior');

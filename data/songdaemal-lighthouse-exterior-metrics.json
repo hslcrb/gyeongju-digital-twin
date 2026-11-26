@@ -1,0 +1,50 @@
+{
+  "focusNode": "songdaemal-lighthouse-focus",
+  "centerXYM": [
+    27112.98,
+    -2747.427
+  ],
+  "visualBaseM": 15.9016,
+  "towerParts": [
+    {
+      "id": "old-round",
+      "centerXYM": [
+        27104.133,
+        -2781.826
+      ],
+      "visualBaseM": 7.4944,
+      "terrainProbeM": [
+        7.3344,
+        7.6825,
+        5.1086,
+        6.9861,
+        9.5599
+      ],
+      "plinthMinZVisualM": 4.6533
+    },
+    {
+      "id": "new-pagoda",
+      "centerXYM": [
+        27108.953,
+        -2736.689
+      ],
+      "visualBaseM": 20.9644,
+      "terrainProbeM": [
+        20.8044,
+        14.3647,
+        18.1244,
+        23.167,
+        23.3667
+      ],
+      "plinthMinZVisualM": 11.5437
+    }
+  ],
+  "oldHeightModelM": 15.13,
+  "newHeightModelM": 16.56,
+  "roofPlanApproxM": [
+    30.08,
+    16.71
+  ],
+  "rockTraceCount": 4,
+  "meshCount": 55
+}

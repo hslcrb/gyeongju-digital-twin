@@ -308,3 +308,27 @@ test('material grows clipping storage past sixteen windows without losing the la
  assert.equal(again.uniforms.cityWindows.value.length,20);
  assert.deepEqual(again.uniforms.cityWindows.value[16].toArray(),[1,1,-1,-1]);
 });
+
+test('Songdaemal replaces only its own ten simplified tower meshes and one rock proxy on matching terrain',()=>{
+ const land=groupWith('송대말등대_기단','송대말등대_탑','감포·척사 방파제','송대말_가까운_길','감포 DSM');
+ const shore=groupWith('RockShelf_Songdaemal','RockShelf_Elsewhere','Terrain_GampoNature_암벽','동해_수평면_자연해안_암벽');
+ const newer=groupWith('detailed exterior');
+ const m=new Map([['gampo-nature-coast.glb',shore],['songdaemal-lighthouse-exterior.glb',newer]]);
+ applyWorldComposition(m);assert.equal(newer.visible,false);assert.ok(shore.children.every(n=>n.visible));
+ m.set('gampo.glb',land);applyWorldComposition(m);
+ assert.equal(newer.visible,true);
+ assert.deepEqual(land.children.map(n=>n.visible),[false,false,true,true,true]);
+ assert.deepEqual(shore.children.map(n=>n.visible),[false,true,true,true]);
+ assert.ok(land.children.every(n=>!n.material.userData.cityCutWindows.length));
+ m.delete('songdaemal-lighthouse-exterior.glb');applyWorldComposition(m);
+ assert.ok(land.children.every(n=>n.visible));assert.ok(shore.children.every(n=>n.visible));
+});
+
+test('Oryu pine strips stay anchored to the mapped coast without replacing water or sand',()=>{
+ const pines=groupWith('OryuPine_00_Canopy_Bark'),coast=groupWith('Terrain_GampoNature_북부','동해_수평면','BeachDry_Oryu');
+ const m=new Map([['oryu-pine-strips-city.glb',pines]]);
+ applyWorldComposition(m);assert.equal(pines.visible,false);
+ m.set('gampo-nature-coast.glb',coast);applyWorldComposition(m);
+ assert.equal(pines.visible,true);
+ assert.ok(coast.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+});

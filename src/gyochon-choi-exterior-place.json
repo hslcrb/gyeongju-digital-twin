@@ -1,0 +1,22 @@
+[
+  {
+    "id": "gyochon-choi",
+    "name": "경주 최부자댁",
+    "group": "역사 도심",
+    "lat": 35.83088420976856,
+    "lon": 129.2163295665577,
+    "xy": [
+      481.0,
+      -121.6
+    ],
+    "zoom": 76,
+    "elevation": 44.57196442259369,
+    "detail": "교촌마을 최부자댁 · 사랑채와 마당에 보이는 현존 외관",
+    "source": "https://digital.khs.go.kr/heri/heriDetail.do?ctptUid=13898859685422301676",
+    "eyeOffsetMetres": [
+      53,
+      22,
+      31
+    ]
+  }
+]

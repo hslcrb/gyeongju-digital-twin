@@ -20,7 +20,11 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'solgeo-museum-exterior':'솔거미술관과 아평지 외관',
         'hwangnyong-history-center':'황룡사 역사문화관 외관',
         'east-historic-garden':'첨성대 동편 꽃정원',
-        'wolseong-seokbinggo-exterior':'월성 석빙고 외부 석축·봉토'}
+        'wolseong-seokbinggo-exterior':'월성 석빙고 외부 석축·봉토',
+        'songdaemal-lighthouse-exterior':'송대말 구·신등대와 암반',
+        'oryu-pine-strips':'오류고아라해변의 해송 두 숲',
+        'gyochon-choi-exterior':'교촌 경주 최부자댁 외관',
+        'oreung-exterior':'경주 오릉 다섯 봉분과 송림'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]
