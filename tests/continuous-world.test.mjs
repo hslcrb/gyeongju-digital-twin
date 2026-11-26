@@ -42,7 +42,7 @@ test('regional and detailed ground survive, with local cuts and only duplicate l
   const schema={vertexShader:'#include <common>\n#include <worldpos_vertex>',fragmentShader:'#include <common>\n#include <clipping_planes_fragment>',uniforms:{}};
   base.children[0].material.onBeforeCompile(schema);
   assert.match(schema.fragmentShader,/discard/);
-  assert.equal(schema.uniforms.cityWindows.value.length,16);
+  assert.equal(schema.uniforms.cityWindows.value.length,4);
   assert.deepEqual(base.children[4].material.userData.cityCutWindows,[]);
 });
 test('camera framing neither switches worlds nor cuts off the distant city',()=>{
@@ -283,4 +283,28 @@ test('unrelated layers do not walk immutable GLB subtrees, but geometry dependen
  const updated=groupWith('building-facadesfacade_grey');
  taps.set('city-detail.glb',updated);applyWorldComposition(taps,[[4,4,5,5]]);
  assert.deepEqual(updated.children[0].material.userData.cityCutWindows.at(-1),[4,4,5,5]);
+});
+
+test('material grows clipping storage past sixteen windows without losing the last active footprint',()=>{
+ const g=groupWith('building-facadesfacade_grey');
+ const m=new Map([['city-detail.glb',g],['hwangridan-streetfronts.glb',groupWith('facades')]]);
+ const compile=()=>{
+   const shader={vertexShader:'#include <common>\n#include <worldpos_vertex>',
+     fragmentShader:'#include <common>\n#include <clipping_planes_fragment>',uniforms:{}};
+   g.children[0].material.onBeforeCompile(shader);
+   return shader;
+ };
+ applyWorldComposition(m,[[0,0,1,1]]);
+ assert.equal(compile().uniforms.cityWindows.value.length,4);
+ const v=Array.from({length:17},(_,i)=>[i,i,i+.8,i+.7]);
+ applyWorldComposition(m,v);
+ const small=compile();
+ assert.equal(small.uniforms.cityWindows.value.length,20);
+ assert.deepEqual(small.uniforms.cityWindows.value[16].toArray(),v[16]);
+ assert.match(small.fragmentShader,/cityWindows\[20\]/);
+ assert.match(g.children[0].material.customProgramCacheKey(),/\/20$/);
+ applyWorldComposition(m,[[2,2,3,3]]);
+ const again=compile();
+ assert.equal(again.uniforms.cityWindows.value.length,20);
+ assert.deepEqual(again.uniforms.cityWindows.value[16].toArray(),[1,1,-1,-1]);
 });

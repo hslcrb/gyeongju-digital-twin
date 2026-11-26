@@ -219,7 +219,7 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
       for(const mat of (Array.isArray(obj.material)?obj.material:[obj.material])){
         if(decorated.has(mat))continue;
         decorated.add(mat);
-        const original=mat.onBeforeCompile, key=mat.customProgramCacheKey();
+        const original=mat.onBeforeCompile, key=mat.customProgramCacheKey.bind(mat);
         mat.onBeforeCompile=function(shader,engine){
           original.call(this,shader,engine);
           shader.uniforms.forestStandMask={value:coverTexture};
@@ -248,7 +248,7 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
                 diffuseColor.rgb=mix(diffuseColor.rgb,canopy,smoothstep(.08,.82,cover));
               }`);
         };
-        mat.customProgramCacheKey=()=>key+'|gyeongju-esa2021-canopy-v3';
+        mat.customProgramCacheKey=()=>key()+'|gyeongju-esa2021-canopy-v3';
         mat.needsUpdate=true;
       }
     });

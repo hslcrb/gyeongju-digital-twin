@@ -72,7 +72,7 @@ export function createEastSea(){
         if(!(material instanceof MeshStandardMaterial)||decorated.has(material))continue;
         decorated.add(material);
         const compile=material.onBeforeCompile.bind(material);
-        const key=material.customProgramCacheKey();
+        const key=material.customProgramCacheKey.bind(material);
         const detachedRockWash=material.name.startsWith('Sea_Munmu_Shore');
         const shoreDepth=detachedRockWash||material.name.startsWith('Sea_GampoNature_ShoreDepth');
         // The regional DEM has a zero-height sea surface above its global sea
@@ -127,7 +127,7 @@ roughnessFactor=clamp(.26+visibleDetail*grain*.22+foam*.4,.2,.82);
 ${detachedRockWash?'diffuseColor.a*=smoothstep(.015,.22,shore);':''}
 `);
         };
-        material.customProgramCacheKey=()=>key+(detachedRockWash?'|east-sea-rock-wash-v1':shoreDepth?'|east-sea-shoal-v3':'|east-sea-waves-v2');
+        material.customProgramCacheKey=()=>key()+(detachedRockWash?'|east-sea-rock-wash-v1':shoreDepth?'|east-sea-shoal-v3':'|east-sea-waves-v2');
         material.needsUpdate=true;
       }
     });

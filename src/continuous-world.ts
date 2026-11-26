@@ -60,8 +60,8 @@ const centralMarket:Rect=[-.46113,-1.40388,-.39811,-1.39560];
 const museum:Rect=[1.393,.218,1.651,.417];
 const bulguksa:Rect=[10.792,4.522,11.026,4.746];
 const school:Rect=[1.333,-4.424,1.517,-4.295];
-// Three legacy district cuts + eight storefronts + bell + market.
-const maxCuts=16;
+// Allocate clipping uniforms in buckets; do not truncate busy city layers.
+const cutCapacity=(count:number)=>Math.max(4,Math.ceil(count/4)*4);
 const cityRoad=/^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|footway|service|pedestrian|living_street)/;
 const cityBuildings=/^(building-facades|flat-roofs|mapped-or-inferred-pitch)/;
 const coarsePark=/^대릉원_고분_개념/;
@@ -207,19 +207,20 @@ function updateCuts(mesh:Mesh,cuts:Rect[]) {
   if(!state){
     const array=Array.isArray(mesh.material);
     const original=Array.isArray(mesh.material)?mesh.material:[mesh.material];
-    const vectors=Array.from({length:maxCuts},()=>new Vector4(1,1,-1,-1));
+    const vectors=Array.from({length:cutCapacity(cuts.length)},()=>new Vector4(1,1,-1,-1));
     const materials=original.map(m=>{
       const material=m.clone();
       material.onBeforeCompile=shader=>{
+        const slots=vectors.length;
         shader.uniforms.cityWindows={value:vectors};
         shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vCityXZ;')
           .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvCityXZ = (modelMatrix * vec4(transformed, 1.0)).xz;');
         shader.fragmentShader=shader.fragmentShader
-          .replace('#include <common>','#include <common>\nvarying vec2 vCityXZ;\nuniform vec4 cityWindows['+maxCuts+'];')
+          .replace('#include <common>','#include <common>\nvarying vec2 vCityXZ;\nuniform vec4 cityWindows['+slots+'];')
           .replace('#include <clipping_planes_fragment>',
-            '#include <clipping_planes_fragment>\nfor (int i = 0; i < '+maxCuts+'; i++) { vec4 w = cityWindows[i]; if (all(greaterThan(vCityXZ, w.xy)) && all(lessThan(vCityXZ, w.zw))) discard; }');
+            '#include <clipping_planes_fragment>\nfor (int i = 0; i < '+slots+'; i++) { vec4 w = cityWindows[i]; if (all(greaterThan(vCityXZ, w.xy)) && all(lessThan(vCityXZ, w.zw))) discard; }');
       };
-      material.customProgramCacheKey=()=> 'city-local-overlay-v2';
+      material.customProgramCacheKey=()=> 'city-local-overlay-v3/'+vectors.length;
       return material;
     });
     mesh.material=array?materials:materials[0];
@@ -228,7 +229,13 @@ function updateCuts(mesh:Mesh,cuts:Rect[]) {
   }
   if(key===state.key)return;
   state.key=key;
-  for(let i=0;i<maxCuts;i++){
+  const slots=cutCapacity(cuts.length);
+  if(slots>state.vectors.length){
+    while(state.vectors.length<slots)state.vectors.push(new Vector4(1,1,-1,-1));
+    for(const m of state.materials)m.needsUpdate=true;
+  }
+  // Do not shrink a compiled program as assets reload; disable unused slots.
+  for(let i=0;i<state.vectors.length;i++){
     const rect=cuts[i];
     if(rect)state.vectors[i].set(...rect);
     else state.vectors[i].set(1,1,-1,-1);
