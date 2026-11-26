@@ -96,8 +96,23 @@ try {
     }
     if(hasModel('education-exteriors.glb')){
       await click('황성초등학교');await waitForDetail('education-exteriors.glb');
-      await click('근화여자중학교');await waitForDetail('education-exteriors.glb');
+      if(!hasModel('geunhwa-middle-exterior.glb')){
+        await click('근화여자중학교');await waitForDetail('education-exteriors.glb');
+      }
       assert.equal(req.slice(first).filter(x=>x==='/education-exteriors.glb').length,1);
+    }
+    if(hasModel('geunhwa-middle-exterior.glb')){
+      const facade='geunhwa-middle-exterior.glb';
+      assert.equal(req.slice(first).filter(x=>x==='/'+facade).length,0);
+      await click('근화여자중학교');await waitForDetail(facade);
+      assert.match(await evalJs("document.querySelector('#status').textContent"),/2023년 실사진/);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-geunhwa-middle-exterior.jpg'),Buffer.from(shot.data,'base64'));
+      }
+      await click('황성초등학교');
+      await click('근화여자중학교');await waitForDetail(facade);
+      assert.equal(req.slice(first).filter(x=>x==='/'+facade).length,1);
     }
     if(hasModel('gampo-corridor.glb')){
       await click('경주 도심–감포항 연결축');await waitForDetail('gampo-corridor.glb');

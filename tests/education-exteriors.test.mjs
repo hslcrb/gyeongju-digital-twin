@@ -21,7 +21,7 @@ test('separate payload is self-contained, modest and contains three approved lan
   assert.equal(json.images,undefined);
   assert.equal(json.cameras,undefined);
   assert.deepEqual(places.map(p=>p.id),source.map(p=>p.id));
-  assert.equal(places.filter(p=>p.exteriorConfidence==='site-marker-only').length,2);
+  assert.equal(source.filter(p=>p.exteriorConfidence==='site-marker-only').length,2);
   assert.equal(json.nodes.some(n=>/gate|interior|entry|cctv|classroom|access/i.test(n.name)),false);
 });
 
@@ -40,7 +40,7 @@ test('the viewer’s actual GLTFLoader imports all landmarks in base world and e
     assert.ok(group.getWorldPosition(new Vector3()).distanceTo(anchor)<0.000001);
     assert.ok(new Box3().setFromObject(group).containsPoint(anchor));
     assert.ok(group.children.length>=4);
-    assert.equal(group.userData.accuracy,p.exteriorConfidence);
+    assert.equal(group.userData.accuracy,source.find(s=>s.id===p.id).exteriorConfidence);
   }
   const h=scene.children.find(o=>o.name==='Education_hwangseong-elementary');
   for(const [index,count] of [[1,3],[2,2]])

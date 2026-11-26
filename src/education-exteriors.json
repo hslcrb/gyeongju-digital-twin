@@ -47,15 +47,16 @@
     "lat": 35.87144,
     "lon": 129.22681,
     "zoom": 120,
-    "detail": "여중·여고 공유 부지의 위치 표식 · 여중 전용 동과 실제 외형 미확인",
+    "detail": "2023년에 공개된 여중 본관 정면을 재구성한 외관 · 현재 뒷면과 정확한 치수·방위는 미확인",
     "sources": [
       "https://www.gbe.kr/gj/cm/cntnts/cntntsView.do?cntntsId=860&mi=4920",
       "https://m.catholic.or.kr/web/addr/catholicInfo.asp?code=201004063&gubun=10",
       "https://www.openstreetmap.org/way/480573276",
-      "https://mapcarta.com/W480573276"
+      "https://mapcarta.com/W480573276",
+      "https://home.catholic.or.kr/pdsm/bbs_view.asp?Page=4&id=191462&menu=4826&num=71"
     ],
     "locationConfidence": "shared-site-map-point",
-    "exteriorConfidence": "site-marker-only",
+    "exteriorConfidence": "photo-based-facade-approximation",
     "xy": [
       1426.9,
       4383.0
