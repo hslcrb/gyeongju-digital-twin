@@ -109,6 +109,7 @@ detail(['silla-great-bell'],'silla-great-bell-city.glb',5,
 detail(['museum'],'gyeongju-museum-exterior.glb',6,'국립경주박물관 전시관 네 곳 · 공개 사진 외관 재구성',true,[.55,.53,.95]);
 for(const p of museumPlaces)detail([p.id],'gyeongju-museum-exterior.glb',6,p.detail,false,p.frameDirection);
 for(const place of naturePlaces)detail([place.id],'gampo-nature-coast.glb',2,place.detail,false,place.frameDirection);
+detail([],'education-exteriors.glb',7,'교육시설 · 선택 외관이 없을 때 기존 위치 표기');
 detail(['bulguk-kindergarten','hwangseong-elementary','geunhwa-girls-middle'],
   'education-exteriors.glb', 7, '교육시설 · 위치 표기와 공개 자료 기반 외관 도식');
 // Keep the shared schematic as the build fallback if the optional facade is absent.

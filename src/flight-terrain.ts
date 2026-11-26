@@ -26,7 +26,10 @@ export function createFlightTerrain(){
     layer.traverse(node=>{
       const mesh=node as Mesh;
       if(!mesh.isMesh||seen.has(mesh))return;
-      const priority=priorityFor(mesh.name);
+      // glTF loader preserves a named multi-material terrain node as a group.
+      // Its actual render Mesh children may only have generated mesh IDs.
+      let priority=priorityFor(mesh.name);
+      for(let p=mesh.parent,depth=0;priority<0&&p&&depth<2;depth++,p=p.parent)priority=priorityFor(p.name);
       const geo=mesh.geometry,pos=geo.getAttribute('position'),index=geo.index;
       if(priority<0||!pos)return;
       seen.add(mesh);
