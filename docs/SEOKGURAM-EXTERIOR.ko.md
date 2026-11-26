@@ -11,7 +11,7 @@
 
 ## 산출물과 검증
 
-- [편집용 Blender](renders/seokguram-exterior.blend) · [외관 Cycles 스틸](renders/seokguram-exterior.jpg) · [기와·단청 상세 Cycles 스틸](renders/seokguram-exterior-detail.jpg) · [실제 웹 GLB Chromium 캡처](renders/seokguram-exterior-browser.jpg). Chromium 캡처는 독립 에셋 검수 화면이다. 실제 사이트의 배포나 딥링크가 완료됐다는 뜻이 아니다.
+- [편집용 Blender](../models/gyeongju-night-facilities-03.blend) · [외관 Cycles 스틸](renders/seokguram-exterior.jpg) · [기와·단청 상세 Cycles 스틸](renders/seokguram-exterior-detail.jpg) · [실제 웹 GLB Chromium 캡처](renders/seokguram-exterior-browser.jpg). Chromium 캡처는 독립 에셋 검수 화면이다. 실제 사이트의 배포나 딥링크가 완료됐다는 뜻이 아니다.
 - `assets/seokguram-exterior.glb`: 원시 2,390,168 B에서 Meshopt 1,047,880 B. 좌표 양자화나 삼각형 간소화는 하지 않았다. Cycles의 미세 표면 요철은 Blender 원본에만 있다. 사진 텍스처는 없다.
 - 통합 시 기존 장소 ID `seokguram`을 유지하고, 에셋이 있을 때에만 `src/seokguram-exterior-place.json`을 추가 장소 목록에 넣는다. 에셋은 `seokguram-exterior.glb`, 정면 관측 `frameDirection: [0.88,.26,.46]`, `frameAsset: false`와 장소의 `eyeOffsetMetres` 조합을 사용한다. GLB 좌표는 월드에 이미 맞췄으므로 별도 위치 이동, 지형 컷, 비행 충돌 계층 추가가 필요하지 않다.
 

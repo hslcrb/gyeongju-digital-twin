@@ -63,7 +63,7 @@ try {
     return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});ws.send(JSON.stringify({method,params,id}));});
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -77,7 +77,7 @@ try {
   }
   for(const [width,height] of [[1280,850],[390,844]]){
     const first=req.length;
-    denyGampo=hasModel('gampo.glb');
+    denyGampo=hasModel('gampo.glb')&&process.env.GYEONGJU_COAST_HERITAGE_ONLY!=='1';
     const before=req.filter(x=>x==='/gyeongju.glb').length;
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
     await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/?date=2026-11-26&light=day&size='+width});
@@ -159,6 +159,49 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five heritage, woodland and civic locations in one canvas; each GLB fetched once; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'){
+      const views=[
+        ['대릉원','daereungwon-exterior.glb','mounds'],
+        ['석굴암','seokguram-exterior.glb','seokguram'],
+        ['양동마을 · 관가정 외관','yangdong-gwangajeong.glb','gwangajeong'],
+        ['감포항 남방파제등대','gampo-south-breakwater-lighthouse-city.glb','lighthouse'],
+        ['문무대왕릉','munmu-daewangam.glb','daewangam'],
+      ];
+      assert.ok(mountedBefore.includes('gampo.glb'),'lighthouse requires its actual breakwater');
+      for(const [spot,asset,id] of views){
+        assert.ok(mountedBefore.includes(asset));
+        await click(spot);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(process.env.SHOT_DIR){
+          await nap(650);
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-coast-heritage-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      // The last view is Daewangam. Verify animated water is visible and that
+      // respect for reduced motion stops the same shoreline without a scene swap.
+      const seaWaves=()=>evalJs("document.querySelector('#map')?.dataset.seaWaves");
+      assert.equal(await seaWaves(),'still');
+      await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+      for(let k=0;k<32&&await seaWaves()!=='moving';k++)await nap(125);
+      assert.equal(await seaWaves(),'moving');
+      const shot1=await call('Page.captureScreenshot',{format:'png'});
+      await nap(900);
+      const shot2=await call('Page.captureScreenshot',{format:'png'});
+      assert.notEqual(shot1.data,shot2.data,'visible waves change the rendered frame');
+      if(process.env.SHOT_DIR){
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-rock-wash-a.png'),Buffer.from(shot1.data,'base64'));
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-rock-wash-b.png'),Buffer.from(shot2.data,'base64'));
+      }
+      await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+      for(let k=0;k<32&&await seaWaves()!=='still';k++)await nap(125);
+      assert.equal(await seaWaves(),'still');
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: five coast/heritage models and Daewangam motion toggle in one canvas; OK');
       continue;
     }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){

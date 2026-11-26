@@ -4,12 +4,17 @@ from pathlib import Path
 import bpy
 
 files = list(map(Path,sys.argv[sys.argv.index('--')+1:]))
-if len(files)!=6:raise ValueError('Expected station, Wolji, Bunhwangsa, market, Gyerim and output')
-labels=('01 경주역 외관','02 동궁과 월지','03 분황사 모전석탑','04 중앙시장 북편','05 계림 숲길')
+if len(files)<2:raise ValueError("Expected one or more scene .blend files, then output")
+labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁과 월지','bunhwangsa':'분황사 모전석탑',
+        'gyeongju-central-market-city':'중앙시장 북편','gyerim-woodland':'계림 숲길',
+        'daereungwon-exterior':'대릉원 봉분·탐방로','seokguram-exterior':'석굴암 목조 보호각',
+        'yangdong-gwangajeong':'양동마을 관가정','gampo-south-breakwater-lighthouse':'감포항 남방파제등대',
+        'munmu-daewangam':'문무대왕릉 대왕암'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]
-for file,label in zip(files[:-1],labels):
+for i,file in enumerate(files[:-1],1):
+    label=f"{i:02d} {labels.get(file.stem,file.stem)}"
     with bpy.data.libraries.load(str(file.resolve()),link=False) as (src,dst):
         if len(src.scenes)!=1:raise ValueError((file,src.scenes))
         dst.scenes=src.scenes
@@ -18,7 +23,7 @@ for file,label in zip(files[:-1],labels):
     assert any(o.type=='MESH' for o in scene.objects),label
     scene['Scope']='Editable visual reconstruction; consult night progress and each scene source notes.'
     all_scenes.append(scene)
-bpy.context.window.scene=all_scenes[1]
+bpy.context.window.scene=all_scenes[min(1,len(all_scenes)-1)]
 bpy.data.scenes.remove(empty)
 bpy.ops.file.pack_all()
 for name in ('scenes','collections','objects','meshes','materials','images','worlds'):

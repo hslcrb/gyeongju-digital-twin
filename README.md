@@ -75,3 +75,9 @@
 | 동궁과 월지 · Blender Cycles | 현 경주역 · Blender Cycles |
 | --- | --- |
 | [![월지 수면에서 본 복원 누각](docs/renders/donggung-wolji-across-pond.jpg)](docs/DONGGUNG-WOLJI.ko.md) | [![경주역 유리 전면과 파형 지붕](docs/renders/gyeongju-station-exterior.jpg)](docs/GYEONGJU-STATION-EXTERIOR.ko.md) |
+
+[대릉원 봉분과 탐방로](docs/DAEREUNGWON-EXTERIOR.ko.md) · [석굴암 보호각](docs/SEOKGURAM-EXTERIOR.ko.md) · [양동마을 관가정](docs/YANGDONG-GWANGAJEONG.ko.md) · [감포항 남방파제등대](docs/GAMPO-SOUTH-BREAKWATER.ko.md) · [문무대왕릉 대왕암](docs/MUNMU-DAEWANGAM.ko.md) · [세 번째 편집용 Blender 묶음](models/gyeongju-night-facilities-03.blend)
+
+| 대릉원 · Blender Cycles | 문무대왕릉 대왕암 · Blender Cycles |
+| --- | --- |
+| [![대릉원 산책로와 봉분](docs/renders/daereungwon-exterior.jpg)](docs/DAEREUNGWON-EXTERIOR.ko.md) | [![대왕암 주변의 암초와 파도](docs/renders/munmu-daewangam.jpg)](docs/MUNMU-DAEWANGAM.ko.md) |
