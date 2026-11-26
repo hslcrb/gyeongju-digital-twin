@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {existsSync, readFileSync} from 'node:fs';
 import {defineConfig} from 'vite';
 import regionalPlaces from './src/places.json';
-import {deriveGyochonCurrentProxy} from './scripts/derive-gyochon-proxy-triangles.mjs';
+import {deriveBusCurrentProxy,deriveGyochonCurrentProxy} from './scripts/derive-gyochon-proxy-triangles.mjs';
 
 function bytes(path: string) {
   const url = new URL(path, import.meta.url);
@@ -237,8 +237,8 @@ const oryuPinePlaces=oryuPineData&&naturePlaces.length&&bytes('./assets/oryu-pin
 for(const place of oryuPinePlaces)detail([place.id],'oryu-pine-strips-city.glb',5,place.detail,false,place.frameDirection);
 const gyochonData=bytes('./src/gyochon-choi-exterior-place.json');
 const gyochonAsset=gyochonData&&bytes('./assets/gyochon-choi-exterior.glb');
-const citySource=gyochonAsset&&bytes('./assets/city-detail.glb');
-const gyochonProxy=citySource?await deriveGyochonCurrentProxy(citySource):null;
+const citySource=bytes('./assets/city-detail.glb');
+const gyochonProxy=citySource&&gyochonAsset?await deriveGyochonCurrentProxy(citySource):null;
 const gyochonPlaces=gyochonData&&gyochonProxy
   ? JSON.parse(gyochonData.toString('utf8')) as {id:string;detail:string}[]:[];
 for(const place of gyochonPlaces)detail([place.id],'gyochon-choi-exterior.glb',4,place.detail,false,[.75,.31,.44]);
@@ -258,6 +258,15 @@ const hwangseongParkData=bytes('./src/hwangseong-park-places.json');
 const hwangseongParkPlaces=hwangseongParkData&&bytes('./assets/hwangseong-park-woodland.glb')
   ? JSON.parse(hwangseongParkData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of hwangseongParkPlaces)detail([place.id],'hwangseong-park-woodland.glb',5,place.detail,false,place.frameDirection);
+const busData=bytes('./src/gyeongju-bus-terminals-exterior-places.json');
+const busAsset=busData&&bytes('./assets/gyeongju-bus-terminals-exterior.glb');
+const transitProxy=citySource&&busAsset?await deriveBusCurrentProxy(citySource):null;
+const busPlaces=busData&&transitProxy
+  ? JSON.parse(busData.toString('utf8')) as {id:string;detail:string;frameDirection?:[number,number,number]}[]:[];
+for(const place of busPlaces)detail([place.id],'gyeongju-bus-terminals-exterior.glb',4,place.detail,false,place.frameDirection??[.5,.26,.82]);
+const proxyOwners=Object.fromEntries(Object.entries({
+  'gyochon-choi-exterior.glb':gyochonProxy,'gyeongju-bus-terminals-exterior.glb':transitProxy,
+}).flatMap(([asset,p])=>p?[[asset,{cityDetailSha256:p.cityDetailSha256,meshCounts:p.meshCounts,trianglesByMesh:p.trianglesByMesh}]]:[]));
 detail(['station'],'gyeongju-station-exterior.glb',5,
   '현 경주역 · 파형 철골 지붕과 광장 외관 · 코레일 사진·OSM 기준',false,[.59,.45,-.81]);
 detail(['donggung'],'donggung-wolji.glb',4,'동궁과 월지 · 물가 석축과 복원 누각 세 동 · 현재 실제 해안선과 섬 윤곽',false,[1.05,.47,.64]);
@@ -348,8 +357,8 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __GYOCHON_PROXY__:JSON.stringify(gyochonPlaces.length&&gyochonProxy?{cityDetailSha256:gyochonProxy.cityDetailSha256,meshCounts:gyochonProxy.meshCounts,trianglesByMesh:gyochonProxy.trianglesByMesh}:null),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...najeongFringePlaces,...gyochonPlaces,...oreungPlaces,...hwangseongParkPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __CITY_PROXY_OWNERS__:JSON.stringify(proxyOwners),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...najeongFringePlaces,...gyochonPlaces,...oreungPlaces,...hwangseongParkPlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

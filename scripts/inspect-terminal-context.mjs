@@ -1,0 +1,58 @@
+/** Analyze actual mounted model buffers, without modifying baseline assets. */
+import {readFile,writeFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {Vector3} from 'three';
+import {createHash} from 'node:crypto';
+const [, ,assets,dest]=process.argv;
+const ref=JSON.parse(await readFile(new URL('../data/gyeongju-bus-terminals-exterior.json',import.meta.url),'utf8'));
+const [X,Y]=ref.projectedCenter,theta=ref.rotationDegrees*Math.PI/180,cos=Math.cos(theta),sin=Math.sin(theta);
+const worldPoint=([x,y])=>[X+x*cos-y*sin,Y+x*sin+y*cos];
+const shapes=Object.fromEntries(Object.entries(ref.buildings).map(([key,q])=>[key,q.wgs84.map(([lon,lat])=>[(lon-129.211)*111320*Math.cos(35.832*Math.PI/180),(lat-35.832)*111132])]));
+const P=Object.values(shapes).flat();
+const limits=[Math.min(...P.map(p=>p[0]))-4,Math.min(...P.map(p=>p[1]))-4,
+              Math.max(...P.map(p=>p[0]))+4,Math.max(...P.map(p=>p[1]))+4];
+const close=([x,y])=>x>=limits[0]&&x<=limits[2]&&y>=limits[1]&&y<=limits[3];
+const sides=(vs)=>vs.map((v,i)=>[v,vs[(i+1)%vs.length]]);
+const inside=([x,y],vs)=>sides(vs).reduce((s,[[a,b],[c,d]])=>s^((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a),0)===1;
+const orient=([a,b],[c,d],[e,f])=>(c-a)*(f-b)-(d-b)*(e-a);
+const sign=(x)=>x<0?-1:x>0?1:0;
+const cross=(A,B,C,D)=>sign(orient(A,B,C))*sign(orient(A,B,D))<0&&sign(orient(C,D,A))*sign(orient(C,D,B))<0;
+const overlaps=(t,p)=>t.some(k=>inside(k,p))||p.some(k=>inside(k,t))||sides(t).some(([a,b])=>sides(p).some(([c,d])=>cross(a,b,c,d)));
+const footprints=Object.fromEntries(Object.keys(shapes).map(n=>[n,{}]));
+const ground=[];
+const provenance={};
+for(const label of ['city-detail']){
+  let bytes;
+  try{bytes=await readFile(assets+'/'+label+'.glb');}catch(e){if(label==='woljeonggyo'&&e.code==='ENOENT'){provenance[label]='separate asset absent; regional bridge nodes checked instead';continue;}throw e;}
+  provenance[label]=createHash('sha256').update(bytes).digest('hex');
+  const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+  scene.updateMatrixWorld(true);
+  scene.traverse(o=>{
+    if(!o.isMesh)return;
+    const cityGround=label==='city-detail'&&o.name.startsWith('terrain');
+    const compare=(label==='city-detail'&&/^(building-facades|flat-roofs|mapped-or-inferred-pitch)/.test(o.name))||label==='woljeonggyo'||(label==='gyeongju'&&/월정교/.test(o.name));
+    if(!compare&&!cityGround)return;
+    const g=o.geometry,tmp=new Vector3(),a=g.getAttribute('position'),b=g.index;
+    const points=[];
+    for(let i=0;i<a.count;i++){
+      tmp.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);points.push([tmp.x*1000,-tmp.z*1000,tmp.y*1000]);
+    }
+    for(let i=0,n=b?.count??a.count;i<n;i+=3){
+      const t=[0,1,2].map(k=>points[b?b.getX(i+k):i+k]);
+      if(t[0]==null||t[1]==null||t[2]==null)continue;
+      const near=t.some(close)||(!(t.every(v=>v[0]<limits[0])||t.every(v=>v[0]>limits[2])||t.every(v=>v[1]<limits[1])||t.every(v=>v[1]>limits[3])));
+      if(!near)continue;
+      if(cityGround)ground.push(t.map(v=>v.map(k=>Number(k.toFixed(5)))));
+      else for(const [id,poly] of Object.entries(shapes))if(overlaps(t,poly)){
+        const k=label+'/'+o.name;const group=footprints[id][k]??{count:0,localSamples:[]};
+        group.count++;
+        if(group.localSamples.length<10)group.localSamples.push(...t.map(([x,y,z])=>[x,y,z].map(n=>Number(n.toFixed(4)))));
+        footprints[id][k]=group;
+      }
+    }
+  });
+}
+if(!ground.length)throw Error('No triangle evidence for exact city ground');
+await writeFile(dest,JSON.stringify({provenance,limits,ground,footprints},null,2)+'\n');
+console.log('ground triangles',ground.length,JSON.stringify(Object.fromEntries(Object.entries(footprints).map(([k,m])=>[k,Object.fromEntries(Object.entries(m).map(([l,a])=>[l,a.count]))])),null,2));

@@ -55,7 +55,7 @@ function serializeGlb(g,chunks,cursor){
 }
 
 /** Apply the same digest-bound face list before Blender sees or reorders the triangles. */
-export async function applyEditableFaceExclusion(original,spec){
+export async function applyEditableFaceExclusion(original,spec,ownerCounts={}){
   if(createHash('sha256').update(original).digest('hex')!==spec.cityDetailSha256)throw Error('City GLB SHA mismatch');
   const expanded=await decodeEditableGlb(original),jend=20+expanded.readUInt32LE(12);
   const g=JSON.parse(expanded.toString('utf8',20,jend)),bin=expanded.subarray(jend+8);
@@ -88,6 +88,32 @@ export async function applyEditableFaceExclusion(original,spec){
     faceCount+=del.size;
   }
   g.buffers=[{byteLength:cursor}];
-  g.extras={...g.extras,gyochonExcludedFaceCount:faceCount,gyochonOriginalSha256:spec.cityDetailSha256};
+  const counts=Object.keys(ownerCounts).length?ownerCounts:{'gyochon-choi-exterior':faceCount};
+  g.extras={...g.extras,cityOwnerExcludedFaceCount:counts,cityOwnerOriginalSha256:spec.cityDetailSha256,
+    gyochonExcludedFaceCount:counts['gyochon-choi-exterior']??0,gyochonOriginalSha256:spec.cityDetailSha256};
   return serializeGlb(g,chunks,cursor);
+}
+
+
+export function uniteEditableFaceSpecs(specs){
+  const entries=Object.entries(specs);
+  if(!entries.length)throw Error('Need at least one city ownership footprint');
+  const cityDetailSha256=entries[0][1].cityDetailSha256,meshCounts={},faces=new Map(),counts={};
+  for(const [owner,spec] of entries){
+    if(spec.cityDetailSha256!==cityDetailSha256)throw Error('City mask SHA disagreement');
+    counts[owner]=0;
+    for(const [name,indices] of Object.entries(spec.trianglesByMesh)){
+      const n=spec.meshCounts[name],previous=meshCounts[name];
+      if(!n||previous&&(n.triangleCount!==previous.triangleCount||n.vertexCount!==previous.vertexCount))
+        throw Error('City mask mesh disagreement: '+name);
+      if(new Set(indices).size!==indices.length)throw Error('City owner duplicate indices: '+name);
+      meshCounts[name]=n;
+      const union=faces.get(name)??new Set();
+      for(const i of indices)union.add(i);
+      faces.set(name,union);
+      counts[owner]+=indices.length;
+    }
+  }
+  const trianglesByMesh=Object.fromEntries([...faces].map(([name,ord])=>[name,[...ord].sort((a,b)=>a-b)]));
+  return {spec:{cityDetailSha256,meshCounts,trianglesByMesh},counts};
 }

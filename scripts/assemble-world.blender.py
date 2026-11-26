@@ -19,18 +19,19 @@ scene.unit_settings.system='METRIC'
 scene['source']='Existing Blender-derived GLBs georeferenced in km. Editable assembly scales them to metres.'
 scene['limits']='Ground layers use the same local surface substitution as the viewer.'
 names={p.stem for p in paths}
-gyochon_ready=False
-if {'gyochon-choi-exterior','city-detail'} <= names:
-    mask=json.loads((root/'data/gyochon-choi-proxy-triangles.json').read_text())
+proxy_expected={'gyochon-choi-exterior':82,'gyeongju-bus-terminals-exterior':47}
+proxy_ready=set()
+if names.intersection(proxy_expected) and 'city-detail' in names:
     with (source_dir/'city-detail.glb').open('rb') as raw:
         head=raw.read(20)
         assert head[:4]==b'glTF' and len(head)==20,'invalid city detail GLB'
         prepared=json.loads(raw.read(int.from_bytes(head[12:16],'little')))
     tags=prepared.get('extras',{})
-    expected=sum(len(a) for a in mask['trianglesByMesh'].values())
-    gyochon_ready=tags.get('gyochonOriginalSha256')==hashlib.sha256((root/'assets/city-detail.glb').read_bytes()).hexdigest() and tags.get('gyochonExcludedFaceCount')==expected
-    if not gyochon_ready:print('Gyochon detail hidden: regenerate matching city-detail and Gyochon exports together.')
-
+    live_sha=hashlib.sha256((root/'assets/city-detail.glb').read_bytes()).hexdigest()
+    if tags.get('cityOwnerOriginalSha256')==live_sha:
+        proxy_ready={name for name,n in proxy_expected.items() if tags.get('cityOwnerExcludedFaceCount',{}).get(name)==n}
+    for name in names.intersection(proxy_expected)-proxy_ready:
+        print(name+' hidden: regenerate the matching city and precise facade exports together.')
 coastal='gampo-nature-coast' in names
 coastal_rects=((25200,-5650,25750,-4600),(26780,-1650,27380,-700),(25820,-4540,26150,-4330))
 road_tiles={f'road-network-{name}' for name in ('central','northwest','northeast','southwest','southeast')}
@@ -130,7 +131,7 @@ for path in paths:
             obj.hide_render=True
         # Keep both web distance tiers editable but never draw them in the same
         # Blender view; the detailed plants occupy the same roots.
-        if path.stem=='gyochon-choi-exterior' and not gyochon_ready:
+        if path.stem in proxy_expected and path.stem not in proxy_ready:
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='oreung-exterior' and obj.type=='MESH' and (

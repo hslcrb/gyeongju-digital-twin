@@ -9,7 +9,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 import {pathToFileURL} from 'node:url';
 
-export async function deriveExactFacadeProxy(city,candidates,owned,{focus=[481,-124],radius=52}={}){
+export async function deriveExactFacadeProxy(city,candidates,owned,{focuses=[[481,-124]],radius=52}={}){
   const sha256=createHash('sha256').update(city).digest('hex');
   const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(city.buffer.slice(city.byteOffset,city.byteOffset+city.byteLength),'');
   scene.updateMatrixWorld(true);
@@ -39,7 +39,7 @@ export async function deriveExactFacadeProxy(city,candidates,owned,{focus=[481,-
    for(let k=0;k<ix.count;k+=3){
     const q=[pts[ix.getX(k)],pts[ix.getX(k+1)],pts[ix.getX(k+2)]];
     const mid=center(q);
-    if(Math.hypot(mid[0]-focus[0],mid[1]-focus[1])>radius)continue;
+    if(focuses.every(f=>Math.hypot(mid[0]-f[0],mid[1]-f[1])>radius))continue;
     const plausible=candidates.filter(c=>{
      if(m[1]==='building-facades'){
       if(c.facade!==m[2])return false;
@@ -97,6 +97,11 @@ export async function deriveExactFacadeProxy(city,candidates,owned,{focus=[481,-
 export async function deriveGyochonCurrentProxy(city){
   const data=JSON.parse(await readFile(new URL('../data/gyochon-proxy-source.json',import.meta.url),'utf8'));
   return deriveExactFacadeProxy(city,data.candidates,data.owners);
+}
+
+export async function deriveBusCurrentProxy(city){
+  const data=JSON.parse(await readFile(new URL('../data/bus-terminal-proxy-source.json',import.meta.url),'utf8'));
+  return deriveExactFacadeProxy(city,data.candidates,data.owners,{focuses:data.focuses,radius:85});
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
