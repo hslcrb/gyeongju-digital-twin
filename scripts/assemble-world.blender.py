@@ -4,7 +4,8 @@ import re
 import runpy
 import sys
 from pathlib import Path
-from mathutils import Matrix
+from mathutils import Matrix, Vector
+import bmesh
 import bpy
 
 source_dir,destination=map(Path,sys.argv[sys.argv.index('--')+1:])
@@ -15,7 +16,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
 scene.unit_settings.system='METRIC'
 scene['source']='Existing Blender-derived GLBs georeferenced in km. Editable assembly scales them to metres.'
-scene['limits']='Web compositing uses local surface substitution. Coarse terrain is retained here for editing.'
+scene['limits']='Ground layers use the same local surface substitution as the viewer.'
 names={p.stem for p in paths}
 road_tiles={f'road-network-{name}' for name in ('central','northwest','northeast','southwest','southeast')}
 have_roads=road_tiles <= names
@@ -24,6 +25,29 @@ fallback_roads={
     'city-detail':r'^(streets|street-joints)',
     'gampo':r'^(감포_도로|간선_중심선)',
 }
+def clip_ground(obj,rect):
+    # Match the viewer's X/Z cut in this world’s metre X/Y coordinates.
+    x0,y0,x1,y1=rect
+    bm=bmesh.new()
+    bm.from_mesh(obj.data)
+    wm=obj.matrix_world
+    inv=wm.inverted()
+    for axis,point in ((0,x0),(0,x1),(1,y0),(1,y1)):
+        origin=Vector((0,0,0)); origin[axis]=point
+        normal=Vector((0,0,0)); normal[axis]=1
+        bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+            dist=1e-7,plane_co=inv@origin,plane_no=(wm.to_3x3().transposed()@normal).normalized(),
+            clear_outer=False,clear_inner=False)
+    removed=[f for f in bm.faces if
+             (co:=wm@f.calc_center_median()).x>x0 and co.x<x1 and y0<co.y<y1]
+    if removed:bmesh.ops.delete(bm,geom=removed,context='FACES')
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+
+ground_joins=json.loads((root/'src/world-ground.json').read_text())
+join_rects={p['asset'][:-4]:(1000*p['rect'][0],-1000*p['rect'][3],
+    1000*p['rect'][2],-1000*p['rect'][1]) for p in ground_joins}
 for path in paths:
     if path.stem=='draken-mugunghwaho':
         helper=runpy.run_path(str(root/'scripts/assemble-draken-train.py'))
@@ -61,9 +85,18 @@ for path in paths:
         if path.stem=='education-exteriors' and obj.name=='Education_geunhwa-girls-middle' and 'geunhwa-middle-exterior' in names:
             obj.hide_set(True)
             obj.hide_render=True
+bpy.context.view_layer.update()
+for label in ('gyeongju','city-detail'):
+    for obj in bpy.data.collections['City · '+label].objects:
+        if obj.type!='MESH':continue
+        if label=='gyeongju' and 'DSM' in obj.name:
+            for key,rect in [('city-detail',(-850,-330,1120,2390)),('gampo',(25000,-4000,27375,-1750)),*join_rects.items()]:
+                if key in names:clip_ground(obj,rect)
+        if label=='city-detail' and obj.name.startswith('terrain') and 'woljeonggyo' in names:
+            clip_ground(obj,join_rects['woljeonggyo'])
 collection=bpy.data.collections.new('City · local terrain joins')
 scene.collection.children.link(collection)
-for p in json.loads((root/'src/world-ground.json').read_text()):
+for p in ground_joins:
     if p['asset'][:-4] not in names:continue
     x0,z0,x1,z1=p['rect']; nx,nz=p['nx'],p['nz']; hs=p['heights']
     verts=[(1000*(x0+(x1-x0)*i/nx),-1000*(z0+(z1-z0)*j/nz),1000*hs[j*(nx+1)+i])
@@ -76,6 +109,10 @@ for p in json.loads((root/'src/world-ground.json').read_text()):
     mesh=bpy.data.meshes.new(p['asset']+' join')
     mesh.from_pydata(verts,[],faces)
     obj=bpy.data.objects.new(p['asset']+' join',mesh); collection.objects.link(obj)
+    rgb=tuple(int(p['color'][i:i+2],16)/255 for i in (1,3,5))
+    mat=bpy.data.materials.new(p['asset']+' land')
+    mat.diffuse_color=(*(c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4 for c in rgb),1)
+    mesh.materials.append(mat)
 
 for screen in bpy.data.screens:
     for area in screen.areas:

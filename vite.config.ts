@@ -65,7 +65,7 @@ detail(['bulguk-kindergarten','hwangseong-elementary','geunhwa-girls-middle'],
   'education-exteriors.glb', 7, '교육시설 · 위치 표기와 공개 자료 기반 외관 도식');
 // Keep the shared schematic as the build fallback if the optional facade is absent.
 detail(['geunhwa-girls-middle'], 'geunhwa-middle-exterior.glb', 6,
-  '근화여중 본관 외관 · 2023년 실사진 기준 · 치수와 후면은 근사', true, [-.20,.45,1]);
+  '근화여중 본관 외관 · 창호·시계부·벽돌턱 상세 · 공개 사진 기준', true, [-.20,.45,1]);
 
 detail(['gampo-corridor'], 'gampo-corridor.glb', 8,
   '경주 도심–감포항 개관 · 국도4호선 기반 · 통행 안내 아님', true);

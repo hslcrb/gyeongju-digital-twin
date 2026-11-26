@@ -38,6 +38,11 @@ palette = {
     "Hand": ((.092, .094, .083), .80),
     "Foreground": ((.37, .309, .199), .98),
     "Terrace": ((.28, .253, .223), .98),
+    "StoneWarm": ((.33, .30, .27), .96),
+    "StoneShade": ((.24, .22, .20), .98),
+    "Mulch": ((.21, .165, .112), .98),
+    "FoliageShade": ((.062, .081, .030), .94),
+    "FoliageWarm": ((.117, .127, .050), .93),
 }
 materials = {}
 for key, (color, rough) in palette.items():
@@ -186,6 +191,69 @@ for y0,y1 in ((-6.15,-4.9),(-4.9,-3.65),(-3.65,-2.4),(-2.4,-1.12)):
     beam(entry,"Frame",(-2.5,y0,8.46),(-2.5,y1,8.46),.112)
 face(entry,"GlassDeep",[(-5.35,-6.15,5.92),(.35,-6.15,5.92),(-2.5,-6.15,8.46)])
 
+# Secondary relief is separate from the primary wall and keeps the original
+# silhouette and city anchor. Dimensions and repetitive subdivision are visual.
+trim = "09_RibbonTrim"
+for x in (-35.6,-29.0,-22.4,-15.8,-9.2,3.5,10.1,22.4,29,35.6,40.8):
+    w=4.3 if x==40.8 else 5.72
+    for level in range(4):
+        z=4.2+3.17*level
+        box(trim,"Frame",x,-.382,z+.669,w+.17,.25,.087)
+        box(trim,"Sill",x,-.451,z-.724,w+.27,.29,.065)
+        for j in (-1,0,1):
+            box(trim,"Frame",x+j*w/4,-.397,z,.057,.11,1.29)
+    box(trim,"WarmIvory",x,-.381,15.956,w+.53,.46,.095)
+for x in (-39,-32.3,-25.7,-19.1,-12.5,-5.8,.2,6.8,13.38,19.0,25.7,32.3,38.8,43.0):
+    for z in (4.88,8.05,11.22,14.39):
+        box(trim,"BrickDark",x,-1.00,z,1.02,.045,.042)
+        box(trim,"BrickLight",x,-1.027,z+.042,1.025,.057,.047)
+
+masonry="10_ClockMasonryDetail"
+for x in (-6.09,-.40):
+    box(masonry,"BrickLight",x,-1.34,10.72,.13,.24,8.86)
+for z in (6.33,15.10):
+    box(masonry,"Sill",-3.25,-1.49,z,5.99,.43,.13)
+box(masonry,"BrickDark",-3.2,-1.23,18.73,8.37,.65,.14)
+ring_outer=[(cx+.61*math.cos(i*math.tau/32),-1.31,cz+.61*math.sin(i*math.tau/32)) for i in range(32)]
+for j in range(32):
+    k=(j+1)%32
+    face(masonry,"Sill",[ring[j],ring_outer[j],ring_outer[k],ring[k]])
+for z in (3.57,6.08,8.59,11.10,13.61,16.12):
+    box(masonry,"Frame",16.4,-1.292,z,3.75,.115,.059)
+box(masonry,"Frame",16.4,-1.312,9.25,.064,.13,13.63)
+
+# Approximate the low foreground stonework and planted contrast visible in
+# the reference photo, not the school's actual access layout. No route meshes.
+edge="11_ForecourtEdge"
+plant="12_ForecourtPlanting"
+garden_rng=random.Random(184)
+for left,right in ((-44.,-17.),(10.,43.)):
+    width=right-left
+    mid=(left+right)/2
+    box(edge,"StoneShade",mid,-11.04,.19,width,.46,.38)
+    box(edge,"StoneWarm",mid,-11.04,.417,width+.18,.59,.085)
+    box(plant,"Mulch",mid,-10.12,.047,width,1.44,.093)
+    for row in range(2):
+        for i in range(math.ceil(width/1.45)):
+            lo=left+i*1.45+.035
+            hi=min(right,left+(i+1)*1.45-.038)
+            if hi-lo>.07:
+                box(edge,"StoneWarm" if (i+row)%4 else "StoneShade",
+                    (lo+hi)/2,-11.285,.10+.175*row,hi-lo,.079,.162)
+    for i in range(int(width/2.8)):
+        x=left+1.25+i*2.8+garden_rng.uniform(-.3,.3)
+        y=-10.24+garden_rng.uniform(-.29,.29)
+        for j in range(3):
+            a=math.tau*j/3+garden_rng.uniform(-.27,.27)
+            rx,ry=x+.32*math.cos(a),y+.29*math.sin(a)
+            r=garden_rng.uniform(.30,.52); h=garden_rng.uniform(.47,.82)
+            base=[(rx+r*math.cos(a+i*math.tau/5),ry+r*math.sin(a+i*math.tau/5),.34) for i in range(5)]
+            mat="FoliageWarm" if (i+j)%4==0 else "FoliageShade"
+            for k in range(5):
+                side=(k+1)%5
+                face(plant,mat,[base[k],base[side],(rx,ry,.34+h)])
+                face(plant,mat,[base[side],base[k],(rx,ry,.05)])
+
 group_collections = {}
 for (name, mat), (verts, faces) in batches.items():
     if name not in group_collections:
@@ -227,7 +295,7 @@ def camera(at, target, lens):
     cam.rotation_euler=(Vector(target)-cam.location).to_track_quat("-Z","Y").to_euler()
     cam.data.lens=lens
 
-camera((-32,-101,13),(-1,-.7,9),37)
+camera((-28,-112,14),(-1,-.7,8.5),35)
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"geunhwa-middle-exterior.blend"),compress=True)
 if args.render:
     scene.render.filepath=str(out/"geunhwa-middle-exterior.jpg")
