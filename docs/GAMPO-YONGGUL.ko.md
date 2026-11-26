@@ -18,3 +18,9 @@
 - 재현: `node extract-baseline-terrain.mjs assets/gampo-nature-coast.glb packed-rim.json` 후 `blender -b --python-exit-code 1 --python build-yonggul.py -- models/gampo-nature-coast.blend out packed-rim.json`. `gltfpack -i out/gampo-yonggul-exterior-city-raw.glb -o out/gampo-yonggul-exterior-city.glb -cc -kn -ke -noq`로 좌표를 유지한다. JS 스크립트의 Three는 기존 프로젝트 설치를 참조한다. Blender와 같은 GLTFLoader/Meshopt 조합으로 기존·신규를 로드해 접합부를 검사한다.
 
 검증 기준은 현장 측량 오차가 아닌 **두 디지털 메시의 이음 오차**다. 배포용 GLB를 각각 Three.js로 열어 63개 육지 경계의 대응 레이에서 모두 높이가 이어졌고 최대 차이는 약 0.41mm였다. Blender에서 공통 경계점 258개를 다시 확인하고, 두 입구 중심의 레이는 뚫리고 위쪽 레이는 암석에 부딪히는지 확인했다. 배포 에셋은 배경과 외부 사진 없이 10개 메시로 구성된다.
+
+[편집 원본의 전촌 용굴 장면](../models/gyeongju-night-facilities-04.blend)
+
+![사룡굴의 바깥 입구와 겹친 암반 Cycles](renders/gampo-yonggul-saryong.jpg)
+![단용굴의 다른 암반 굴곡과 바다 쪽 개구부 Cycles](renders/gampo-yonggul-danyong.jpg)
+![전체 범위: 두 입구와 기존 해안 연속부 Cycles](renders/gampo-yonggul-coast-context.jpg)

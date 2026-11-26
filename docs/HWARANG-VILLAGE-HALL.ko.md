@@ -27,3 +27,11 @@ node --test tests/hwarang-village.test.mjs
 ```
 
 Shapely 2.1 및 Pillow를 사용한다. Blender의 Python에서 Shapely 패키지를 가져오는 위치는 BLENDER_VENDOR로 지정할 수 있다. Noto Sans CJK가 설치된 환경에서는 외부 글자를 읽어 별도 메시로 변환하며, 글꼴 파일을 전송하지 않는다. 실제 Meshopt GLB에서 정밀 지형 시작과 끝, 포장광장과 상부 덮개의 분리 및 별도 기둥·기와·석벽을 확인했다. Cycles로 입구, 지형과 건물의 관계, 기와 차양의 세 장면을 렌더했다.
+
+[편집 원본의 화랑전시관 장면](../models/gyeongju-night-facilities-04.blend)
+
+![전시관 공개 입구의 Blender Cycles 외관](renders/hwarang-hall-entrance.jpg)
+![항공 지형과 전시관을 함께 본 Blender Cycles 외관](renders/hwarang-hall-context.jpg)
+![기와 차양과 정면 기둥의 Blender Cycles 상세](renders/hwarang-hall-canopy.jpg)
+
+[별도 모바일 Chromium 검사](renders/hwarang-browser-mobile.jpg)는 실제 웹 뷰어와 지역 DSM으로 화면을 비교했다. 캡처의 다른 배경 시설은 제한했으며 운영 기기 성능을 나타내지 않는다.

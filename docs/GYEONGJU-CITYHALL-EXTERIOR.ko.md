@@ -11,7 +11,7 @@
 
 ## 산출물 및 확인
 
-- [편집용 Blender](renders/gyeongju-cityhall-exterior.blend) · [전체 Cycles 스틸](renders/gyeongju-cityhall-exterior.jpg) · [정면 상세 Cycles 스틸](renders/gyeongju-cityhall-exterior-detail.jpg) · [실제 지도 Chromium 캡처](renders/gyeongju-cityhall-exterior-browser.jpg).
+- [편집용 Blender](../models/gyeongju-night-facilities-04.blend) · [전체 Cycles 스틸](renders/gyeongju-cityhall-exterior.jpg) · [정면 상세 Cycles 스틸](renders/gyeongju-cityhall-exterior-detail.jpg) · [실제 지도 Chromium 캡처](renders/gyeongju-cityhall-exterior-browser.jpg).
 - 웹 `assets/gyeongju-cityhall-exterior.glb`는 좌표 양자화·삼각형 간소화 없이 원시 2,526,700 B에서 Meshopt 1,007,624 B로 압축했다. Blender 원본은 미터 좌표로 편집할 수 있고 GLB는 경주 지도의 기존 좌표와 Copernicus DSM 표면에 바로 맞는다. Blender의 절차적 벽·돌 미세 요철은 웹에 내장하지 않으며 참조 사진도 넣지 않았다.
 - `?place=cityhall`로 열린 실제 Chromium의 로컬 빌드가 전용 모델을 불러오는지 확인했다. 배포 완료를 뜻하지 않는다.
 
