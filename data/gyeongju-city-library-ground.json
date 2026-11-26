@@ -1,0 +1,125 @@
+{
+  "basis": "gyeongju.glb checked against project main Git blob; other comparison GLBs are local copies",
+  "source": {
+    "gyeongju.glb": "b2e79981c04bf62e4ec4c8206dc733eb985987b83d953fd7ea3ad4bec4c8b880",
+    "gyeongju-civic-stadium-exterior.glb": "2e2479841cd74b4186657bc974569c227facd19e3c35fe34c122e1d1d67bf47b",
+    "hwangseong-park-woodland.glb": "c5ecbf5724a4100df2ba87d70687411527f74fc1fe5212dbc807154341c8bfdc",
+    "hwangseong-elementary-exterior.glb": "a9eb74c461535d3b8a74b1fb2fd58dfff6e70e21725eb9b8931d9e05e3181238",
+    "city-detail.glb": "d845fc685b6bf06a3ec2df9a5eab2fa169f8995ec5c7f8da2d2ee12883a16486"
+  },
+  "geometryBoundsRegionMetres": [
+    688.3785816028724,
+    3046.6746158261803,
+    784.8826892734306,
+    3118.373529200193
+  ],
+  "regionalPossible": [],
+  "boxes": {
+    "gyeongju-civic-stadium-exterior.glb": {
+      "worldXZNorthingMetres": [
+        33.456627680158235,
+        3001.0892420190294,
+        182.56981720368842,
+        3208.470600044346
+      ],
+      "separationMetres": 505.80876439918393
+    },
+    "hwangseong-park-woodland.glb": {
+      "worldXZNorthingMetres": [
+        294.5439283587317,
+        2973.6403008402003,
+        586.0540866851807,
+        3235.5219572782516
+      ],
+      "separationMetres": 102.32449491769171
+    },
+    "hwangseong-elementary-exterior.glb": {
+      "worldXZNorthingMetres": [
+        1049.8637728200297,
+        3033.349653193745,
+        1169.250117732296,
+        3060.030716037145
+      ],
+      "separationMetres": 264.98108354659905
+    },
+    "city-detail.glb": {
+      "worldXZNorthingMetres": [
+        -853.3935546875,
+        -332.51953125,
+        1122.4365234375,
+        2392.822265625
+      ],
+      "separationMetres": 653.8523502011803
+    }
+  },
+  "ground": [
+    [
+      [
+        500,
+        3250,
+        72.509766
+      ],
+      [
+        500,
+        3000,
+        96.435547
+      ],
+      [
+        750,
+        3250,
+        77.880859
+      ]
+    ],
+    [
+      [
+        750,
+        3250,
+        77.880859
+      ],
+      [
+        500,
+        3000,
+        96.435547
+      ],
+      [
+        750,
+        3000,
+        79.589844
+      ]
+    ],
+    [
+      [
+        750,
+        3250,
+        77.880859
+      ],
+      [
+        750,
+        3000,
+        79.589844
+      ],
+      [
+        1000,
+        3250,
+        81.298828
+      ]
+    ],
+    [
+      [
+        1000,
+        3250,
+        81.298828
+      ],
+      [
+        750,
+        3000,
+        79.589844
+      ],
+      [
+        1000,
+        3000,
+        82.763672
+      ]
+    ]
+  ]
+}
