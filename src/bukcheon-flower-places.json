@@ -1,0 +1,56 @@
+[
+  {
+    "id": "bukcheon-flower-verge",
+    "name": "북천 알천북로 · 초여름 큰금계국 비탈",
+    "group": "하천 · 북천",
+    "xy": [
+      2737.268858522922,
+      1047.9362762364065
+    ],
+    "lat": 35.84142965371123,
+    "lon": 129.2413294315338,
+    "elevation": 56.690025634765625,
+    "zoom": 15.104966070799364,
+    "frameDirection": [
+      3.6,
+      6.4,
+      13.2
+    ],
+    "eyeOffsetMetres": [
+      3.6,
+      6.4,
+      13.2
+    ],
+    "frameFovDegrees": 54,
+    "frameNearMetres": 0.047,
+    "detail": "알천2축구장 맞은편 북안 비탈 · 2025년 6월 사진 참고, 현재 개화 아님 · 물과 길은 기존대로",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4700"
+  },
+  {
+    "id": "bukcheon-flower-petals",
+    "name": "북천 · 큰금계국 꽃잎 가까이",
+    "group": "하천 · 북천",
+    "xy": [
+      2748.820068359375,
+      1042.0643310546875
+    ],
+    "lat": 35.84137681613806,
+    "lon": 129.2414574210175,
+    "elevation": 56.529972076416016,
+    "zoom": 0.6428841264178172,
+    "frameDirection": [
+      0.34,
+      0.36,
+      0.41
+    ],
+    "eyeOffsetMetres": [
+      0.34,
+      0.36,
+      0.41
+    ],
+    "frameFovDegrees": 57,
+    "frameNearMetres": 0.018,
+    "detail": "2025년 6월 참고 장면 · 접힌 꽃잎, 가는 줄기와 낱잎을 3차원 메시로 표현",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4700"
+  }
+]

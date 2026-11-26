@@ -1,0 +1,40 @@
+{
+  "placeKey": "gampo-barada-frontage",
+  "publicAddress": "경주시 감포읍 감포로 158-2",
+  "officialPinLonLat": [
+    129.50314326655,
+    35.8077234814887
+  ],
+  "originLonLat": [
+    129.211,
+    35.832
+  ],
+  "facadeFaceXYM": [
+    [
+      26334.308791493924,
+      -2688.8056950492914
+    ],
+    [
+      26328.558791493924,
+      -2695.375695049291
+    ]
+  ],
+  "adjacentMappedWays": [
+    1499253493,
+    1160838181,
+    1080695320
+  ],
+  "groundLayer": "gampo.glb",
+  "scope": "photo verified northwest white facade, slight corner return, no neighboring sites; Esri footprint inferred, OSM not a building registration",
+  "sources": {
+    "gyeongju": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=7265&mnu_uid=4812",
+    "gyeongjuNews": "https://www.gyeongju.go.kr/open_content/english/page.do?mnu_uid=1371&pageNo=4&pageOrder=0&pagePrvNxt=1&pageRef=0&parm_bod_uid=252830&parm_mnu_uid=0&srchBgpUid=-1&srchColumn=&srchEDate=9999-12-31&srchEnable=1&srchKeyword=&srchSDate=1960-01-01&srchVoteType=-1&step=258",
+    "officialPhoto": "https://www.gyeongju.go.kr/upload/content/thumb/20231206/727BBFC0B7C1465C93D2460B75A2E470.jpg",
+    "recentPhoto": "https://www.diningcode.com/profile.php?rid=hz8xU0DyVK1d",
+    "esri": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "osmAdjacent": "https://www.openstreetmap.org/way/1499253493",
+    "laterDatedExterior": "https://k-sein.tistory.com/586",
+    "laterExteriorDate": "2024-09-17"
+  },
+  "dateLimit": "The dated 2024 street photograph adds a blue hood not shown in municipal 2023 imagery; later site changes unverified"
+}

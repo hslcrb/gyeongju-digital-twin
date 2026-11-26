@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {PropertyBinding} from 'three';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const EXT='EXT_meshopt_compression',align4=n=>Math.ceil(n/4)*4;
@@ -62,7 +63,7 @@ export async function applyEditableFaceExclusion(original,spec,ownerCounts={}){
   const chunks=[bin];
   let cursor=bin.length,faceCount=0;
   for(const [name,list] of Object.entries(spec.trianglesByMesh)){
-    const nodes=g.nodes.filter(n=>n.name?.replaceAll('/','')===name),primitives=g.meshes[nodes[0]?.mesh]?.primitives;
+    const nodes=g.nodes.filter(n=>n.name&&PropertyBinding.sanitizeNodeName(n.name)===name),primitives=g.meshes[nodes[0]?.mesh]?.primitives;
     if(nodes.length!==1||primitives?.length!==1)throw Error('City GLB node mismatch: '+name);
     const p=primitives[0],accessor=g.accessors[p.indices],v=g.bufferViews[accessor?.bufferView];
     const expected=spec.meshCounts[name],type=accessor?.componentType,width=type===5125?4:type===5123?2:0;
@@ -109,7 +110,10 @@ export function uniteEditableFaceSpecs(specs){
       if(new Set(indices).size!==indices.length)throw Error('City owner duplicate indices: '+name);
       meshCounts[name]=n;
       const union=faces.get(name)??new Set();
-      for(const i of indices)union.add(i);
+      for(const i of indices){
+        if(union.has(i))throw Error('Proxy ownership overlap: '+name+' face '+i);
+        union.add(i);
+      }
       faces.set(name,union);
       counts[owner]+=indices.length;
     }

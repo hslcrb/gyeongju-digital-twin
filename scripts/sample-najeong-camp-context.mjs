@@ -1,0 +1,41 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const D=JSON.parse(await readFile(process.argv[2]??new URL('./najeong-camp-plan.json',import.meta.url),'utf8')),A=D.anchor,a=D.yaw,C=Math.cos(a),S=Math.sin(a);
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { Vector3, Raycaster } from 'three';
+const base=process.env.WORLD_ASSETS??new URL('../assets/',import.meta.url).pathname;
+async function open(path){const b=await readFile(base+path),{scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');scene.updateMatrixWorld(true);return scene}
+const [src]=await Promise.all(['gampo-nature-coast.glb'].map(open));
+const land=src.getObjectByName("Terrain_GampoNature_남부");
+const R=new Raycaster(),d=new Vector3(0,-1,0),stage=[];
+const v=new Vector3();
+function to(u,v,h){return new Vector3((A[0]+C*u-S*v)/1000,h/1000,-(A[1]+S*u+C*v)/1000)}
+function sample(u,v){R.set(to(u,v,900),d);const [t]=R.intersectObject(land,false);return t?.point.y*1000;}
+const Z=sample(0,0);console.log('base',Z,[sample(-10,-6),sample(-10,6),sample(10,-6),sample(10,6),sample(0,17)]);
+function extract(o,kind,mn=[-630,-1100],mx=[990,360]){
+ if(!o?.isMesh)return;
+ const g=o.geometry,p=g.attributes.position,cols=g.attributes.color,norms=g.attributes.normal,idx=g.index?.array??Array.from({length:p.count},(_,i)=>i);
+ const vv=Array.from({length:p.count},(_,i)=>{v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);const east=v.x*1000-A[0],north=-v.z*1000-A[1];return [C*east+S*north,-S*east+C*north,v.y*1000-Z]});
+ const seen=new Map(),f=[];
+ for(let i=0;i<idx.length;i+=3){
+  const r=[idx[i],idx[i+1],idx[i+2]],c=r.map(k=>vv[k]);
+  if(Math.min(...c.map(k=>k[0]))>mx[0]||Math.max(...c.map(k=>k[0]))<mn[0]||Math.min(...c.map(k=>k[1]))>mx[1]||Math.max(...c.map(k=>k[1]))<mn[1])continue;
+  f.push(r.map(k=>{if(!seen.has(k))seen.set(k,seen.size);return seen.get(k)}));
+ }
+ const K=[...seen.keys()];if(!f.length)return;
+ const normals=K.map(k=>{v.fromBufferAttribute(norms,k).transformDirection(o.matrixWorld);return [C*v.x-S*v.z,-S*v.x-C*v.z,v.y]});
+ stage.push({name:o.name,kind,v:K.map(k=>vv[k]),f,normals,cols:K.map(k=>cols?[cols.getX(k),cols.getY(k),cols.getZ(k)]:[.24,.22,.18])});
+}
+extract(land,'ground',[-105,-110],[135,140]);extract(src.getObjectByName('BeachDry_Najeong'),'shore',[-105,-110],[135,140]);extract(src.getObjectByName('동해_수평면_자연해안_남부'),'sea',[-125,-120],[145,155]);
+const raw=src.children.filter(x=>x.isMesh&&!x.name.startsWith('Terrain')&&!x.name.startsWith('동해'));
+const testOther=[]; const r=[];
+for(let x=-39;x<=39;x+=3)for(let y=-31;y<=35;y+=3){
+ R.set(to(x,y,450),d);
+ 
+ const ground=sample(x,y); const hit=R.intersectObjects(raw,false).filter(h=>h.point.y>ground/1000-.002);
+ if(hit.length)testOther.push([x,y,hit.map(h=>h.object.name)]);
+ r.push([x,y,ground]);
+}
+console.log('stats',Math.min(...r.map(v=>v[2])),Math.max(...r.map(v=>v[2])),'hits',testOther.slice(0,20),testOther.length);
+console.log('scene nodes',src.children.filter(x=>x.isMesh).map(m=>m.name));
+await writeFile(process.argv[3]??'najeong-camp-existing.json',JSON.stringify({...D,Z,stage,samples:r,otherHits:testOther}));

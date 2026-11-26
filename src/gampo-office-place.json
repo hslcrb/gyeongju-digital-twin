@@ -1,0 +1,24 @@
+[
+  {
+    "id": "gampo-office",
+    "name": "감포읍 · 감포읍행정복지센터",
+    "group": "감포 · 생활·항구",
+    "lon": 129.50160776911747,
+    "lat": 35.80742626438404,
+    "xy": [
+      26227.712034876233,
+      -2730.9283864726794
+    ],
+    "elevation": 23.07,
+    "zoom": 43,
+    "detail": "감포로8길 14-8 · 푸른 아치창, 둥근 석재 모서리와 검은 캐노피",
+    "source": "https://www.gyeongju.go.kr/village/gampo/page.do?mnu_uid=352",
+    "eyeOffsetMetres": [
+      -28.14306183995359,
+      10,
+      36.42880824666918
+    ],
+    "frameFovDegrees": 48,
+    "minHorizontalFovDegrees": 69
+  }
+]

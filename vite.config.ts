@@ -278,6 +278,10 @@ const danseokHillData=bytes('./src/danseok-hill-places.json');
 const danseokHillPlaces=danseokHillData&&bytes('./assets/danseok-hill-wood-edge.glb')
   ? JSON.parse(danseokHillData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of danseokHillPlaces)detail([place.id],'danseok-hill-wood-edge.glb',5,place.detail,false,place.frameDirection);
+const bukcheonFlowersData=bytes('./src/bukcheon-flower-places.json');
+const bukcheonFlowersPlaces=bukcheonFlowersData&&bytes('./assets/bukcheon-flower-verge.glb')
+  ? JSON.parse(bukcheonFlowersData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of bukcheonFlowersPlaces)detail([place.id],'bukcheon-flower-verge.glb',5,place.detail,false,place.frameDirection);
 const gwanseongData=bytes('./src/gwanseong-places.json');
 const gwanseongPlaces=gwanseongData&&bytes('./assets/gwanseong-pine-edge.glb')
   ? JSON.parse(gwanseongData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
@@ -318,6 +322,14 @@ const yongoreumPlazaData=bytes('./src/gampo-yongoreum-plaza-places.json');
 const yongoreumPlazaPlaces=yongoreumPlazaData&&bytes('./assets/gampo-yongoreum-plaza.glb')
   ? JSON.parse(yongoreumPlazaData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of yongoreumPlazaPlaces)detail([place.id],'gampo-yongoreum-plaza.glb',5,place.detail,false,place.frameDirection);
+const najeongInfoData=bytes('./src/najeong-camp-info-places.json');
+const najeongInfoPlaces=najeongInfoData&&bytes('./assets/najeong-camp-info-exterior-city.glb')&&bytes('./assets/gampo-nature-coast.glb')
+  ? JSON.parse(najeongInfoData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of najeongInfoPlaces)detail([place.id],'najeong-camp-info-exterior-city.glb',5,place.detail,false,place.frameDirection);
+const gampoBaradaData=bytes('./src/gampo-barada-places.json');
+const gampoBaradaPlaces=gampoBaradaData&&bytes('./assets/gampo-barada-frontage.glb')&&bytes('./assets/gampo.glb')
+  ? JSON.parse(gampoBaradaData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+for(const place of gampoBaradaPlaces)detail([place.id],'gampo-barada-frontage.glb',5,place.detail,false,place.frameDirection);
 const najeongData=bytes('./src/najeong-sand-fringe-place.json');
 const najeongFringePlaces=najeongData&&naturePlaces.length&&bytes('./assets/najeong-sand-fringe-city.glb')
   ? JSON.parse(najeongData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
@@ -389,6 +401,16 @@ const gampoMarketData=bytes('./src/gampo-public-market-place.json');
 const gampoMarketPlaces=gampoMarketData&&bytes('./assets/gampo-public-market-exterior-city.glb')&&bytes('./assets/gampo.glb')
   ? JSON.parse(gampoMarketData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of gampoMarketPlaces)detail([place.id],'gampo-public-market-exterior-city.glb',5,place.detail,false,place.frameDirection);
+const gampoOwnerSource=bytes('./src/gampo-office-proxy.json');
+const gampoOfficeOwnersource=gampoOwnerSource?JSON.parse(gampoOwnerSource.toString('utf8')):undefined;
+const gampoOriginal=bytes('./assets/gampo.glb');
+const haveExactGampoOffice=!!(gampoOriginal&&gampoOfficeOwnersource&&bytes('./assets/gampo-office.glb')&&
+  createHash('sha256').update(gampoOriginal).digest('hex')===gampoOfficeOwnersource.cityDetailSha256);
+const gampoProxyOwners=haveExactGampoOffice?{'gampo-office.glb':gampoOfficeOwnersource}:{};
+const gampoOfficePlacesData=bytes('./src/gampo-office-place.json');
+const gampoOfficePlaces=haveExactGampoOffice&&gampoOfficePlacesData
+  ? JSON.parse(gampoOfficePlacesData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of gampoOfficePlaces)detail([place.id],'gampo-office.glb',5,place.detail,false,[-.61,.25,.75]);
 const seocheonData=bytes('./src/seocheon-left-bank-places.json');
 const seocheonPlaces=seocheonData&&bytes('./assets/seocheon-left-bank.glb')
   ? JSON.parse(seocheonData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
@@ -590,7 +612,8 @@ export default defineConfig({
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
     __CITY_PROXY_OWNERS__:JSON.stringify(proxyOwners),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...hwangnamCivicPlaces,...hwangnamBreadPlaces,...hwangnamSandPlaces,...ryomiPlaces,...misilPlaces,...munhwaPlaces,...templePlaces,...bunhwangPlaces,...marketPlaces,...seongdongPlaces,...seokguramPlaces,...yangdongPlaces,...hyangdanGatePlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...sportsPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...birdparkPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...yongoreumPlazaPlaces,...cheoksaPlaces,...jeonchonOutcropPlaces,...haseoJinriPlaces,...gyochonPlaces,...hyanggyoPlaces,...oreungPlaces,...bomunNorthShorePlaces,...bomunNorthPlaces,...gwanseongPlaces,...danseokHillPlaces,...sungdeokjeonPlaces,...oksanPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...songhwaPlaces,...sorabolPlaces,...lifelongPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...sillaSciencePlaces,...hicoPlaces,...gampoMarketPlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...cheongunPlaces,...janghangPlaces,...yongjangPlaces,...muyeolPlaces,...wonseongPlaces,...sannaeOfficePlaces,...angangOfficePlaces,...yangnamHallPlaces,...oedongMarketPlaces,...kimYusinPlaces,...wiseCentennialPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __GAMPO_PROXY_OWNERS__:JSON.stringify(gampoProxyOwners),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...hwangnamCivicPlaces,...hwangnamBreadPlaces,...hwangnamSandPlaces,...ryomiPlaces,...misilPlaces,...munhwaPlaces,...templePlaces,...bunhwangPlaces,...marketPlaces,...seongdongPlaces,...seokguramPlaces,...yangdongPlaces,...hyangdanGatePlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...sportsPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...birdparkPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...najeongInfoPlaces,...gampoBaradaPlaces,...yongoreumPlazaPlaces,...cheoksaPlaces,...jeonchonOutcropPlaces,...haseoJinriPlaces,...gyochonPlaces,...hyanggyoPlaces,...oreungPlaces,...bomunNorthShorePlaces,...bomunNorthPlaces,...gwanseongPlaces,...bukcheonFlowersPlaces,...danseokHillPlaces,...sungdeokjeonPlaces,...oksanPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...songhwaPlaces,...sorabolPlaces,...lifelongPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...sillaSciencePlaces,...hicoPlaces,...gampoMarketPlaces,...gampoOfficePlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...cheongunPlaces,...janghangPlaces,...yongjangPlaces,...muyeolPlaces,...wonseongPlaces,...sannaeOfficePlaces,...angangOfficePlaces,...yangnamHallPlaces,...oedongMarketPlaces,...kimYusinPlaces,...wiseCentennialPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

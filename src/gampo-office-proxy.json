@@ -1,0 +1,29 @@
+{
+  "cityDetailSha256": "b629580951fd27e6f53b6b5b71df00e354e7f5f2272655dc3fc74e1e55f75226",
+  "meshCounts": {
+    "감포_건물_·_OSM_외곽_기반_근사_벽체": {
+      "triangleCount": 860,
+      "vertexCount": 1666
+    },
+    "감포_건물_·_근사_지붕": {
+      "triangleCount": 304,
+      "vertexCount": 430
+    }
+  },
+  "trianglesByMesh": {
+    "감포_건물_·_OSM_외곽_기반_근사_벽체": [
+      768,
+      769,
+      770,
+      771,
+      772,
+      773,
+      774,
+      775
+    ],
+    "감포_건물_·_근사_지붕": [
+      280,
+      281
+    ]
+  }
+}
