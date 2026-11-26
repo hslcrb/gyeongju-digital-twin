@@ -81,8 +81,45 @@ box('Glazed outer face below lintel','glass',s,2.83,1.53,2.47)
 for label,mat in meshbank:
  name=f'{label} [{mat}]';mesh=bpy.data.meshes.new(name);mesh.from_pydata(*[meshbank[label,mat][0],[],meshbank[label,mat][1]]);mesh.update();mesh.materials.append(mats[mat])
  ob=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(ob);ob.parent=root
+# The regional grid cannot resolve the street-side pad. One surface joins
+# exactly to the rendered DSM at the window edge and keeps the lintel exposed.
+rect=[2516.,2017.,2575.,2081.]; nx,ny=40,44
+def soft(t):
+ t=max(0.,min(1.,t))
+ return t*t*(3-2*t)
+x0,y0,x1,y1=rect
+v=[];f=[];cp=[]
+for j in range(ny+1):
+ Y=y0+(y1-y0)*j/ny
+ for i in range(nx+1):
+  X=x0+(x1-x0)*i/nx
+  here=terrain.ray_cast((X,Y,1000),(0,0,-1),1800)[0]
+  if here is None:raise ValueError('DSM missing at grade window')
+  h=here.z
+  edge=soft(min(X-x0,x1-X,Y-y0,y1-Y)/12)
+  wx,wy=X-east,Y-north
+  centre=soft((1.07-max(abs((wx-2)/18),abs(wy/21)))/.32)*edge
+  z=h*(1-centre)+(base-.19+.025*wy)*centre
+  v.append((wx*.001,wy*.001,(z-base)*.001))
+  t=min(1,(max(0,z/2)/920)**.64)
+  surrounding=(.25-.12*t,.37-.16*t,.20-.05*t)
+  gravel=(.232,.218,.175)
+  cp.append(tuple(a*(1-centre*.52)+b*centre*.52 for a,b in zip(surrounding,gravel))+(1.,))
+  if i and j:
+   a0=j*(nx+1)+i; b0=a0-(nx+1)
+   f.extend(((b0-1,b0,a0),(b0-1,a0,a0-1)))
+me=bpy.data.meshes.new('Kindergarten terrain patch');me.from_pydata(v,[],f);me.update()
+site=bpy.data.objects.new('Terrain_BulgukKindergarten_Apron',me)
+bpy.context.scene.collection.objects.link(site);site.parent=root
+la=me.color_attributes.new(name='Kindergarten_terrain_tint',type='FLOAT_COLOR',domain='POINT')
+for q,c in zip(la.data,cp):q.color=c
+mat=bpy.data.materials.new('Grade transition and gravel');mat.use_nodes=True
+nt=mat.node_tree;vc=nt.nodes.new('ShaderNodeVertexColor');vc.layer_name=la.name
+nt.links.new(vc.outputs['Color'],nt.nodes.get('Principled BSDF').inputs['Base Color'])
+me.materials.append(mat)
+for face in me.polygons:face.use_smooth=True
 a.out.mkdir(parents=True,exist_ok=True)
 stem='bulguk-kindergarten-exterior'
 bpy.ops.wm.save_as_mainfile(filepath=str((a.out/(stem+'.blend')).resolve()))
 bpy.ops.export_scene.gltf(filepath=str((a.out/(stem+'.glb')).resolve()),export_format='GLB',export_extras=True)
-(a.out/'bulguk-kindergarten-metrics.json').write_text(json.dumps({'centerXYM':[round(east,3),round(north,3)],'visualBaseM':round(base,3),'modelHeightM':8.61,'meshCount':len(meshbank),'roadsideFacadeAcrossM':round(size,3),'footprintCorners':n,'viewNode':root.name},indent=2)+'\n')
+(a.out/'bulguk-kindergarten-metrics.json').write_text(json.dumps({'centerXYM':[round(east,3),round(north,3)],'visualBaseM':round(base,3),'modelHeightM':8.61,'meshCount':len(meshbank)+1,'terrainWindowXYM':rect,'roadsideFacadeAcrossM':round(size,3),'footprintCorners':n,'viewNode':root.name},indent=2)+'\n')

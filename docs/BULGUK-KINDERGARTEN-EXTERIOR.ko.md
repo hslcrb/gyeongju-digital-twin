@@ -29,3 +29,5 @@ blender -b out/bulguk-kindergarten-exterior.blend --python-exit-code 1 \
 ```
 
 [편집용 Blender 원본](../models/bulguk-kindergarten-exterior.blend) · [같은 장면에서 열기](https://twin.gyeongju.rhee.life/?place=bulguk-kindergarten&light=day)
+
+통합 브라우저 첫 검사에서는 광역 지형의 경사면이 도로 쪽 입면 아래를 잘랐다. 공개 사진의 정밀 표고는 없으므로 현장 포장을 지어내는 대신, 바깥 테두리 표고는 기존 DSM과 같고 건물 근처만 완만한 59 × 64m 접합 지형을 덧붙였다. 새 모델 적재 때 그 안의 지표만 교체하고 도로와 주변은 유지한다.

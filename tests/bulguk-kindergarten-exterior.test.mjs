@@ -22,4 +22,7 @@ test('Bulguk Kindergarten exterior is at the public address with traced roof, no
  const b=new Box3().setFromObject(node);assert.ok(b.max.y-b.min.y>.008);
  assert.ok(node.children.some(n=>n.name.startsWith('Tall_green_glazing')));
  assert.ok(node.children.some(n=>n.name.startsWith('Green_roof')));
+ const apron=node.getObjectByName('Terrain_BulgukKindergarten_Apron');
+ assert.ok(apron?.geometry.getAttribute('color')?.count>1200);
+ assert.deepEqual(m.terrainWindowXYM,[2516,2017,2575,2081]);
 });

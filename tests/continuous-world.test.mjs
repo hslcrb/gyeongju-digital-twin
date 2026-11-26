@@ -193,3 +193,13 @@ test('Silla Bell replaces only the 24 by 26 metre city terrain and building wind
  for(const o of city.children.slice(0,2))assert.deepEqual(o.material.userData.cityCutWindows,[[.0712116449,-.944619556,.0952116449,-.918619556]]);
  assert.deepEqual(city.children[2].material.userData.cityCutWindows,[]);
 });
+
+test('the sloped kindergarten site patch preserves roadway and the surrounding DSM',()=>{
+ const base=groupWith('Copernicus_DSM','primary');
+ const m=new Map([['gyeongju.glb',base]]);
+ applyWorldComposition(m);assert.deepEqual(base.children[0].material.userData.cityCutWindows,[]);
+ m.set('bulguk-kindergarten-exterior.glb',groupWith('Terrain_BulgukKindergarten_Apron'));
+ applyWorldComposition(m);
+ assert.deepEqual(base.children[0].material.userData.cityCutWindows,[[2.516,-2.081,2.575,-2.017]]);
+ assert.deepEqual(base.children[1].material.userData.cityCutWindows,[]);
+});

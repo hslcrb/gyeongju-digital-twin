@@ -47,6 +47,7 @@ const bridgeJoin:Rect=[.586,.251,.700,.356];
 const hwangnam:Rect=[-.14352,-.22921,-.10429,-.17219];
 const culture:Rect=[-.06918,-.37873,-.02801,-.33918];
 const gates:Rect=[.63247,.26099,.65345,.34856];
+const kindergarten:Rect=[2.516,-2.081,2.575,-2.017];
 const sila:Rect=[.0712116449,-.9446195560,.0952116449,-.9186195560];
 const museum:Rect=[1.393,.218,1.651,.417];
 const bulguksa:Rect=[10.792,4.522,11.026,4.746];
@@ -92,6 +93,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     // Nature replaces only ground and water where that slice actually loaded.
     if(has('gampo-nature-coast')&&(terrain||/^동해[ _]수평면/.test(name)))cuts.push(...gampoNature);
     if(has('geunhwa-middle-exterior')&&terrain)cuts.push(school);
+    if(has('bulguk-kindergarten-exterior')&&terrain)cuts.push(kindergarten);
     if(has('woljeonggyo')&&terrain)cuts.push(bridgeJoin);
     if(has('bulguksa')&&terrain)cuts.push(bulguksa);
     if(has('gyeongju-museum-exterior')&&terrain)cuts.push(museum);
