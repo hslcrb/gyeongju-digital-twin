@@ -17,3 +17,6 @@
 /gampo-corridor.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/hwangnamgwan.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

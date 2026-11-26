@@ -108,6 +108,17 @@ try {
         writeFileSync(resolve(process.env.SHOT_DIR,width+'-corridor.jpg'),Buffer.from(shot.data,'base64'));
       }
     }
+    if(hasModel('hwangnamgwan.glb')){
+      await click('황남관 · 포석로 정면');await waitForDetail('hwangnamgwan.glb');
+      assert.match(await evalJs("document.querySelector('#status').textContent"),/실사진으로 재구성/);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-hwangnamgwan.jpg'),Buffer.from(shot.data,'base64'));
+      }
+      await click('황리단길');
+      await click('황남관 · 포석로 정면');await waitForDetail('hwangnamgwan.glb');
+      assert.equal(req.slice(first).filter(x=>x==='/hwangnamgwan.glb').length,1);
+    }
     assert.equal(await evalJs("document.querySelectorAll('canvas').length"),1);
     await evalJs("document.querySelector('#reset').click()");
     assert.equal(await evalJs("document.querySelector('#active').hidden"),true);

@@ -10,7 +10,11 @@ type Place = (typeof regionalPlaces)[number];
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, LayerSpec>;
 declare const __EXTRA_PLACES__: Place[];
-const places: Place[] = [...regionalPlaces, ...__EXTRA_PLACES__];
+const frontageId = 'hwangnamgwan-frontage';
+const places: Place[] = regionalPlaces.flatMap(place => place.id === 'hwangridan'
+  ? [place, ...__EXTRA_PLACES__.filter(detail => detail.id === frontageId)]
+  : [place]);
+places.push(...__EXTRA_PLACES__.filter(place => place.id !== frontageId));
 
 const canvas=document.querySelector<HTMLCanvasElement>('#scene')!;
 const map=document.querySelector<HTMLElement>('#map')!;
@@ -85,6 +89,7 @@ const layers = createLayerController(
     terrainWindow?.select();
     camera.near=.0008;
     camera.far=300;
+    controls.minDistance=.011;
     controls.maxDistance=132;
     if (state.phase === 'regional' && regionalModel) status.textContent = initialStatus;
     if (state.phase === 'loading') status.textContent = '확대 모델을 불러오는 중 · 전역 모델 표시';
@@ -106,13 +111,19 @@ const layers = createLayerController(
         controls.maxDistance=state.spec.range ?? 3.8;
         controls.update();
       }
+      if(state.spec.frameDirection){
+        // This measured-in-metres frontage needs a closer near plane than the city.
+        camera.near=.0002;
+        camera.far=.35;
+        controls.minDistance=.003;
+      }
       if(state.spec.frameAsset){
         const extent=new Box3().setFromObject(visibleDetail).getBoundingSphere(new Sphere());
         const halfV=camera.fov*Math.PI/360;
         const halfH=Math.atan(Math.tan(halfV)*camera.aspect);
         const distance=extent.radius*1.10/Math.sin(Math.min(halfV,halfH));
         controls.target.copy(extent.center);
-        camera.position.copy(extent.center).add(new Vector3(.07,.90,.65).normalize().multiplyScalar(distance));
+        camera.position.copy(extent.center).add(new Vector3(...(state.spec.frameDirection ?? [.07,.90,.65])).normalize().multiplyScalar(distance));
         controls.update();
       }
       status.textContent=state.spec.note;

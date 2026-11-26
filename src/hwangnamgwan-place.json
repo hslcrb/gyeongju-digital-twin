@@ -1,0 +1,15 @@
+[
+  {
+    "id": "hwangnamgwan-frontage",
+    "name": "황남관 · 포석로 정면",
+    "group": "역사 도심",
+    "lon": 129.20960390,
+    "lat": 35.83380597,
+    "zoom": 24,
+    "detail": "로비·정문·2층 누각",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=478&mnu_uid=2338",
+    "osm": "https://www.openstreetmap.org/way/638246395",
+    "elevation": 39.19624,
+    "xy": [-126.0, 200.7]
+  }
+]

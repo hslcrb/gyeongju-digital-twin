@@ -19,12 +19,14 @@ const city = bytes('./src/city-detail-places.json');
 const cityPlaces = city && bytes('./assets/city-detail.glb') ? JSON.parse(city.toString('utf8')) : [];
 const corridor = bytes('./src/gampo-corridor-places.json');
 const corridorPlaces = corridor && bytes('./assets/gampo-corridor.glb') ? JSON.parse(corridor.toString('utf8')) : [];
+const frontage = bytes('./src/hwangnamgwan-place.json');
+const frontagePlaces = frontage && bytes('./assets/hwangnamgwan.glb') ? JSON.parse(frontage.toString('utf8')) : [];
 const details: Record<string, unknown> = {};
-function detail(ids: string[], asset: string, replacesRegional: boolean, note: string, range?: number, window?: [number,number,number,number], frameAsset?: boolean) {
+function detail(ids: string[], asset: string, replacesRegional: boolean, note: string, range?: number, window?: [number,number,number,number], frameAsset?: boolean, frameDirection?: [number,number,number]) {
   if (!/^[a-z-]+\.glb$/.test(asset)) throw new Error('Invalid detail asset name');
   const blob = bytes('./assets/' + asset);
   if (!blob) return;
-  const spec = {asset, revision: revision(blob), replacesRegional, note, range, window, frameAsset};
+  const spec = {asset, revision: revision(blob), replacesRegional, note, range, window, frameAsset, frameDirection};
   for (const id of ids) details[id] = spec;
 }
 detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', true,
@@ -36,11 +38,14 @@ detail(['bulguk-kindergarten','hwangseong-elementary','geunhwa-girls-middle'],
 detail(['gampo-corridor'], 'gampo-corridor.glb', false,
   '경주 도심–감포항 개관 · 국도4호선 기반 · 통행 안내 아님', undefined, undefined, true);
 
+detail(['hwangnamgwan-frontage'], 'hwangnamgwan.glb', true,
+  '황남관 정면 · 실사진으로 재구성 · 치수는 근사', .14, undefined, true, [-1,.15,.07]);
+
 export default defineConfig({
   base:'./', publicDir:'assets', server:{fs:{strict:true}},
   define:{
     __MODEL_REVISION__:JSON.stringify(revision(model)),
     __DETAIL_LAYERS__:JSON.stringify(details),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces]),
   },
 });
