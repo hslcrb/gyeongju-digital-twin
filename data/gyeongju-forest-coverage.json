@@ -1,0 +1,53 @@
+{
+  "boundaryCode": "47130",
+  "dataset": "ESA WorldCover 2021 v200",
+  "doi": "https://doi.org/10.5281/zenodo.7254221",
+  "license": "CC-BY-4.0",
+  "class": 10,
+  "className": "Tree Cover",
+  "inputGridMetresApprox": 10,
+  "displayCellMetres": 24,
+  "sourceCoverage": "Complete for the project municipality mask",
+  "sourceTiles": {
+    "N33E126": {
+      "bytes": 46477787,
+      "sha256": "f0e72e6011c908e9158b6f27a54f50b014b80873eded1355d291c49b1fdab9d2"
+    },
+    "N33E129": {
+      "bytes": 25852695,
+      "sha256": "85c8145a95fe35573153ed931c06120b53c94b709e0e66fb0b2faca7072d5de6"
+    },
+    "N36E126": {
+      "bytes": 87371384,
+      "sha256": "85e6cfa1b0b0eb845ff6319c35b0c05ceef0c52e935d6be650543c75dfb85f06"
+    },
+    "N36E129": {
+      "bytes": 6602194,
+      "sha256": "c824fd6d591124a4d92ba909ea636f6c62e966c60426f69a3cbc7d90f95ee948"
+    }
+  },
+  "regionSha256": "9205a80d8fa65fe9d05994795d5277d243dd7b03f5524c441f9192c698a67ee7",
+  "originLonLat": [
+    129.211,
+    35.832
+  ],
+  "extentMetres": [
+    -21696,
+    -21312,
+    27912,
+    27504
+  ],
+  "insideCells": 2290821,
+  "treeCoverCells": 1625380,
+  "classifiedAreaKm2": 936.219,
+  "boundaryAreaKm2": 1319.525,
+  "cellsBySector": {
+    "NW": 330030,
+    "NE": 185245,
+    "SW": 514699,
+    "SE": 595406
+  },
+  "outputBytes": 614203,
+  "outputSha256": "f37990038d588d5190a24ad57097d22ac617c52e752626e78bc9163deca93a2b",
+  "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium"
+}

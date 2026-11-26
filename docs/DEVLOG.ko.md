@@ -215,3 +215,13 @@ blender -b models/gyeongju-world.blend --python-exit-code 1 \
 ![포석로의 한국형 도로명판 글자와 두께가 보이는 실제 Blender 근접 렌더](renders/gyeongju-road-streetscape-plaque.jpg)
 
 [상점·학원 낮과 밤 전체 컷](HWANGRIDAN-DAY-NIGHT.ko.md#렌더-갤러리) · [96종 하늘 전체 비교표](GYEONGJU-SKY-ATLAS.ko.md#보고용-렌더-모아보기) · [교차로 전체 렌더 및 메시 재현법](ROAD-STREETSCAPE.ko.md).
+
+## 2026-11-26 · 경주시 전역 산림과 토함산 수목
+
+기존 Copernicus DSM 지형에 ESA WorldCover 2021 수관을 겹쳤다. 행정경계는 전체를 검사하고, 바다·농지에 임의로 나무를 채우는 대신 위성 분류가 있는 24m 표본 셀을 써서 숲 위치를 맞췄다. 약 936.22km²는 이 자료를 합산한 수치이지 공식 산림 통계가 아니다. OSM의 이름 있는 경주시 봉우리 204곳은 찾아갈 수 있다. 정상 명칭·표기 고도와 렌더하는 지형의 높이 데이터는 서로 다르다.
+
+소나무 계열·참나무·벚나무·은행나무의 CC0 원본을 가까운 화면에 불러오고, 멀리서는 수관 밀도와 가벼운 묶음 메시를 사용한다. 실제 수목 기록이나 지금의 개화 상태는 아니다. 처음엔 전역 카메라에 거리용 안개를 그대로 적용해 산맥이 하얗게 사라졌다. 전역 시점의 안개를 낮추고 지표 가까이서는 예보에 해당하는 안개를 살렸다. 가까운 수형을 카메라 바로 아래보다 시선 앞쪽에도 배치해, 확대할 때 실제 나무가 보이는 구역이 넓어졌다.
+
+![토함산 DSM과 ESA 피복을 이용한 실제 Blender 렌더](renders/gyeongju-forest-cycles-toham.jpg)
+
+[96시간 예보 처리기](GYEONGJU-SKY-ATLAS.ko.md)는 실제 지역 예보 응답 200·Asia/Seoul·96개 시각으로 별도 확인했다. [산림 출처·편집본·실제 Cycles와 WebGL 렌더](GYEONGJU-FORESTS.ko.md).

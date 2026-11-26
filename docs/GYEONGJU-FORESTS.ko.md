@@ -1,0 +1,54 @@
+# 경주 전역 산·숲: 실제 위성 식생 경계와 높이 지형
+
+경주시 행정경계(시군구 코드 47130) 안에서 위성자료의 나무 덮임이 실제로 관측된 곳에만 숲 레이어를 얹었다. 산의 지형은 기존 경주 Copernicus WorldDEM DSM 지형과 맞췄다. **숲의 위치와 봉우리 위치는 출처 데이터 기반이며, 개별 나무의 수종·나이·위치는 실측이 아닌 대표 배치다.**
+
+## 원자료와 적용 범위
+
+- [ESA WorldCover 2021 v200](https://esa-worldcover.org/en/data-access) ([데이터 DOI](https://doi.org/10.5281/zenodo.7254221), CC BY 4.0)의 네 타일 `N33E126`, `N33E129`, `N36E126`, `N36E129`를 사용했다. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data 2021. 원본 10m 래스터 분류 `10 Tree Cover`를 24m 장면 셀 중심에서 표본화하고 행정경계로 잘랐다. 숲 1,625,380개 셀, 약 936.22km². 표본 셀 면적을 합산한 수치로 공식 산림 통계가 아니다. 산림청 [임상도 공개목록](https://www.data.go.kr/data/15093362/fileData.do)은 확인했지만 시군별 원본 신청 절차가 있어 포함하지 않았다. 2021년 이후 변화와 실제 수종은 반영하지 않는다.
+- 높이는 프로젝트의 [Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) DSM을 재사용했다. 현재 지형은 약 250m 높이 격자, 표시 높이는 기존과 동일한 2배다. ESA 10m 숲 분류는 10m 정밀 3D 산악 지형을 뜻하지 않는다. 나무 뿌리는 기존 DSM의 삼각형 표면과 동일한 방식으로 높이를 구한다. 도로·해안 장면의 기존 고도는 바꾸지 않았다.
+- [OpenStreetMap 기여자](https://www.openstreetmap.org/copyright) 및 [Geofabrik 한국 공개 PBF](https://download.geofabrik.de/asia/south-korea.html)의 2026-11-24T21:21:23Z 스냅샷으로 경주시 안의 이름 있는 `natural=peak` 노드 204개를 추렸다(ODbL 1.0). 토함산·금오봉·고위봉·단석산·구미산·무장산·삼태봉·소금강산·낭산 바로가기는 물론 드롭다운에서 나머지도 찾을 수 있다. OSM 표기 정상고도와 DSM 표시 지형 고도는 분리했고, OSM 미등재 정상까지 모두 목록에 들어있다는 뜻은 아니다.
+- 정확한 해시·데이터 버전·개체별 출처는 [피복 매니페스트](../data/gyeongju-forest-coverage.json), [수목 매니페스트](../data/gyeongju-tree-stock.json), [봉우리 추출 자료](../src/gyeongju-mountains.json)에 남겼다.
+
+## 가까이서 보이는 수목 모델
+
+4개 모두 원 게시자가 CC0로 공개한 모델이다. 원경에서는 지형의 위성 수관 텍스처와 간결한 인스턴스, 중경에서는 다중 수관 실루엣, 근경에서는 아래의 입체 메쉬와 소재를 사용한다. CSS 착시나 단일 녹색 면으로 대체하지 않았다.
+
+| 종류 | 원본 | 적용 |
+| --- | --- | --- |
+| 소나무 | [Tevy Scots Pine](https://tevy.dev/models/scots-pine) | 소나무속 시각 대용이며 한국 소나무(*Pinus densiflora*)의 정확한 모델은 아님 |
+| 참나무 | [3DAssets Oak Tree Mature](https://3dassets.dev/assets/dense-temperate-forest-flora-oak-mature-7bc940c3) | 일반 참나무 수형, 게시자가 AI 제작 보조를 명시 |
+| 벚나무 | [Tevy Cherry Blossom Tree](https://tevy.dev/models/cherry-blossom-tree) | 개화한 관상 모델, 현재 개화 상태나 세부 종을 뜻하지 않음 |
+| 은행나무 | [Tevy Ginkgo Tree](https://tevy.dev/models/ginkgo-tree) | 가을 수형, 수목 보호 그레이팅/토양 모형은 산림 배치에서 제외 |
+
+나무는 고도와 연속된 숲 패치를 반영한 고정 시드로 배치했다. 소나무·참나무 위주이며 벚나무·은행나무는 저지대에 드물게 보인다. 경주월드·감포의 기존 정밀 장면에 모델을 겹쳐 심지 않되, 자료 자체에는 경계 구멍을 만들지 않았다. 네 원본 합계 약 813KB, Basis 디코더 및 3D 모델은 접근할 때에만 로드된다. 이번 샘플 최대치: 원경 38,293, 중경 2,600, 근경 510 인스턴스. 모바일에서 전역 장면을 보자마자 원본 수목 메쉬를 내려받지 않는다.
+
+## 로컬 검증 및 증거
+
+- 전역 산맥/산림 [브라우저 캡처](renders/gyeongju-forest-regional.jpg), [토함산](renders/gyeongju-forest-tohamsan.jpg), [낭산](renders/gyeongju-forest-lowland.jpg), [모바일 390px](renders/gyeongju-forest-mobile.jpg).
+- `node --test tests/gyeongju-forest.test.mjs`: 실자료 마스크 해시·경계·수종 및 배치 재현성과 CC0 모델 해시 세 검사. `npm run build` 및 `node tests/browser-forest.mjs`: 실제 Chromium + 소프트웨어 WebGL에서 1280px·390px를 띄워 전역 초기 3D 다운로드 없음, 토함산 이동 후 4개 GLB 및 Basis 로드, 셰이더 오류 없음, 단일 캔버스를 확인했다. 기기 실측 FPS나 공개 배포 성공을 뜻하지 않는다.
+- 별도의 [편집용 토함산 Blender 샘플](../models/gyeongju-forest-sample.blend)은 토함산 서사면 약 2.0×1.7km의 DSM·피복 발췌와 4종 원본 메쉬/소재, 편집 가능한 컬렉션 인스턴스를 담았다. [실제 Cycles 서사면 렌더](renders/gyeongju-forest-cycles-toham.jpg), [수종 4종 비교 렌더](renders/gyeongju-forest-cycles-species.jpg): 왼쪽부터 소나무·참나무·벚나무·은행나무. 이 샘플은 확인용이며 경주시 통합 Blender 원본을 대체하지 않는다.
+
+### 재현
+
+```sh
+python scripts/derive-gyeongju-forest.py --region data/gyeongju-scene.json.gz --tiles /path/to/worldcover-tiles --output assets/gyeongju-forest.bin --manifest data/gyeongju-forest-coverage.json
+python scripts/extract-gyeongju-mountains.py --pbf /path/to/south-korea-latest.osm.pbf --region data/gyeongju-scene.json.gz --output src/gyeongju-mountains.json
+node scripts/prepare-forest-blender-stock.mjs /tmp/gyeongju-forest-stock
+blender -b --python-exit-code 1 --python scripts/gyeongju-forest.blender.py -- --stock /tmp/gyeongju-forest-stock --output /tmp/gyeongju-forest-cycles
+```
+
+토지 피복 생성에는 `numpy`, `shapely`, `pyproj`, `rasterio`; 산 위치 추출에는 `osmium`, `shapely`, `pyproj`가 필요하다. 입력 타일과 PBF는 원본 배포처에서 받으며 저장소에 복제하지 않는다. 브라우저용 텍스처는 Blender 가져오기 전에 PNG로 변환하고, 원래의 알파·정규 텍스처와 메쉬를 보존했다.
+
+## 보고용 렌더 갤러리
+
+| 토함산 서사면 · Blender Cycles | 소나무·참나무·벚나무·은행나무 · Blender Cycles |
+| --- | --- |
+| ![실제 지형·위성 수관에 맞춰 네 수목을 배치한 토함산의 실제 Cycles 렌더](renders/gyeongju-forest-cycles-toham.jpg) | ![Blender에서 원본으로 불러온 네 종류의 수형과 재질 비교](renders/gyeongju-forest-cycles-species.jpg) |
+
+| 경주시 전역 · WebGL | 토함산에서 · WebGL |
+| --- | --- |
+| ![전역에서 볼 수 있는 위성 숲 분포와 지형에 맞춘 수관](renders/gyeongju-forest-regional.jpg) | ![토함산 근처 수목의 실제 웹 화면](renders/gyeongju-forest-tohamsan.jpg) |
+
+| 저지대 · WebGL | 390px 화면 · WebGL |
+| --- | --- |
+| ![낭산 저지대 수관 배치 화면](renders/gyeongju-forest-lowland.jpg) | ![390픽셀 모바일 경주 산림 검수 화면](renders/gyeongju-forest-mobile.jpg) |
