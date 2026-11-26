@@ -365,3 +365,24 @@ Blender 4.3.2에서 5개 편집 장면을 다시 열고, 위치·수면·비행 
 ### 23회차 운영 대조 및 나정 안내실 공개 보류
 
 뒤의 전체 도로 검증에서 나정 안내실 후보와 기존 렌더링 도로가 43개 평면 표본에서 겹쳤다. 위 390px와 1280px의 여섯 뷰 결과는 일부 타일이 없는 로컬 미리보기 기록이다. 운영 월드에서는 안내실 두 뷰와 다운로드를 의도적으로 빼고, 기본 Blender 조립에서도 이 모델만 숨긴다. 기존 해변·도로·파도를 바꾸지 않으며, 안내실 편집 원본과 렌더는 [검토 전용](NAJEONG-CAMP-INFO.ko.md)으로 남겼다. 감포 청사, 바라다, 북천의 네 뷰는 동일한 캔버스에 유지한다.
+
+## 스물네 번째 작업 묶음 · 근화여중, 불국사, 황남쫀드기, 강변로
+
+| 위치 | 출력과 이전 원본의 관계 | 기록 |
+| --- | --- | --- |
+| 근화여중 | 오른편 창의 흰 V자 한 칸, 새 24삼각형만. 기존 69개 메시의 기하 지문 그대로. | [사진과 Blender·웹 근경](GEUNHWA-MIDDLE-EXTERIOR.ko.md) |
+| 불국사 경내 지표 | 9m 이내 정점 색과 법선만 수정. 실제 Cycles의 경계 휘도 차와 원본 바이트를 비교. | [그대로인 지형 높이·남은 한계](BULGUKSA-TERRAIN-SEAM.ko.md) |
+| 황남쫀드기 | 포석로 1078 흰 입체 글자·낮은 채널. 정확한 옛 간판 세 부품만 조건부 제외. | [실제 2026년 같은 주소와 간판](HWANGNAM-JJONDEUGI-SIGN.ko.md) |
+| 시외터미널 강변로 | 2024년 항공에서 읽히는 기존 도로의 흰 표시 16개. 검증된 원 도로에만 표시. | [452개 노면 레이와 실제 WebGL](TERMINAL-GANGBYEON-CROSSING.ko.md) |
+
+![공식 사진에서 확인한 근화여중 외피의 실제 Cycles](renders/geunhwa-public-chevron-detail.jpg)
+
+![불국사 경내와 바깥 지표의 기존 이음을 확인한 수정 후 Cycles](renders/bulguksa-seam-after.jpg)
+
+![원래 한옥에서 글자 다섯 개만 실제로 합성한 Chromium](renders/hwangnam-jjondeugi-sign-browser-desktop.jpg)
+
+![실제 원 아스팔트에 대응한 강변로 흰 도색](renders/terminal-crossing-web-network.jpg)
+
+[24회차 네 Blender 장면](../models/gyeongju-night-facilities-24.blend), 관련 Node 248개, TypeScript와 Vite, 같은 캔버스의 실제 Chromium 390px·1280px 다섯 뷰를 확인했다. 컴퓨터에 있는 원 도로 파일을 대조한 로컬 2폭의 예와, 별도 도로 모두 표시 모드에서 원본과 다른 응답을 막은 브라우저의 검수는 [도색 문서](TERMINAL-GANGBYEON-CROSSING.ko.md)에 구분한다. 새 개별 원본을 기존 검수용 첫 도시와 함께 Blender 4.3.2에서 다시 열어 **103장면·25,027 메시 객체·14 내장 이미지**를 확인했다.
+
+같은 24회차 저작 파일에 선택 도시를 최신 36개 지리 GLB로 교체해도 실제로 한 파일에서 103개 장면이 열린다. 확대 검수본의 총 39,556 메시 가운데 첫 장면은 15,180개다. 이전 가공본과 혼동하지 않도록 실제 활성 도시의 학교·간판·도로 도색 및 나정 보류 상태를 별도 Blender 검사에서 확인했다.
