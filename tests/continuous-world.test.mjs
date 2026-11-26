@@ -355,3 +355,13 @@ test('Tongiljeon terrace hides only its exact existing regional DSM window on su
  m.delete('tongiljeon-exterior.glb');applyWorldComposition(m);
  assert.equal(old.children[0].material.userData.cityCutWindows.length,0);
 });
+
+test('Gampo market depends on its actual coastal DSM and does not cut nearby ground or road',()=>{
+ const market=groupWith('Market_OpaqueExteriorImplantedShell');
+ const land=groupWith('감포 DSM','아스팔트 도로','감포항');
+ const m=new Map([['gampo-public-market-exterior-city.glb',market]]);
+ applyWorldComposition(m);assert.equal(market.visible,false);
+ m.set('gampo.glb',land);applyWorldComposition(m);
+ assert.equal(market.visible,true);
+ assert.ok(land.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+});

@@ -175,6 +175,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   if(najeongFringe)najeongFringe.visible=has('gampo-nature-coast');
   const oryuPines=layers.get('oryu-pine-strips-city.glb');
   if(oryuPines)oryuPines.visible=has('gampo-nature-coast');
+  const gampoMarket=layers.get('gampo-public-market-exterior-city.glb');
+  if(gampoMarket)gampoMarket.visible=has('gampo');
   const songdaemal=layers.get('songdaemal-lighthouse-exterior.glb');
   const songdaemalReady=!!songdaemal&&has('gampo');
   if(songdaemal)songdaemal.visible=songdaemalReady;

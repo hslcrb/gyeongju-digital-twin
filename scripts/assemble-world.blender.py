@@ -151,6 +151,9 @@ for path in paths:
         if path.stem in {'oryu-pine-strips-city','najeong-sand-fringe-city'} and 'gampo-nature-coast' not in names:
             obj.hide_set(True)
             obj.hide_render=True
+        if path.stem=='gampo-public-market-exterior-city' and 'gampo' not in names:
+            obj.hide_set(True)
+            obj.hide_render=True
         if 'songdaemal-lighthouse-exterior' in names and (('gampo' not in names and path.stem=='songdaemal-lighthouse-exterior') or
                 ('gampo' in names and (path.stem=='gampo' and re.match(r'^송대말등대[ _]',obj.name) or path.stem=='gampo-nature-coast' and obj.name=='RockShelf_Songdaemal'))):
             obj.hide_set(True)
