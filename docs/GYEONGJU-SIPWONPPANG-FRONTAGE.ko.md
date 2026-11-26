@@ -31,3 +31,5 @@
     node --test tests/gyeongju-sipwonppang-frontage.test.mjs
 
 지도 배치 참고: © OpenStreetMap contributors, ODbL. 참고 사진·항공 영상 원본은 저장소에 수록하지 않았다.
+
+기존 도심과 상점 레이어를 불러온 로컬 실제 뷰어에서도 새 점포만 활성화되는 것을 Chromium [390px](renders/gyeongju-sipwonppang-web-390.jpg)·[1280px](renders/gyeongju-sipwonppang-web-1280.jpg)에서 확인했다. 동일한 지면과 두 점포 레이어를 검증하지 못하는 경우 원래 점포가 남는다.

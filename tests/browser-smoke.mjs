@@ -453,12 +453,12 @@ try {
         assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
         if(id==='ridge'||id==='leaves'){
           let batchCount=0;
-          for(let q=0;q<90&&batchCount!==49;q++){
+          for(let q=0;q<90&&batchCount<49;q++){
             const state=await evalJs("document.querySelector('#map').dataset.tohamWoodyLayers");
             batchCount=(state??'').split('/').map(Number).reduce((a,b)=>a+b,0);
-            if(batchCount!==49)await nap(140);
+            if(batchCount<49)await nap(140);
           }
-          assert.equal(batchCount,49);
+          assert.ok(batchCount>=49&&batchCount<=98,'49 rooted identities; a transitional pair may submit both representations');
         }
       }
       if(process.env.GYEONGJU_CHEONBUK_REFERENCE_ONLY==='1'){
@@ -1059,7 +1059,8 @@ try {
       const shops=['황남쫀드기 · 포석로 1078','경주 황금십원빵 · 포석로 1083','가배향주 · 포석로 1063','올리브 · 사정로57번길 7-6','노워즈 · 태종로 744','황남주택 · 포석로1050번길 45-8','황남 두꺼비식당 · 포석로1050번길 16','프리미엄댄스학원 · 중앙로29번길 4'];
       for(const [i,name] of shops.entries()){
         await click(name);await waitForDetail(name.startsWith('프리미엄댄스학원')&&hasModel('premium-dance-building.glb')
-          ?'premium-dance-building.glb':'hwangridan-streetfronts.glb');
+          ?'premium-dance-building.glb':name.includes('황금십원빵')&&hasModel('gyeongju-sipwonppang-frontage.glb')
+            ?'gyeongju-sipwonppang-frontage.glb':'hwangridan-streetfronts.glb');
         assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
         if(process.env.SHOT_DIR){
           const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});

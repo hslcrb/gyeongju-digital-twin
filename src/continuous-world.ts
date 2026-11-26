@@ -147,7 +147,20 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     terminalPaint.visible=mode!=='waiting';
     terminalPaint.userData.terminalCrossingHost=mode;
   }
-  const storefrontVariant=has('hwangridan-streetfronts')?shopCuts.map(r=>r.join(',')).join(';'):'';
+  const storefront=layers.get('hwangridan-streetfronts.glb');
+  const sipwon=layers.get('gyeongju-sipwonppang-frontage.glb');
+  const sipwonOld=storefront?.getObjectByName('shop_gyeongju-sipwonppang');
+  const sipwonNew=sipwon?.getObjectByName('gyeongju-sipwonppang-1083-frontage');
+  const sipwonReady=has('city-detail')&&!!sipwonOld&&!!sipwonNew&&
+    sipwonOld.children.length===30&&sipwonNew.userData.paired_legacy===sipwonOld.name&&
+    sipwonNew.userData.address==='포석로 1083 (황남동 278-1)'&&
+    Math.abs(sipwonOld.position.x+.118898481)<.00000015&&
+    Math.abs(sipwonOld.position.z+.636252046)<.00000015&&
+    Math.abs(sipwonNew.position.z+.651050031)<.00000015;
+  if(sipwonOld)sipwonOld.visible=!sipwonReady;
+  if(sipwon)sipwon.visible=sipwonReady;
+  const activeShopCuts=sipwonReady?shopCuts.filter(r=>r.join(',')!=='-0.12709,-0.64421,-0.11824,-0.6278'):shopCuts;
+  const storefrontVariant=has('hwangridan-streetfronts')?activeShopCuts.map(r=>r.join(',')).join(';'):'';
   set('gyeongju',name=>{
     const cuts:Rect[]=[];
     if(/^경주시[ _]외곽선$/.test(name))return {cuts,visible:false};
@@ -188,7 +201,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
       if(has('hwangnamgwan'))cuts.push(hwangnam);
       if(has('hwangridan-center'))cuts.push(culture);
       if(has('woljeonggyo'))cuts.push(gates);
-      if(has('hwangridan-streetfronts'))cuts.push(...shopCuts);
+      if(has('hwangridan-streetfronts'))cuts.push(...activeShopCuts);
       if(has('silla-great-bell-city'))cuts.push(sila);
       if(has('gyeongju-central-market-city'))cuts.push(centralMarket);
       if(has('old-gyeongju-station-exterior'))cuts.push(oldStation);
@@ -215,11 +228,12 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   if(seongdongMarket)seongdongMarket.visible=has('city-detail');
   const hwangnamCivic=layers.get('hwangnam-civic-exterior-city.glb');
   if(hwangnamCivic)hwangnamCivic.visible=has('city-detail');
-  const storefront=layers.get('hwangridan-streetfronts.glb');
   const dance=storefront?.getObjectByName('shop_premium-dance-studio');
   if(dance)dance.visible=!has('premium-dance-building');
   const lighthouse=layers.get('gampo-south-breakwater-lighthouse-city.glb');
   if(lighthouse)lighthouse.visible=has('gampo');
+  const campgrounds=layers.get('najeong-campgrounds-city.glb');
+  if(campgrounds)campgrounds.visible=has('gampo-nature-coast');
   const najeongInfo=layers.get('najeong-camp-info-exterior-city.glb');
   if(najeongInfo)najeongInfo.visible=has('gampo-nature-coast');
   const gampoBarada=layers.get('gampo-barada-frontage.glb');

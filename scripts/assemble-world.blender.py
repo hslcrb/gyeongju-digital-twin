@@ -52,6 +52,7 @@ host_dependency={
     'gampo-yongoreum-plaza':'gampo',
     'gampo-barada-frontage':'gampo',
     'najeong-camp-info-exterior-city':'gampo-nature-coast',
+    'najeong-campgrounds-city':'gampo-nature-coast',
     'gampo-south-breakwater-lighthouse-city':'gampo',
     'gampo-public-market-exterior-city':'gampo',
     'oryu-pine-strips-city':'gampo-nature-coast',
@@ -285,6 +286,20 @@ if 'terminal-crossing-paint' in names:
         painted.hide_viewport=True
         painted.hide_render=True
         painted['Note']='Withheld without the exact road surface used to author this paint'
+
+if 'gyeongju-sipwonppang-frontage' in names:
+    layer=bpy.data.collections['City · gyeongju-sipwonppang-frontage']
+    source=bpy.data.collections.get('City · hwangridan-streetfronts')
+    old=[o for o in source.objects if o.name=='shop_gyeongju-sipwonppang'] if source else []
+    replacement=[o for o in layer.objects if o.name=='gyeongju-sipwonppang-1083-frontage' and o.get('paired_legacy')=='shop_gyeongju-sipwonppang']
+    if 'city-detail' in names and len(old)==len(replacement)==1 and len(old[0].children)==30:
+        for item in [old[0],*old[0].children_recursive]:
+            item.hide_set(True)
+            item.hide_render=True
+    else:
+        layer.hide_viewport=True
+        layer.hide_render=True
+        layer['Note']='Kept separate when the exact legacy storefront is unavailable'
 
 if 'hwangnam-jjondeugi-sign' in names:
     patch=bpy.data.collections['City · hwangnam-jjondeugi-sign']

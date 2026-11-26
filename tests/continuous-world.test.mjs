@@ -433,3 +433,34 @@ test('far landmark framed from a pavilion keeps nearby columns instead of applyi
  assert.equal(detailCameraNear(.735,-1),.012);
  assert.equal(detailCameraNear(.002),.0002);
 });
+
+test('Sipwon storefront replaces only its legacy root after both owners and signed replacement arrive',()=>{
+ const city=groupWith('flat-roofs','streets');
+ const old=new Group(),other=new Group(),shops=new Group(),newLayer=new Group(),patch=new Group();
+ old.name='shop_gyeongju-sipwonppang';
+ old.position.set(-.118898481,.0788827613,-.636252046);
+ for(let i=0;i<30;i++)old.add(new Group());
+ other.name='neighbor';
+ patch.name='gyeongju-sipwonppang-1083-frontage';
+ patch.position.set(-.120550007,.0789000019,-.651050031);
+ patch.userData={paired_legacy:old.name,address:'포석로 1083 (황남동 278-1)'};
+ shops.add(old,other);newLayer.add(patch);
+ const layers=new Map([['hwangridan-streetfronts.glb',shops],['gyeongju-sipwonppang-frontage.glb',newLayer]]);
+ const cuts=[[-.12709,-.64421,-.11824,-.6278]];
+ applyWorldComposition(layers,cuts);
+ assert.ok(old.visible&&!newLayer.visible&&other.visible);
+ layers.set('city-detail.glb',city);
+ applyWorldComposition(layers,cuts);
+ assert.ok(!old.visible&&newLayer.visible&&other.visible);
+ patch.userData.address='different address';
+ applyWorldComposition(layers,cuts);
+ assert.ok(old.visible&&!newLayer.visible&&other.visible);
+});
+
+test('Najeong campgrounds waits for exact coastal ground, without hiding general coast fallback',()=>{
+ const model=groupWith('najeong-ground');
+ const layers=new Map([['najeong-campgrounds-city.glb',model]]);
+ applyWorldComposition(layers);assert.equal(model.visible,false);
+ layers.set('gampo-nature-coast.glb',groupWith('Terrain_GampoNature_남부'));
+ applyWorldComposition(layers);assert.equal(model.visible,true);
+});
