@@ -47,7 +47,8 @@ const hwangnam:Rect=[-.14352,-.22921,-.10429,-.17219];
 const culture:Rect=[-.06918,-.37873,-.02801,-.33918];
 const gates:Rect=[.63247,.26099,.65345,.34856];
 const school:Rect=[1.333,-4.424,1.517,-4.295];
-const maxCuts=8;
+// Three legacy district cuts + eight storefront footprints, with headroom.
+const maxCuts=12;
 const cityRoad=/^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|footway|service|pedestrian|living_street)/;
 const cityBuildings=/^(building-facades|flat-roofs|mapped-or-inferred-pitch)/;
 const coarsePark=/^대릉원_고분_개념/;
@@ -143,7 +144,7 @@ function updateCuts(mesh:Mesh,cuts:Rect[]) {
           .replace('#include <clipping_planes_fragment>',
             '#include <clipping_planes_fragment>\nfor (int i = 0; i < '+maxCuts+'; i++) { vec4 w = cityWindows[i]; if (all(greaterThan(vCityXZ, w.xy)) && all(lessThan(vCityXZ, w.zw))) discard; }');
       };
-      material.customProgramCacheKey=()=> 'city-local-overlay-v1';
+      material.customProgramCacheKey=()=> 'city-local-overlay-v2';
       return material;
     });
     mesh.material=array?materials:materials[0];
@@ -195,3 +196,4 @@ export function presentationFor(
     far:300,
   };
 }
+

@@ -29,3 +29,21 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 #draken-ride [aria-pressed="true"]{border-color:#d5b97c;background:#384437}
 #draken-ride:not([hidden])~#hint{display:none}
 @media(max-width:690px){#draken-ride{left:.5rem;bottom:.45rem;max-width:calc(100% - 1rem)}#draken-ride button{min-height:42px;font-size:.72rem}}
+
+
+.street-time{display:flex;gap:.56rem;align-items:center;margin:.55rem 0 .24rem;flex-wrap:wrap}
+.street-time small{opacity:.76;font-variant-numeric:tabular-nums;font-size:.72rem}
+.street-time button[aria-pressed=true]{color:#f9dcab;border-color:#9d7c4f}
+
+
+.street-time button{width:auto;padding:.54rem .62rem;font-size:.73rem}
+.street-time small{width:100%}
+.street-clock{margin-bottom:.68rem;font-size:.74rem;color:#d8dfd3}
+.street-clock summary{cursor:pointer}
+.street-clock label{display:grid;grid-template-columns:5rem 1fr;align-items:center;margin:.5rem 0}
+.street-clock input{max-width:100%;accent-color:#d7b771;color-scheme:dark}
+.street-clock input[type=date]{border:1px solid #43524a;border-radius:4px;background:#23332b;color:#f1f3e9;padding:.3rem}
+.street-clock small{display:block;line-height:1.5;color:#aab6a8}
+
+.natural-preview{margin:.6rem 0;padding:.3rem 0;border-block:1px solid #4a5a50}
+.natural-preview summary{cursor:pointer}

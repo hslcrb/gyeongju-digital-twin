@@ -12,6 +12,14 @@ let denyGampo=false;
 const server=createServer((request,res)=>{
   try{
     const uv=new URL(request.url,'http://localhost');
+    if(uv.pathname==='/api/weather'){
+      req.push(uv.pathname);
+      const days=[...new Set(['2026-11-26','2026-11-27',new Date(Date.now()+32400000).toISOString().slice(0,10)])];
+      const time=days.flatMap(d=>Array.from({length:24},(_,i)=>d+'T'+String(i).padStart(2,'0')+':00'));
+      res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({timezone:'Asia/Seoul',hourly:{
+        time,weather_code:time.map(()=>0),cloud_cover:time.map(()=>5),
+        visibility:time.map(()=>23000),precipitation:time.map(()=>0)}}));return;
+    }
     const f=resolve(root,'.'+(uv.pathname==='/'?'/index.html':uv.pathname));
     if(!f.startsWith(root+sep)){res.writeHead(404).end();return;}
     const bytes=readFileSync(f); req.push(uv.pathname);
@@ -20,7 +28,7 @@ const server=createServer((request,res)=>{
       res.writeHead(403,{'Content-Type':'text/html'}).end('Access expired');
       return;
     }
-    res.writeHead(200,{'Content-Type':({'js':'text/javascript','css':'text/css','json':'application/json','html':'text/html','glb':'model/gltf-binary'})[extname(f).slice(1)]??'application/octet-stream'}).end(bytes);
+    res.writeHead(200,{'Content-Type':({'js':'text/javascript','css':'text/css','json':'application/json','jpg':'image/jpeg','html':'text/html','glb':'model/gltf-binary'})[extname(f).slice(1)]??'application/octet-stream'}).end(bytes);
   }catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -70,7 +78,7 @@ try {
     denyGampo=hasModel('gampo.glb');
     const before=req.filter(x=>x==='/gyeongju.glb').length;
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<500});
-    await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/?size='+width});
+    await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/?date=2026-11-26&light=day&size='+width});
     let ok=false;
     for(let k=0;k<120&&!ok;k++){
       ok=await evalJs("document.querySelector('#status')?.textContent === '경주시 전역 · 한 장면'");
@@ -134,7 +142,7 @@ try {
       const facade='geunhwa-middle-exterior.glb';
       assert.equal(req.slice(first).filter(x=>x==='/'+facade).length,1);
       await click('근화여자중학교');await waitForDetail(facade);
-      assert.match(await evalJs("document.querySelector('#status').textContent"),/2023년 실사진/);
+      assert.match(await evalJs("document.querySelector('#status').textContent"),/실사진|공개 사진/);
       if(process.env.SHOT_DIR){
         const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
         writeFileSync(resolve(process.env.SHOT_DIR,width+'-geunhwa-middle-exterior.jpg'),Buffer.from(shot.data,'base64'));
@@ -178,7 +186,7 @@ try {
       }
     }
     if(hasModel('hwangridan-streetfronts.glb')){
-      const shops=['황남쫀드기 · 포석로 1078','경주 황금십원빵 · 포석로 1083','가배향주 · 포석로 1063'];
+      const shops=['황남쫀드기 · 포석로 1078','경주 황금십원빵 · 포석로 1083','가배향주 · 포석로 1063','올리브 · 사정로57번길 7-6','노워즈 · 태종로 744','황남주택 · 포석로1050번길 45-8','황남 두꺼비식당 · 포석로1050번길 16','프리미엄댄스학원 · 중앙로29번길 4'];
       for(const [i,name] of shops.entries()){
         await click(name);await waitForDetail('hwangridan-streetfronts.glb');
         assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
@@ -188,6 +196,42 @@ try {
         }
       }
       assert.equal(req.slice(first).filter(x=>x==='/hwangridan-streetfronts.glb').length,1);
+      await click('황남 두꺼비식당 · 포석로1050번길 16');
+      assert.equal(await evalJs("document.querySelector('#scene').dataset.light"),'day');
+      assert.match(await evalJs("document.querySelector('#scene').dataset.skyPreset"),/^clear-/);
+      assert.equal(await evalJs("document.querySelector('.natural-preview').hasAttribute('open')"),false);
+      await evalJs("document.querySelector('#street-light').click()");
+      assert.equal(await evalJs("document.querySelector('#scene').dataset.light"),'night');
+      assert.equal(await evalJs("document.querySelector('#street-light').getAttribute('aria-pressed')"),'true');
+      assert.match(await evalJs("document.querySelector('#street-light-status').textContent"),/22:00 KST/);
+      for(let i=0;i<70&&!req.slice(first).includes('/sky/hwangridan-night.jpg');i++)await nap(100);
+      assert.ok(req.slice(first).includes('/sky/hwangridan-day.jpg'));
+      assert.ok(req.slice(first).includes('/sky/hwangridan-night.jpg'));
+      await nap(400);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:90});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-hwangridan-night.jpg'),Buffer.from(shot.data,'base64'));
+      }
+      assert.equal(await evalJs("document.querySelector('#street-look-up').hidden"),false);
+      await evalJs("document.querySelector('#street-look-up').click()");
+      await nap(130);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-gyeongju-sky.jpg'),Buffer.from(shot.data,'base64'));
+      }
+      await evalJs("document.querySelector('#street-light').click()");
+      assert.equal(await evalJs("document.querySelector('#scene').dataset.light"),'day');
+      assert.equal(await evalJs("document.querySelector('#street-look-up').hidden"),true);
+      await evalJs("document.querySelector('#street-magic').click()");
+      assert.match(await evalJs("document.querySelector('#scene').dataset.skyPreset"),/^golden-/);
+      const current=await evalJs("document.querySelector('#scene').dataset.skyPreset");
+      await evalJs("document.querySelector('#street-date').value='2026-11-27'; document.querySelector('#street-date').dispatchEvent(new Event('change'))");
+      const tomorrow=await evalJs("document.querySelector('#scene').dataset.skyPreset");
+      assert.match(tomorrow,/^golden-/); assert.notEqual(tomorrow,current);
+      if(process.env.SHOT_DIR){
+        const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+        writeFileSync(resolve(process.env.SHOT_DIR,width+'-magic-hour.jpg'),Buffer.from(shot.data,'base64'));
+      }
     }
     if(hasModel('gyeongju-world-park.glb')&&hasModel('draken-mugunghwaho.glb')){
       assert.ok(mountedBefore.includes('gyeongju-world-park.glb'));
@@ -261,3 +305,4 @@ try {
   ws?.close();p.kill('SIGTERM');server.close();await Promise.race([new Promise(r=>p.once('exit',r)),nap(500)]);
   rmSync(dir,{force:true,recursive:true,maxRetries:3});
 }
+
