@@ -1,0 +1,56 @@
+[
+  {
+    "id": "toham-woody-slope",
+    "name": "토함산 수목경관숲 · 조항산 위쪽 식재대",
+    "group": "산 · 숲",
+    "xy": [
+      13808.221460453953,
+      -8838.060511195352
+    ],
+    "lat": 35.752472406586804,
+    "lon": 129.3639975786209,
+    "elevation": 491.47508911132815,
+    "zoom": 27.820855486487112,
+    "frameDirection": [
+      11,
+      13,
+      22
+    ],
+    "eyeOffsetMetres": [
+      11,
+      13,
+      22
+    ],
+    "frameFovDegrees": 52,
+    "frameNearMetres": 0.09,
+    "detail": "토함산과 이어진 조항산 관목 구역 일부 · 2023년 사진의 초여름 참고, 길과 원 지형은 그대로",
+    "source": "https://www.gyeongju.go.kr/tour_bak/page.do?mnu_uid=3755"
+  },
+  {
+    "id": "toham-woody-leaves",
+    "name": "토함산 수목경관숲 · 관목과 어린 수관",
+    "group": "산 · 숲",
+    "xy": [
+      13805.800733510774,
+      -8833.70620695877
+    ],
+    "lat": 35.752511587958836,
+    "lon": 129.36397075653076,
+    "elevation": 491.12830444335935,
+    "zoom": 5.140632256833784,
+    "frameDirection": [
+      2.6,
+      1.69,
+      4.1
+    ],
+    "eyeOffsetMetres": [
+      2.6,
+      1.69,
+      4.1
+    ],
+    "frameFovDegrees": 55,
+    "frameNearMetres": 0.068,
+    "detail": "낱잎, 줄기, 밑의 풀잎과 관목 높이 차이 · 항공에 찍힌 수관 중심 가까이 대표 배치",
+    "source": "https://www.gyeongju.go.kr/tour_bak/page.do?mnu_uid=3755"
+  }
+]
