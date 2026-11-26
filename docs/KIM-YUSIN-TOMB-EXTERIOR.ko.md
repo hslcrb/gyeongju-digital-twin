@@ -39,3 +39,9 @@ cp out/native/kim-yusin-tomb-exterior-metrics.json data/
 YUSIN_PROJECT_TERRAIN=assets/gyeongju.glb node --test tests/kim-yusin-tomb-exterior.test.mjs
 blender -b out/native/kim-yusin-tomb-exterior.blend -t 5 --python-exit-code 1 --python scripts/render-kim-yusin-tomb-exterior.py -- --metrics data/kim-yusin-tomb-exterior-metrics.json --terrain "$DECODED_TERRAIN" --ground-script scripts/road-ground.py --forest assets/gyeongju-forest.bin --out docs/renders
 ```
+
+[16회차 Blender 편집 원본](../models/gyeongju-night-facilities-16.blend). 지면이 이어져도 잔디색이 사각형으로 다르면 이질적이다. 새 메시에는 같은 지역 GLB 삼각형의 실제 선형 RGB를 읽어 경계 약 2.45m에 점진적으로 섞었다. 16곳의 기존 높이와 실제 자산에서 안쪽 가장자리 색을 별개로 검사했다. 회귀 검사 최대 RGB 벡터 차는 약 0.189에서 0.0025로 줄었다. 봉분·호석과 기존 수목·도로를 수정하지 않는 경계색 개선이다.
+
+![기존 바깥 지형과 이어진 외부 봉분, 실제 앱](renders/kim-yusin-tomb-browser.jpg)
+
+색만 맞춘 직후에도 가파른 조각과 원 지형이 같은 빛을 다른 방향으로 받아 경계를 남겼다. 동일한 원본 삼각형으로부터 표면 방향도 점진적으로 섞었다. 최종 최대 방향 차이는 앞의 59.16°에서 1.04°로 줄었다. 최종 편집 파일에서 사용자 지정 표면 방향이 보존되는지 직접 열어 확인하고, Cycles와 웹을 한 번 더 찍었다.

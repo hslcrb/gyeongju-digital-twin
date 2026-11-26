@@ -28,3 +28,5 @@ CHROMIUM=chromium SHOT_DIR=build-janghang node tests/browser-janghang-west-pagod
 위치 지오리퍼런싱·기단 접점·높이·5층 실루엣·네 면 외부 부조 확인, 최종 Blender 재실행과 Cycles 전경·초층 외부 두 장, 실제 Chromium `?place=janghang-west-pagoda`로 검수했다. 배포를 따로 실행한 기록은 아니다.
 
 최종 웹 자산 401,392바이트 / 35,896삼각형 / 재질별 79→9 드로우. 원본 Blender는 국부 미리보기 지형 1개를 포함해 25개 편집 가능 메시와 층별 컬렉션 5개를 실제로 다시 열어 확인했다.
+
+[16회차 Blender 편집 원본](../models/gyeongju-night-facilities-16.blend) · [서탑을 선택한 Chromium 화면](renders/janghang-west-pagoda-browser.jpg).

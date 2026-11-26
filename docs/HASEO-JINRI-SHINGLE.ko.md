@@ -19,3 +19,5 @@
 `extract-haseo.py`(최소 OSM·항공 경계) → `extract-haseo-terrain.mjs`(원 GLB에서 DSM·동해) → `build-haseo-jinri.py`(Blender 편집본 및 두 Cycles 컷) → `pack-haseo-jinri.mjs`(정점 Meshopt와 양자화). 원본 사진·지도 타일은 배포하지 않는다.
 
 `HASEO_REGIONAL_ASSETS=assets node --test tests/haseo-jinri-shingle.test.mjs`로 원 DSM/기존 물과 새 지표에 1,831개 대응 광선을 쐈다. 가장 큰 시각 표면 변화 +0.03854m, 원래 동해 평면과 최소 수직 간격 4.575m, 해안선과 검사점 최소 25.249m, 하서천과 최소 150.034m. 지형 수치의 단위는 장면 수치이며 실제 조위나 지표 실측이 아니다. 몽돌 겉껍질 514개의 보존 및 다른 해안 GLB 7개와 비겹침을 확인한다. 2개 실제 Cycles와 모바일 포함 실제 브라우저 캡처를 남긴다.
+
+[16회차 편집 원본](../models/gyeongju-night-facilities-16.blend) · [실제 Chromium 데스크톱과 390px](renders/haseo-jinri-web-overview.jpg). 현재 양남 부채꼴 주상절리, 관성솔밭의 뷰는 별도 모델을 유지하며, 새 GLB 요청을 거부해도 원래 지역 지표와 동해가 남는다.

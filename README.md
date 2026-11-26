@@ -161,3 +161,11 @@
 | 관성솔밭해변 · Blender Cycles | 경주향교 대성전 · 실제 뷰어 |
 | --- | --- |
 | ![관성솔밭해변 모래와 해송](docs/renders/gwanseong-cycles-overview.jpg) | ![대성전과 현존 도시](docs/renders/hyanggyo-daeseongjeon-browser.jpg) |
+
+### 야간 16회차 · 하서 진리해변, 북성로 학습가족관, 장항리와 김유신묘
+
+[하서 진리해변의 마른 몽돌 띠](docs/HASEO-JINRI-SHINGLE.ko.md) · [경주시평생학습가족관 본관](docs/LIFELONG-FAMILY-CENTER.ko.md) · [장항리사지 서 오층석탑](docs/JANGHANG-WEST-PAGODA.ko.md) · [김유신묘 외부와 호석](docs/KIM-YUSIN-TOMB-EXTERIOR.ko.md) · [16회차 Blender 원본](models/gyeongju-night-facilities-16.blend) · [경주시 월드와 편집 원본을 한 파일로](docs/NIGHT-BLENDER-MASTER.ko.md)
+
+| 마른 몽돌 상세 · Blender Cycles | 북성로 본관 · 실제 뷰어 |
+| --- | --- |
+| ![하서 진리해변의 두 렌더](docs/renders/haseo-jinri-cycles-overview.jpg) | ![경주시평생학습가족관 본관](docs/renders/gyeongju-lifelong-family-browser.jpg) |

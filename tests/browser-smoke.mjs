@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -415,6 +415,36 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'){
+      const scenes=[
+        ['하서 진리해변 · 모래와 몽돌 띠','haseo-jinri-shingle.glb','sand'],
+        ['하서 진리해변 · 마른 몽돌 가까이','haseo-jinri-shingle.glb','pebbles'],
+        ['경주시평생학습가족관 · 북성로 본관','gyeongju-lifelong-family-exterior-city.glb','civic'],
+        ['경주시평생학습가족관 · 차양과 현판','gyeongju-lifelong-family-exterior-city.glb','lettering'],
+        ['장항리사지 · 서 오층석탑','janghang-west-pagoda.glb','pagoda'],
+        ['김유신묘 · 외부 봉분과 호석','kim-yusin-tomb-exterior.glb','yusin'],
+      ];
+      for(const [name,asset,id] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(id==='civic')assert.equal(await evalJs("document.querySelector('#map').dataset.lifelongProxy"),'22');
+        if(process.env.SHOT_DIR&&['civic','pagoda','yusin'].includes(id)){
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-night16-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      for(const [name,asset] of [['경주향교 대성전 · 정면','hyanggyo-daeseongjeon-exterior.glb'],['관성솔밭해변 · 해송과 모래 경계','gwanseong-pine-edge.glb']]){
+        if(!hasModel(asset))continue;
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: six Jinri, mound, pagoda and Family Center views, original coastal and historic visits remain');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'){
