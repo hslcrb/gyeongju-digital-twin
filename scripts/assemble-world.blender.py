@@ -91,6 +91,9 @@ if 'kim-yusin-tomb-exterior' in names:
 if 'wise-centennial-exterior-city' in names:
     x0,z0,x1,z1=json.loads((root/'src/wise-centennial-inset.json').read_text())
     join_rects['wise-centennial-exterior-city']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
+if 'bomun-north-shore' in names:
+    x0,z0,x1,z1=json.loads((root/'src/bomun-north-shore-cut.json').read_text())
+    join_rects['bomun-north-shore']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:

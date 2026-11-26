@@ -107,3 +107,11 @@ test('the WISE viewport uses the successfully loaded sloping campus terrain inst
  const campus=triangle('WiseCentennial_ConditionalRegionalDSMInset',.38);floor.add(campus);
  assert.ok(Math.abs(floor.height(.2,.2)-.48)<1e-6);
 });
+
+test('the Bomun shoreline replaces only its active terrain floor and maintains elevation clearance',()=>{
+ const floor=createFlightTerrain();
+ floor.add(triangle('경주시 전역 · Copernicus DSM',.4));
+ const reconciled=triangle('Terrain_BomunNorthShore_Reconciled',.38);floor.add(reconciled);
+ assert.ok(Math.abs(floor.height(.2,.2)-.48)<1e-6);
+ assert.equal(sweepFlight({x:.2,y:.50,z:.2},0,-.1,0,floor.height),floor.height(.2,.2));
+});

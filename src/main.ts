@@ -456,6 +456,15 @@ const world=createContinuousWorld(cityRoot,
         redrapeAdministrative();
         flight.sync();
       }
+      if(spec.asset==='bomun-north-shore.glb')model.traverse(node=>{
+        if(!(node instanceof Mesh)||node.name!=='Terrain_BomunNorthShore_Reconciled')return;
+        for(const m of Array.isArray(node.material)?node.material:[node.material]){
+          // Same-height, protected seam overlap; deterministic depth winner.
+          m.polygonOffset=true;
+          m.polygonOffsetFactor=0;
+          m.polygonOffsetUnits=-12;
+        }
+      });
       if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
       if(/^gyeongju-(?:seo-|dong-|nam-)?toll\.glb$/.test(spec.asset))model.traverse(node=>{
         if(node instanceof Mesh){node.receiveShadow=true;node.castShadow=!/asphalt|paving|surface|stripe/i.test(node.name);}
