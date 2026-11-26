@@ -32,35 +32,35 @@ const frontagePlaces = frontage && bytes('./assets/hwangnamgwan.glb') ? JSON.par
 const centers = bytes('./src/hwangridan-center-place.json');
 const centerPlaces = centers && bytes('./assets/hwangridan-center.glb') ? JSON.parse(centers.toString('utf8')) : [];
 const details: Record<string, unknown> = {};
-function detail(ids: string[], asset: string, replacesRegional: boolean, note: string, range?: number, window?: [number,number,number,number], frameAsset?: boolean, frameDirection?: [number,number,number]) {
+function detail(ids: string[], asset: string, priority: number, note: string, frameAsset?: boolean, frameDirection?: [number,number,number]) {
   if (!/^[a-z-]+\.glb$/.test(asset)) throw new Error('Invalid detail asset name');
   const blob = bytes('./assets/' + asset);
   if (!blob) return;
-  const spec = {asset, revision: revision(blob), replacesRegional, note, range, window, frameAsset, frameDirection};
+  const spec = {asset, revision: revision(blob), priority, note, frameAsset, frameDirection};
   for (const id of ids) details[id] = spec;
 }
-detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', true,
-  '도심 확대 · 공개 지도 윤곽 · 건물 높이와 재질은 근사', 3.8, [-.85,-2.39,1.12,.33]);
-detail(['gampo'], 'gampo.glb', true, '감포항 확대 · 공개 지도 해안·방파제 · 시설은 근사', 3.4);
+detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', 0,
+  '도심 확대 · 공개 지도 윤곽 · 건물 높이와 재질은 근사');
+detail(['gampo'], 'gampo.glb', 1, '감포항 확대 · 공개 지도 해안·방파제 · 시설은 근사');
 detail(['bulguk-kindergarten','hwangseong-elementary','geunhwa-girls-middle'],
-  'education-exteriors.glb', false, '교육시설 · 위치 표기와 공개 자료 기반 외관 도식');
+  'education-exteriors.glb', 7, '교육시설 · 위치 표기와 공개 자료 기반 외관 도식');
 // Keep the shared schematic as the build fallback if the optional facade is absent.
-detail(['geunhwa-girls-middle'], 'geunhwa-middle-exterior.glb', true,
-  '근화여중 본관 외관 · 2023년 실사진 기준 · 치수와 후면은 근사', .27, undefined, true, [-.20,.16,1]);
+detail(['geunhwa-girls-middle'], 'geunhwa-middle-exterior.glb', 6,
+  '근화여중 본관 외관 · 2023년 실사진 기준 · 치수와 후면은 근사', true, [-.20,.45,1]);
 
-detail(['gampo-corridor'], 'gampo-corridor.glb', false,
-  '경주 도심–감포항 개관 · 국도4호선 기반 · 통행 안내 아님', undefined, undefined, true);
+detail(['gampo-corridor'], 'gampo-corridor.glb', 8,
+  '경주 도심–감포항 개관 · 국도4호선 기반 · 통행 안내 아님', true);
 
-detail(['hwangnamgwan-frontage'], 'hwangnamgwan.glb', true,
-  '황남관 정면 · 실사진으로 재구성 · 치수는 근사', .14, undefined, true, [-1,.15,.07]);
+detail(['hwangnamgwan-frontage'], 'hwangnamgwan.glb', 3,
+  '황남관 정면 · 실사진으로 재구성 · 치수는 근사', true, [-1,.15,.07]);
 
-detail(['hwangridan-center'], 'hwangridan-center.glb', true,
-  '생활문화센터 · 2026년 외관 사진과 경사로 자료 · 치수 근사', .13, undefined, true, [.35,.24,1]);
-detail(['cheomseongdae'], 'cheomseongdae.glb', true,
-  '첨성대 · 국가유산·공개 실측 자료 기반 · 풍화와 이음은 근사', .10, undefined, true, [.37,.20,.98]);
+detail(['hwangridan-center'], 'hwangridan-center.glb', 4,
+  '생활문화센터 · 2026년 외관 사진과 경사로 자료 · 치수 근사', true, [.35,.24,1]);
+detail(['cheomseongdae'], 'cheomseongdae.glb', 2,
+  '첨성대 · 국가유산·공개 실측 자료 기반 · 풍화와 이음은 근사', true, [.37,.20,.98]);
 
-detail(['woljeonggyo'], 'woljeonggyo.glb', true,
-  '월정교 · 경주시 복원 자료와 외관 사진 기반 · 부재 치수 근사', .33, undefined, true, [-.95,.34,.50]);
+detail(['woljeonggyo'], 'woljeonggyo.glb', 5,
+  '월정교 · 경주시 복원 자료와 외관 사진 기반 · 부재 치수 근사', true, [-.95,.34,.50]);
 
 export default defineConfig({
   base:'./', publicDir:'assets', server:{fs:{strict:true}},

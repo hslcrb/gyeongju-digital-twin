@@ -1,14 +1,15 @@
 import './style.css';
-import {AmbientLight,Color,DirectionalLight,PerspectiveCamera,Scene,Sphere,Vector3,WebGLRenderer,Box3, type Group} from 'three';
+import {AmbientLight,Color,DirectionalLight,Group,PerspectiveCamera,Scene,Sphere,Vector3,WebGLRenderer,Box3} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import regionalPlaces from './places.json';
-import {createLayerController, strictGlb, type LayerSpec} from './detail-layers';
-import {createTerrainWindow} from './terrain-window';
+import terrainJoins from './world-ground.json';
+import {strictGlb} from './detail-layers';
+import {applyWorldComposition,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer} from './continuous-world';
 type Place = (typeof regionalPlaces)[number];
 declare const __MODEL_REVISION__: string;
-declare const __DETAIL_LAYERS__: Record<string, LayerSpec>;
+declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
 const frontageIds = new Set(['hwangnamgwan-frontage','hwangridan-center']);
 const places: Place[] = regionalPlaces.flatMap(place => place.id === 'hwangridan'
@@ -25,19 +26,22 @@ const reset=document.querySelector<HTMLButtonElement>('#reset')!;
 const buttons=new Map<string,HTMLButtonElement>();
 // Same-origin Blender GLBs. Details load only after selection; rendering is demand-driven.
 const scene=new Scene();
+const cityRoot=new Group();
+cityRoot.name='Gyeongju continuous coordinate scene';
+scene.add(cityRoot);
 scene.background=new Color(0x182b31);
 scene.add(new AmbientLight(0xecf3ff,1.55));
 const sun=new DirectionalLight(0xfff4d5,2.0);sun.position.set(-28,50,24);scene.add(sun);
 const camera=new PerspectiveCamera(42,1,.0008,300);
 let renderer:WebGLRenderer;
-try{renderer=new WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});}
+try{renderer=new WebGLRenderer({canvas,antialias:true,powerPreference:'low-power',logarithmicDepthBuffer:true});}
 catch{
   canvas.hidden=true;
   status.textContent='이 브라우저에서는 WebGL 2로 3D 장면을 열 수 없어요.';
   reset.disabled=true;
   throw new Error('WebGL 2 unavailable');
 }
-renderer.localClippingEnabled=true;
+
 const controls=new OrbitControls(camera,canvas);
 controls.minDistance=.011;
 controls.maxDistance=132;
@@ -59,10 +63,14 @@ function fit(){
 new ResizeObserver(fit).observe(map);
 controls.addEventListener('change',draw);
 let sphere:Sphere|undefined;
-let regionalModel:Group|undefined;
-let visibleDetail:Group|undefined;
-let terrainWindow:ReturnType<typeof createTerrainWindow>|undefined;
-const initialStatus='경주시 전역 · 초기 모델';
+const initialStatus='경주시 전역 · 한 장면';
+const mounted=new Map<string,Group>();
+const failures=new Map<string,unknown>();
+const queue=[...new Map(Object.values(__DETAIL_LAYERS__).map(spec=>[spec.asset,spec])).values()]
+  .sort((a,b)=>a.priority-b.priority);
+let selected:Place|undefined;
+let selectionVersion=0;
+
 class AccessExpired extends Error {}
 async function modelData(asset:string, revision:string): Promise<Group> {
   const url = new URL('./' + asset, document.baseURI);
@@ -78,84 +86,87 @@ async function modelData(asset:string, revision:string): Promise<Group> {
   strictGlb(data);
   return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,url.href)).scene;
 }
-const layers = createLayerController(
-  spec => modelData(spec.asset, spec.revision),
-  state => {
-    if (visibleDetail) {
-      visibleDetail.visible = false;
-      visibleDetail = undefined;
-    }
-    if (regionalModel) regionalModel.visible = true;
-    terrainWindow?.select();
-    camera.near=.0008;
-    camera.far=300;
-    controls.minDistance=.011;
-    controls.maxDistance=132;
-    if (state.phase === 'regional' && regionalModel) status.textContent = initialStatus;
-    if (state.phase === 'loading') status.textContent = '확대 모델을 불러오는 중 · 전역 모델 표시';
-    if (state.phase === 'error') {
-      status.textContent = state.reason instanceof AccessExpired
-        ? '인증이 만료되어 전역 모델만 표시해요. 새로고침해 주세요.'
-        : '확대 모델을 읽지 못해 전역 모델만 표시해요. 장소를 눌러 재시도할 수 있어요.';
-    }
-    if (state.phase === 'ready') {
-      visibleDetail=state.model;
-      if (!visibleDetail.parent) scene.add(visibleDetail);
-      visibleDetail.visible=true;
-      if (regionalModel) regionalModel.visible=!state.spec.replacesRegional || !!state.spec.window;
-      terrainWindow?.select(state.spec.window);
-      if (state.spec.replacesRegional) {
-        // Depth precision close to thin road patches improves with a smaller range.
-        camera.near=.0025;
-        camera.far=22;
-        controls.maxDistance=state.spec.range ?? 3.8;
-        controls.update();
-      }
-      if(state.spec.frameDirection){
-        // This measured-in-metres frontage needs a closer near plane than the city.
-        camera.near=.0002;
-        camera.far=.35;
-        controls.minDistance=.003;
-      }
-      if(state.spec.frameAsset){
-        const extent=new Box3().setFromObject(visibleDetail).getBoundingSphere(new Sphere());
-        const halfV=camera.fov*Math.PI/360;
-        const halfH=Math.atan(Math.tan(halfV)*camera.aspect);
-        const distance=extent.radius*1.10/Math.sin(Math.min(halfV,halfH));
-        controls.target.copy(extent.center);
-        camera.position.copy(extent.center).add(new Vector3(...(state.spec.frameDirection ?? [.07,.90,.65])).normalize().multiplyScalar(distance));
-        controls.update();
-      }
-      status.textContent=state.spec.note;
-    }
-    map.dataset.detail=state.phase === 'ready' ? state.spec.asset : state.phase;
-    camera.updateProjectionMatrix();
+const world=createContinuousWorld(cityRoot,
+  spec=>modelData(spec.asset,spec.revision),
+  (spec,model,error)=>{
+    if(model){
+      const join=terrainJoins.find(item=>item.asset===spec.asset);
+      if(join)cityRoot.add(makeTerrainJoin(join));
+      mounted.set(spec.asset,model);
+      failures.delete(spec.asset);
+      applyWorldComposition(mounted);
+    }else failures.set(spec.asset,error);
+    map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
+    map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
     draw();
-  },
-);
+  });
+function setCamera(center:Vector3,direction:Vector3,distance:number){
+  camera.near = Math.max(.00020, Math.min(.012,distance*.025));
+  camera.far=300;
+  camera.updateProjectionMatrix();
+  controls.target.copy(center);
+  if(direction.lengthSq()===0)direction.set(.55,.80,1.05);
+  camera.position.copy(center).add(direction.normalize().multiplyScalar(distance));
+  controls.update();
+  draw();
+}
 function frame(){
-  void layers.select();
+  ++selectionVersion;
+  selected=undefined;
+  map.dataset.detail='regional';
+  if(sphere)status.textContent=initialStatus;
   const center=sphere?.center??new Vector3(2,0,-3);
   const distance=sphere?.radius??34;
   const fitScale=Math.max(1,.85/camera.aspect);
-  controls.target.copy(center);
-  camera.position.copy(center).add(new Vector3(.70,1.14,1.48).multiplyScalar(distance*fitScale));
-  controls.maxDistance=Math.max(132, camera.position.distanceTo(center)*1.18);
-  controls.update();draw();active.hidden=true;
+  const dir=new Vector3(.70,1.14,1.48);
+  controls.minDistance=.0025;
+  controls.maxDistance=Math.max(132, distance*fitScale*dir.length()*1.18);
+  setCamera(center,dir,distance*fitScale*dir.length());
+  active.hidden=true;
   for(const b of buttons.values())b.removeAttribute('aria-current');
 }
 function show(p:Place){
-  const detail = __DETAIL_LAYERS__[p.id];
-  void layers.select(detail);
-  const x=p.xy[0]/1000,z=-p.xy[1]/1000,y=p.elevation*2/1000;
-  const radius=p.zoom/1000;
-  const target=new Vector3(x,y,z);
-  controls.target.copy(target);
-  camera.position.copy(target).add(new Vector3(.55,.8,1.05).multiplyScalar(radius));
-  controls.update();draw();
+  selected=p;
+  const token=++selectionVersion;
+  const spec=__DETAIL_LAYERS__[p.id];
+  const preferred=spec?.frameDirection??[.55,.80,1.05];
+  const view=()=>{
+    const model=spec?world.get(spec):undefined;
+    const center=new Vector3(p.xy[0]/1000,p.elevation*2/1000,-p.xy[1]/1000);
+    if(spec?.frameAsset&&model){
+      const extent=new Box3().setFromObject(model).getBoundingSphere(new Sphere());
+      const pose=presentationFor({center:extent.center,radius:extent.radius,direction:preferred},camera.fov,camera.aspect);
+      setCamera(pose.center,new Vector3(...pose.direction),pose.distance);
+    }else{
+      const radius=p.zoom/1000;
+      setCamera(center,new Vector3(...preferred),Math.max(.012,radius*1.52));
+    }
+  };
+  view();
   active.hidden=false;
-  active.textContent=detail?.frameDirection ? p.name : p.name+' · '+p.detail;
+  active.textContent=spec?.frameDirection?p.name:p.name+' · '+p.detail;
   for(const [id,b] of buttons){if(id===p.id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');}
+  if(!spec){
+    status.textContent=p.detail;
+    map.dataset.detail='regional';
+    return;
+  }
+  const annotate=()=>{
+    if(token!==selectionVersion||selected!==p)return;
+    const model=world.get(spec);
+    map.dataset.detail=model?spec.asset:failures.has(spec.asset)?'error':'loading';
+    status.textContent=model?spec.note:failures.get(spec.asset) instanceof AccessExpired
+      ?'인증이 만료되어 이 장소의 상세 모델을 읽지 못했어요. 현재 장면은 그대로예요.'
+      :'상세 모델을 불러오는 중이에요. 현재 장면은 그대로예요.';
+  };
+  annotate();
+  if(!world.get(spec))void world.ensure(spec).then(model=>{
+    if(token!==selectionVersion||selected!==p)return;
+    annotate();
+    if(model&&spec.frameAsset)view();
+    else if(!model&&!(failures.get(spec.asset) instanceof AccessExpired))
+      status.textContent='상세 모델을 읽지 못했어요. 장소를 눌러 재시도할 수 있어요.';
+  });
 }
 let group='';
 let groupEl:HTMLElement=menu;
@@ -173,13 +184,22 @@ reset.addEventListener('click',frame);
 fit();frame();
 async function openModel(){
   try{
-    regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__);
-    scene.add(regionalModel);
-    terrainWindow=createTerrainWindow(regionalModel);
+    const regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__);
+    cityRoot.add(regionalModel);
+    mounted.set('gyeongju.glb',regionalModel);
+    map.dataset.worldLayers='gyeongju.glb';
     sphere=new Box3().setFromObject(regionalModel).getBoundingSphere(new Sphere());
     for(const b of buttons.values())b.disabled=false;
     reset.disabled=false;
     frame();
+    // Start the whole city after the first visible frame, not only on place clicks.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      let i=0;
+      async function stream(){
+        for(let item=queue[i++];item;item=queue[i++])await world.ensure(item);
+      }
+      void Promise.all([stream(),stream()]).then(()=>{map.dataset.worldStream='settled';});
+    }));
   }catch(reason){
     status.textContent=reason instanceof AccessExpired
       ? '인증이 끝났거나 만료됐어요. 현재 페이지를 새로고침해 주세요.'

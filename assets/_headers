@@ -29,3 +29,6 @@
 /woljeonggyo.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/geunhwa-middle-exterior.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
