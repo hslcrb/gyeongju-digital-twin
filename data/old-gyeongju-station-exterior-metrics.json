@@ -1,0 +1,15 @@
+{
+  "focusNode": "old-gyeongju-station-focus",
+  "centerXYM": [
+    625.605,
+    1378.212
+  ],
+  "visualBaseM": 94.691,
+  "mappedExtentM": [
+    96.64,
+    23.96
+  ],
+  "meshCount": 52,
+  "osmWay": 560878472,
+  "lawnTraceCorners": 8
+}

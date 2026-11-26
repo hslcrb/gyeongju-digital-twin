@@ -1,0 +1,127 @@
+{
+  "id": "old-gyeongju-station",
+  "name": "경주문화관1918 (옛 경주역)",
+  "address": "경주시 원화로 266",
+  "originLonLat": [
+    129.21793182,
+    35.84440158
+  ],
+  "footprintWay": 560878472,
+  "footprintLonLat": [
+    [
+      129.2178776,
+      35.8447088
+    ],
+    [
+      129.217883,
+      35.8445131
+    ],
+    [
+      129.2178561,
+      35.8444696
+    ],
+    [
+      129.2178535,
+      35.8444
+    ],
+    [
+      129.2178025,
+      35.8444
+    ],
+    [
+      129.2178025,
+      35.8442674
+    ],
+    [
+      129.2178508,
+      35.8442652
+    ],
+    [
+      129.2178535,
+      35.8438413
+    ],
+    [
+      129.218068,
+      35.8438434
+    ],
+    [
+      129.2180654,
+      35.8444805
+    ],
+    [
+      129.2180251,
+      35.8444827
+    ],
+    [
+      129.2180224,
+      35.8446196
+    ],
+    [
+      129.2180439,
+      35.8446196
+    ],
+    [
+      129.2180412,
+      35.8447109
+    ],
+    [
+      129.2178776,
+      35.8447088
+    ]
+  ],
+  "attribution": "© OpenStreetMap contributors, ODbL-1.0",
+  "plazaTraceLonLat": [
+    [
+      129.2174639,
+      35.84442583
+    ],
+    [
+      129.21773856,
+      35.84444174
+    ],
+    [
+      129.21776145,
+      35.84429331
+    ],
+    [
+      129.21778107,
+      35.84409717
+    ],
+    [
+      129.21773529,
+      35.84391429
+    ],
+    [
+      129.21747698,
+      35.84391694
+    ],
+    [
+      129.21744755,
+      35.8439779
+    ],
+    [
+      129.21745082,
+      35.84428006
+    ],
+    [
+      129.2174639,
+      35.84442583
+    ]
+  ],
+  "osmRawSha256": "7181c8c3084d52a27d572d5872f6b709c4a99e3d358ed48fe804fcaa5eb756ac",
+  "bbox": [
+    129.2157,
+    35.8421,
+    129.2207,
+    35.8462
+  ],
+  "sources": {
+    "operator": "https://garts.kr/index.do?menuId=00000670",
+    "preservation": "https://www.gyeongju.go.kr/webzine/GJstory/vol150/html/sub1-1.html",
+    "repurpose": "https://www.gyeongju.go.kr/webzine/GJstory/vol158/html/post/2813.html",
+    "cityPhoto": "https://gyeongju.go.kr/tour/page.do?mnu_uid=4237",
+    "cityPlaza": "https://www.gyeongju.go.kr/mayor/page.do?mnu_uid=1413&pageNo=79&pageOrder=0&pagePrvNxt=1&pageRef=0&parm_bod_uid=255856",
+    "aerial": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "tourismUpdate": "https://access.visitkorea.or.kr/ms/detail.do?cotId=3a76aca4-7645-4ed0-8977-9545c1cd01b7"
+  }
+}

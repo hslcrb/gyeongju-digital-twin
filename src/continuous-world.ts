@@ -54,6 +54,7 @@ const wolji:Rect=[1.225,-.455,1.556,-.162];
 const gwangajeong:Rect=[3.657,-18.655,3.740,-18.575];
 const hwarang:Rect=[-2.981,-3.248,-2.863,-3.143];
 const gameunsa:Rect=[23.940,9.255,24.075,9.390];
+const oldStation:Rect=[.61360,-1.41290,.63820,-1.31568];
 const centralMarket:Rect=[-.46113,-1.40388,-.39811,-1.39560];
 const museum:Rect=[1.393,.218,1.651,.417];
 const bulguksa:Rect=[10.792,4.522,11.026,4.746];
@@ -144,6 +145,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
       if(has('hwangridan-streetfronts'))cuts.push(...shopCuts);
       if(has('silla-great-bell-city'))cuts.push(sila);
       if(has('gyeongju-central-market-city'))cuts.push(centralMarket);
+      if(has('old-gyeongju-station-exterior'))cuts.push(oldStation);
     }
     if(has('woljeonggyo')&&/^terrain/.test(name))cuts.push(bridgeJoin);
     if(has('silla-great-bell-city')&&/^terrain/.test(name))cuts.push(sila);
