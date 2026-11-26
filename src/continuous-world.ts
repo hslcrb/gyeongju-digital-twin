@@ -66,30 +66,51 @@ const coarsePark=/^대릉원_고분_개념/;
 const roadTiles=['northwest','northeast','southwest','southeast','central']
   .map(name=>'road-network-'+name+'.glb');
 
+type RuleSnapshot={variant:string;dependencies:Map<string,boolean>};
+const appliedRules=new WeakMap<Group,Map<string,RuleSnapshot>>();
+
 /**
  * Local ground data replaces only the matching square. Facade footprints
  * remove proxy walls/roofs without removing the rest of the road network.
  */
 export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:readonly Rect[] = []) {
-  const has=(f:string)=>layers.has(f+'.glb');
+  let reads:Map<string,boolean>|undefined;
+  const has=(f:string)=>{
+    const asset=f+'.glb',seen=layers.has(asset);
+    reads?.set(asset,seen);
+    return seen;
+  };
   const haveRoadNetwork=roadTiles.every(name=>layers.has(name));
   // Keep the fallback together until there is not a single missing network tile.
   for(const name of [...roadTiles,'road-detail.glb']){
     const layer=layers.get(name);
     if(layer)layer.visible=haveRoadNetwork;
   }
-  const set=(asset:string,rule:(name:string)=>{visible:boolean;cuts:Rect[]})=>{
+  // GLB child hierarchies are immutable once mounted. Remember exactly which
+  // co-mounted assets a rule read along its branch paths. If an optional
+  // dependency is absent, its absence is a dependency too. A new Group
+  // (rebuild/revision) never inherits old state.
+  const set=(asset:string,rule:(name:string)=>{visible:boolean;cuts:Rect[]},variant='')=>{
     const model=layers.get(asset+'.glb');if(!model)return;
-    for(const child of model.children) {
-      child.traverse(node=>{
+    let states=appliedRules.get(model);
+    if(!states)appliedRules.set(model,states=new Map());
+    const old=states.get(asset);
+    if(old?.variant===variant&&[...old.dependencies].every(([dep,flag])=>layers.has(dep)===flag))return;
+    const dependencies=new Map<string,boolean>();
+    reads=dependencies;
+    try{
+      for(const child of model.children)child.traverse(node=>{
         const mesh=node as Mesh;
         if(!mesh.isMesh)return;
         const {visible,cuts}=rule(node.name);
         mesh.visible=visible;
         updateCuts(mesh,cuts);
       });
-    }
+      states.set(asset,{variant,dependencies});
+    }finally{reads=undefined;}
   };
+  const roadVariant=haveRoadNetwork?'all-road-tiles':'fallback-roads';
+  const storefrontVariant=has('hwangridan-streetfronts')?shopCuts.map(r=>r.join(',')).join(';'):'';
   set('gyeongju',name=>{
     const cuts:Rect[]=[];
     if(/^경주시[ _]외곽선$/.test(name))return {cuts,visible:false};
@@ -113,7 +134,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     const proxyStation=has('gyeongju-station-exterior')&&/^경주역[ _](?:역동|지붕)[ _]개념/.test(name);
     const proxyExpress=has('gyeongju-expressways')&&/^motorway(?:_link)?$/.test(name);
     return {cuts,visible:!(proxyToll||proxyDaereungwon||proxyWolji||proxyStation||proxyExpress||haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_')||has('bulguksa')&&/^불국사[ _]/.test(name))};
-  });
+  },roadVariant);
   set('city-detail',name=>{
     const cuts:Rect[]=[];
     if(cityBuildings.test(name)){
@@ -128,7 +149,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('silla-great-bell-city')&&/^terrain/.test(name))cuts.push(sila);
     if(has('woljeonggyo')&&/^(mapped-green|street)/.test(name))cuts.push(namcheon);
     return {visible:!(haveRoadNetwork&&/^(streets|street-joints)/.test(name)),cuts};
-  });
+  },roadVariant+'|'+storefrontVariant);
   // Gampo's closed shoreline-fitted asphalt is authoritative for this local window.
   // Keep bridge edge/guard objects and other regional roads outside it.
   for(const tile of roadTiles)set(tile.slice(0,-4),name=>({
@@ -144,8 +165,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   set('gampo-nature-coast',name=>({
     visible:!gorge?.visible||!/^RockGrotto_(?:Saryong|Danyong)$/.test(name),
     cuts:gorge?.visible&&/^Terrain_GampoNature_암벽$/.test(name)?[yonggul]:[],
-  }));
-  set('gampo',name=>({visible:!(haveRoadNetwork&&/^간선_중심선/.test(name)),cuts:[]}));
+  }),gorge?.visible?'precise-cliff':'fallback-cliff');
+  set('gampo',name=>({visible:!(haveRoadNetwork&&/^간선_중심선/.test(name)),cuts:[]}),roadVariant);
   const education=layers.get('education-exteriors.glb');
   const schoolMarker=education?.getObjectByName('Education_geunhwa-girls-middle');
   if(schoolMarker)schoolMarker.visible=!has('geunhwa-middle-exterior');
