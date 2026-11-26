@@ -71,7 +71,7 @@ class Mesh:
     def pack(self):
         return [self.vertices,self.faces]
 
-mesh={k:Mesh() for k in ('land','sea','concrete','roads','lanes','walls','roofs','green')}
+mesh={k:Mesh() for k in ('land','sea','concrete','roads','walls','roofs','green')}
 v=lambda x,y,z:(x,y,z)
 def tri(g,m,z):
     for points in triangles(g):
@@ -146,23 +146,38 @@ for id,levels,points in f['buildings']:
         for a,b in zip(p.exterior.coords,p.exterior.coords[1:]):
             mesh['walls'].face([v(*a,min(z,ground(*a)-.05)),v(*b,min(z,ground(*b)-.05)),v(*b,top),v(*a,top)])
 
+road_patches=[]
 for id,kind,points in f['roads']:
-    w={'primary':8.4,'primary_link':6.3,'secondary':7.8,'tertiary':6.5,
-       'residential':4.9,'service':3.7,'pedestrian':3.2}.get(kind,4.2)
+    width={'primary':8.4,'primary_link':6.3,'secondary':7.8,'tertiary':6.5,
+           'residential':4.9,'service':3.7,'pedestrian':3.2}.get(kind,4.2)
     line=LineString(points).intersection(boundary)
     for l in members(line,'LineString'):
         if l.length<5:continue
-        # Segment geometry follows local DSM instead of long straight sloping triangles.
         count('roads')
-        n=max(1,math.ceil(l.length/10))
-        samples=[l.interpolate(i/n,normalized=True).coords[0] for i in range(n+1)]
-        for a,b in zip(samples,samples[1:]):
-            patch=LineString([a,b]).buffer(w/2,cap_style=2).intersection(land)
-            drape(patch,mesh['roads'],.24)
-            if kind=='primary':
-                mid=((a[0]+b[0])/2,(a[1]+b[1])/2)
-                stripe=LineString([a,mid]).buffer(.15,cap_style=2).intersection(land)
-                drape(stripe,mesh['lanes'],.30)
+        road_patches.append(l.buffer(width/2,cap_style=2,join_style=1,quad_segs=3))
+# Joining overlapping source footprints prevents layers and doubled internal road edges.
+road_top=unary_union(road_patches).intersection(land)
+drape(road_top,mesh['roads'],.24)
+road_mesh=mesh['roads']
+road_top_faces=list(road_mesh.faces)
+road_top_vertices=list(road_mesh.vertices)
+road_edges={}
+for face in road_top_faces:
+    for a,b in zip(face,face[1:]+face[:1]):
+        key=(min(a,b),max(a,b))
+        if key in road_edges:road_edges[key]=None
+        else:road_edges[key]=(a,b)
+def down(p):
+    x,y,z=p
+    return (x,y,z-.55)
+for face in road_top_faces:
+    road_mesh.face([down(road_top_vertices[i]) for i in reversed(face)])
+for edge in road_edges.values():
+    if not edge:continue
+    a,b=(road_top_vertices[i] for i in edge)
+    road_mesh.face((b,a,down(a),down(b)))
+counts['roadTopTriangles']=len(road_top_faces)
+counts['roadSideFaces']=sum(edge is not None for edge in road_edges.values())
 
 for id,points in f['green']:
     clipped=Polygon(points).buffer(0).intersection(land)
@@ -182,3 +197,4 @@ result={'extent':dsm['extent'],'landSquareMeters':area,'coastLengthMeters':round
         'counts':counts,'lights':lights,'meshes':{k:m.pack() for k,m in mesh.items()}}
 path.write_bytes(gzip.compress(json.dumps(result,separators=(',',':'),ensure_ascii=False).encode(),mtime=0))
 print({k:result[k] for k in ('extent','landSquareMeters','coastLengthMeters','counts')})
+

@@ -36,8 +36,7 @@ palette={
     'land':('감포 일대 · 해안선 따라 절단한 DSM',(.20,.32,.13)),
     'sea':('동해 · 수심 없는 시각용 평면',(.022,.19,.30)),
     'concrete':('감포·척사 방파제 · OSM 면형 기반',(.43,.41,.33)),
-    'roads':('감포 도로 · OSM 선형과 표시폭',(.115,.12,.111)),
-    'lanes':('간선 중심선 · 순수 시각 가이드',(.52,.40,.18)),
+    'roads':('감포_도로_아스팔트_폐합_볼륨',(.075,.079,.076)),
     'walls':('감포 건물 · OSM 외곽 기반 근사 벽체',(.52,.43,.32)),
     'roofs':('감포 건물 · 근사 지붕',(.17,.22,.24)),
     'green':('해안 녹지 · OSM 경계',(.105,.234,.102)),
@@ -117,3 +116,4 @@ bpy.ops.export_scene.gltf(filepath=str((out/'gampo.glb').resolve()),export_forma
 if '--render' in params:
     scene.render.filepath=str((out/'gampo-preview.jpg').resolve())
     bpy.ops.render.render(write_still=True)
+

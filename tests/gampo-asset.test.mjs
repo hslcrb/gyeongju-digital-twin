@@ -30,7 +30,7 @@ test('the delivered Gampo asset loads with the production Three.js meshopt path'
   const data = await bytes('../assets/gampo.glb');
   assert.equal(data.toString('ascii', 0, 4),'glTF');
   assert.equal(data.readUInt32LE(4),2);
-  assert.ok(data.length<275*1024);
+  assert.ok(data.length<650*1024);
   const n = data.readUInt32LE(12);
   const json = JSON.parse(data.toString('utf8',20,20+n));
   assert.ok(json.extensionsUsed.includes('EXT_meshopt_compression'));
@@ -53,6 +53,7 @@ test('the delivered Gampo asset loads with the production Three.js meshopt path'
     triangles+=(g.index?.count??g.attributes.position.count)/3;
   });
   assert.ok(meshes>10 && meshes<25);
-  assert.ok(triangles>10000&&triangles<40000);
+  assert.ok(triangles>10000&&triangles<95000);
   console.log({bytes:data.length,meshes,triangles,bounds:bounds.toArray?.()??[bounds.min.toArray(),bounds.max.toArray()]});
 });
+

@@ -97,8 +97,11 @@ export function understoryCell(field:Canopy,i:number,j:number):TreeSample[]{
   const candidates:TreeSample[]=[];
   for(let q=0;q<count;q++){
     const k=i*13+q,l=j*11+(q+1)%11;
-    const x=x0+(.025+seed(k,l,15)*.95)*field.cell;
-    const y=y0+(.025+seed(k,l,26)*.95)*field.cell;
+    const first=q===0;
+    // Dominant crown generally sits at least 6.6 m inside its own cell;
+    // along shared grid edges, two adult stems won't stack on top of each other.
+    const x=x0+(first?.275+seed(k,l,15)*.45:.025+seed(k,l,15)*.95)*field.cell;
+    const y=y0+(first?.275+seed(k,l,26)*.45:.025+seed(k,l,26)*.95)*field.cell;
     if(candidates.some(p=>(p.x-x)**2+(p.y-y)**2<10.5))continue;
     const h=field.height(x,y);
     candidates.push({x,y,h,i:k,j:l,species:speciesAt(k,l,h/2)});
@@ -112,4 +115,29 @@ export const crownKey=(t:TreeSample)=>t.i+':'+t.j;
 export function standAnchor(field:Canopy,i:number,j:number,step:number):TreeSample|null{
   const cell=treeBlock(field,i,j,step);
   return cell?understoryCell(field,cell.i,cell.j)[0]??null:null;
+}
+
+export type WoodlandLayer='canopy'|'sapling'|'shrub';
+export const treeDimensions:Record<Species,Record<WoodlandLayer,readonly [number,number]>>={
+  pine:{canopy:[17,29],sapling:[6.5,12.5],shrub:[1.2,3.4]},
+  oak:{canopy:[16,27],sapling:[6,12],shrub:[.9,3.7]},
+  cherry:{canopy:[12,19],sapling:[4.8,10],shrub:[1.1,3.2]},
+  ginkgo:{canopy:[15,24],sapling:[6,11],shrub:[1.2,3.4]},
+};
+
+/** Same crown, height and profile at every LOD; not an inventory or local measured age. */
+export function crownProfile(t:TreeSample):{layer:WoodlandLayer;height:number;width:number}{
+  const ordinal=((t.i%13)+13)%13;
+  const maturePatch=woodlandNoise(Math.floor(t.i/13)/11,Math.floor(t.j/11)/11,191);
+  const roll=seed(t.i,t.j,74);
+  // Every mapped stand has at least one upper crown, with juvenile growth and
+  // shrubs filling lower gaps; dense patches can have a secondary adult.
+  const layer=ordinal===0||(ordinal===1&&roll<.20+.22*maturePatch)
+    ?'canopy':roll<.48?'sapling':'shrub';
+  const [low,high]=treeDimensions[t.species][layer];
+  const growth=.69*seed(t.i,t.j,62)+.31*maturePatch;
+  const height=low+(high-low)*growth;
+  // Saplings are slimmer, low brush spreads laterally without becoming a giant tree.
+  const width=(layer==='canopy'?.77:layer==='sapling'?.69:1.34)+.24*seed(t.i,t.j,110);
+  return {layer,height,width};
 }

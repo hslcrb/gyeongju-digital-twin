@@ -98,3 +98,44 @@ test('Gampo actual coastline hides the oversized conceptual harbour symbol, not 
   assert.equal(line.children[0].visible,false);
   assert.equal(coast.children[0].visible,true);
 });
+
+test('the yellow civic boundary is map-only; cut physical corridor behind real Gampo roads',()=>{
+  const regional=groupWith('경주시_외곽선','동해_수평면');
+  const gampo=groupWith('감포_도로_아스팔트_폐합_볼륨');
+  const corridor=groupWith('국도4호선_포장_메시','감포연결_포장_메시','OSM_교량_데크_메시');
+  const layers=new Map([['gyeongju.glb',regional],['gampo.glb',gampo],['gampo-corridor.glb',corridor]]);
+  applyWorldComposition(layers);
+  assert.equal(regional.children[0].visible,false);
+  assert.equal(regional.children[1].visible,true);
+  assert.equal(gampo.children[0].visible,true);
+  assert.ok(corridor.children.every(n=>n.material.userData.cityCutWindows.some(r=>r[0]===25)));
+});
+
+test('Bulguksa replaces only the regional temple proxy and its local terrain window after detail load',()=>{
+  const regional=groupWith('경주시_전역_Copernicus_DSM','불국사_목가구_개념','석굴암_표식','primary');
+  const temple=groupWith('Terrain_Bulguksa_apron');
+  const map=new Map([['gyeongju.glb',regional]]);
+  applyWorldComposition(map);
+  assert.ok(regional.children.every(n=>n.visible));
+  map.set('bulguksa.glb',temple);
+  applyWorldComposition(map);
+  assert.equal(regional.children[1].visible,false);
+  assert.equal(regional.children[2].visible,true);
+  assert.equal(regional.children[3].visible,true);
+  assert.deepEqual(regional.children[0].material.userData.cityCutWindows,[[10.792,4.522,11.026,4.746]]);
+  assert.equal(temple.children[0].visible,true);
+});
+
+test('local Gampo asphalt survives even when all nationwide road tiles stream in',()=>{
+  const coast=groupWith('감포_도로_아스팔트_폐합_볼륨');
+  const layers=new Map([['gampo.glb',coast]]);
+  for(const tile of ['northwest','northeast','southwest','southeast','central']){
+    layers.set('road-network-'+tile+'.glb',groupWith('Surface_Road','DeckEdge_Guard'));
+  }
+  applyWorldComposition(layers);
+  assert.equal(coast.children[0].visible,true);
+  const tile=layers.get('road-network-southeast.glb');
+  assert.equal(tile.visible,true);
+  assert.deepEqual(tile.children[0].material.userData.cityCutWindows,[[25,1.75,27.375,4]]);
+  assert.deepEqual(tile.children[1].material.userData.cityCutWindows,[]);
+});

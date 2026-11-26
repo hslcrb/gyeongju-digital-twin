@@ -23,7 +23,7 @@ have_roads=road_tiles <= names
 fallback_roads={
     'gyeongju':r'^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|footway|service|pedestrian|living_street)',
     'city-detail':r'^(streets|street-joints)',
-    'gampo':r'^(감포_도로|간선_중심선)',
+    'gampo':r'^간선_중심선',
 }
 def clip_ground(obj,rect):
     # Match the viewer's X/Z cut in this world’s metre X/Y coordinates.
@@ -48,6 +48,9 @@ def clip_ground(obj,rect):
 ground_joins=json.loads((root/'src/world-ground.json').read_text())
 join_rects={p['asset'][:-4]:(1000*p['rect'][0],-1000*p['rect'][3],
     1000*p['rect'][2],-1000*p['rect'][1]) for p in ground_joins}
+if 'bulguksa' in names:
+    bounds=json.loads((root/'data/bulguksa-footprints.odbl.json').read_text())['blendBounds']
+    join_rects['bulguksa']=tuple(bounds)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:
@@ -78,17 +81,27 @@ for path in paths:
         collection.objects.link(obj)
         if obj.parent not in added:
             obj.matrix_world=Matrix.Scale(1000,4) @ obj.matrix_world
+        if path.stem=='gyeongju' and re.match(r'^경주시[ _]외곽선$',obj.name):
+            obj.hide_set(True)
+            obj.hide_render=True
         pattern=fallback_roads.get(path.stem)
         if have_roads and pattern and re.match(pattern,obj.name):
             obj.hide_set(True)
             obj.hide_render=True
-        if path.stem=='gyeongju'  and ((obj.name.startswith('첨성대_') and 'cheomseongdae' in names) or (obj.name.startswith('월정교_') and 'woljeonggyo' in names)):
+        if path.stem=='gyeongju'  and ((obj.name.startswith('첨성대_') and 'cheomseongdae' in names) or (obj.name.startswith('월정교_') and 'woljeonggyo' in names) or (re.match(r'^불국사[ _]',obj.name) and 'bulguksa' in names)):
             obj.hide_set(True)
             obj.hide_render=True
         if path.stem=='education-exteriors' and obj.name=='Education_geunhwa-girls-middle' and 'geunhwa-middle-exterior' in names:
             obj.hide_set(True)
             obj.hide_render=True
 bpy.context.view_layer.update()
+if 'gampo' in names:
+    for tile in road_tiles & names:
+        for obj in bpy.data.collections['City · '+tile].objects:
+            if obj.type=='MESH' and obj.name.startswith('Surface_'):
+                bb=[obj.matrix_world@Vector(p) for p in obj.bound_box]
+                if max(p.x for p in bb)>25000 and min(p.x for p in bb)<27375 and max(p.y for p in bb)>-4000 and min(p.y for p in bb)<-1750:
+                    clip_ground(obj,(25000,-4000,27375,-1750))
 for label in ('gyeongju','city-detail'):
     for obj in bpy.data.collections['City · '+label].objects:
         if obj.type!='MESH':continue
@@ -132,3 +145,4 @@ destination=destination.resolve()
 destination.parent.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(destination),compress=True)
 print('Editable world:',len(paths),'source layers,',len(bpy.data.objects),'objects')
+

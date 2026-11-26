@@ -46,6 +46,7 @@ const bridgeJoin:Rect=[.586,.251,.700,.356];
 const hwangnam:Rect=[-.14352,-.22921,-.10429,-.17219];
 const culture:Rect=[-.06918,-.37873,-.02801,-.33918];
 const gates:Rect=[.63247,.26099,.65345,.34856];
+const bulguksa:Rect=[10.792,4.522,11.026,4.746];
 const school:Rect=[1.333,-4.424,1.517,-4.295];
 // Three legacy district cuts + eight storefront footprints, with headroom.
 const maxCuts=12;
@@ -81,12 +82,14 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   };
   set('gyeongju',name=>{
     const cuts:Rect[]=[];
+    if(/^경주시[ _]외곽선$/.test(name))return {cuts,visible:false};
     const coarse=/^황리단길_묶음/.test(name),terrain=/Copernicus_DSM|^terrain$/.test(name);
     if(has('city-detail')&&(terrain||coarse||coarsePark.test(name)||cityRoad.test(name)))cuts.push(city);
     if(has('gampo')&&(terrain||cityRoad.test(name)||/^동해_수평면/.test(name)))cuts.push(gampo);
     if(has('geunhwa-middle-exterior')&&terrain)cuts.push(school);
     if(has('woljeonggyo')&&terrain)cuts.push(bridgeJoin);
-    return {cuts,visible:!(haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_'))};
+    if(has('bulguksa')&&terrain)cuts.push(bulguksa);
+    return {cuts,visible:!(haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_')||has('bulguksa')&&/^불국사[ _]/.test(name))};
   });
   set('city-detail',name=>{
     const cuts:Rect[]=[];
@@ -100,13 +103,18 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('woljeonggyo')&&/^(mapped-green|street)/.test(name))cuts.push(namcheon);
     return {visible:!(haveRoadNetwork&&/^(streets|street-joints)/.test(name)),cuts};
   });
-  set('gampo',name=>({visible:!(haveRoadNetwork&&/^(감포_도로|간선_중심선)/.test(name)),cuts:[]}));
+  // Gampo's closed shoreline-fitted asphalt is authoritative for this local window.
+  // Keep bridge edge/guard objects and other regional roads outside it.
+  for(const tile of roadTiles)set(tile.slice(0,-4),name=>({
+    visible:true,cuts:has('gampo')&&/^Surface_/.test(name)?[gampo]:[]
+  }));
+  set('gampo',name=>({visible:!(haveRoadNetwork&&/^간선_중심선/.test(name)),cuts:[]}));
   const education=layers.get('education-exteriors.glb');
   const schoolMarker=education?.getObjectByName('Education_geunhwa-girls-middle');
   if(schoolMarker)schoolMarker.visible=!has('geunhwa-middle-exterior');
   set('gampo-corridor',name=>{
     const cuts:Rect[]=[];
-    if(/표면_링크|접속_링크|교량_태그/.test(name)){
+    if(/표면_링크|접속_링크|교량_태그|^(?:국도4호선_포장|감포연결_포장|OSM_교량_데크)_메시$/.test(name)){
       if(has('city-detail'))cuts.push(city);
       if(has('gampo'))cuts.push(gampo);
     }

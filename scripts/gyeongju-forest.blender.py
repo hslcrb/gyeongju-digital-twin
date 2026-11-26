@@ -124,13 +124,14 @@ for m in bpy.data.materials:
             m.node_tree.links.new(source, mod.inputs[1])
             m.node_tree.links.new(mod.outputs[0], color_input)
 
-def tree(col, kind, point, size, rot):
-    ob = bpy.data.objects.new(kind, None)
+def tree(col, kind, point, size, rot, layer="specimen", width=1):
+    ob = bpy.data.objects.new(layer + " · " + kind, None)
     ob.instance_type = 'COLLECTION'
     ob.instance_collection, base = stock[kind]
     ob.location, ob.rotation_euler.z = point, rot
-    spread = 1.27 if col == forest else 1.0
-    ob.scale = (spread * size / base, spread * size / base, size / base)
+    ob.scale = (width * size / base, width * size / base, size / base)
+    ob['Canopy layer'] = layer
+    ob['Illustrative height m'] = size
     col.objects.link(ob)
 
 grid = 24
@@ -166,6 +167,15 @@ for shade, rgb in enumerate(((.035,.068,.025),(.045,.084,.032),(.054,.095,.039),
 for poly, index in zip(mesh.polygons, indexes):
     poly.material_index = index
     poly.use_smooth = True
+# Same scene-height bands as the web canopy profiles; positions in this
+# sample use a separate deterministic offline point placement.
+bands = dict(
+    pine=((17,29),(6.5,12.5),(1.2,3.4)),
+    oak=((16,27),(6,12),(.9,3.7)),
+    cherry=((12,19),(4.8,10),(1.1,3.2)),
+    ginkgo=((15,24),(6,11),(1.2,3.4)),
+)
+counts = dict(canopy=0, sapling=0, shrub=0)
 # More samples near camera, progressively thin the distant editable stand.
 for y in range(ymin + 10, ymin + (depth - 1) * grid - 10, 7):
     for x in range(xmin + 10, xmin + (width - 1) * grid - 10, 7):
@@ -186,11 +196,20 @@ for y in range(ymin + 10, ymin + (depth - 1) * grid - 10, 7):
         h = metre
         r = rng.random()
         kind = 'ginkgo' if h < 180 and r > .994 else 'cherry' if h < 450 and r > .992 else 'pine' if r < .43 else 'oak'
-        tree(forest, kind, pos(xx, yy, -.35), rng.uniform(7, 15), rng.random() * math.tau)
+        tallness = rng.random()
+        stratum = 0 if tallness < .21 else 1 if tallness < .52 else 2
+        layer = ('canopy','sapling','shrub')[stratum]
+        counts[layer] += 1
+        low, high = bands[kind][stratum]
+        size = low + (high-low) * ((rng.random()+rng.random())/2)
+        width_factor = (1.02,.80,1.44)[stratum] + rng.uniform(-.08,.10)
+        tree(forest, kind, pos(xx, yy, -.20), size, rng.random() * math.tau, layer, width_factor)
+scene['Representative forest layer counts'] = str(counts)
 scene['Representative excerpt instances'] = len(forest.objects)
 # Explicit seasonal specimen lineup separate from the geographic placement.
 for i, kind in enumerate(species):
-    tree(studio, kind, ((i - 1.5) * 21, 4200, 0), 13, i * .31)
+    tree(studio, kind, ((i - 1.5) * 23, 4200, 0), (25,22,16,20)[i], i * .31)
+    tree(studio, kind, ((i - 1.5) * 23 + 8, 4188, 0), (3.0,2.4,2.8,2.1)[i], i * .41, 'shrub', 1.35)
 bpy.ops.mesh.primitive_cube_add(size=2, location=(0, 4200, -.6))
 stage = bpy.context.object
 stage.name = 'Species studio backdrop'
@@ -210,7 +229,7 @@ def camera(name, where, target, lens):
     return obj
 
 main = camera('To-ham west flank · geographic', (-385,-220,28), (390,112,178), 43)
-sample = camera('Species lineup · illustrative', (5,4090,25), (0,4200,6), 47)
+sample = camera('Species lineup · illustrative', (5,4085,25), (0,4200,11), 46)
 world = bpy.data.worlds.new('Physical sky')
 world.use_nodes = True
 bg = world.node_tree.nodes.get('Background')

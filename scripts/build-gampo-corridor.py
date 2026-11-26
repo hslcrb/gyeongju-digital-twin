@@ -4,6 +4,10 @@ import gzip,json,math,sys
 from mathutils import Vector
 from pathlib import Path
 
+import importlib.util
+spec=importlib.util.spec_from_file_location('corridor_road_mesh',Path(__file__).with_name('corridor-road-mesh.py'))
+road_geometry=importlib.util.module_from_spec(spec);spec.loader.exec_module(road_geometry)
+
 params=sys.argv[sys.argv.index('--')+1:]
 data,out=map(Path,params[:2])
 out.mkdir(exist_ok=True,parents=True)
@@ -43,37 +47,28 @@ def elevation(x,y):
     return 2*(a+(b-a)*u+(q-b)*v if u>=v else a+(q-k)*u+(k-a)*v)
 
 style={
- 'national':('국도 4호선 관계에 속한 표면 링크',(.95,.47,.11),66),
- 'local':('도심·감포 항구 쪽 접속 링크',(.10,.53,.58),53),
- 'bridge':('OSM 교량 태그 위치 · 높이 근사',(.91,.76,.26),66)}
+ 'national':('국도4호선_포장_메시',(.066,.071,.070)),
+ 'local':('감포연결_포장_메시',(.071,.074,.073)),
+ 'bridge':('OSM_교량_데크_메시',(.079,.082,.081))}
+widths={'trunk':9.2,'primary':8.4,'secondary':7.8,'tertiary':6.5,
+        'unclassified':5.3,'residential':4.9,'living_street':4.2,'service':3.7}
 groups={k:[[],[]] for k in style}
-
-def strip(p,q,w,dz,verts,faces):
-    a,b=p;q0,q1=q
-    dx,dy=q0-a,q1-b; length=math.hypot(dx,dy)
-    if length<.02:return
-    n=max(1,math.ceil(length/24))
-    nx,ny=-dy/length*w*.5,dx/length*w*.5
-    start=len(verts)
-    for i in range(n+1):
-        x,y=a+dx*i/n,b+dy*i/n
-        for sign in (1,-1):
-            ox,oy=x+sign*nx,y+sign*ny
-            verts.append((ox,oy,elevation(ox,oy)+dz))
-        if i:
-            j=start+i*2;faces.append((j-2,j-1,j+1,j))
-
 portal=[]
-for s in d['links']:
-    if s['classification']=='tunnel':
-        portal.extend((s['points'][0],s['points'][-1]));continue
-    k='bridge' if s['classification']=='bridge' else 'national' if s['national4'] else 'local'
-    title,c,w=style[k];verts,faces=groups[k]
-    for a,b in zip(s['points'],s['points'][1:]):
-        strip(a,b,w,22 if k=='bridge' else 13,verts,faces)
-for k,(verts,faces) in groups.items():
-    title,c,_=style[k]
-    if faces:mesh(title,verts,faces,material(title,c,.37))
+for segment in d['links']:
+    classification=segment['classification']
+    if classification=='tunnel':
+        portal.extend((segment['points'][0],segment['points'][-1]));continue
+    kind='bridge' if classification=='bridge' else 'national' if segment['national4'] else 'local'
+    vertices,faces=groups[kind]
+    v,f=road_geometry.road_shell(segment['points'],widths.get(segment['kind'],5.3),elevation,classification)
+    offset=len(vertices)
+    vertices.extend(v);faces.extend(tuple(offset+i for i in face) for face in f)
+for kind,(vertices,faces) in groups.items():
+    title,color=style[kind]
+    if faces:
+        road=mesh(title,vertices,faces,material(title,color))
+        road['source']='OSM centerline; width and deck heights illustrative'
+        road['geometry']='closed solid sidewalls with separate top and bottom'
 
 def symbol(name,x,y,r,mat):
     verts=[];faces=[]
@@ -118,7 +113,7 @@ ca.data.foreach_set('color',colors)
 vc=terrain.node_tree.nodes.new('ShaderNodeVertexColor');vc.layer_name='terrain'
 terrain.node_tree.links.new(vc.outputs['Color'],terrain.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
 for face in ob.data.polygons:face.use_smooth=True
-scene['description']='Non-routing map overlay. Exact graph joins; no tunnel interior or surveyed elevations.'
+scene['description']='Road visual approximation. Exact OSM graph; no tunnel interior, surveyed elevations or lane counts.'
 scene['attribution']='© OpenStreetMap contributors (ODbL); Copernicus DSM GLO-30'
 bpy.context.view_layer.active_layer_collection=bpy.context.view_layer.layer_collection.children[rig.name]
 bpy.ops.object.light_add(type='SUN',location=(2,-7,16))
@@ -142,3 +137,4 @@ bpy.ops.export_scene.gltf(filepath=str((out/'gampo-corridor.glb').resolve()),exp
 if '--render' in params:
     scene.render.filepath=str((out/'gampo-corridor-preview.jpg').resolve())
     bpy.ops.render.render(write_still=True)
+

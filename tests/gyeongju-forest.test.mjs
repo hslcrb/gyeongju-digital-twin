@@ -79,3 +79,30 @@ test('a distant stand representative uses the exact same canonical crown as the 
   }
   assert.ok(matched>400);
 });
+
+test('mature canopy, saplings and brush remain distinct and retain one exact height across LOD',()=>{
+  const {standAnchor,crownProfile,treeDimensions}=forestFunctions;
+  const seen=new Set();
+  let tall=0;
+  for(let j=37;j<forest.rows;j+=21)for(let i=37;i<forest.cols;i+=19){
+    const items=understoryCell(forest,i,j);
+    if(!items.length)continue;
+    const canonical=crownProfile(standAnchor(forest,i,j,1));
+    assert.equal(canonical.layer,'canopy');
+    assert.deepEqual(canonical,crownProfile(items[0]));
+    if(items[0].species==='pine'||items[0].species==='oak'){
+      assert.ok(canonical.height>=16&&canonical.height<=29);
+      tall++;
+    }
+    for(const t of items){
+      const r=crownProfile(t);
+      seen.add(r.layer);
+      const [lo,hi]=treeDimensions[t.species][r.layer];
+      assert.ok(r.height>=lo&&r.height<=hi);
+      if(r.layer==='shrub')assert.ok(r.height<4&&r.width>1);
+      if(r.layer==='canopy')assert.ok(r.height>=12);
+    }
+  }
+  assert.deepEqual([...seen].sort(),['canopy','sapling','shrub']);
+  assert.ok(tall>1000);
+});

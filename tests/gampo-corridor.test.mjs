@@ -32,7 +32,7 @@ test('every corridor link uses actual OSM source nodes, not a drawn gap repair',
 test('the actual Meshopt GLB is a finite additive layer, without terrain or external calls',async()=>{
   const buffer=await bytes('../assets/gampo-corridor.glb');
   assert.equal(buffer.toString('ascii',0,4),'glTF');
-  assert.ok(buffer.length<90*1024);
+  assert.ok(buffer.length<200*1024);
   const n=buffer.readUInt32LE(12);
   const json=JSON.parse(buffer.toString('utf8',20,20+n));
   assert.ok(json.extensionsUsed.includes('EXT_meshopt_compression'));
@@ -54,6 +54,29 @@ test('the actual Meshopt GLB is a finite additive layer, without terrain or exte
   assert.equal(unique.size,15);
   assert.ok([...unique].filter(k=>k.includes('토함산터널')).length===2);
   assert.ok([...unique].every(k=>!k.includes('DSM')));
-  assert.ok(triangles>3000 && triangles<8000);
+  assert.ok(triangles>12000 && triangles<45000);
   console.log({bytes:buffer.length,triangles,bounds:[bounds.min.toArray(),bounds.max.toArray()]});
+});
+
+
+test('Gampo road and route decks export physical sidewalls and bottom, not traffic guides',async()=>{
+  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const checks=[
+    ['gampo',/^감포_도로_아스팔트_폐합_볼륨$/,1],
+    ['gampo-corridor',/^(국도4호선_포장|감포연결_포장|OSM_교량_데크)_메시$/,3]
+  ];
+  for(const [file,names,want] of checks){
+    const data=await bytes('../assets/'+file+'.glb');
+    const doc=JSON.parse(data.toString('utf8',20,20+data.readUInt32LE(12)));
+    assert.ok(doc.nodes.every(n=>!/(표면.*링크|교량.*태그|중심선.*시각.*가이드)/u.test(n.name??'')));
+    const {scene}=await loader.parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');
+    let found=0;
+    scene.traverse(o=>{
+      if(!o.isMesh||!names.test(o.name))return;
+      found++;const n=o.geometry.attributes.normal;
+      const y=Array.from({length:n.count},(_,i)=>n.getY(i));
+      assert.ok(y.some(v=>v>.5)&&y.some(v=>v<-.5)&&y.some(v=>Math.abs(v)<.1),o.name);
+    });
+    assert.equal(found,want);
+  }
 });
