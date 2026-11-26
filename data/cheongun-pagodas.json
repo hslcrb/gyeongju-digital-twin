@@ -1,0 +1,93 @@
+{
+  "address": "경주시 천군동 550-2·550-3",
+  "osmContextNode": 5450638273,
+  "osmPointLatitudeLongitude": [
+    35.8315713,
+    129.2810454
+  ],
+  "z": 18,
+  "tile": [
+    225211,
+    103091
+  ],
+  "description": "Approximate bright plinth centers from north-up Esri aerial; nearby dark shadow and broader ring excluded. Widths and angles are estimates, not surveys.",
+  "projectedCenter": [
+    6335.38897232,
+    -45.2406051
+  ],
+  "orientationDegrees": -11,
+  "towers": [
+    {
+      "id": "west",
+      "centerPixel": [
+        151.8,
+        155.5
+      ],
+      "latitudeLongitude": [
+        35.83161204736634,
+        129.2810572385788
+      ],
+      "projectedCenter": [
+        6322.752777680696,
+        -43.11395208379014
+      ],
+      "ring": [
+        [
+          -3.075,
+          -3.075
+        ],
+        [
+          3.075,
+          -3.075
+        ],
+        [
+          3.075,
+          3.075
+        ],
+        [
+          -3.075,
+          3.075
+        ]
+      ],
+      "nominalBase": 6.15,
+      "visibleTop": 7.7
+    },
+    {
+      "id": "east",
+      "centerPixel": [
+        204.0,
+        164.3
+      ],
+      "latitudeLongitude": [
+        35.831573774807254,
+        129.28133726119995
+      ],
+      "projectedCenter": [
+        6348.025166967476,
+        -47.367258120376704
+      ],
+      "ring": [
+        [
+          -3.09,
+          -3.09
+        ],
+        [
+          3.09,
+          -3.09
+        ],
+        [
+          3.09,
+          3.09
+        ],
+        [
+          -3.09,
+          3.09
+        ]
+      ],
+      "nominalBase": 6.18,
+      "visibleTop": 6.7
+    }
+  ],
+  "storeys": 3,
+  "stepsPerRoof": 5
+}
