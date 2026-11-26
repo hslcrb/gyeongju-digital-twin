@@ -5,6 +5,8 @@ const up=1e-7;
 const idx=(v:number)=>Math.floor(v/span);
 const key=(x:number,z:number)=>x+':'+z;
 const priorityFor=(name:string)=>{
+  // Physical dry inset and visible water surface only, never a riverbed.
+  if(/^Seocheon_Local_(?:Bank_Paired_DSM|Water_Visible_Only|ExposedSand_Airphoto_Only)/.test(name))return 4;
   if(/^YonggulTerrainPatch/.test(name))return 6;
   if(/^(?:Oreung_Mound_|봉황대[ _]봉분[ _]382249600|(?:cheonmachong|hwangnamdaechong|michuwangneung|geomchong|tumulus-\d+).*mound)/i.test(name))return 5;
   if(/interpretive[ _]apron/i.test(name))return 5;

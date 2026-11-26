@@ -365,3 +365,13 @@ test('Gampo market depends on its actual coastal DSM and does not cut nearby gro
  assert.equal(market.visible,true);
  assert.ok(land.children.every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
 });
+
+test('the mapped Seocheon inset cuts regional DSM alone and keeps Namcheon, Woljeonggyo and local roads',()=>{
+ const base=groupWith('Copernicus_DSM','남천','월정교_누각','residential_street','보문호');
+ const m=new Map([['gyeongju.glb',base]]);
+ applyWorldComposition(m);assert.ok(base.children.every(n=>!n.material.userData.cityCutWindows.length));
+ m.set('seocheon-left-bank.glb',groupWith('Seocheon_Local_Bank_Paired_DSM'));applyWorldComposition(m);
+ const only=base.children[0].material.userData.cityCutWindows;
+ assert.equal(only.length,1);assert.ok(only[0][2]<-.850);
+ assert.ok(base.children.slice(1).every(n=>n.visible&&!n.material.userData.cityCutWindows.length));
+});

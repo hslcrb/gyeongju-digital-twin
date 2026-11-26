@@ -1,3 +1,4 @@
+import {createSeocheonPlantLod} from './seocheon-plant-lod';
 import {createHwangseongParkLod} from './hwangseong-park-lod';
 import hwangseongParkWoodland from './hwangseong-park-forest-footprints.json';
 import {createOreungPineLod} from './oreung-pine-lod';
@@ -134,6 +135,7 @@ const flight=createFreeFlight({
 const eastSea=createEastSea();
 const oreungPines=createOreungPineLod();
 const hwangseongPark=createHwangseongParkLod();
+const seocheonPlants=createSeocheonPlantLod();
 const reducedSeaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 reducedSeaMotion.addEventListener('change',draw);
 document.addEventListener('visibilitychange',draw);
@@ -175,6 +177,11 @@ function draw(){
       if(parkCanopy){
         const key=parkCanopy.join('/');
         if(map.dataset.hwangseongCanopy!==key)map.dataset.hwangseongCanopy=key;
+      }
+      const bankPlants=seocheonPlants.update(camera);
+      if(bankPlants){
+        const key=bankPlants.join('/');
+        if(map.dataset.seocheonPlants!==key)map.dataset.seocheonPlants=key;
       }
       renderer.render(scene,camera);
       if(seaMoving)draw();});
@@ -451,6 +458,7 @@ const world=createContinuousWorld(cityRoot,
         hwangseongPark.install(model);
         forest?.setLocalPlantingPolygons('hwangseong-woodland',hwangseongParkWoodland);
       }
+      if(spec.asset==='seocheon-left-bank.glb')seocheonPlants.install(model);
       mounted.set(spec.asset,model);
       if(spec.asset==='city-detail.glb'||Object.hasOwn(__CITY_PROXY_OWNERS__,spec.asset)){
         const city=mounted.get('city-detail.glb'),mask=city?cityMasks.get(city):undefined;
