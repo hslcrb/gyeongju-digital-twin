@@ -38,6 +38,10 @@ type Streetfront = {
 const storefront=bytes('./src/hwangridan-streetfronts-places.json');
 const storefronts=storefront&&bytes('./assets/hwangridan-streetfronts.glb')
   ? JSON.parse(storefront.toString('utf8')) as Streetfront[] : [];
+const templePlacesData=bytes('./src/bulguksa-places.json');
+const templePlaces=templePlacesData&&bytes('./assets/bulguksa.glb')?JSON.parse(templePlacesData.toString('utf8')) as {
+  id:string; detail:string; frameDirection:[number,number,number]
+}[]:[];
 const parkPlacesData=bytes('./src/gyeongju-world-park-places.json');
 const parkAsset=bytes('./assets/gyeongju-world-park.glb');
 const drakenPoints=bytes('./src/draken-track.json');
@@ -104,6 +108,10 @@ detail(roadStreetPlace.map(p=>p.id),'road-streetscape.glb',13,
 
 detail([],'poseok-lane-markings.glb',14,'포석로·첨성로 접근 차선 · 노면 도색 위치와 형식은 추정');
 
+detail(['bulguksa'],'bulguksa.glb',5,
+  '불국사 외부 · 국가유산 도면·현황 및 공개 지도 기반 · 치수 근사',true,[.60,.46,1]);
+for(const place of templePlaces)
+  detail([place.id],'bulguksa.glb',5,place.detail,false,place.frameDirection);
 for(const place of parkPlaces){
   if(place.id==='draken-station'&&!readyRide)continue;
   detail([place.id],'gyeongju-world-park.glb',10,place.detail,false,place.frameDirection);
@@ -131,7 +139,7 @@ export default defineConfig({
     __BACKGROUND_LAYERS__:JSON.stringify(background),
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

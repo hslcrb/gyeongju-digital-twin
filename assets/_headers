@@ -77,3 +77,7 @@
 /poseok-lane-markings.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+
+/bulguksa.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

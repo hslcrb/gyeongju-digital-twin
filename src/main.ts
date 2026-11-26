@@ -19,7 +19,7 @@ import {chooseWeatherPreset,sampleForecast,readForecast} from './street-weather'
 import {createDrakenScene} from './draken-scene';
 import type {CircuitSource} from './draken-ride';
 import {applyWorldComposition,createContinuousWorld,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
-type Place = (typeof regionalPlaces)[number] & {modelNode?:string; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
+type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,number];modelNode?:string; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
@@ -160,8 +160,17 @@ function streetFov(width:number,distance:number){
   return Math.min(92, Math.max(56,2*Math.atan(width*.60/(Math.max(.5,camera.aspect)*distance))*180/Math.PI));
 }
 function setIllumination(){
-  const local=selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'?selected:undefined;
+  const temple=selected?.id.startsWith('bulguksa')&&!!__DETAIL_LAYERS__[selected.id];
+  const local=(selected?.modelNode||selected?.id==='poseok-cheomseong-crossing'||selected?.id==='poseok-paving'||temple)?selected:undefined;
   const center=local?new Vector3(local.xy[0]/1000,local.elevation*2/1000,-local.xy[1]/1000):new Vector3(0,0,0);
+  if(temple&&selected?.id==='bulguksa')center.add(new Vector3(-.010,.018,-.089));
+  const shadowWidth=temple?.130:.022;
+  const shadowDistance=temple?.34:.12;
+  if(sun.shadow.camera.right!==shadowWidth){
+    sun.shadow.camera.left=sun.shadow.camera.bottom=-shadowWidth;
+    sun.shadow.camera.right=sun.shadow.camera.top=shadowWidth;
+    sun.shadow.camera.far=shadowDistance;sun.shadow.camera.updateProjectionMatrix();
+  }
   const astro=naturalFrame(naturalTime);
   night=astro.altitude < -4.5;
   const warm=astro.warmth;
@@ -196,9 +205,9 @@ function setIllumination(){
   sun.intensity=degree>-.8?(.43+1.67*astro.day)*(1-cover*.66):0;
   sun.color.setRGB(1,.97-warm*.28,.88-warm*.46);
   sun.target.position.copy(center);
-  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),local?.055:55);
+  sun.position.copy(center).addScaledVector(new Vector3(...astro.direction),temple?.155:local?.055:55);
   sun.castShadow=!!local&&degree>.5;
-  lamp.visible=lamp.castShadow=!!local&&degree<4;
+  lamp.visible=lamp.castShadow=!!local&&!temple&&degree<4;
   lamp.intensity=.00185*(1-astro.day);
   if(local){
     const v=__DETAIL_LAYERS__[local.id]?.frameDirection??[0,.1,1];
@@ -295,6 +304,10 @@ const world=createContinuousWorld(cityRoot,
       flightTerrain.add(model);
       flight.sync();
       if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
+      if(spec.asset==='bulguksa.glb')model.traverse(node=>{if(node instanceof Mesh){
+        node.receiveShadow=!/roof|eaves|ridge|hips/i.test(node.name);
+        node.castShadow=!/^Terrain_Bulguksa/.test(node.name);
+      }});
       if(spec.asset==='city-detail.glb'||spec.asset.startsWith('road-network-')||spec.asset==='road-detail.glb'||spec.asset==='road-streetscape.glb'){
         model.traverse(node=>{if(node instanceof Mesh){
           node.receiveShadow=true;
@@ -355,7 +368,10 @@ function show(p:Place){
   const view=()=>{
     const model=spec?world.get(spec):undefined;
     const center=new Vector3(p.xy[0]/1000,p.elevation*2/1000,-p.xy[1]/1000);
-    if(spec?.frameNode){
+    if(p.eyeOffsetMetres&&model){
+      const delta=new Vector3(...p.eyeOffsetMetres);
+      setCamera(center,delta,delta.length()/1000,p.id==='bulguksa-court'?Math.min(113,2*Math.atan(Math.tan(Math.PI*47/180)/camera.aspect)*180/Math.PI):51);
+    }else if(spec?.frameNode){
       // Keep the eye inside Poseok-ro's street section, not across it in the next building.
       // Metadata xy lies on the façade edge, unlike the origin used for whole buildings.
       const [width,height,distance]=p.facadeFrame??[0,1.9,8.4];
@@ -392,7 +408,7 @@ function show(p:Place){
   if(!world.get(spec))void world.ensure(spec).then(model=>{
     if(token!==selectionVersion||selected!==p)return;
     annotate();
-    if(model&&spec.frameAsset&&!flight.active)view();
+    if(model&&(spec.frameAsset||p.eyeOffsetMetres)&&!flight.active)view();
     else if(!model&&!(failures.get(spec.asset) instanceof AccessExpired))
       status.textContent='상세 모델을 읽지 못했어요. 장소를 눌러 재시도할 수 있어요.';
   });
@@ -454,6 +470,7 @@ async function openModel(){
     const regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__);
     cityRoot.add(regionalModel);
     mounted.set('gyeongju.glb',regionalModel);
+    applyWorldComposition(mounted,__SHOP_CUTS__);
     eastSea.install(regionalModel);
     flightTerrain.add(regionalModel);
     flight.sync();

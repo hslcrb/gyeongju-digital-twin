@@ -54,3 +54,11 @@ blender -b --python-exit-code 1 --python scripts/gyeongju-forest.blender.py -- -
 | 저지대 · WebGL | 390px 화면 · WebGL |
 | --- | --- |
 | ![낭산 저지대 수관 배치 화면](renders/gyeongju-forest-lowland.jpg) | ![390픽셀 모바일 경주 산림 검수 화면](renders/gyeongju-forest-mobile.jpg) |
+
+### 교목층과 하층 식생 구분
+
+산에서는 낮은 관목만 반복되지 않도록, 수관이 관측된 24m 셀마다 키 큰 대표 수관을 하나 유지하고 조건에 따라 두 번째 성목을 섞었다. 성목층은 소나무 17~29m·참나무 16~27m, 하부의 어린 교목은 4.8~12.5m, 관목은 0.9~3.7m의 장면 높이로 분리했다. 벚나무·은행나무도 각각 12~19m·15~24m까지 자란 형태를 쓰지만 기존처럼 저지대에 드물게 나타난다. [국립생물자원관 한국식물지 소나무](https://www.nibr.go.kr/aiibook/access/ecatalogt.jsp?Dir=316&callmode=admin&catimage=&eclang=ko&start=186&um=s)와 [경상북도수목원 신갈나무 도감](https://www.gb.go.kr/Main/open_contents/section/art/page.do?BD_CODE=arbore_directory&B_LEVEL=0&B_NUM=34956500&B_STEP=34956499&Start=36&V_NUM=56&bdName=&cmd=2&dept_code=&dept_name=&key=4&mnu_uid=16277&p1=0&p2=0&word=)을 키 범위의 참고로 삼았다. 실제 경주 나무의 수고·수령을 관측한 값은 아니다. 소나무 에셋은 여전히 같은 속의 시각 대용이다.
+
+먼 산에서 보이던 대표 성목은 가까이서도 같은 좌표·수종·높이를 유지한다. 중거리 교목은 땅에서 수관까지 줄기가 있고, 가까이서는 성목에 3D 메쉬를 우선 배정한다. 관목은 별도의 낮고 넓은 형태이며 전체 근경 메쉬 수 상한은 510개로 유지했다. 토함산 Blender 예시는 같은 수고 범위를 사용하되 웹과 개별 나무 위치까지 동일하지는 않다.
+
+[토함산 교목층 Cycles 렌더](renders/gyeongju-forest-tall-toham.jpg) · [크기 비교 Cycles 렌더](renders/gyeongju-forest-tall-species.jpg) · [토함산 지면 가까운 웹 비행](renders/gyeongju-forest-tall-flight.jpg)

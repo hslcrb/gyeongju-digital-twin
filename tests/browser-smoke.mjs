@@ -97,7 +97,7 @@ try {
     const mountedBefore=await modelList();
     assert.ok(!mountedBefore.includes('road-below-grade.glb'));
     assert.ok(!req.slice(first).includes('/road-below-grade.glb'),'street view never downloads the inspection-only roadbeds');
-    for(const m of ['gyeongju.glb','city-detail.glb','geunhwa-middle-exterior.glb','cheomseongdae.glb','woljeonggyo.glb','hwangnamgwan.glb','hwangridan-center.glb','education-exteriors.glb','gampo-corridor.glb']){
+    for(const m of ['gyeongju.glb','city-detail.glb','geunhwa-middle-exterior.glb','cheomseongdae.glb','woljeonggyo.glb','hwangnamgwan.glb','hwangridan-center.glb','education-exteriors.glb','gampo-corridor.glb','bulguksa.glb']){
       if(hasModel(m))assert.ok(mountedBefore.includes(m),m+' must be present before place click');
     }
     for(const name of ['road-network-central.glb','road-network-northwest.glb','road-network-northeast.glb','road-network-southwest.glb','road-network-southeast.glb','road-detail.glb','hwangridan-streetfronts.glb']){
@@ -120,6 +120,20 @@ try {
         const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:86});
         writeFileSync(resolve(process.env.SHOT_DIR,width+'-'+file+'.jpg'),Buffer.from(shot.data,'base64'));
       }
+    }
+    if(hasModel('bulguksa.glb')){
+      for(const [spot,file] of [['불국사','bulguksa-overview'],['불국사 · 전면 석축과 석계','bulguksa-gates'],
+        ['불국사 · 대웅전과 두 석탑','bulguksa-court'],['불국사 · 무설전과 상단 전각','bulguksa-upper']]){
+        await click(spot);await waitForDetail('bulguksa.glb');
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        await nap(260);
+        if(process.env.SHOT_DIR){
+          const shot=await call('Page.captureScreenshot',{format:'jpeg',quality:88});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-'+file+'.jpg'),Buffer.from(shot.data,'base64'));
+        }
+      }
+      assert.equal(req.slice(first).filter(x=>x==='/bulguksa.glb').length,1);
     }
     if(hasModel('city-detail.glb')){
       await click('성동시장·황오동');await waitForDetail('city-detail.glb');
