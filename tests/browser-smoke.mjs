@@ -417,6 +417,29 @@ try {
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
       continue;
     }
+    if(process.env.GYEONGJU_NIGHT_PAGODA_VISTA_ONLY==='1'){
+      const scenes=[
+        ['경주 나원리 오층석탑','nawon-five-story-pagoda.glb'],
+        ["경주우체국 · 황오동 청사",'gyeongju-post-office-exterior.glb'],
+        ['경주 배동 삼릉 · 외부 봉분','samneung-exterior.glb'],
+        ['경주 배동 삼릉 · 솔숲','samneung-exterior.glb'],
+        ['이견대 · 이견정 외관','igyeondae-pavilion-exterior-city.glb'],
+        ['이견대 · 대왕암 조망','igyeondae-pavilion-exterior-city.glb'],
+      ];
+      for(const [name,asset] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+      }
+      assert.equal(await evalJs("document.querySelector('#map').dataset.cameraNearMetres"),'0.22');
+      await click("경주우체국 · 황오동 청사");await waitForDetail('gyeongju-post-office-exterior.glb');
+      assert.ok(Number(await evalJs("document.querySelector('#map').dataset.cameraNearMetres"))>.22);
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: six real temple, public building, forest and ocean views; colonnade near plane and reset OK');
+      continue;
+    }
     if(process.env.GYEONGJU_EXPRESS_ONLY==='1'){
       const views=[
         ['경주 요금소','gyeongju-toll.glb','toll'],
