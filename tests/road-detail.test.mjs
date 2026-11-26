@@ -38,6 +38,7 @@ test('municipality-wide road surfaces decode at the city scale',async()=>{
   assert.equal(new Set(names).size,names.length,'each mesh appears in exactly one tile');
   assert.ok(names.some(name=>name.startsWith('Surface_Public_Asphalt')));
   assert.ok(names.some(name=>name.startsWith('Surface_Public_Gravel')));
+  assert.ok(names.some(name=>name.startsWith('DeckEdge_Bridge_')),'raised bridge geometry has side faces');
 });
 
 test('source-derived paint and mapped lamps are separate from estimated lit-way fixtures',async()=>{

@@ -7,7 +7,7 @@
 | ![경주시 전역 Blender 조감](docs/renders/gyeongju-overview.jpg) | ![황리단길 Blender 조감](docs/renders/gyeongju-hwangridan.jpg) | ![경주 요금소 Blender 조감](docs/renders/gyeongju-toll.jpg) |
 
 - [상세 개발기](docs/DEVLOG.ko.md) · [작업 계획](docs/PLAN.ko.md) · [출처와 재생성](docs/SOURCES.ko.md)
-- 편집 원본: `models/gyeongju.blend`. 웹이 읽는 자산: `assets/gyeongju.glb`.
+- 기존 통합 편집 원본: [`models/gyeongju-world.blend`](models/gyeongju-world.blend). 이 파일은 이번 도로·근화여중 웹 수정 전 스냅샷이다. 최신 웹 GLB로 편집본을 다시 만드는 방법은 [도로 문서](docs/ROADS.ko.md#지형에-묻히는-노면-수정)에 있다. 초기 광역 원본은 `models/gyeongju.blend`.
 - `npm ci && npm test && npm run build` 후 `npm run dev`로 로컬에서 볼 수 있다. 별도의 런타임 지도 서버나 외부 폰트·지도 API는 없다.
 - 운영 주소는 `twin.gyeongju.rhee.life`. 공개 배포가 아닌 Cloudflare Access 제한 운영을 기준으로 한다.
 

@@ -5,6 +5,7 @@ import gzip
 from bisect import bisect_right
 import json
 import math
+import runpy
 from pathlib import Path
 import sys
 
@@ -133,6 +134,7 @@ def main():
     parser.add_argument('--region',type=Path,required=True)
     parser.add_argument('--gampo',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--terrain-assets',type=Path,required=True,help='Unpacked city GLBs')
     a=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     a.out.mkdir(parents=True,exist_ok=True)
     stats.clear()
@@ -141,19 +143,22 @@ def main():
         raise ValueError('road source does not use project coordinates')
     grid=region['grid']
     marine={**gampo,'x':gampo['extent'][0],'y':gampo['extent'][1]}
-    def level(x,y):
+    def fallback_level(x,y):
         return terrain(marine if contains(gampo['extent'],x,y) else grid,x,y)
     def deck(t,x,y):
         # Bridge decks use a stable clearance proxy; never claim surveyed deck heights.
         return level(x,y)+(2.30 if elevated(t) else .39)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    helper=runpy.run_path(str(Path(__file__).with_name('road-ground.py')))
+    level=helper['make_level'](a.terrain_assets,Path(__file__).resolve().parent.parent/'src/world-ground.json',fallback_level)
     scene=bpy.context.scene
     collections={}
     for key,label in (('Surface','01 · OSM draped road surfaces'),
                       ('Marking','02 · Lane and crossing visualization'),
                       ('Lamp','03 · Mapped and estimated poles'),
-                      ('Underground','04 · Roadbeds below grade (estimated heights)')):
+                      ('Underground','04 · Roadbeds below grade (estimated heights)'),
+                      ('DeckEdge','05 · Raised deck edges')):
         c=bpy.data.collections.new(label); scene.collection.children.link(c); collections[key]=c
     materials={}
     for key,c in PALETTE.items():
@@ -183,15 +188,72 @@ def main():
             faces.append(tuple(indices))
             return 1
         return 0
-    def strip(category,what,color,pts,ms,start,stop,delta,width,t,lift):
+    def profile(pts,ms,w,t):
+        offsets=[-w/2,0.,w/2] if w>=6 else [-w/2,w/2]
+        def section(x,y,tx,ty,s):
+            return (s,[(x-ty*d,y+tx*d,deck(t,x-ty*d,y+tx*d)) for d in offsets])
+        def middle(a,b):
+            s=(a[0]+b[0])*.5
+            return section(*at(pts,ms,s),s)
+        def follow(a,b,depth=0):
+            m=middle(a,b)
+            probes=[(p,q) for p,q in zip(a[1],b[1])]
+            # Check the middle in both axes, not just the road centre line.
+            probes += [(a[1][i],b[1][i+1]) for i in range(len(offsets)-1)]
+            def covered(p,q):
+                x,y,z=((p[i]+q[i])*.5 for i in range(3))
+                return z<deck(t,x,y)-.13
+            if depth<5 and b[0]-a[0]>.65 and any(covered(p,q) for p,q in probes):
+                yield from follow(a,m,depth+1)
+                yield from follow(m,b,depth+1)
+            else:
+                yield b
+        coarse=[section(*p) for p in resample(pts,ms,0,ms[-1],32)]
+        rows=[coarse[0]]
+        for a,b in zip(coarse,coarse[1:]):rows.extend(follow(a,b))
+        # Remove the remaining interpolation dips in triangle interiors. Apply
+        # the correction to shared stations, so neither paint nor seams detach.
+        lifts=[[0.]*len(offsets) for _ in rows]
+        for i in range(len(rows)-1):
+            for j in range(len(offsets)-1):
+                for keys in (((i,j),(i+1,j),(i+1,j+1)),((i,j),(i+1,j+1),(i,j+1))):
+                    points=[rows[r][1][k] for r,k in keys]
+                    boost=0.
+                    for wts in ((1/3,1/3,1/3),(.5,.5,0),(.5,0,.5),(0,.5,.5)):
+                        x,y,z=(sum(v[i]*w for v,w in zip(points,wts)) for i in range(3))
+                        boost=max(boost,deck(t,x,y)-.20-z)
+                    if boost>0:
+                        for r,k in keys:lifts[r][k]=max(lifts[r][k],boost)
+        return offsets,[(s,[(x,y,z+h) for (x,y,z),h in zip(pts,up)]) for (s,pts),up in zip(rows,lifts)]
+    def surface(label,color,rows,t):
+        total=0
+        raised=elevated(t)
+        for (_,a),(_,b) in zip(rows,rows[1:]):
+            for p,q,r,u in zip(a,a[1:],b,b[1:]):
+                # Keep the same diagonal used by paint_height and the audit.
+                total+=face('Surface',label,color,[p,r,u])+face('Surface',label,color,[p,u,q])
+            if raised:
+                # Give raised decks a thin edge instead of an infinitely thin sheet.
+                for x,y in ((a[0],b[0]),(b[-1],a[-1])):
+                    face('DeckEdge','Bridge',color,[y,x,(x[0],x[1],x[2]-.24),(y[0],y[1],y[2]-.24)])
+        return total
+    def paint_height(s,d,offsets,rows,stations):
+        i=min(len(rows)-2,max(0,bisect_right(stations,s)-1))
+        k=min(len(offsets)-2,max(0,bisect_right(offsets,d)-1))
+        a,b=rows[i][1],rows[i+1][1]
+        u=(s-stations[i])/(stations[i+1]-stations[i])
+        v=(d-offsets[k])/(offsets[k+1]-offsets[k])
+        # The road face is triangulated between the first and third corners.
+        p,q,r,t=a[k][2],b[k][2],b[k+1][2],a[k+1][2]
+        return p+(q-p)*u+(r-q)*v if u>=v else p+(r-t)*u+(t-p)*v
+    def strip(category,what,color,pts,ms,start,stop,delta,width,t,lift,road=None):
         if stop-start<.04:return 0
-        sampled=resample(pts,ms,start,stop,36 if category in {'Surface','Underground'} else 7)
+        sampled=resample(pts,ms,start,stop,36 if category=='Underground' else 5)
         depth=3.2*max(1,-finite_num(t.get('layer'),0,-9,9))
         def edges(row):
-            x,y,tx,ty,_=row
-            # A single cross section avoids draped paint leaking through the road.
-            z=(level(x,y)-depth if category=='Underground' else deck(t,x,y))+lift
-            return [(x-ty*(delta+half),y+tx*(delta+half),z) for half in (-width*.5,width*.5)]
+            x,y,tx,ty,s=row
+            offsets=(delta-width*.5,delta+width*.5)
+            return [(x-ty*d,y+tx*d,(level(x,y)-depth if road is None else paint_height(s,d,*road))+lift) for d in offsets]
         old=edges(sampled[0])
         faces=0
         for point in sampled[1:]:
@@ -245,7 +307,9 @@ def main():
                 stats['below_grade_parts']+=1
             else:
                 label='BuildingPassage' if placement=='passage' else 'Public'
-                faces=strip('Surface',label,mat,pts,ms,0,end,0,w,t,0)
+                offsets,rows=profile(pts,ms,w,t)
+                faces=surface(label,mat,rows,t)
+                road=(offsets,rows,[r[0] for r in rows])
                 stats['rendered_surface_parts']+=1
                 if placement=='passage': stats['building_passage_parts']+=1
             if faces==0:
@@ -271,12 +335,12 @@ def main():
                     delta=w*(i/n-.5)
                     divider=(i==cut and one in {'no','false','0'})
                     if divider:
-                        strip('Marking','LaneTagged','Yellow',pts,ms,margin,end-margin,delta,.14,t,.052)
+                        strip('Marking','LaneTagged','Yellow',pts,ms,margin,end-margin,delta,.14,t,.065,road)
                         continue
                     color='White' if one in {'yes','true','-1','1'} or cut else 'PaintUnknown'
                     # Regular white dashes are illustrative, never imported paint positions.
                     for station in range(math.ceil(margin/12)*12,int(end-margin),12):
-                        strip('Marking','LaneTagged',color,pts,ms,station,min(station+4.3,end-margin),delta,.105,t,.052)
+                        strip('Marking','LaneTagged',color,pts,ms,station,min(station+4.3,end-margin),delta,.105,t,.065,road)
             if t.get('lit')=='yes' and kind in LAMP_ROADS and not elevated(t):
                 lit.append((oid,pts,ms,w))
                 stats['lit_yes_rendered_parts']+=1
@@ -314,14 +378,14 @@ def main():
         if d>max(3.0,w*.48): continue
         span=min(15.,w*.90)
         n=min(14,max(3,math.floor(span/.68)))
-        zz=deck(roadtag,x,y)+.058
         # Generic marked crossings are paired boundary strokes, not asserted zebra stripes.
         for i in range(n if zebra else 2):
             delta=(i+.5-n*.5)*span/n
             coord=((-1.20,-.18),(1.20,-.18),(1.20,.18),(-1.20,.18)) if zebra else tuple(
                 ((2*i-1)*1.20+s,j) for s,j in ((-.11,-span*.5),(.11,-span*.5),(.11,span*.5),(-.11,span*.5)))
             offset=delta if zebra else 0
-            coords=[(x+tx*s+nx*(offset+j),y+ty*s+ny*(offset+j),zz) for s,j in coord]
+            cross=[(x+tx*s+nx*(offset+j),y+ty*s+ny*(offset+j)) for s,j in coord]
+            coords=[(px,py,deck(roadtag,px,py)+.075) for px,py in cross]
             face('Marking','MappedZebra' if zebra else 'MarkedCrossing_PatternUnknown','White' if zebra else 'MarkingUnknown',coords)
         stats['crossings_with_marking_evidence']+=1
     lamp_bins=defaultdict(list)
@@ -353,7 +417,7 @@ def main():
         obj=bpy.data.objects.new(n,mesh)
         collections[cat].objects.link(obj)
         obj.data.materials.append(materials[palette])
-        if cat == 'Surface':
+        if cat in {'Surface','DeckEdge'}:
             if -1 <= tx <= 0 and -1 <= ty <= 0:
                 sector='central'
             else:

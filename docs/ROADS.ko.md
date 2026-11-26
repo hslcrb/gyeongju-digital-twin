@@ -37,10 +37,11 @@ Geofabrik 대한민국 OSM 추출의 **복제 순번 4503**, **2026-11-24 21:21:
 ```sh
 # Python: osmium, shapely 필요. 원본 PBF 헤더 복제 순번 및 SHA-256 확인
 python scripts/prepare-road-detail.py south-korea.osm.pbf data/gyeongju-scene.json.gz data/road-detail.osm.odbl.json.gz
+node scripts/unpack-world-glbs.mjs out/world-editable
 
 blender -b --python-exit-code 1 --python scripts/road-detail.py -- \
   --input data/road-detail.osm.odbl.json.gz --region data/gyeongju-scene.json.gz \
-  --gampo data/gampo-dsm.json.gz --out out/roads
+  --gampo data/gampo-dsm.json.gz --terrain-assets out/world-editable --out out/roads
 
 for f in out/roads/*-raw.glb; do
   n=$(basename "$f" -raw.glb)
@@ -81,3 +82,22 @@ node scripts/unpack-world-glbs.mjs out/world-editable
 blender -b --python-exit-code 1 --python scripts/assemble-world.blender.py -- out/world-editable out/gyeongju-world.blend
 blender -b --python-exit-code 1 --python scripts/render-road-coverage.py -- out/roads/road-detail.blend docs/renders/gyeongju-road-coverage.jpg
 ```
+
+## 지형에 묻히는 노면 수정
+
+기존 노면은 중심선의 표고를 양쪽 가장자리에 복사했다. 경사면에서는 높은 쪽 가장자리가 땅을 파고들었고, 지표가 꺾이는 곳에서는 최대 36m 길이의 면이 중간 언덕을 가로질렀다. 또 Blender 통합본에서는 광역 지형과 감포 상세 지형이 겹쳤다. 기존 통합본에서 각 타일의 도로 면을 9개당 하나씩 검사했을 때 렌더될 지표보다 4cm 이상 낮은 점이 3,364/73,445개였다. 감포의 겹침 구간에서 최대 관측 깊이는 72.29m였다.
+
+새 내보내기는 실제 웹 GLB의 지형 삼각형과 월정교·학교 접합부를 조회한다. 차도 양 가장자리와 넓은 차도의 중앙을 따로 드레이프하고, 노면이 지형을 가르는 구간만 더 잘게 나눈다. 삼각형 가운데와 모서리 중점도 검사해 필요하면 같은 단면의 높이를 보정한다. 차선은 새 노면의 삼각형에서 높이를 가져오며, 교량에는 얇은 측면을 넣는다. 터널은 별도 레이어이며 수면 위 지하도를 표시하지 않는다. Blender 본편에서도 웹처럼 도심·감포·두 접합부를 광역 지형에서 잘라 중복을 제거한다. 이 높이는 시각화용 모델이며 실측 차도 표고가 아니다.
+
+```sh
+node scripts/unpack-world-glbs.mjs out/world-editable
+blender -b --python-exit-code 1 --python scripts/road-detail.py -- \
+  --input data/road-detail.osm.odbl.json.gz --region data/gyeongju-scene.json.gz \
+  --gampo data/gampo-dsm.json.gz --terrain-assets out/world-editable --out out/roads
+# 위 재현 절차의 gltfpack 명령으로 새 GLB를 제작한 후 통합본도 다시 만든다.
+node scripts/unpack-world-glbs.mjs out/world-editable
+blender -b --python-exit-code 1 --python scripts/assemble-world.blender.py -- out/world-editable out/gyeongju-world.blend
+blender -b --python-exit-code 1 --python scripts/check-road-ground-fit.py -- out/gyeongju-world.blend
+```
+
+최종 샘플 검사에서 106,565개 가운데 154개(0.15%)가 지표보다 4cm 이상 낮았다. 이전 통합본은 73,445개 가운데 3,364개(4.58%)였다. 분할로 전체 표본 수가 달라 비율과 최악값을 비교했다. 최악값은 72.29m → 0.63m였으며, 감포 경계와 지형이 급변하는 곳에는 작은 겹침이 남을 수 있다.
