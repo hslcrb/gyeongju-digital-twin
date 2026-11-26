@@ -353,6 +353,12 @@ const world=createContinuousWorld(cityRoot,
           if(spec.asset==='road-streetscape.glb'&&/Kit|glyph|signal|plaque/i.test(node.name))node.castShadow=true;
         }});
       }
+      if(spec.asset==='gyerim-woodland.glb'){
+        forest?.setLocalWoodland(true);
+        model.traverse(node=>{if(node instanceof Mesh){
+          node.receiveShadow=true;node.castShadow=!/^Gyerim_walkway/.test(node.name);
+        }});
+      }
       mounted.set(spec.asset,model);
       renderer.shadowMap.needsUpdate=true;
       failures.delete(spec.asset);
@@ -531,6 +537,7 @@ async function openModel(){
           load:async file=>(await modelResponse(file,'esa-v200-forest-v1')).response.arrayBuffer(),
           report:status=>{map.dataset.forest=status;},
         });
+        forest.setLocalWoodland(mounted.has('gyerim-woodland.glb'));
         for(const layer of mounted.values())forest.decorate(layer);
         map.dataset.forestCells=String(forest.coverage);
         draw();
