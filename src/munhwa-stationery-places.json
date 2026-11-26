@@ -1,0 +1,18 @@
+[
+  {
+    "id": "munhwa-stationery-frontage",
+    "name": "문화문구 · 대릉원 옆 골목",
+    "group": "황리단길 · 상가 외관",
+    "lon": 129.21493262892412,
+    "lat": 35.83523966738853,
+    "xy": [354.5258690278938, 360.23457762001885],
+    "elevation": 44.039013671875,
+    "zoom": 14.6,
+    "detail": "포석로1092번길 62-4 · 골목의 두 표찰, 흰 담과 한옥 문살·툇마루. 골목과 원 건물 보존.",
+    "eyeOffsetMetres": [4, 1.15, -0.25],
+    "frameDirection": [0.9923421597831701, 0.17, 0.12351938275782123],
+    "frameFovDegrees": 50,
+    "minHorizontalFovDegrees": 60,
+    "frameNearMetres": 0.06
+  }
+]
