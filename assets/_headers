@@ -85,3 +85,19 @@
 /gampo-nature-coast.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+
+/gyeongju-expressways.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/gyeongju-toll.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/gyeongju-seo-toll.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/gyeongju-dong-toll.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/gyeongju-nam-toll.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

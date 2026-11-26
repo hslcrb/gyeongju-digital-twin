@@ -92,7 +92,9 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('geunhwa-middle-exterior')&&terrain)cuts.push(school);
     if(has('woljeonggyo')&&terrain)cuts.push(bridgeJoin);
     if(has('bulguksa')&&terrain)cuts.push(bulguksa);
-    return {cuts,visible:!(haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_')||has('bulguksa')&&/^불국사[ _]/.test(name))};
+    const proxyToll=has('gyeongju-toll')&&/^(?:요금소|경주[ _]요금소)[ _]/.test(name);
+    const proxyExpress=has('gyeongju-expressways')&&/^motorway(?:_link)?$/.test(name);
+    return {cuts,visible:!(proxyToll||proxyExpress||haveRoadNetwork&&cityRoad.test(name)||has('cheomseongdae')&&name.startsWith('첨성대_')||has('woljeonggyo')&&name.startsWith('월정교_')||has('bulguksa')&&/^불국사[ _]/.test(name))};
   });
   set('city-detail',name=>{
     const cuts:Rect[]=[];

@@ -51,3 +51,12 @@
 [![겹침과 재질을 다시 검수한 불국사](docs/renders/bulguksa-twin-pagodas-v2.jpg)](docs/BULGUKSA.ko.md)
 [![Blender에서 검수한 감포 전촌 솔밭과 해변](docs/renders/gampo-nature-jeonchon.jpg)](docs/GAMPO-NATURE.ko.md)
 [![실제 잎 실루엣 검사](docs/renders/gyeongju-forest-leaf-sheet.jpg)](docs/GYEONGJU-FORESTS.ko.md)
+
+### 경주시 고속도로와 요금소
+
+[경부고속도로 경주 나들목](https://twin.gyeongju.rhee.life/?place=expressway-gyeongju&light=day) · [동해고속도로 동경주 나들목](https://twin.gyeongju.rhee.life/?place=expressway-donggyeongju&light=day) · [북부 대구포항고속도로](https://twin.gyeongju.rhee.life/?place=expressway-daegupo-north&light=day) · [경주 요금소](https://twin.gyeongju.rhee.life/?place=toll&light=day)
+
+[고속도로의 지도 근거와 렌더](docs/GYEONGJU-EXPRESSWAYS.ko.md) · [네 요금소의 사진·지도·Blender 원본](docs/GYEONGJU-TOLLS.ko.md) · [같은 화면의 최적화 비교](docs/STATIC-GLB-OPTIMIZATION.ko.md)
+
+[![네 나들목의 Blender 실제 메시 비교](docs/renders/gyeongju-express-interchanges.jpg)](docs/GYEONGJU-EXPRESSWAYS.ko.md)
+[![경주 요금소 개통 자료 기반 외관의 Blender 렌더](docs/renders/toll-exterior.jpg)](docs/GYEONGJU-TOLLS.ko.md)

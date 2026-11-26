@@ -1,0 +1,281 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "photo": "https://itskorea.kr/downloadFile.do?fileId=FILE_000000000106189&fileSn=1",
+  "gates": [
+    {
+      "id": "toll",
+      "label": "경주",
+      "osmWay": 244635138,
+      "osmWayTags": {
+        "building": "roof",
+        "layer": "1"
+      },
+      "footprintLonLat": [
+        [
+          129.1902174,
+          35.8103398
+        ],
+        [
+          129.1905592,
+          35.8098418
+        ],
+        [
+          129.1906689,
+          35.8098913
+        ],
+        [
+          129.1903271,
+          35.8103893
+        ],
+        [
+          129.1902174,
+          35.8103398
+        ]
+      ],
+      "acrossAngleDeg": -61,
+      "referenceLonLat": [
+        129.1904247,
+        35.8101234
+      ],
+      "osmSnapshotSha256": "a48363481970356988f2b5c0e84a76bc00d29ea85c88f0d50565ae217a63cea7",
+      "nearbyBoothNodes": [
+        [
+          4627984705,
+          129.1903629,
+          35.8102135
+        ],
+        [
+          10831436271,
+          129.1904865,
+          35.8100333
+        ]
+      ],
+      "osmBbox": [
+        129.1874247,
+        35.8076234,
+        129.1934247,
+        35.8126234
+      ],
+      "modelEvidence": "2025 KEC exterior photograph + OSM roof footprint"
+    },
+    {
+      "id": "seo-toll",
+      "label": "서경주",
+      "osmWay": 915302454,
+      "osmWayTags": {
+        "barrier": "toll_booth",
+        "building": "yes",
+        "layer": "1"
+      },
+      "footprintLonLat": [
+        [
+          129.0830982,
+          35.8406975
+        ],
+        [
+          129.0831091,
+          35.8405844
+        ],
+        [
+          129.0831724,
+          35.8405884
+        ],
+        [
+          129.0833116,
+          35.8405972
+        ],
+        [
+          129.083422,
+          35.8406042
+        ],
+        [
+          129.0834708,
+          35.8406073
+        ],
+        [
+          129.0834599,
+          35.8407203
+        ],
+        [
+          129.0834121,
+          35.8407173
+        ],
+        [
+          129.0832956,
+          35.8407099
+        ],
+        [
+          129.0831546,
+          35.840701
+        ],
+        [
+          129.0830982,
+          35.8406975
+        ]
+      ],
+      "acrossAngleDeg": 4.4,
+      "referenceLonLat": [
+        129.0833122,
+        35.8406504
+      ],
+      "osmSnapshotSha256": "b9d451c803938be14aa5770b1ef2440f0e5515e3d72facc029ef9f9b801bd241",
+      "nearbyBoothNodes": [
+        [
+          8502199786,
+          129.0833122,
+          35.8406504
+        ],
+        [
+          8502199788,
+          129.0834025,
+          35.8406566
+        ]
+      ],
+      "osmBbox": [
+        129.0803122,
+        35.8381504,
+        129.0863122,
+        35.8431504
+      ],
+      "modelEvidence": "OSM roof footprint; vertical details approximate"
+    },
+    {
+      "id": "dong-toll",
+      "label": "동경주",
+      "osmWay": 862107433,
+      "osmWayTags": {
+        "area": "yes",
+        "barrier": "toll_booth",
+        "building": "service",
+        "layer": "1",
+        "name": "동경주TG"
+      },
+      "footprintLonLat": [
+        [
+          129.4352779,
+          35.7781642
+        ],
+        [
+          129.4353917,
+          35.7782758
+        ],
+        [
+          129.4353372,
+          35.7783124
+        ],
+        [
+          129.4354316,
+          35.7784049
+        ],
+        [
+          129.4355176,
+          35.7783471
+        ],
+        [
+          129.4354319,
+          35.7782631
+        ],
+        [
+          129.435481,
+          35.7782302
+        ],
+        [
+          129.4353586,
+          35.7781101
+        ],
+        [
+          129.4352779,
+          35.7781642
+        ]
+      ],
+      "acrossAngleDeg": 50.4,
+      "referenceLonLat": [
+        129.4353895,
+        35.7782524
+      ],
+      "osmSnapshotSha256": "ba6590ec6da3eedc2ee9a785f987ad152280416d4104c131f9be0f66db2b544b",
+      "nearbyBoothNodes": [
+        [
+          8032612086,
+          129.4353917,
+          35.7782213
+        ],
+        [
+          8032612087,
+          129.4354499,
+          35.7783592
+        ]
+      ],
+      "osmBbox": [
+        129.4323895,
+        35.7757524,
+        129.4383895,
+        35.7807524
+      ],
+      "modelEvidence": "OSM roof footprint; vertical details approximate"
+    },
+    {
+      "id": "nam-toll",
+      "label": "남경주",
+      "osmWay": 1531903380,
+      "osmWayTags": {
+        "barrier": "toll_booth",
+        "building": "roof",
+        "layer": "1"
+      },
+      "footprintLonLat": [
+        [
+          129.3138905,
+          35.7388032
+        ],
+        [
+          129.3140797,
+          35.7387963
+        ],
+        [
+          129.3140823,
+          35.7388444
+        ],
+        [
+          129.3142524,
+          35.7388382
+        ],
+        [
+          129.3142474,
+          35.7387472
+        ],
+        [
+          129.3140728,
+          35.7387536
+        ],
+        [
+          129.3140699,
+          35.7387013
+        ],
+        [
+          129.3138852,
+          35.738708
+        ],
+        [
+          129.3138905,
+          35.7388032
+        ]
+      ],
+      "acrossAngleDeg": -2.6,
+      "referenceLonLat": [
+        129.3141469,
+        35.7389382
+      ],
+      "osmSnapshotSha256": "4122d16550d81b61943a52b086d786e8a827609871d9cf186a106902c3d6391f",
+      "nearbyBoothNodes": [],
+      "osmBbox": [
+        129.3111469,
+        35.7364382,
+        129.3171469,
+        35.7414382
+      ],
+      "modelEvidence": "OSM roof footprint; vertical details approximate"
+    }
+  ]
+}

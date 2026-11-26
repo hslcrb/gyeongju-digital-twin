@@ -154,3 +154,13 @@ test('beach insets replace only the matching regional ground and sea windows; ha
  assert.deepEqual(regional.children[2].material.userData.cityCutWindows,expected.slice(0,1));
  assert.ok(harbour.children.every(p=>p.visible));
 });
+
+test('loaded highway and Gyeongju gate replace exclusively their own regional symbols and keep other traffic',()=>{
+ const sample=groupWith('motorway','motorway_link','primary','rail','요금소_포장_광장과_테이퍼','경주_요금소_횡단_캐노피','경주역_지붕_개념');
+ const m=new Map([['gyeongju.glb',sample]]);
+ applyWorldComposition(m);assert.ok(sample.children.every(c=>c.visible));
+ m.set('gyeongju-expressways.glb',groupWith('Expressway_Main_1'));applyWorldComposition(m);
+ assert.deepEqual(sample.children.map(c=>c.visible),[false,false,true,true,true,true,true]);
+ m.set('gyeongju-toll.glb',groupWith('Roof'));applyWorldComposition(m);
+ assert.deepEqual(sample.children.map(c=>c.visible),[false,false,true,true,false,false,true]);
+});

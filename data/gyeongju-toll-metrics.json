@@ -1,0 +1,62 @@
+[
+  {
+    "id": "toll",
+    "osmWay": 244635138,
+    "viewNode": "toll-focus-toll",
+    "centerXYM": [
+      -1855.281,
+      -2432.063
+    ],
+    "visualGroundM": 80.37,
+    "widthM": 63.37,
+    "depthM": 11.48,
+    "evidence": "2025 KEC exterior photograph + OSM roof footprint",
+    "meshObjects": 29,
+    "vertices": 19629
+  },
+  {
+    "id": "seo-toll",
+    "osmWay": 915302454,
+    "viewNode": "toll-focus-seo-toll",
+    "centerXYM": [
+      -11526.482,
+      961.553
+    ],
+    "visualGroundM": 233.749,
+    "widthM": 32.76,
+    "depthM": 12.63,
+    "evidence": "OSM roof footprint; vertical details approximate",
+    "meshObjects": 16,
+    "vertices": 3012
+  },
+  {
+    "id": "dong-toll",
+    "osmWay": 862107433,
+    "viewNode": "toll-focus-dong-toll",
+    "centerXYM": [
+      20251.93,
+      -5972.513
+    ],
+    "visualGroundM": 131.242,
+    "widthM": 29.45,
+    "depthM": 15.82,
+    "evidence": "OSM roof footprint; vertical details approximate",
+    "meshObjects": 16,
+    "vertices": 3208
+  },
+  {
+    "id": "nam-toll",
+    "osmWay": 1531903380,
+    "viewNode": "toll-focus-nam-toll",
+    "centerXYM": [
+      9302.09,
+      -10360.492
+    ],
+    "visualGroundM": 183.438,
+    "widthM": 32.46,
+    "depthM": 15.96,
+    "evidence": "OSM roof footprint; vertical details approximate",
+    "meshObjects": 16,
+    "vertices": 2944
+  }
+]
