@@ -1,0 +1,1277 @@
+{
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "samples": [
+    {
+      "asset": "cheomseongdae.glb",
+      "width": 390,
+      "height": 300,
+      "stats": {
+        "sources": 20,
+        "batches": 4,
+        "submissionsSaved": 16
+      },
+      "plain": {
+        "ms": 0.7000000029802322,
+        "calls": 42,
+        "triangles": 16364
+      },
+      "batched": {
+        "ms": 1.1000000014901161,
+        "calls": 26,
+        "triangles": 16364
+      },
+      "diff": {
+        "different": 13,
+        "meaningful": 2,
+        "max": 9,
+        "pixels": 117000
+      },
+      "repeated": {
+        "plain": [
+          {
+            "step": 0,
+            "ms": 0.7999999970197678,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 1,
+            "ms": 0.4000000059604645,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 2,
+            "ms": 0.10000000149011612,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 3,
+            "ms": 0.5,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 4,
+            "ms": 0.20000000298023224,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 5,
+            "ms": 0.29999999701976776,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 6,
+            "ms": 0.20000000298023224,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 7,
+            "ms": 0.3999999985098839,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 8,
+            "ms": 0.5,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 9,
+            "ms": 0.29999999701976776,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 10,
+            "ms": 0.10000000149011612,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 11,
+            "ms": 0.19999999552965164,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 12,
+            "ms": 0.20000000298023224,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 13,
+            "ms": 0.20000000298023224,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 14,
+            "ms": 0.19999999552965164,
+            "calls": 42,
+            "triangles": 16364
+          }
+        ],
+        "batch": [
+          {
+            "step": 0,
+            "ms": 0.8999999985098839,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 1,
+            "ms": 0.19999999552965164,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 2,
+            "ms": 0.29999999701976776,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 3,
+            "ms": 0.5,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 4,
+            "ms": 0.3999999985098839,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 5,
+            "ms": 0.29999999701976776,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 6,
+            "ms": 0.5,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 7,
+            "ms": 0.3999999985098839,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 8,
+            "ms": 0.30000000447034836,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 9,
+            "ms": 0.29999999701976776,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 10,
+            "ms": 0.3999999985098839,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 11,
+            "ms": 0.20000000298023224,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 12,
+            "ms": 0.29999999701976776,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 13,
+            "ms": 0.20000000298023224,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 14,
+            "ms": 0.30000000447034836,
+            "calls": 26,
+            "triangles": 16364
+          }
+        ]
+      }
+    },
+    {
+      "asset": "cheomseongdae.glb",
+      "width": 900,
+      "height": 520,
+      "stats": {
+        "sources": 20,
+        "batches": 4,
+        "submissionsSaved": 16
+      },
+      "plain": {
+        "ms": 0.20000000298023224,
+        "calls": 42,
+        "triangles": 16364
+      },
+      "batched": {
+        "ms": 0.3999999985098839,
+        "calls": 26,
+        "triangles": 16364
+      },
+      "diff": {
+        "different": 39,
+        "meaningful": 14,
+        "max": 9,
+        "pixels": 468000
+      },
+      "repeated": {
+        "plain": [
+          {
+            "step": 0,
+            "ms": 0.6000000014901161,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 1,
+            "ms": 0.19999999552965164,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 2,
+            "ms": 0.20000000298023224,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 3,
+            "ms": 0.30000000447034836,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 4,
+            "ms": 0,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 5,
+            "ms": 0.5,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 6,
+            "ms": 0.10000000149011612,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 7,
+            "ms": 0.20000000298023224,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 8,
+            "ms": 0.09999999403953552,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 9,
+            "ms": 0.09999999403953552,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 10,
+            "ms": 0.10000000149011612,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 11,
+            "ms": 0.19999999552965164,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 12,
+            "ms": 0.10000000149011612,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 13,
+            "ms": 0.20000000298023224,
+            "calls": 42,
+            "triangles": 16364
+          },
+          {
+            "step": 14,
+            "ms": 0.09999999403953552,
+            "calls": 42,
+            "triangles": 16364
+          }
+        ],
+        "batch": [
+          {
+            "step": 0,
+            "ms": 0.20000000298023224,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 1,
+            "ms": 0.10000000149011612,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 2,
+            "ms": 0.20000000298023224,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 3,
+            "ms": 0.09999999403953552,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 4,
+            "ms": 0.29999999701976776,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 5,
+            "ms": 0.10000000149011612,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 6,
+            "ms": 0.29999999701976776,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 7,
+            "ms": 0.10000000149011612,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 8,
+            "ms": 0.10000000149011612,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 9,
+            "ms": 0.20000000298023224,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 10,
+            "ms": 0.3999999985098839,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 11,
+            "ms": 0.20000000298023224,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 12,
+            "ms": 0.19999999552965164,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 13,
+            "ms": 0.20000000298023224,
+            "calls": 26,
+            "triangles": 16364
+          },
+          {
+            "step": 14,
+            "ms": 0.4000000059604645,
+            "calls": 26,
+            "triangles": 16364
+          }
+        ]
+      }
+    },
+    {
+      "asset": "hwangnam-sand-storefront.glb",
+      "width": 390,
+      "height": 300,
+      "stats": {
+        "sources": 3,
+        "batches": 1,
+        "submissionsSaved": 2
+      },
+      "plain": {
+        "ms": 0.20000000298023224,
+        "calls": 32,
+        "triangles": 23460
+      },
+      "batched": {
+        "ms": 0.7000000029802322,
+        "calls": 30,
+        "triangles": 23460
+      },
+      "diff": {
+        "different": 0,
+        "meaningful": 0,
+        "max": 0,
+        "pixels": 117000
+      },
+      "repeated": {
+        "plain": [
+          {
+            "step": 0,
+            "ms": 0.5,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 1,
+            "ms": 0.30000000447034836,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 2,
+            "ms": 0.10000000149011612,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 3,
+            "ms": 0.19999999552965164,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 4,
+            "ms": 0.10000000149011612,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 5,
+            "ms": 0.30000000447034836,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 6,
+            "ms": 0,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 7,
+            "ms": 0.19999999552965164,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 8,
+            "ms": 0.10000000149011612,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 9,
+            "ms": 0.29999999701976776,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 10,
+            "ms": 0,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 11,
+            "ms": 0.19999999552965164,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 12,
+            "ms": 0,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 13,
+            "ms": 0.30000000447034836,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 14,
+            "ms": 0,
+            "calls": 32,
+            "triangles": 23460
+          }
+        ],
+        "batch": [
+          {
+            "step": 0,
+            "ms": 0.4000000059604645,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 1,
+            "ms": 0.09999999403953552,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 2,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 3,
+            "ms": 0.10000000149011612,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 4,
+            "ms": 0.30000000447034836,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 5,
+            "ms": 0.09999999403953552,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 6,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 7,
+            "ms": 0.30000000447034836,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 8,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 9,
+            "ms": 0.20000000298023224,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 10,
+            "ms": 0.30000000447034836,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 11,
+            "ms": 0.10000000149011612,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 12,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 13,
+            "ms": 0.10000000149011612,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 14,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          }
+        ]
+      }
+    },
+    {
+      "asset": "hwangnam-sand-storefront.glb",
+      "width": 900,
+      "height": 520,
+      "stats": {
+        "sources": 3,
+        "batches": 1,
+        "submissionsSaved": 2
+      },
+      "plain": {
+        "ms": 0.3999999985098839,
+        "calls": 32,
+        "triangles": 23460
+      },
+      "batched": {
+        "ms": 1.2000000029802322,
+        "calls": 30,
+        "triangles": 23460
+      },
+      "diff": {
+        "different": 0,
+        "meaningful": 0,
+        "max": 0,
+        "pixels": 468000
+      },
+      "repeated": {
+        "plain": [
+          {
+            "step": 0,
+            "ms": 0.6000000014901161,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 1,
+            "ms": 0.3999999985098839,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 2,
+            "ms": 0.10000000149011612,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 3,
+            "ms": 0.5,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 4,
+            "ms": 0.20000000298023224,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 5,
+            "ms": 0.30000000447034836,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 6,
+            "ms": 0.09999999403953552,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 7,
+            "ms": 0.3999999985098839,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 8,
+            "ms": 0.20000000298023224,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 9,
+            "ms": 0.5,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 10,
+            "ms": 0.20000000298023224,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 11,
+            "ms": 0.19999999552965164,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 12,
+            "ms": 0.20000000298023224,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 13,
+            "ms": 0.5,
+            "calls": 32,
+            "triangles": 23460
+          },
+          {
+            "step": 14,
+            "ms": 0,
+            "calls": 32,
+            "triangles": 23460
+          }
+        ],
+        "batch": [
+          {
+            "step": 0,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 1,
+            "ms": 0.10000000149011612,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 2,
+            "ms": 0.19999999552965164,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 3,
+            "ms": 0.10000000149011612,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 4,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 5,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 6,
+            "ms": 0.4000000059604645,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 7,
+            "ms": 0.19999999552965164,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 8,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 9,
+            "ms": 0.10000000149011612,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 10,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 11,
+            "ms": 0.20000000298023224,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 12,
+            "ms": 0.29999999701976776,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 13,
+            "ms": 0.10000000149011612,
+            "calls": 30,
+            "triangles": 23460
+          },
+          {
+            "step": 14,
+            "ms": 0.5,
+            "calls": 30,
+            "triangles": 23460
+          }
+        ]
+      }
+    },
+    {
+      "asset": "road-streetscape.glb",
+      "width": 390,
+      "height": 300,
+      "stats": {
+        "sources": 20,
+        "batches": 10,
+        "submissionsSaved": 10
+      },
+      "plain": {
+        "ms": 0.6999999955296516,
+        "calls": 186,
+        "triangles": 227944
+      },
+      "batched": {
+        "ms": 2.899999998509884,
+        "calls": 176,
+        "triangles": 227944
+      },
+      "diff": {
+        "different": 0,
+        "meaningful": 0,
+        "max": 0,
+        "pixels": 117000
+      },
+      "repeated": {
+        "plain": [
+          {
+            "step": 0,
+            "ms": 0.6999999955296516,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 1,
+            "ms": 0.5,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 2,
+            "ms": 0.5,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 3,
+            "ms": 0.3999999985098839,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 4,
+            "ms": 0.29999999701976776,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 5,
+            "ms": 0.4000000059604645,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 6,
+            "ms": 0.29999999701976776,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 7,
+            "ms": 0.3999999985098839,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 8,
+            "ms": 0.3999999985098839,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 9,
+            "ms": 0.3999999985098839,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 10,
+            "ms": 0.29999999701976776,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 11,
+            "ms": 0.7000000029802322,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 12,
+            "ms": 0.5,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 13,
+            "ms": 0.5,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 14,
+            "ms": 1.1000000014901161,
+            "calls": 186,
+            "triangles": 227944
+          }
+        ],
+        "batch": [
+          {
+            "step": 0,
+            "ms": 0.6000000014901161,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 1,
+            "ms": 0.6000000014901161,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 2,
+            "ms": 0.6999999955296516,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 3,
+            "ms": 0.4000000059604645,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 4,
+            "ms": 1,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 5,
+            "ms": 0.3999999985098839,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 6,
+            "ms": 0.6000000014901161,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 7,
+            "ms": 0.6000000014901161,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 8,
+            "ms": 2.7999999970197678,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 9,
+            "ms": 0.8000000044703484,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 10,
+            "ms": 0.7000000029802322,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 11,
+            "ms": 0.3999999985098839,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 12,
+            "ms": 0.7000000029802322,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 13,
+            "ms": 0.3999999985098839,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 14,
+            "ms": 0.6000000014901161,
+            "calls": 176,
+            "triangles": 227944
+          }
+        ]
+      }
+    },
+    {
+      "asset": "road-streetscape.glb",
+      "width": 900,
+      "height": 520,
+      "stats": {
+        "sources": 20,
+        "batches": 10,
+        "submissionsSaved": 10
+      },
+      "plain": {
+        "ms": 0.5,
+        "calls": 186,
+        "triangles": 227944
+      },
+      "batched": {
+        "ms": 6.100000001490116,
+        "calls": 176,
+        "triangles": 227944
+      },
+      "diff": {
+        "different": 0,
+        "meaningful": 0,
+        "max": 0,
+        "pixels": 468000
+      },
+      "repeated": {
+        "plain": [
+          {
+            "step": 0,
+            "ms": 0.8000000044703484,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 1,
+            "ms": 0.29999999701976776,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 2,
+            "ms": 0.20000000298023224,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 3,
+            "ms": 0.5,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 4,
+            "ms": 0.19999999552965164,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 5,
+            "ms": 0.3999999985098839,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 6,
+            "ms": 0.19999999552965164,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 7,
+            "ms": 0.3999999985098839,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 8,
+            "ms": 0.19999999552965164,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 9,
+            "ms": 0.6999999955296516,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 10,
+            "ms": 0.20000000298023224,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 11,
+            "ms": 0.6000000014901161,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 12,
+            "ms": 0.10000000149011612,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 13,
+            "ms": 0.6000000014901161,
+            "calls": 186,
+            "triangles": 227944
+          },
+          {
+            "step": 14,
+            "ms": 0.19999999552965164,
+            "calls": 186,
+            "triangles": 227944
+          }
+        ],
+        "batch": [
+          {
+            "step": 0,
+            "ms": 0.5,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 1,
+            "ms": 0.5,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 2,
+            "ms": 0.5999999940395355,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 3,
+            "ms": 0.30000000447034836,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 4,
+            "ms": 0.5,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 5,
+            "ms": 0.4000000059604645,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 6,
+            "ms": 0.5,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 7,
+            "ms": 0.4000000059604645,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 8,
+            "ms": 0.4000000059604645,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 9,
+            "ms": 0.3999999985098839,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 10,
+            "ms": 0.5,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 11,
+            "ms": 0.29999999701976776,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 12,
+            "ms": 0.7000000029802322,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 13,
+            "ms": 13.199999995529652,
+            "calls": 176,
+            "triangles": 227944
+          },
+          {
+            "step": 14,
+            "ms": 0.8000000044703484,
+            "calls": 176,
+            "triangles": 227944
+          }
+        ]
+      }
+    }
+  ]
+}

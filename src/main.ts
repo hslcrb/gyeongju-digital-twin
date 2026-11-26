@@ -1,3 +1,6 @@
+import {readRoadPlantingMask} from './road-planting-mask';
+import {batchStaticWorldMeshRepeats} from './static-world-batches';
+import {createPairedModelLod} from './paired-model-lod';
 import {createTohamWoodyLod} from './toham-woody-lod';
 import tohamWoodyForestFootprints from './toham-woody-forest-footprints.json';
 import {createBukcheonFlowerLod} from './bukcheon-flower-lod';
@@ -51,6 +54,7 @@ type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
+declare const __ROAD_PLANTING_MASK_REV__:string;
 declare const __BACKGROUND_LAYERS__:WorldLayer[];
 declare const __SHOP_CUTS__:Rect[];
 declare const __CITY_PROXY_OWNERS__:Record<string,ProxyFaceSpec>;
@@ -192,8 +196,10 @@ const reducedSeaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 reducedSeaMotion.addEventListener('change',draw);
 document.addEventListener('visibilitychange',draw);
 let pending=0;
-let eastGardenBatches:{near?:Mesh;far?:Mesh;center:Vector3;threshold:number;detailed:boolean}[]=[];
-const eastGardenLastEye=new Vector3(Infinity,Infinity,Infinity);
+const eastGarden=createPairedModelLod(name=>{
+  if(name.startsWith('GardenFar_'))return ['Far',name.slice('GardenFar_'.length)];
+  if(name.startsWith('초화묶음_'))return ['Near',name.slice('초화묶음_'.length)];
+},()=>({near:.056,variation:34,band:.010,far:.65}));
 function draw(){
   if(pending)return;
   pending=requestAnimationFrame((now)=>{pending=0;sky.update(renderer.getPixelRatio());forest?.update(camera);
@@ -205,20 +211,10 @@ function draw(){
       camera.updateMatrixWorld();
       const seaMoving=eastSea.frame(now,camera,document.hidden,reducedSeaMotion.matches);
       if(map.dataset.seaWaves!==(seaMoving?'moving':'still'))map.dataset.seaWaves=seaMoving?'moving':'still';
-      if(eastGardenBatches.length&&!eastGardenLastEye.equals(camera.position)){
-        eastGardenLastEye.copy(camera.position);
-        let active=0,silhouettes=0;
-        for(const batch of eastGardenBatches){
-          const distance=batch.center.distanceToSquared(camera.position);
-          const boundary=batch.threshold+(batch.detailed?.005:-.005);
-          batch.detailed=distance<boundary*boundary;
-          if(batch.near)batch.near.visible=batch.detailed;
-          if(batch.far)batch.far.visible=!batch.detailed&&distance<.65**2;
-          active+=Number(batch.detailed);
-          silhouettes+=Number(batch.far?.visible??false);
-        }
-        if(map.dataset.flowerBatches!==String(active))map.dataset.flowerBatches=String(active);
-        if(map.dataset.flowerSilhouettes!==String(silhouettes))map.dataset.flowerSilhouettes=String(silhouettes);
+      const flowers=eastGarden.update(camera);
+      if(flowers){
+        map.dataset.flowerBatches=String(flowers[0]);
+        map.dataset.flowerSilhouettes=String(flowers[1]);
       }
       const woody=tohamWoody.update(camera);
       if(woody){
@@ -477,6 +473,22 @@ async function modelResponse(asset:string, revision:string) {
   }
   return {response,url};
 }
+const plantedRoadTiles=['central','northwest','northeast','southwest','southeast'].map(x=>'road-network-'+x+'.glb');
+let roadPlantingPending=false;
+function syncRoadPlanting(){
+  if(!forest||roadPlantingPending||!__ROAD_PLANTING_MASK_REV__||
+    !plantedRoadTiles.every(name=>mounted.get(name)?.visible))return;
+  roadPlantingPending=true;
+  void modelResponse('road-planting-mask.bin',__ROAD_PLANTING_MASK_REV__)
+    .then(({response})=>response.arrayBuffer())
+    .then(raw=>{
+      if(!plantedRoadTiles.every(name=>mounted.get(name)?.visible))return;
+      const mask=readRoadPlantingMask(raw);
+      forest?.setRoadPlantingMask(mask.contains);
+      map.dataset.roadPlanting='active';
+      draw();
+    }).catch(()=>{map.dataset.roadPlanting='fallback';});
+}
 const cityMasks=new WeakMap<Group,ReturnType<typeof prepareLayeredProxyExclusion>>();
 const cityProxyAssets=Object.keys(__CITY_PROXY_OWNERS__);
 const gampoMasks=new WeakMap<Group,ReturnType<typeof prepareLayeredProxyExclusion>>();
@@ -577,25 +589,7 @@ const world=createContinuousWorld(cityRoot,
           node.receiveShadow=true;node.castShadow=!/^Gyerim_walkway/.test(node.name);
         }});
       }
-      if(spec.asset==='east-historic-garden.glb'){
-        const byKey=new Map<string,typeof eastGardenBatches[number]>();
-        model.traverse(node=>{
-          if(!(node instanceof Mesh)||!('isInstancedMesh' in node))return;
-          const far=node.name.startsWith('GardenFar_');
-          const key=node.name.replace(/^(?:GardenFar_|초화묶음_)/,'');
-          if(key===node.name)return;
-          let batch=byKey.get(key);
-          if(!batch){
-            let hash=0;
-            for(let i=0;i<key.length;i++)hash=(Math.imul(31,hash)+key.charCodeAt(i))|0;
-            batch={center:node.getWorldPosition(new Vector3()),threshold:.056+((hash>>>0)%34)*.001,detailed:false};
-            byKey.set(key,batch);
-          }
-          if(far)batch.far=node;else batch.near=node;
-        });
-        eastGardenBatches=[...byKey.values()];
-        eastGardenLastEye.set(Infinity,Infinity,Infinity);
-      }
+      if(spec.asset==='east-historic-garden.glb')eastGarden.install(model);
       if(spec.asset==='toham-woody-slope.glb')tohamWoody.install(model);
       if(spec.asset==='danseok-hill-wood-edge.glb'){
         danseokHill.install(model);
@@ -692,6 +686,8 @@ const world=createContinuousWorld(cityRoot,
         if(seaAssets.has(name))eastSea.install(layer);
         forest?.decorate(layer);
       }
+      batchStaticWorldMeshRepeats(spec.asset,model);
+      if(plantedRoadTiles.includes(spec.asset))syncRoadPlanting();
     }else{
       if(spec.asset==='wonseong-tomb.glb'){
         forest?.clearLocalPlantingPolygons('wonseong-mound');
@@ -731,6 +727,8 @@ const world=createContinuousWorld(cityRoot,
       }
     }
     if(mounted.has('najeong-camp-info-exterior-city.glb'))map.dataset.najeongInfoGround=mounted.get('najeong-camp-info-exterior-city.glb')?.visible?'ready':'ground-missing';
+    if(mounted.has('gyeongju-sipwonppang-frontage.glb'))
+      map.dataset.sipwonFrontage=mounted.get('gyeongju-sipwonppang-frontage.glb')?.visible?'ready':'waiting';
     if(mounted.has('gampo-barada-frontage.glb'))map.dataset.gampoBaradaGround=mounted.get('gampo-barada-frontage.glb')?.visible?'ready':'ground-missing';
     if(mounted.has('gampo-yongoreum-plaza.glb'))map.dataset.yongoreumGround=mounted.get('gampo-yongoreum-plaza.glb')?.visible?'ready':'ground-missing';
     if(mounted.has('cheoksa-north-rock.glb'))map.dataset.cheoksaGround=mounted.get('cheoksa-north-rock.glb')?.visible?'ready':'ground-missing';
@@ -945,6 +943,7 @@ async function openModel(){
         if(mounted.has('hwangseong-park-woodland.glb'))forest.setLocalPlantingPolygons('hwangseong-woodland',hwangseongParkWoodland);
         if(mounted.has(JEONCHON_GROVE))syncJeonchonPines(mounted,forest,jeonchonPolygons);
         for(const layer of mounted.values())forest.decorate(layer);
+        syncRoadPlanting();
         map.dataset.forestCells=String(forest.coverage);
         draw();
       }catch{map.dataset.forest='unavailable';}

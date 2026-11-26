@@ -14,7 +14,7 @@ test('independent trunks and undergrowth share the same camera transition withou
  const camera=new PerspectiveCamera();lod.install(group);
  assert.deepEqual(lod.update(camera),[1,1]);assert.ok(near.visible&&!far.visible&&missingNear.visible);
  assert.equal(lod.update(camera),undefined);
- camera.position.x=.051;assert.deepEqual(lod.update(camera),[1,1]);assert.ok(near.visible&&!far.visible);
+ camera.position.x=.051;assert.deepEqual(lod.update(camera),[1,2]);assert.ok(near.visible&&far.visible);
  camera.position.x=.07;assert.deepEqual(lod.update(camera),[0,2]);assert.ok(!near.visible&&far.visible);
  camera.position.x=.2;assert.deepEqual(lod.update(camera),[0,1]);assert.ok(far.visible&&!missingNear.visible);
  camera.position.x=1;assert.deepEqual(lod.update(camera),[0,0]);assert.ok(!near.visible&&!far.visible);

@@ -11,10 +11,12 @@ gampo
 gampo-barada-frontage
 gampo-nature-coast
 gampo-office
+gampo-public-market-exterior-city
 gampo-south-breakwater-lighthouse-city
 gampo-yongoreum-plaza
 geunhwa-middle-exterior
 gyeongju
+gyeongju-sipwonppang-frontage
 gyeongju-toll
 hwangnam-jjondeugi-sign
 hwangnam-sand-storefront
@@ -24,6 +26,7 @@ misil-cafe-frontage
 munhwa-stationery-frontage
 munmu-daewangam
 najeong-camp-info-exterior-city
+najeong-campgrounds-city
 oedong-market-exterior-city
 poseok-lane-markings
 premium-dance-building
