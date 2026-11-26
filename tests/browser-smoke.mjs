@@ -72,7 +72,7 @@ try {
     });
   }
   await call('Runtime.enable');
-  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'||process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1'||process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1'||process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTHWEST_MARKET_ONLY==='1'||process.env.GYEONGJU_SEA_STILL_PROOF==='1'||process.env.GYEONGJU_NIGHT_ANGANG_AND_RIDGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_GAMPO_AND_BUKCHEON_ONLY==='1')
+  if(process.env.GYEONGJU_NATURE_ONLY==='1'||process.env.GYEONGJU_EXPRESS_ONLY==='1'||process.env.GYEONGJU_FACILITIES_ONLY==='1'||process.env.GYEONGJU_HERITAGE_ONLY==='1'||process.env.GYEONGJU_COAST_HERITAGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_LANDMARKS_ONLY==='1'||process.env.GYEONGJU_NIGHT_BOMUN_ONLY==='1'||process.env.GYEONGJU_QUIET_VIEW_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTH_CIVIC_ONLY==='1'||process.env.GYEONGJU_NIGHT_RETAINED_FRONTAGES_ONLY==='1'||process.env.GYEONGJU_NIGHT_JINRI_AND_STONE_ONLY==='1'||process.env.GYEONGJU_NIGHT_OUTER_HARBOR_ONLY==='1'||process.env.GYEONGJU_NIGHT_NORTH_AND_CAMPUS_ONLY==='1'||process.env.GYEONGJU_NIGHT_STOREFRONT_AND_WATER_ONLY==='1'||process.env.GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY==='1'||process.env.GYEONGJU_NIGHT_SOUTHWEST_MARKET_ONLY==='1'||process.env.GYEONGJU_SEA_STILL_PROOF==='1'||process.env.GYEONGJU_NIGHT_ANGANG_AND_RIDGE_ONLY==='1'||process.env.GYEONGJU_NIGHT_GAMPO_AND_BUKCHEON_ONLY==='1'||process.env.GYEONGJU_NIGHT_DETAIL_AND_MARKINGS_ONLY==='1')
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   const evalJs=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
   const click=spot=>evalJs(`[...document.querySelectorAll('#places button')].find(b=>b.textContent===${JSON.stringify(spot)})?.click()`);
@@ -435,6 +435,38 @@ try {
       }
       assert.deepEqual(graphicsErrors,[]);
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
+      continue;
+    }
+    if(process.env.GYEONGJU_NIGHT_DETAIL_AND_MARKINGS_ONLY==='1'){
+      const visits=[
+        ['근화여자중학교','geunhwa-middle-exterior.glb','campus'],
+        ['불국사','bulguksa.glb','temple'],
+        ['황남쫀드기 · 포석로 1078','hwangridan-streetfronts.glb','sign'],
+        ['시외터미널 남쪽 · 강변로 횡단 도색','terminal-crossing-paint.glb','crossing'],
+        ['강변로 · 노면 페인트 접지','terminal-crossing-paint.glb','close']
+      ];
+      for(const [spot,asset,id] of visits){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(spot);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),spot);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(id==='sign'){
+          assert.equal(await evalJs("document.querySelector('#map').dataset.jjondeugiSign"),'verified');
+          assert.equal(req.slice(first).filter(x=>x==='/hwangnam-jjondeugi-sign.glb').length,1);
+        }
+        if(id==='crossing'){
+          const host=await evalJs("document.querySelector('#map').dataset.terminalCrossingHost");
+          assert.ok(['city','network'].includes(host),host);
+        }
+        if(process.env.SHOT_DIR&&id!=='close'){
+          await nap(650);
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-night24-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: five detail viewpoints in one city, exact sign and road host states');
       continue;
     }
     if(process.env.GYEONGJU_NIGHT_GAMPO_AND_BUKCHEON_ONLY==='1'){

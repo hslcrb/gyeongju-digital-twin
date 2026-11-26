@@ -131,6 +131,22 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     }finally{reads=undefined;}
   };
   const roadVariant=haveRoadNetwork?'all-road-tiles':'fallback-roads';
+  // Use the exact host mesh at the authored location. Never float a painted band
+  // above the regional proxy when neither validated host is available.
+  const terminalPaint=layers.get('terminal-crossing-paint.glb');
+  if(terminalPaint){
+    const proof=terminalPaint.getObjectByName('terminal-gangbyeon-crossing-focus')?.userData;
+    const same=(f:string,revision:unknown)=>typeof revision==='string'&&layers.get(f)?.userData.terminalPaintHostSha256===revision;
+    const mode=haveRoadNetwork
+      ? (same('road-network-central.glb',proof?.VerifiedCentralRev)?'network':'waiting')
+      : (same('city-detail.glb',proof?.VerifiedCityRev)?'city':'waiting');
+    const concrete=terminalPaint.getObjectByName('TerminalPaint_Central');
+    const fallback=terminalPaint.getObjectByName('TerminalPaint_City');
+    if(concrete)concrete.visible=mode==='network';
+    if(fallback)fallback.visible=mode==='city';
+    terminalPaint.visible=mode!=='waiting';
+    terminalPaint.userData.terminalCrossingHost=mode;
+  }
   const storefrontVariant=has('hwangridan-streetfronts')?shopCuts.map(r=>r.join(',')).join(';'):'';
   set('gyeongju',name=>{
     const cuts:Rect[]=[];
