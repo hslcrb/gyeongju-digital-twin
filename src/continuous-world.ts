@@ -1,5 +1,6 @@
 import {BufferGeometry,Float32BufferAttribute,Mesh,MeshStandardMaterial,Vector4, type Group, type Material, type Vector3} from 'three';
 import seocheonVisualInset from './seocheon-left-bank-cut.json';
+import kimYusinTerrain from '../data/kim-yusin-tomb-exterior-metrics.json';
 
 export type WorldLayer = {
   asset:string;
@@ -56,6 +57,8 @@ const gwangajeong:Rect=[3.657,-18.655,3.740,-18.575];
 const hwarang:Rect=[-2.981,-3.248,-2.863,-3.143];
 const yangnamFan:Rect=[23.6812403429,16.0665603792,24.0452403429,16.3585603792];
 const seocheonLocalCut:Rect=[seocheonVisualInset[0],seocheonVisualInset[1],seocheonVisualInset[2],seocheonVisualInset[3]];
+const [kimMinX,kimMinZ,kimMaxX,kimMaxZ]=kimYusinTerrain.inlayRect;
+const kimYusinCut:Rect=[kimMinX,kimMinZ,kimMaxX,kimMaxZ];
 const nawonInset:Rect=[0.09713804943474763,-6.863497040717954,0.13213804943474763,-6.834497040717953];
 export const muyeolSteleClearing:Rect=[-2.0294,.7581,-2.0187,.7688];
 export const nawonClearing:Rect=[.103,-6.8605,.123,-6.8405];
@@ -144,6 +147,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('gyeongju-tower-city')&&terrain)cuts.push(expoTowerPad);
     if(has('tongiljeon-exterior')&&terrain)cuts.push(tongiljeonInset);
     if(has('nawon-five-story-pagoda')&&terrain)cuts.push(nawonInset);
+    if(has('kim-yusin-tomb-exterior')&&terrain)cuts.push(kimYusinCut);
     if(has('seocheon-left-bank')&&terrain)cuts.push(seocheonLocalCut);
     if(has('bomun-pavilion-exterior')&&terrain)cuts.push(bomunPavilion);
     if(has('gameunsa-pagodas')&&terrain)cuts.push(gameunsa);

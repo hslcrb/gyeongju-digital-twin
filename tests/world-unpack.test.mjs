@@ -118,3 +118,22 @@ test('fifth city owner matches the historic gable independently and all 189 indi
  deepEqual(doc.extras.cityOwnerExcludedFaceCount,g.counts);
  equal(g.counts['hyanggyo-daeseongjeon-exterior'],16);
 });
+
+test('sixth owner of the Lifelong Family Center follows the current city and retains all unrelated 211 faces',async()=>{
+ const data=await read('city-detail');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {deriveBusCurrentProxy,deriveEupseongCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.mjs');
+ const {deriveSorabolCurrentProxy}=await import('../scripts/derive-sorabol-current-proxy.mjs');
+ const {deriveHyanggyoCurrentProxy}=await import('../scripts/derive-hyanggyo-current-proxy.mjs');
+ const {deriveLifelongCurrentProxy}=await import('../scripts/derive-lifelong-current-proxy.mjs');
+ const first=await Promise.all([deriveGyochonCurrentProxy(data),deriveBusCurrentProxy(data),deriveEupseongCurrentProxy(data)]);
+ const fourth=await deriveSorabolCurrentProxy(data,first);ok(fourth);
+ const fifth=await deriveHyanggyoCurrentProxy(data,[...first,fourth]);ok(fifth);
+ const sixth=await deriveLifelongCurrentProxy(data,[...first,fourth,fifth]);ok(sixth);
+ const members=['gyochon-choi-exterior','gyeongju-bus-terminals-exterior','gyeongju-eupseong-exterior','sorabol-cultural-hall-exterior','hyanggyo-daeseongjeon-exterior','gyeongju-lifelong-family-exterior-city'];
+ const proof=uniteEditableFaceSpecs(Object.fromEntries(members.map((m,i)=>[m,[...first,fourth,fifth,sixth][i]])));
+ equal(Object.values(proof.spec.trianglesByMesh).flat().length,211);
+ const doc=json(await applyEditableFaceExclusion(data,proof.spec,proof.counts));
+ deepEqual(doc.extras.cityOwnerExcludedFaceCount,proof.counts);
+ equal(proof.counts['gyeongju-lifelong-family-exterior-city'],22);
+});

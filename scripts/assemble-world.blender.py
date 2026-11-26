@@ -19,7 +19,7 @@ scene.unit_settings.system='METRIC'
 scene['source']='Existing Blender-derived GLBs georeferenced in km. Editable assembly scales them to metres.'
 scene['limits']='Ground layers use the same local surface substitution as the viewer.'
 names={p.stem for p in paths}
-proxy_expected={'gyochon-choi-exterior':82,'gyeongju-bus-terminals-exterior':47,'gyeongju-eupseong-exterior':22,'sorabol-cultural-hall-exterior':22,'hyanggyo-daeseongjeon-exterior':16}
+proxy_expected={'gyochon-choi-exterior':82,'gyeongju-bus-terminals-exterior':47,'gyeongju-eupseong-exterior':22,'sorabol-cultural-hall-exterior':22,'hyanggyo-daeseongjeon-exterior':16,'gyeongju-lifelong-family-exterior-city':22}
 proxy_ready=set()
 if names.intersection(proxy_expected) and 'city-detail' in names:
     with (source_dir/'city-detail.glb').open('rb') as raw:
@@ -85,6 +85,9 @@ if 'seocheon-left-bank' in names:
 if 'nawon-five-story-pagoda' in names:
     x0,z0,x1,z1=json.loads((root/'data/nawon-five-story-pagoda-metrics.json').read_text())['terrainCutKm']
     join_rects['nawon-five-story-pagoda']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
+if 'kim-yusin-tomb-exterior' in names:
+    x0,z0,x1,z1=json.loads((root/'data/kim-yusin-tomb-exterior-metrics.json').read_text())['inlayRect']
+    join_rects['kim-yusin-tomb-exterior']=(x0*1000,-z1*1000,x1*1000,-z0*1000)
 ktx_parts={'ktx-sancheon-power','ktx-sancheon-coach'}
 for path in paths:
     if path.stem in ktx_parts:

@@ -91,3 +91,12 @@ test('Samneung registers the exterior mound height without modifying the forest 
  assert.ok(ground.height(.15,.15)>.65);
  assert.equal(ground.add(triangle('Samneung_Pine_Trunk',.9)),false);
 });
+
+test('the Kim Yusin local precinct and grass mound outrank the corresponding Copernicus samples',()=>{
+ const floor=createFlightTerrain();
+ floor.add(triangle('경주시 전역 · Copernicus DSM',.4));
+ const local=triangle('Yusin_DSM_PhysicalInset',.38);floor.add(local);
+ assert.ok(Math.abs(floor.height(.2,.2)-.48)<1e-6);
+ const mound=triangle('Yusin_GrassMound_Exterior',.405);floor.add(mound);
+ assert.ok(Math.abs(floor.height(.2,.2)-.505)<1e-6);
+});

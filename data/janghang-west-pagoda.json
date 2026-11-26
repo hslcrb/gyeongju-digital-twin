@@ -1,0 +1,57 @@
+{
+  "address": "경주시 문무대왕면 장항리 1083",
+  "osmContextNode": 10689844429,
+  "osmVersion": 1,
+  "osmPointLatitudeLongitude": [
+    35.7747968,
+    129.3732772
+  ],
+  "coordinateEvidence": {
+    "z": 18,
+    "tile": [
+      225278,
+      103142
+    ],
+    "visiblePlinthCenterPixel": [
+      139.9,
+      132.5
+    ],
+    "otherVisibleStonePixelExcluded": [
+      151.0,
+      114.5
+    ],
+    "offsetFromNamedOSMPointMetres": 27.652797364773726,
+    "estimationLimit": "Relative location and orientation from low-resolution public aerial and cardinal photos, approximate within a few metres; no surveyed footprint."
+  },
+  "latitudeLongitude": [
+    35.77490929052613,
+    129.37300390005112
+  ],
+  "projectedCenter": [
+    14621.053153434317,
+    -6344.604725249968
+  ],
+  "orientationDegrees": 38,
+  "nominalPlinthWidthMetres": 5.5,
+  "targetVisibleHeightMetres": 9.1,
+  "ring": [
+    [
+      -2.75,
+      -2.75
+    ],
+    [
+      2.75,
+      -2.75
+    ],
+    [
+      2.75,
+      2.75
+    ],
+    [
+      -2.75,
+      2.75
+    ]
+  ],
+  "storeys": 5,
+  "underRoofStepsPerStorey": 5
+}

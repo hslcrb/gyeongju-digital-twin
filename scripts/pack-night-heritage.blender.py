@@ -52,7 +52,11 @@ labels={'gyeongju-station-exterior':'경주역 외관','donggung-wolji':'동궁�
         'hyanggyo-daeseongjeon-exterior':'경주향교 대성전 두 외부 조망',
         'gwanseong-pine-edge':'관성솔밭해변 모래와 해송',
         'gyeongju-oksan-seowon-exterior':'옥산서원 역락문·무변루',
-        'hwangnam-civic-exterior':'황남동행정복지센터 현재 청사'}
+        'hwangnam-civic-exterior':'황남동행정복지센터 현재 청사',
+        'haseo-jinri-shingle':'하서 진리해변 모래와 몽돌',
+        'gyeongju-lifelong-family-exterior':'경주시평생학습가족관 북성로 본관',
+        'janghang-west-pagoda':'장항리사지 서 오층석탑',
+        'kim-yusin-tomb-exterior':'김유신묘 외부 봉분·호석'}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 all_scenes=[]

@@ -1,4 +1,5 @@
 """Combine all on-repo overnight authoring packs into one portable Blender file."""
+import argparse
 import sys
 import runpy
 from pathlib import Path
@@ -7,10 +8,17 @@ import bpy
 
 root=Path(__file__).resolve().parent.parent
 arg=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-if len(arg)!=1:raise SystemExit('Usage: blender -b -P assemble-night-packages.blender.py -- OUTPUT.blend')
-dst=Path(arg[0]).resolve()
+parser=argparse.ArgumentParser(prog='blender -b -P assemble-night-packages.blender.py --',
+    description='Combine editable night scenes and optionally an assembled Gyeongju city scene.')
+parser.add_argument('output',type=Path)
+parser.add_argument('--world',type=Path,help='Include one assembled city .blend as the first scene')
+options=parser.parse_args(arg)
+dst=options.output.resolve()
 if dst.suffix.lower()!='.blend':raise ValueError('Output needs the .blend extension')
 if dst.exists():raise FileExistsError(dst)
+world=options.world.resolve() if options.world else None
+if world and (world.suffix.lower()!='.blend' or not world.is_file()):
+    raise ValueError('Provide an existing city .blend made with assemble-world.blender.py')
 source_dir=root/'models'
 packs={p.stem[-2:]:p for p in source_dir.glob('gyeongju-night-facilities-[0-9][0-9].blend')}
 archives={p.parent.name[5:7]:p for p in source_dir.glob('night[0-9][0-9]-full/manifest.json')}
@@ -20,6 +28,19 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 empty=bpy.context.scene
 scenes=[]
 stats=[]
+if world:
+    with bpy.data.libraries.load(str(world),link=False) as (source,imported):
+        if len(source.scenes)!=1:raise ValueError('Assembled city must contain exactly one scene')
+        imported.scenes=list(source.scenes)
+    city=imported.scenes[0]
+    meshes=sum(o.type=='MESH' for o in city.objects) if city else 0
+    if not meshes or city.unit_settings.system!='METRIC':
+        raise ValueError('Expected an editable metric city scene with meshes')
+    city.name='00 · 경주시 연속 도시 편집 월드'
+    city['Night package number']='00'
+    city['Night city scope']='Only layers included by the input city assembly; authoring scenes remain separate.'
+    scenes.append(city)
+    stats.append((city.name,meshes))
 with TemporaryDirectory() as td:
     for phase in phases:
         src=packs.get(phase)

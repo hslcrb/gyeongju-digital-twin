@@ -1,0 +1,56 @@
+[
+  {
+    "id": "haseo-jinri-shingle",
+    "name": "하서 진리해변 · 모래와 몽돌 띠",
+    "group": "동해 · 양남 하서",
+    "xy": [
+      23080.08979821497,
+      -16986.77999333046
+    ],
+    "lat": 35.679147716289364,
+    "lon": 129.46673154830933,
+    "elevation": 2.7777366638183594,
+    "zoom": 75,
+    "frameDirection": [
+      47,
+      34,
+      50
+    ],
+    "eyeOffsetMetres": [
+      47,
+      34,
+      50
+    ],
+    "frameFovDegrees": 50,
+    "frameNearMetres": 0.18,
+    "detail": "진리해변에서 보이는 육지 쪽 모래·몽돌 혼합 표면 · 항구와 기존 물 그대로",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4677"
+  },
+  {
+    "id": "haseo-jinri-pebbles",
+    "name": "하서 진리해변 · 마른 몽돌 가까이",
+    "group": "동해 · 양남 하서",
+    "xy": [
+      23070.406890442257,
+      -17000.33920187358
+    ],
+    "lat": 35.679025706350345,
+    "lon": 129.46662425994873,
+    "elevation": 2.288159942626953,
+    "zoom": 9,
+    "frameDirection": [
+      3.45,
+      1.25,
+      4.6
+    ],
+    "eyeOffsetMetres": [
+      3.45,
+      1.25,
+      4.6
+    ],
+    "frameFovDegrees": 57,
+    "frameNearMetres": 0.18,
+    "detail": "공개 사진을 따른 작은 자갈과 낮은 풀 · 실제 자갈 위치와 수위는 재현하지 않음",
+    "source": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4677"
+  }
+]
