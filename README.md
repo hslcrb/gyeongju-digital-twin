@@ -17,7 +17,7 @@
 
 - 한 좌표계에서 탐색: [연속 장면의 합성, 재생성 및 편집용 Blender 명령](docs/CONTINUOUS-WORLD.ko.md).
 
-- 추가 자료: [경주시 OSM 도로·차선·조명과 Blender 원본](docs/ROADS.ko.md) · [황리단길 외관·프리미엄댄스학원](docs/HWANGRIDAN-DAY-NIGHT.ko.md) · [경주 예보·매직아워·96종 Blender 하늘](docs/GYEONGJU-SKY-ATLAS.ko.md) · [도로명판·신호등·포장 메시](docs/ROAD-STREETSCAPE.ko.md) · [경주월드·드라켄과 무궁화호 탑승](docs/GYEONGJU-WORLD.ko.md).
+- 추가 자료: [경주시 OSM 도로·차선·조명과 Blender 원본](docs/ROADS.ko.md) · [황리단길 외관·프리미엄댄스학원](docs/HWANGRIDAN-DAY-NIGHT.ko.md) · [경주 예보·매직아워·96종 Blender 하늘](docs/GYEONGJU-SKY-ATLAS.ko.md) · [도로명판·신호등·포장 메시](docs/ROAD-STREETSCAPE.ko.md) · [경주시 위성 산림·204개 봉우리](docs/GYEONGJU-FORESTS.ko.md) · [경주월드·드라켄과 무궁화호 탑승](docs/GYEONGJU-WORLD.ko.md).
 
 - 드라켄 승강장에서는 **무궁화호 / KTX-산천**을 선택할 수 있다. [산천 편성과 Blender 장면 추가 방법](docs/DEVLOG.ko.md#2026-11-26--드라켄에-ktx-산천-편성-추가).
 
@@ -31,3 +31,5 @@
 [![맑은 하늘과 매직아워 각 12종의 실제 Blender 비교표](docs/renders/sky-atlas-clear-golden.jpg)](docs/GYEONGJU-SKY-ATLAS.ko.md#보고용-렌더-모아보기)
 
 [포석로·첨성로 교차로와 도로명판 렌더](docs/ROAD-STREETSCAPE.ko.md) · [전체 개발기](docs/DEVLOG.ko.md)
+
+[![실제 토함산 지형과 위성 수관에 맞춰 네 종류 수목을 심은 Blender 검사 렌더](docs/renders/gyeongju-forest-cycles-toham.jpg)](docs/GYEONGJU-FORESTS.ko.md#보고용-렌더-갤러리)

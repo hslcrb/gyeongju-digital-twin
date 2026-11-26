@@ -1,0 +1,40 @@
+{
+  "assets": {
+    "pine": {
+      "name": "Tevy: Scots Pine",
+      "page": "https://tevy.dev/models/scots-pine",
+      "url": "https://tevy.dev/models/scots-pine/v1/lod2.glb",
+      "note": "Same genus but NOT an exact Pinus densiflora asset; visual stand-in.",
+      "license": "CC0-1.0",
+      "bytes": 317720,
+      "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b"
+    },
+    "oak": {
+      "name": "3DAssets: Oak Tree Mature",
+      "page": "https://3dassets.dev/assets/dense-temperate-forest-flora-oak-mature-7bc940c3",
+      "url": "https://cdn.3dassets.dev/assets/28310/v1/model.glb",
+      "note": "Illustrative oak crown; no claimed Quercus species. Publisher reports use of AI tools.",
+      "license": "CC0-1.0",
+      "bytes": 73856,
+      "sha256": "a71d177fe879f76c2df1035a5b2df26177d99a057d39e90bdfc90b82906eef70"
+    },
+    "cherry": {
+      "name": "Tevy: Cherry Blossom Tree",
+      "page": "https://tevy.dev/models/cherry-blossom-tree",
+      "url": "https://tevy.dev/models/cherry-blossom-tree/v1/lod2.glb",
+      "note": "Ornamental reference in bloom, not the observed season or identified Prunus species.",
+      "license": "CC0-1.0",
+      "bytes": 167632,
+      "sha256": "76c6ce16b2cd483df97a9a5b6ca56d4af45e83f2d5bdbca9ffb435f0a6c02e7f"
+    },
+    "ginkgo": {
+      "name": "Tevy: Ginkgo Tree",
+      "page": "https://tevy.dev/models/ginkgo-tree",
+      "url": "https://tevy.dev/models/ginkgo-tree/v1/lod2.glb",
+      "note": "Autumn form; tree grate meshes skipped in forest runtime.",
+      "license": "CC0-1.0",
+      "bytes": 253508,
+      "sha256": "fb6e114612190062add7cb7c4fb8fd3ae6826acfc1693a7d5e520e412944a024"
+    }
+  }
+}

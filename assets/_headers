@@ -64,3 +64,12 @@
 /road-streetscape.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+
+/gyeongju-forest.bin
+  Content-Type: application/octet-stream
+  Cache-Control: private, no-cache
+/forest-*.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache
+/forest-basis/*
+  Cache-Control: private, no-cache

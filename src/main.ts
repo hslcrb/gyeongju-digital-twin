@@ -1,9 +1,11 @@
 import './style.css';
+import './gyeongju-forest-menu.css';
 import {AmbientLight,Color,DirectionalLight,Group,PerspectiveCamera,Scene,Sphere,Vector3,WebGLRenderer,Box3,SpotLight,PCFShadowMap,Mesh,FogExp2} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import regionalPlaces from './places.json';
+import mountains from './gyeongju-mountains.json';
 import terrainJoins from './world-ground.json';
 import {strictGlb} from './detail-layers';
 import {createStreetSky} from './street-sky';
@@ -25,7 +27,11 @@ const places: Place[] = regionalPlaces.flatMap(place => place.id === 'hwangridan
   ? [place, ...__EXTRA_PLACES__.filter(detail => frontageIds.has(detail.id))]
   : [place]);
 places.push(...__EXTRA_PLACES__.filter(place => !frontageIds.has(place.id)));
+const mountainPlaces:Place[]=mountains.places.map(({osmElevation,...p})=>({...p,zoom:300}));
+const ridgeShortcuts=['토함산','금오봉','고위봉','단석산','구미산','무장산','삼태봉','소금강산','낭산'];
+places.push(...ridgeShortcuts.flatMap(name=>mountainPlaces.find(p=>p.name===name)??[]));
 
+let forest:Awaited<ReturnType<typeof import('./gyeongju-forest').createGyeongjuForest>>|undefined;
 const canvas=document.querySelector<HTMLCanvasElement>('#scene')!;
 const map=document.querySelector<HTMLElement>('#map')!;
 const menu=document.querySelector<HTMLElement>('#places')!;
@@ -97,7 +103,12 @@ controls.listenToKeyEvents(canvas);
 let pending=0;
 function draw(){
   if(pending)return;
-  pending=requestAnimationFrame(()=>{pending=0;sky.update(renderer.getPixelRatio());renderer.render(scene,camera);});
+  pending=requestAnimationFrame(()=>{pending=0;sky.update(renderer.getPixelRatio());forest?.update(camera);
+      if(forest){
+        const detail=[forest.stats.far,forest.stats.mid,forest.stats.near].join('/');
+        if(map.dataset.forestTrees!==detail)map.dataset.forestTrees=detail;
+      }
+      renderer.render(scene,camera);});
 }
 function fit(){
   const w=map.clientWidth,h=map.clientHeight;
@@ -134,8 +145,12 @@ function setIllumination(){
   canvas.dataset.skyPreset=preset.variant.id;
   const cover=weather?weather.cover/100:preset.variant.cloud;
   skyFog.color.set(night?0x152337:preset.family==='golden'?0xb49c87:0xa3aeb8);
-  skyFog.density=preset.family==='fog'?.6+preset.variant.haze:
+  const localHaze=preset.family==='fog'?.6+preset.variant.haze:
     preset.family==='rain'||preset.family==='snow'?.16+preset.variant.haze*.11:.008+preset.variant.haze*.033;
+  // The overview camera stands tens of kilometres above the boundary, beyond
+  // the surface aerosol layer. Keep regional relief legible; use full haze
+  // when the camera is down in a mapped place.
+  skyFog.density=selected?localHaze:Math.min(.0038,localHaze*.14);
   setStreetDampness(weather?.precipitation ? Math.min(1,weather.precipitation/.8) : 0);
   canvas.dataset.light=night?'night':magicHour?'twilight':'day';
   lightSwitch.setAttribute('aria-pressed',String(night));
@@ -254,6 +269,7 @@ const world=createContinuousWorld(cityRoot,
       renderer.shadowMap.needsUpdate=true;
       failures.delete(spec.asset);
       applyWorldComposition(mounted,__SHOP_CUTS__);
+      if(forest)for(const layer of mounted.values())forest.decorate(layer);
     }else failures.set(spec.asset,error);
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
@@ -318,7 +334,7 @@ function show(p:Place){
   };
   view();
   active.hidden=false;
-  active.textContent=spec?.frameDirection?p.name:p.name+' · '+p.detail;
+  active.textContent=spec?.frameDirection||p.id.startsWith('mountain-')?p.name:p.name+' · '+p.detail;
   for(const [id,b] of buttons){if(id===p.id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');}
   if(!spec){
     status.textContent=p.detail;
@@ -373,6 +389,24 @@ for(const p of places){
   const b=document.createElement('button');b.type='button';b.textContent=p.name;b.disabled=true;
   b.addEventListener('click',()=>show(p));buttons.set(p.id,b);groupEl.append(b);
 }
+const summitMenu=document.createElement('details');
+summitMenu.className='forest-summit-menu';
+const summitSummary=document.createElement('summary');
+summitSummary.textContent='경주시 OSM 봉우리 '+mountainPlaces.length+'곳';
+summitMenu.append(summitSummary);
+const summitChoice=document.createElement('select');
+summitChoice.setAttribute('aria-label','산 이름으로 이동');
+summitChoice.append(new Option('산 이름으로 이동',''));
+for(const p of [...mountainPlaces].sort((a,b)=>a.name.localeCompare(b.name,'ko')||b.elevation-a.elevation)){
+  summitChoice.append(new Option(p.name+' · '+Math.round(p.elevation)+' m DSM',p.id));
+}
+summitChoice.addEventListener('change',()=>{
+  if(!sphere)return;
+  const p=mountainPlaces.find(p=>p.id===summitChoice.value);
+  if(p)show(p);
+});
+summitMenu.append(summitChoice);
+menu.append(summitMenu);
 reset.disabled=true;
 reset.addEventListener('click',frame);
 fit();frame();
@@ -385,8 +419,23 @@ async function openModel(){
     sphere=new Box3().setFromObject(regionalModel).getBoundingSphere(new Sphere());
     for(const b of buttons.values())b.disabled=false;
     reset.disabled=false;
-    const place=places.find(p=>p.id===entry.get('place'));
+    const place=[...places,...mountainPlaces].find(p=>p.id===entry.get('place'));
     if(place)show(place);else frame();
+    // Forest demand is independent: an absent or Access-expired optional layer
+    // must not change the original city, roads, or leisure asset state.
+    requestAnimationFrame(()=>requestAnimationFrame(async()=>{
+      map.dataset.forest='loading';
+      try {
+        const {createGyeongjuForest}=await import('./gyeongju-forest');
+        forest=await createGyeongjuForest({root:cityRoot,renderer,draw,
+          load:async file=>(await modelResponse(file,'esa-v200-forest-v1')).response.arrayBuffer(),
+          report:status=>{map.dataset.forest=status;},
+        });
+        for(const layer of mounted.values())forest.decorate(layer);
+        map.dataset.forestCells=String(forest.coverage);
+        draw();
+      }catch{map.dataset.forest='unavailable';}
+    }));
     // Start the whole city after the first visible frame, not only on place clicks.
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       let i=0;
