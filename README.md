@@ -119,3 +119,9 @@
 | 황룡사지 · 낮게 남은 초석 | 황성공원 · 기존 솔숲 |
 | --- | --- |
 | [![현존 목탑지와 중금당지 외부의 Cycles 렌더](docs/renders/hwangnyong-ruins-layout.jpg)](docs/HWANGNYONG-RUINS-EXTERIOR.ko.md) | [![황성공원 숲과 길의 Cycles 렌더](docs/renders/hwangseong-park-overview.jpg)](docs/HWANGSEONG-PARK-WOODLAND.ko.md) |
+
+[경주 통일전](docs/TONGILJEON-EXTERIOR.ko.md) · [경주화백컨벤션센터](docs/GYEONGJU-HICO-EXTERIOR.ko.md) · [감포공설시장](docs/GAMPO-PUBLIC-MARKET.ko.md) · [서천 흥무공원 전면](docs/SEOCHEON-LEFT-BANK.ko.md) · [10회차 Blender 원본](models/gyeongju-night-facilities-10.blend)
+
+| 통일전 · 중앙 계단과 회랑 | HICO · 비대칭 지붕과 정면 금속 핀 |
+| --- | --- |
+| [![통일전 실제 Cycles 정면](docs/renders/tongiljeon-facade.jpg)](docs/TONGILJEON-EXTERIOR.ko.md) | [![경주화백컨벤션센터 실제 Cycles](docs/renders/gyeongju-hico-exterior-overview.jpg)](docs/GYEONGJU-HICO-EXTERIOR.ko.md) |
