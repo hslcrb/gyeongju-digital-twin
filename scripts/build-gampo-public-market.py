@@ -23,7 +23,7 @@ roof=mat('Muted zinc charcoal · exterior vaulted metal',(.16,.215,.194),.53,.28
 roof2=mat('Patinated green-gray sheet exterior',(.19,.247,.222),.51,.21)
 ridge=mat('Zinc panel seams',(.28,.319,.278),.59,.38)
 awning=mat('Opaque blue-green awning skin',(.035,.16,.162),.37,.19)
-black=mat('Non-navigable shaded frontage backer',(.020,.024,.024),.98)
+black=mat('Non-navigable shaded frontage backer',(.040,.047,.046),.98)
 g1=mat('Blue-gray opaque window approximation',(.081,.158,.184),.33,.26)
 g2=mat('Darker opaque window approximation',(.043,.086,.105),.33,.24)
 maroon=mat('Muted burgundy apex',(.285,.119,.146),.69)
@@ -70,8 +70,8 @@ def pathline(p,maxstep=1.3):
 ring=pathline(poly);N=len(ring);floorpts=[(x,y,sample(x,y)-.23) for x,y in ring]
 body=mesh('Market_OpaqueExteriorImplantedShell',floorpts+[(x,y,4.35) for x,y in ring],[(i,(i+1)%N,(i+1)%N+N,i+N) for i in range(N)]+[tuple(range(N,2*N))],stone)
 # Exterior shell remains intentionally opaque; a separate shallow frontage face blocks all exterior sightlines.
-shadow=Batch();shadow.box(-4.72,4.72,-.25,.03,-.12,3.83);shadow.mesh('Market_ExtOnlyShadeBacking',black,front)
-floorpad=Batch();floorpad.box(-4.72,4.72,-1.15,.12,-.1,.02);floorpad.mesh('Market_VisibleShallowThreshold',cement,front)
+shadow=Batch();shadow.box(-4.72,4.72,.15,.34,-.12,3.83);shadow.mesh('Market_ExtOnlyShadeBacking',black,front)
+floorpad=Batch();floorpad.box(-4.72,4.72,-1.15,.36,-.1,.02);floorpad.mesh('Market_VisibleShallowThreshold',cement,front)
 # Covers and corrugation of broad mixed-use public roof as seen overhead.
 RB,RR,BS=Batch(),Batch(),Batch()
 def vaulted(x0,x1,y0,y1,z,arch,n=20,trans=False):
@@ -113,11 +113,12 @@ for k,m in enumerate([sea3,sea2,sea1]):waves[k].mesh('Market_OriginalSeaBand_'+s
 bay.mesh('Market_MasonryBaseAndParapet',cement,front);corn.mesh('Market_FrontRoofExtension',awning,front)
 for k in range(2):glasses[k].mesh('Market_PublicExteriorGlassOpaque'+str(k+1),[g1,g2][k],front)
 mull.mesh('Market_ExteriorWindowCrossbars',steel,front)
-# Butterfly roof, isolated red half-moon and blue dimensional lettering of the photograph.
+# Butterfly roof behind and just above the sign, as in the public street photo.
+# Keep the central folds clear of letter silhouettes across public exterior views.
 butter=Batch()
 for side in [-1,1]:
- butter.beam((side*.09,.06,6.99),(side*7.83,.06,8.22),.52,2.05)
- butter.beam((side*.09,-.94,7.02),(side*7.83,-.94,8.25),.20,.20)
+ butter.beam((side*.09,.56,7.31),(side*7.83,.56,8.30),.52,1.55)
+ butter.beam((side*.09,-.20,7.33),(side*7.83,-.20,8.34),.20,.20)
 butter.mesh('Market_TwoRaisedButterflyWings',line,front)
 def band(n,x0,x1,y,t,z0,top,m,g=front,N=56):
  V=[];F=[]
