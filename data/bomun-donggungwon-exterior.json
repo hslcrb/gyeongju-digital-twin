@@ -1,0 +1,168 @@
+{
+  "name": "경주 동궁원 식물원",
+  "address": "경주시 보문로 74-14",
+  "referenceLonLat": [
+    129.26426612,
+    35.85054925
+  ],
+  "osmRawSha256": "5aaa007e6b8ca7e87ddfc94df89af7d530a3c4014f31010dac31afff67a6d0e5",
+  "bbox": [
+    129.2604,
+    35.8486,
+    129.2669,
+    35.8522
+  ],
+  "attribution": "© OpenStreetMap contributors, ODbL-1.0",
+  "conservatories": [
+    {
+      "id": "main",
+      "osmWay": 1005942369,
+      "outlineLonLat": [
+        [
+          129.2645283,
+          35.8507975
+        ],
+        [
+          129.2644595,
+          35.8505735
+        ],
+        [
+          129.2645086,
+          35.8505614
+        ],
+        [
+          129.2644706,
+          35.8504397
+        ],
+        [
+          129.2644266,
+          35.8504483
+        ],
+        [
+          129.2643644,
+          35.850233
+        ],
+        [
+          129.2642203,
+          35.8502595
+        ],
+        [
+          129.2642123,
+          35.8502279
+        ],
+        [
+          129.2640989,
+          35.8502491
+        ],
+        [
+          129.2641065,
+          35.8502807
+        ],
+        [
+          129.264006,
+          35.8503026
+        ],
+        [
+          129.2640655,
+          35.8505098
+        ],
+        [
+          129.2640215,
+          35.8505184
+        ],
+        [
+          129.264061,
+          35.85065
+        ],
+        [
+          129.264105,
+          35.8506401
+        ],
+        [
+          129.2641732,
+          35.8508676
+        ],
+        [
+          129.2642855,
+          35.8508455
+        ],
+        [
+          129.2642961,
+          35.8508787
+        ],
+        [
+          129.2644099,
+          35.8508553
+        ],
+        [
+          129.2644008,
+          35.8508234
+        ],
+        [
+          129.2645283,
+          35.8507975
+        ]
+      ],
+      "centerLonLat": [
+        129.26426612,
+        35.85054925
+      ],
+      "widthFacingDeg": -103.7
+    },
+    {
+      "id": "second",
+      "osmWay": 1005942367,
+      "outlineLonLat": [
+        [
+          129.2633719,
+          35.8500501
+        ],
+        [
+          129.2635393,
+          35.8498223
+        ],
+        [
+          129.2638997,
+          35.8499928
+        ],
+        [
+          129.263727,
+          35.8502145
+        ],
+        [
+          129.2636701,
+          35.8501884
+        ],
+        [
+          129.2636573,
+          35.8502076
+        ],
+        [
+          129.2634341,
+          35.8501058
+        ],
+        [
+          129.263447,
+          35.8500858
+        ],
+        [
+          129.2633719,
+          35.8500501
+        ]
+      ],
+      "centerLonLat": [
+        129.26363013,
+        35.85002583
+      ],
+      "widthFacingDeg": -149.78
+    }
+  ],
+  "refs": {
+    "operation": "https://www.gyeongju.go.kr/epg/portal/page.do?menuId=520",
+    "location": "https://gyeongju.go.kr/epg/portal/page.do?menuId=511",
+    "mainPhoto": "https://www.gyeongju.go.kr/open_content/english/page.do?mnu_uid=1371&parm_bod_uid=310361&step=258",
+    "secondPhoto": "https://commons.wikimedia.org/wiki/File:Gyeongju_Donggungwon_20191111_05.jpg",
+    "secondCity": "https://www.gyeongju.go.kr/mayor/page.do?mnu_uid=1413&pageNo=338&pageOrder=0&pagePrvNxt=1&parm_bod_uid=101257",
+    "aerial": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "centerXYM": [
+    4807.333,
+    2061.415
+  ],
+  "visualBaseM": 166.387,
+  "focusNode": "bomun-donggungwon-focus",
+  "zones": [
+    {
+      "id": "main",
+      "centerXYM": [
+        4807.333,
+        2061.415
+      ],
+      "visualBaseM": 164.444,
+      "axisM": [
+        72.19,
+        41.58
+      ],
+      "frontEN": [
+        -0.9715490937232971,
+        0.23683814704418182
+      ],
+      "meshCount": 17,
+      "osmWay": 1005942369
+    },
+    {
+      "id": "second",
+      "centerXYM": [
+        4749.935,
+        2003.247
+      ],
+      "visualBaseM": 160.265,
+      "axisM": [
+        37.96,
+        32.0
+      ],
+      "frontEN": [
+        -0.5033215880393982,
+        0.8640991449356079
+      ],
+      "meshCount": 15,
+      "osmWay": 1005942367
+    }
+  ]
+}
