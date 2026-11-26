@@ -301,6 +301,10 @@ const jeonchonPineData=bytes('./src/jeonchon-pine-grove-place.json');
 const jeonchonPinePlaces=jeonchonPineData&&naturePlaces.length&&bytes('./assets/jeonchon-pine-grove-city.glb')
   ? JSON.parse(jeonchonPineData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of jeonchonPinePlaces)detail([place.id],'jeonchon-pine-grove-city.glb',5,place.detail,false,place.frameDirection);
+const sungdeokjeonData=bytes('./src/gyeongju-sungdeokjeon-exterior-place.json');
+const sungdeokjeonPlaces=sungdeokjeonData&&bytes('./assets/gyeongju-sungdeokjeon-exterior.glb')
+  ? JSON.parse(sungdeokjeonData.toString('utf8')) as {id:string;detail:string}[]:[];
+for(const place of sungdeokjeonPlaces)detail([place.id],'gyeongju-sungdeokjeon-exterior.glb',5,place.detail,false,[.86,.22,.32]);
 const nawonData=bytes('./src/nawon-five-story-pagoda-place.json');
 const nawonPlaces=nawonData&&bytes('./assets/nawon-five-story-pagoda.glb')
   ? JSON.parse(nawonData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
@@ -424,7 +428,7 @@ export default defineConfig({
     __DRAKEN_RIDE__:JSON.stringify(readyRide),
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
     __CITY_PROXY_OWNERS__:JSON.stringify(proxyOwners),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...gyochonPlaces,...oreungPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...hicoPlaces,...gampoMarketPlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...muyeolPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...storefronts,...templePlaces,...bunhwangPlaces,...marketPlaces,...seokguramPlaces,...yangdongPlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...gyochonPlaces,...oreungPlaces,...sungdeokjeonPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...hicoPlaces,...gampoMarketPlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...muyeolPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 
