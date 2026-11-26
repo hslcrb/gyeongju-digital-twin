@@ -1,0 +1,19 @@
+{
+ "originLonLat":[129.211,35.832],
+ "moundCenterLonLat":[129.187725,35.824965],
+ "steleCenterLonLat":[129.188548,35.825134],
+ "apronCenterLonLat":[129.18801785,35.82497279],
+ "stelePublicCoordinateSource":"Public KHS Open API attribution matched to Esri pavilion roof by hand (not a survey)",
+ "osmSiteWay":"477256798",
+ "publishedMoundHeightM":13.0,
+ "publishedMoundCircumferenceM":112,
+ "moundRenderedRadiusEastM":18.2,
+ "moundRenderedRadiusNorthM":17.45,
+ "stoneShellLengthM":3.8,
+ "stoneShellWidthM":2.49,
+ "stoneShellHeightM":1.03,
+ "stoneCrownHeightM":1.03,
+ "stoneCrownWidthM":1.36,
+ "stoneCrownThicknessM":0.36,
+ "excluded":["historical reconstruction", "buried structure", "missing stele shaft", "inscriptions", "rubbings", "access routes", "nearby burial mounds"]
+}

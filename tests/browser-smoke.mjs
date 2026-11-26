@@ -417,6 +417,34 @@ try {
       console.log(width+'px: five real linked river/gate/library/pine views and three owners in one canvas; OK');
       continue;
     }
+    if(process.env.GYEONGJU_NIGHT_ROYAL_RIVER_ONLY==='1'){
+      const scenes=[
+        ['경주 태종무열왕릉 · 봉분','muyeol-royal-tomb-exterior.glb','mound'],
+        ['태종무열왕릉비 · 비각 외관','muyeol-royal-tomb-exterior.glb','stele'],
+        ['보문호 서쪽 · 호반길','bomun-woodland.glb','path'],
+        ['보문호 서쪽 · 호반 숲','bomun-woodland.glb','woods'],
+        ['황룡원 · 중도타워','gyeongju-jungdo-tower-exterior.glb','tower'],
+        ['금장대 · 형산강 방향 조망','geumjangdae-pavilion-exterior-city.glb','vista'],
+        ['금장대 · 복원 누각 외관','geumjangdae-pavilion-exterior-city.glb','pavilion'],
+      ];
+      for(const [name,asset,id] of scenes){
+        assert.ok(mountedBefore.includes(asset),asset);
+        await click(name);await waitForDetail(asset);
+        assert.equal(await evalJs("document.querySelector('#active').textContent"),name);
+        assert.equal(await evalJs("document.querySelector('canvas')===window.originalCanvas"),true);
+        assert.equal(req.slice(first).filter(x=>x==='/'+asset).length,1);
+        if(id==='woods'&&hasModel('gyeongju-forest.bin'))assert.equal(await evalJs("document.querySelector('#map').dataset.bomunLakesideForest"),'ready');
+        if(id==='vista')assert.equal(await evalJs("document.querySelector('#map').dataset.cameraNearMetres"),'0.22');
+        if(id==='pavilion')assert.ok(Number(await evalJs("document.querySelector('#map').dataset.cameraNearMetres"))>.22);
+        if(process.env.SHOT_DIR&&['tower','vista','woods'].includes(id)){
+          const image=await call('Page.captureScreenshot',{format:'jpeg',quality:89});
+          writeFileSync(resolve(process.env.SHOT_DIR,width+'-night13-'+id+'.jpg'),Buffer.from(image.data,'base64'));
+        }
+      }
+      assert.deepEqual(graphicsErrors,[]);
+      console.log(width+'px: seven royal tomb, trail, tower and pavilion views; four once-only GLBs and vista near plane reset OK');
+      continue;
+    }
     if(process.env.GYEONGJU_NIGHT_PAGODA_VISTA_ONLY==='1'){
       const scenes=[
         ['경주 나원리 오층석탑','nawon-five-story-pagoda.glb'],

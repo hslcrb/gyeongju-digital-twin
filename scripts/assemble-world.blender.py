@@ -159,6 +159,10 @@ for path in paths:
                 obj.name.startswith('SamneungPineFar_') or obj.data.name in {'SamneungPine_0.001','SamneungPine_1.001'}):
             obj.hide_set(True)
             obj.hide_render=True
+        if path.stem=='bomun-woodland' and obj.type=='MESH' and (
+                obj.name.startswith('BomunWoodlandPineFar_') or obj.data.name in {'BomunWoodlandPine_0.001','BomunWoodlandPine_1.001'}):
+            obj.hide_set(True)
+            obj.hide_render=True
         if path.stem=='east-historic-garden' and obj.type=='MESH' and obj.data.name.startswith('GardenFarPrototype_'):
             obj.hide_set(True)
             obj.hide_render=True

@@ -1,3 +1,5 @@
+import {createBomunWoodlandTreeLod} from './bomun-woodland-tree-lod';
+import bomunWoodlandForest from './bomun-woodland-forest-footprints.json';
 import {createSamneungPineLod} from './samneung-pine-lod';
 import samneungForestFootprints from './samneung-forest-footprints.json';
 import {JEONCHON_COAST,JEONCHON_GROVE,syncJeonchonPines} from './jeonchon-readiness';
@@ -30,7 +32,7 @@ import {dressStreetfront,setStreetDampness} from './street-material';
 import {chooseWeatherPreset,sampleForecast,readForecast} from './street-weather';
 import {createDrakenScene} from './draken-scene';
 import type {CircuitSource} from './draken-ride';
-import {applyWorldComposition,bomunPavilion,nawonClearing,createContinuousWorld,detailCameraNear,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
+import {applyWorldComposition,bomunPavilion,nawonClearing,muyeolSteleClearing,createContinuousWorld,detailCameraNear,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
 type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,number];modelNode?:string;frameFovDegrees?:number;frameNearMetres?:number; facadeFrame?:[widthMetres:number,heightMetres:number,distanceMetres:number]};
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
@@ -141,6 +143,7 @@ const seaAssets=new Set(['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','mu
 const oreungPines=createOreungPineLod();
 const samneungPines=createSamneungPineLod();
 const hwangseongPark=createHwangseongParkLod();
+const bomunWoodland=createBomunWoodlandTreeLod();
 const seocheonPlants=createSeocheonPlantLod();
 const reducedSeaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 reducedSeaMotion.addEventListener('change',draw);
@@ -193,6 +196,11 @@ function draw(){
       if(samneung){
         const key=samneung.join('/');
         if(map.dataset.samneungPines!==key)map.dataset.samneungPines=key;
+      }
+      const lakeside=bomunWoodland.update(camera);
+      if(lakeside){
+        const key=lakeside.join('/');
+        if(map.dataset.bomunWoodlandPines!==key)map.dataset.bomunWoodlandPines=key;
       }
       renderer.render(scene,camera);
       if(seaMoving)draw();});
@@ -423,6 +431,7 @@ const world=createContinuousWorld(cityRoot,
         }});
       }
       if(spec.asset==='nawon-five-story-pagoda.glb')forest?.setLocalPlanting(nawonClearing);
+      if(spec.asset==='muyeol-royal-tomb-exterior.glb')forest?.setLocalPlanting(muyeolSteleClearing);
       if(spec.asset==='bomun-pavilion-exterior.glb'){
         forest?.setLocalPlanting(bomunPavilion);
         model.traverse(node=>{if(node instanceof Mesh){
@@ -477,7 +486,12 @@ const world=createContinuousWorld(cityRoot,
       }
       if(spec.asset==='seocheon-left-bank.glb')seocheonPlants.install(model);
       if(spec.asset==='samneung-exterior.glb')samneungPines.install(model);
+      if(spec.asset==='bomun-woodland.glb')bomunWoodland.install(model);
       mounted.set(spec.asset,model);
+      if(spec.asset==='bomun-woodland.glb'&&forest){
+        forest.setLocalPlantingPolygons('bomun-west-lakeside',bomunWoodlandForest);
+        map.dataset.bomunLakesideForest='ready';
+      }
       if(spec.asset==='samneung-exterior.glb'&&forest){
         forest.setLocalPlantingPolygons('samneung',samneungForestFootprints);
         map.dataset.samneungForest='ready';
@@ -508,6 +522,7 @@ const world=createContinuousWorld(cityRoot,
       }
     }else{
       if(spec.asset==='samneung-exterior.glb')map.dataset.samneungForest='fallback';
+      if(spec.asset==='bomun-woodland.glb')map.dataset.bomunLakesideForest='fallback';
       failures.set(spec.asset,error);
     }
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
@@ -684,7 +699,12 @@ async function openModel(){
         });
         forest.setLocalWoodland(mounted.has('gyerim-woodland.glb'));
         if(mounted.has('bomun-pavilion-exterior.glb'))forest.setLocalPlanting(bomunPavilion);
+        if(mounted.has('bomun-woodland.glb')){
+          forest.setLocalPlantingPolygons('bomun-west-lakeside',bomunWoodlandForest);
+          map.dataset.bomunLakesideForest='ready';
+        }
         if(mounted.has('nawon-five-story-pagoda.glb'))forest.setLocalPlanting(nawonClearing);
+        if(mounted.has('muyeol-royal-tomb-exterior.glb'))forest.setLocalPlanting(muyeolSteleClearing);
         if(mounted.has('oreung-exterior.glb'))forest.setLocalPlantingPolygons('oreung',oreungForestFootprints);
         if(mounted.has('samneung-exterior.glb')){
           forest.setLocalPlantingPolygons('samneung',samneungForestFootprints);

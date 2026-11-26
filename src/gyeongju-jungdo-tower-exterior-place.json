@@ -1,0 +1,22 @@
+[
+  {
+    "id": "jungdo-tower",
+    "name": "황룡원 · 중도타워",
+    "group": "보문·토함산",
+    "lon": 129.29069125,
+    "lat": 35.83615595,
+    "xy": [
+      7192.234271804012,
+      461.85903539974305
+    ],
+    "elevation": 131.8768843107866,
+    "zoom": 142,
+    "detail": "엑스포로 40 · 현존 황룡원 중도타워의 구층 처마·황금 난간·상륜부",
+    "source": "https://k-mice.visitkorea.or.kr/uniquevenue/main/sub.kto?lang=ko&uvid=36",
+    "eyeOffsetMetres": [
+      -122,
+      19,
+      64
+    ]
+  }
+]

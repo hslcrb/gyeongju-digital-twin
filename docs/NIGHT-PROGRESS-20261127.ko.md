@@ -174,3 +174,18 @@ Blender 4.3.2에서 5개 편집 장면을 다시 열고, 위치·수면·비행 
 [12회차 Blender 원본](../models/gyeongju-night-facilities-12.blend)의 네 장면을 각각 다시 열었고, 1~12회차 통합 파일은 **54개 장면·17,750개 메시 객체·내장 이미지 9개**를 확인했다. 관련 Node 74개와 TypeScript/Vite, 실제 390px 및 관련 자산을 쓴 1280px Chromium 여섯 시점을 통과했다. 이견대 클립 면을 선택하고 우체국으로 복귀할 때 기존 클립 범위가 돌아오는 것도 검증했다.
 
 ![이견대 누각 외부의 실제 Cycles](renders/igyeondae-pavilion-exterior.jpg)
+
+## 열세 번째 작업 묶음 · 태종무열왕릉, 보문 서쪽, 황룡원과 금장대
+
+| 장소 | 실제 자료에 맞춘 편집 범위 | 기록 |
+| --- | --- | --- |
+| 태종무열왕릉과 비각 | 봉분과 실제 떨어진 비각, 귀부·이수의 남은 외부와 고정 시점 두 곳. 사라진 비신·문자·내부는 만들지 않음. | [봉분·비각의 접지와 렌더](MUYEOL-ROYAL-TOMB-EXTERIOR.ko.md) |
+| 보문호 서쪽 | 마른 호반길 203.227m, 숲 네 군락의 같은 뿌리 22개, 16개 공간 묶음. 기존 호수 수위·차도·보행교 유지. | [길 접지와 근원거리](BOMUN-WEST-LAKESIDE.ko.md) |
+| 황룡원 중도타워 | 현존 건축의 구층 처마 및 황금 난간, 상륜, 화강석 기단. 원래 형태와 재질 구분을 보존한 3.03MB 웹 GLB, 기존 시설·지형에 절단 없음. | [황룡원과 경주타워의 구분, 두 렌더](GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md) |
+| 금장대 | 2012년 복원 누각 외관, 지형 접지 132점. 기존 지역의 형산강 방향 조망을 제공하고 새 수면은 만들지 않음. | [정면의 5칸과 공개 조망](GEUMJANGDAE-PAVILION.ko.md) |
+
+[13회차 Blender 원본](../models/gyeongju-night-facilities-13.blend)은 4개 독립 장면을 재개봉했다. 1~13회차 단일 Blender 파일은 58장면·메시 17,869개·내장 이미지 9개를 재개봉했다. 관련 Node 87개와 TypeScript/Vite가 통과했다. 실제 Chromium 390px 전체 로컬 구성과 1280px 이번 묶음 중심 구성에서 일곱 위치를 한 캔버스에 열고 4개 GLB가 한 번씩만 내려왔으며, 금장대 근접 클립 복귀와 390px의 보문호 숲 교체를 확인했다. 390px 전체 화면 저장은 소프트웨어 WebGL 제한으로 생략했고, 1280px 실제 화면을 남겼다.
+
+![중도타워의 구층 처마와 상륜, Blender Cycles](renders/gyeongju-jungdo-tower-exterior-public-angle.jpg)
+
+![금장대의 열린 기둥 사이에서 형산강 방향으로 본 기존 지세, Blender Cycles](renders/geumjangdae-pavilion-vista.jpg)

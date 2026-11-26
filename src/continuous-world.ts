@@ -57,6 +57,7 @@ const hwarang:Rect=[-2.981,-3.248,-2.863,-3.143];
 const yangnamFan:Rect=[23.6812403429,16.0665603792,24.0452403429,16.3585603792];
 const seocheonLocalCut:Rect=[seocheonVisualInset[0],seocheonVisualInset[1],seocheonVisualInset[2],seocheonVisualInset[3]];
 const nawonInset:Rect=[0.09713804943474763,-6.863497040717954,0.13213804943474763,-6.834497040717953];
+export const muyeolSteleClearing:Rect=[-2.0294,.7581,-2.0187,.7688];
 export const nawonClearing:Rect=[.103,-6.8605,.123,-6.8405];
 const tongiljeonInset:Rect=[2.4680341767310194,3.6839418409912104,2.572034176731019,3.7679418409912104];
 const expoTowerPad:Rect=[7.0321307242,.0300675980,7.1001307242,.0980675980];
