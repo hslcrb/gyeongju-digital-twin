@@ -20,7 +20,7 @@ In a real 1280 × 850 Chromium test with the same models, time and camera, still
 
 ```sh
 CHROMIUM=/path/to/chromium GYEONGJU_SMOKE_WIDTH=1280 GYEONGJU_SEA_STILL_PROOF=1 SHOT_DIR=/path/to/frames node tests/browser-smoke.ts
-node scripts/compare-ocean-frames.mjs /path/to/before /path/to/after
+node scripts/compare-ocean-frames.mts /path/to/before /path/to/after
 ```
 
 ![Distant East Sea in the citywide Gyeongju view, captured after comparison](../../renders/sea-lod-regional.png)

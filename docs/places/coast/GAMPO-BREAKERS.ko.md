@@ -18,7 +18,7 @@ Chromium의 오류고아라 데스크톱(960×660)과 나정 모바일 에뮬레
 
 ```sh
 CHROMIUM=/path/to/chromium GYEONGJU_SMOKE_WIDTH=1280 GYEONGJU_SEA_STILL_PROOF=1 SHOT_DIR=/path/to/frames node tests/browser-smoke.ts
-node scripts/compare-ocean-frames.mjs /path/to/before /path/to/after
+node scripts/compare-ocean-frames.mts /path/to/before /path/to/after
 ```
 
 ![경주 전역의 원경 동해, 실제 비교 후 캡처](../../renders/sea-lod-regional.png)

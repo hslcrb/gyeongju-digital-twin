@@ -33,6 +33,6 @@ Three r180's Meshopt decoder is already WebAssembly and supports SIMD and worker
 
 ```sh
 node --test tests/world-stream-priority.test.mts
-PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node scripts/bench-world-stream.cjs BASE_DIST CANDIDATE_DIST
-PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node scripts/bench-meshopt-workers.cjs
+PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node scripts/bench-world-stream.cts BASE_DIST CANDIDATE_DIST
+PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node scripts/bench-meshopt-workers.cts
 ```

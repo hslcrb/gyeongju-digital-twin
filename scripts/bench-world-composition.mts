@@ -1,13 +1,13 @@
 /* CPU-only traversal benchmark; models have representative names, not rendered meshes.
- * Invocation: node scripts/bench-world-composition.mjs BASELINE.ts CANDIDATE.ts
+ * Invocation: node scripts/bench-world-composition.mts BASELINE.ts CANDIDATE.ts
  * For Node's TypeScript stripping, provide modules readable from a Three.js workspace.
  */
 import {BoxGeometry,Group,Mesh,MeshStandardMaterial} from 'three';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-const load=path=>import(pathToFileURL(resolve(path)).href);
+const load=(path: string)=>import(pathToFileURL(resolve(path)).href) as Promise<typeof import('../src/continuous-world.ts')>;
 const [before,after]=await Promise.all(process.argv.slice(2,4).map(load));
-const layers={
+const layers:Record<string,string[]>={
  'gyeongju':['Copernicus_DSM','primary','경주시_외곽선','첨성대_상부','동궁과_월지_하부','경주역_역동_개념','대릉원_고분_개념'],
  'city-detail':['terrainland','building-facadesfacade_grey','flat-roofsroof_red','streetsasphalt','mapped-greenpark'],
  'gampo':['간선_중심선','감포·척사 방파제','동해_수심'],
@@ -22,9 +22,10 @@ const later=['gyeongju-station-exterior','gyeongju-museum-exterior','gyeongju-ex
  'gampo-yonggul-exterior-city','gampo-south-breakwater-lighthouse-city','munmu-daewangam',
  ...Array.from({length:26},(_,i)=>'irrelevant-exterior-'+i)];
 const geo=new BoxGeometry(),mat=new MeshStandardMaterial();
-const run=(fn,scale)=>{
- let visits=0;const m=new Map();
- function mount(key,names,count){
+type Compose=typeof import('../src/continuous-world.ts').applyWorldComposition;
+const run=(fn:Compose,scale:number)=>{
+ let visits=0;const m=new Map<string,Group>();
+ function mount(key:string,names:readonly string[],count:number){
   const layer=new Group();m.set(key+'.glb',layer);
   for(let k=0;k<count;k++){
    const obj=new Mesh(geo,mat);
@@ -40,7 +41,7 @@ const run=(fn,scale)=>{
  }
  return {visits,ms:performance.now()-start};
 };
-function observe(fn){
+function observe(fn:Compose){
  const samples=[];for(let i=0;i<17;i++){const r=run(fn,180);if(i>2)samples.push(r);}
  const t=samples.map(x=>x.ms).sort((a,b)=>a-b);return {
   samples:samples.length,visited:samples[0].visits,minMs:t[0],medianMs:(t[6]+t[7])/2,maxMs:t.at(-1),

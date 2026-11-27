@@ -41,7 +41,7 @@ npm run build
 
 ```sh
 mkdir -p out
-node scripts/export-night-optics.mjs > out/night-optics.json
+node scripts/export-night-optics.mts > out/night-optics.json
 blender -b --python-exit-code 1 -P scripts/build-night-optical-lab.blender.py -- models/gyeongju-weather-worlds.blend out/night-optics.json out/gyeongju-night-optical-lab.blend --render
 node --test tests/night-weather-optics.test.mts tests/street-weather.test.mts tests/street-astronomy.test.mts
 npm run build

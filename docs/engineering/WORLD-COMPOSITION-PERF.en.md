@@ -10,7 +10,7 @@ The new code records only the presence of assets each layer's rules actually con
 
 ```sh
 git show 877377a9740887158c1ee664982cb9f33472cf8d:src/continuous-world.ts > src/before-composition.ts
-node scripts/bench-world-composition.mjs src/before-composition.ts src/continuous-world.ts
+node scripts/bench-world-composition.mts src/before-composition.ts src/continuous-world.ts
 rm src/before-composition.ts
 node --test tests/continuous-world.test.mjs
 ```
