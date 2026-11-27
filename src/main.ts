@@ -967,17 +967,25 @@ const ride=__DRAKEN_RIDE__?createDrakenScene({
       modelData('ktx-sancheon-coach.glb',cfg.ktx.coach)]);
   },
 }):null;
+const placeFragment=document.createDocumentFragment();
+const placeByButton=new WeakMap<HTMLButtonElement,Place>();
 let group='';
-let groupEl:HTMLElement=menu;
+let groupEl:DocumentFragment|HTMLElement=placeFragment;
 for(const p of places){
   if(group!==p.group){
     group=p.group;
-    const h=document.createElement('h2');h.className='place-group';h.textContent=group;menu.append(h);
-    groupEl=document.createElement('div');groupEl.className='place-set';menu.append(groupEl);
+    const h=document.createElement('h2');h.className='place-group';h.textContent=group;placeFragment.append(h);
+    groupEl=document.createElement('div');groupEl.className='place-set';placeFragment.append(groupEl);
   }
   const b=document.createElement('button');b.type='button';b.textContent=p.name;b.disabled=true;
-  b.addEventListener('click',()=>show(p));buttons.set(p.id,b);groupEl.append(b);
+  placeByButton.set(b,p);buttons.set(p.id,b);groupEl.append(b);
 }
+menu.addEventListener('click',event=>{
+  const button=event.target instanceof Element?event.target.closest('button'):null;
+  if(!(button instanceof HTMLButtonElement)||button.disabled)return;
+  const place=placeByButton.get(button);
+  if(place)show(place);
+});
 const summitMenu=document.createElement('details');
 summitMenu.className='forest-summit-menu';
 const summitSummary=document.createElement('summary');
@@ -995,7 +1003,8 @@ summitChoice.addEventListener('change',()=>{
   if(p)show(p);
 });
 summitMenu.append(summitChoice);
-menu.append(summitMenu);
+placeFragment.append(summitMenu);
+menu.append(placeFragment);
 reset.disabled=true;
 reset.addEventListener('click',frame);
 fit();frame();
