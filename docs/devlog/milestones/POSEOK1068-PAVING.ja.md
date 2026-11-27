@@ -27,3 +27,9 @@ flowchart LR
 ## 追記：鮑石路本線の歩道
 
 本線のアスファルトを残し、1089付近の西側11 mに長方形ブロック744個と縁石18個を追加した。写真と住所を地図に照合し、元の2三角形で4,551点を検査した。復号したGLBの支持面は名前付き親ノードの下にあったため、歩行にはその支持面だけを登録し、車道の高さは保った。[出典・断面図・比較画像](../../transport/POSEOK-MAIN-SIDEWALK.ja.md)
+
+## 本番反映と検証範囲
+
+Cloudflare Pages 本番で、路地版 `c4207b3` は韓国時間20:06:48、本線歩道版 `76ac5bd` は20:14:13に反映された。両方がログインなしで開き、同一オリジンの JavaScript と配信された GLB の SHA-256 が一致した。路地は516,244バイト（`2ce17c7967ed…`）、本線は214,824バイト（`848ca7f54731…`）。本番確認はファイル配信までで、描画と歩行の回帰はローカル Chromium と復号テストで別途検証した。標準テストは589件成功・失敗ゼロ。追加の過去データが必要な2件はスキップした。
+
+[路地の本番表示](https://twin.gyeongju.rhee.life/?place=poseok1068-road-paving) · [本線歩道の本番表示](https://twin.gyeongju.rhee.life/?place=poseok-main-sidewalk) · [路地 PR #158](https://github.com/hslcrb/gyeongju-digital-twin/pull/158) · [本線 PR #159](https://github.com/hslcrb/gyeongju-digital-twin/pull/159)
