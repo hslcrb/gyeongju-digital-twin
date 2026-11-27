@@ -947,3 +947,9 @@ README 세 언어에 별도로 제작 이유 세 가지(팬의 생일 축하, �
 - 프로젝트 README는 현관, 내비게이터는 전체 목록, 주제 문서는 설명과 재현법, 개발기는 시간 순서와 시행착오를 맡는다. 새 기록을 추가할 때에는 같은 주제의 세 판본을 한 폴더에 두고 내비게이터에서 세 판본을 연결한다.
 - [이전 주소와 새 주소 표](../community/document-paths.tsv)는 경로 이동만 기록한다. 옛 `main` 파일 URL이 새 주소로 자동 이동하는 것은 아니다. [개편 직전 저장소](https://github.com/hslcrb/gyeongju-digital-twin/tree/8b362a3507ca1403b97856d3ea9bbaa466536ea0/docs)에서 당시 주소와 본문을 다시 열 수 있다.
 - 검증에서는 이동 전 모든 Markdown 원본에 새 위치가 있는지, 내비게이터가 기존 상세 문서를 모두 다루는지, 옮긴 링크가 같은 파일을 가리키는지 확인했다. 새 씬을 제작하거나 운영 뷰어의 성능을 다시 측정한 작업은 아니다.
+
+### 병합 후 다시 확인한 결과
+
+[PR #125](https://github.com/hslcrb/gyeongju-digital-twin/pull/125)를 `main`에 [병합](https://github.com/hslcrb/gyeongju-digital-twin/commit/5c4926ee2b2b7cac35878e98c060ea43dd937241)한 뒤, 원격 저장소에서 `docs/` 입구와 개발기 폴더를 다시 열었다. `docs/` 바로 아래 파일은 676개에서 내비게이터 하나로 줄었다. 옮긴 676개는 Markdown 654개와 보조 자료 22개다. 저장소 전체의 기존 Markdown 723개가 각각 어디에 남았는지 대조했고, 상대 링크 8,718개는 이동 후에도 같은 대상과 쿼리·앵커를 가리키는지 확인했다.
+
+예전 개발기 북마크는 `docs/DEVLOG.ko.md`였고, 이제는 `docs/devlog/DEVLOG.ko.md`다. 이전 링크에서 문서가 열리지 않으면 [문서 내비게이터](../README.md) 상단의 ‘개발기 전체’를 고르면 된다. 다른 문서의 예전 주소는 [경로 대응표](../community/document-paths.tsv)에서 찾을 수 있다.
