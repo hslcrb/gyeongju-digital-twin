@@ -62,14 +62,37 @@ export function refineHarborWater(original:BufferGeometry,step=.023,maxVertices=
     else {const m=midpoint(c,a);stack.push([c,m,b],[m,a,b]);}
   }
   if(xyz.length===p.count*3)return;
+  // The capped border distance uses the same bounds and squared projection
+  // for every generated vertex; prepare each fixed shoreline segment once.
+  const shore=boundary.flatMap(({a,b})=>{
+    const ax=xyz[3*a],az=xyz[3*a+2],dx=xyz[3*b]-ax,dz=xyz[3*b+2]-az;
+    const length=dx*dx+dz*dz;
+    if(length<=1e-18)return [];
+    return [{ax,az,dx,dz,length,minX:Math.min(ax,ax+dx)-.056,maxX:Math.max(ax,ax+dx)+.056,
+      minZ:Math.min(az,az+dz)-.056,maxZ:Math.max(az,az+dz)+.056}];
+  });
+  // A one-axis bucket returns a superset of the same padded bounding box
+  // checks below. Keep a small per-build memory bound for nonsite geometry.
+  const binSize=.112,bucket=(x:number)=>Math.floor(x/binSize);
+  let entries=0;
+  const useIndex=shore.every(({minX,maxX})=>{
+    const lo=bucket(minX),hi=bucket(maxX);
+    return Number.isSafeInteger(lo)&&Number.isSafeInteger(hi)&&hi-lo<128&&(entries+=hi-lo+1)<=262144;
+  });
+  const byX=new Map<number,typeof shore>(),empty:typeof shore=[];
+  if(useIndex)for(const segment of shore){
+    const hi=bucket(segment.maxX);
+    for(let i=bucket(segment.minX);i<=hi;i++){
+      const items=byX.get(i);
+      if(items)items.push(segment);else byX.set(i,[segment]);
+    }
+  }
   const edgeDist=new Float32Array(xyz.length/3);
   for(let i=0;i<edgeDist.length;i++){
     const x=xyz[3*i],z=xyz[3*i+2];let min=.056**2;
-    for(const {a,b} of boundary){
-      const ax=xyz[3*a],az=xyz[3*a+2],dx=xyz[3*b]-ax,dz=xyz[3*b+2]-az;
-      const length=dx*dx+dz*dz;
-      if(length<=1e-18||x<Math.min(ax,ax+dx)-.056||x>Math.max(ax,ax+dx)+.056||
-          z<Math.min(az,az+dz)-.056||z>Math.max(az,az+dz)+.056)continue;
+    const candidates=useIndex&&Number.isFinite(x)?byX.get(bucket(x))??empty:shore;
+    for(const {ax,az,dx,dz,length,minX,maxX,minZ,maxZ} of candidates){
+      if(x<minX||x>maxX||z<minZ||z>maxZ)continue;
       const t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/length));
       min=Math.min(min,(x-ax-t*dx)**2+(z-az-t*dz)**2);
     }
