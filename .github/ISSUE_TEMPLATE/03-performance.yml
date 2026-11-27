@@ -1,25 +1,25 @@
 name: 성능 측정 · Performance report
-description: 접속 시간, LCP, 프레임이나 조작 지연을 제보합니다 / Report load time or frame cadence
+description: 접속·씬 로딩·프레임·조작 지연을 제보합니다 / Report loading, frame cadence, or input delay
 title: "[성능] "
 body:
   - type: markdown
     attributes:
       value: |
-        이슈와 측정값은 공개됩니다. 공유 토큰, 이메일, 성명, 사적인 URL은 넣지 마세요.
-        The report is public. Do not add share tokens, email, names, or private URLs.
+        이슈는 공개됩니다. 스크린샷은 내용을 검토한 뒤 직접 첨부해 주세요. 공유 토큰, 계정·개인 정보, 비공개 URL은 올리지 마세요.
+        Issues are public. Review screenshots and attach them yourself. Omit share tokens, account or personal details, and private URLs.
   - type: textarea
     id: measurement
     attributes:
       label: 측정값 / Measurements
-      description: 시작부터 첫 응답(TTFB), 화면 표시(LCP), 3D FPS 등을 적어 주세요. Values below are examples, not targets.
+      description: 값과 단위, 측정 도구, 비교 조건을 아는 범위에서 적어 주세요. LCP와 첫 3D 장면은 구분해 주세요. Include units, tool, and conditions if known.
       placeholder: |
-        예: TTFB 280 ms / LCP 1,880 ms / 첫 지역 씬 2,600 ms / 3D 41.8 FPS
-        Example: desktop Chrome, 1920 × 1080, DPR 1; second visit; 5 s pan
+        예: DevTools / TTFB 280 ms / LCP 1,880 ms / 첫 3D 장면 2,600 ms / 5초 드래그 중 평균 41.8 FPS
+        Example values only, not targets. A reviewed screenshot is optional.
   - type: textarea
     id: reproduce
     attributes:
       label: 상황과 재현 방법 / Context and steps
-      description: 기기·브라우저, 장소, 로드 상태(첫 방문/재방문), 측정 중 한 동작을 적어 주세요.
-      placeholder: 예) 경주시 전역 기본 보기 → 카메라를 5초간 드래그. 첫 접속이 늦고 회전 중 잠깐 멈추는 느낌이었습니다.
+      description: 공개 장소명, 기기·브라우저, 화면 크기, 네트워크·첫 방문 여부, 측정 시 조작을 아는 만큼 적어 주세요. Numbers are optional; describe what felt slow.
+      placeholder: 예) 안드로이드 Chrome, Wi-Fi, 첫 방문 / 경주시 전역 → 지도 5초 드래그 / 반복 3회 중 2회 잠깐 멈춤
     validations:
       required: true

@@ -1,18 +1,26 @@
 # 제보와 참여 안내
 
-한국어 · [English](CONTRIBUTING.en.md) · [日本語](CONTRIBUTING.ja.md)
+한국어 · [English](CONTRIBUTING.en.md) · [日本語](CONTRIBUTING.ja.md) · [프로젝트](README.md)
 
-현재는 [GitHub 이슈](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose)로만 제보를 받습니다. 다른 사람이 올린 이슈는 로그인 없이 볼 수 있고, 새 제보를 등록하려면 GitHub 계정이 필요합니다. 접수 종료일은 없으며, 제보가 기능 구현이나 일정을 확정하지는 않습니다.
+**현재 외부 제보는 공개 GitHub 이슈로만 받으며, 외부 풀 리퀘스트(PR)는 받지 않습니다.** 누구나 기존 이슈를 읽을 수 있고, 새 글을 올리려면 GitHub 계정이 필요합니다. 접수 마감일은 없으며, 제보가 채택이나 작업 일정을 확정하지는 않습니다.
 
-- **장소·시설 구현 요청**: 실제 장소, 외관, 자연·도로 등을 한 건에 한 대상씩 적습니다. 지도 위치와 공개 출처, 원하는 범위를 남깁니다.
-- **오류·화면·사용 의견**: 실제 장면과 기대한 장면의 차이, 장소와 이동 순서, 낮/밤·브라우저·화면 크기 중 아는 것을 적습니다.
+## 이슈 올리기
 
-같은 대상 Issue가 있으면 관측값과 출처를 덧붙입니다. 현장 치수와 사진에서 추정한 치수를 구분합니다. 공개 허가 없는 원본, 개인 식별 정보, 계정 접근 정보는 올리지 않습니다.
+1. [기존 이슈](https://github.com/hslcrb/gyeongju-digital-twin/issues)에서 장소나 증상을 검색하세요. 같은 내용이 있다면 새 글 대신 관측값이나 공개 출처를 덧붙여 주세요.
+2. [이슈 양식](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose)에서 한 가지를 골라 주세요.
+   - **장소·시설 구현 요청**: 한 장소의 이름, 공개 지도 위치, 원하는 구현 범위를 적습니다. 공개 출처와 날짜가 있으면 함께 남기고, 실측과 추정은 구분해 주세요.
+   - **오류·화면·사용 의견**: 실제로 본 장면과 기대한 장면의 차이, 재현 순서를 적습니다. 문서에 관한 의견도 이 양식을 사용합니다.
+   - **성능 측정**: 접속·첫 3D 장면·프레임 속도·조작 지연을 제보합니다. 기기와 브라우저, 장소, 첫 방문 또는 재방문 여부, 측정 중 한 동작을 알려 주세요. 수치와 단위가 있으면 추가해 주세요. 수치가 없어도 재현 순서를 적을 수 있습니다.
+3. 글을 확인한 뒤 GitHub에서 **Submit new issue**를 눌러 주세요. 측정 도구에서 가져온 텍스트도 게시 전에 검토해 주세요.
+
+스크린샷 첨부는 선택 사항입니다. 이미지와 주소창·탭·프로필 등에 공유 토큰, 계정·개인 정보, 비공개 URL이나 공유할 권한이 없는 자료가 없는지 먼저 확인하세요. 가려야 할 부분을 지운 뒤 **GitHub에 직접 첨부**해 주세요. 자동 첨부나 게시를 전제로 하지 않습니다.
+
+더 자세한 작성 예시는 [이슈 양식 안내](docs/community/ISSUE-FORMS.ko.md)를 확인해 주세요.
 
 ## 유지보수
 
 1. 중복과 출처를 확인하고 검토 범위를 한 지역 또는 기능으로 좁힙니다.
-2. 작은 유지보수 PR에서 기준 Blender·GLB와 수정 이력, 실제 테스트, 같은 카메라 렌더를 연결합니다. 지형·도로 겹침이 불확실하면 무리하게 배치하지 않습니다.
-3. 배포 검증 또는 보류 이유를 Issue와 개발기에 남깁니다. 자동 배정·예약 종료·권한 변경은 이 체계에 포함하지 않습니다.
+2. 작은 유지보수 PR에서 필요한 Blender·GLB, 변경 이력, 실제 테스트 결과 및 같은 카메라로 비교한 렌더를 연결합니다. 지형·도로 겹침이 불확실하면 무리하게 배치하지 않습니다.
+3. 배포 검증 또는 보류 이유를 이슈와 [개발기](docs/devlog/DEVLOG.ko.md)에 남깁니다. 자동 배정·예약 종료·권한 변경은 이 체계에 포함되지 않습니다.
 
-현재 외부 풀 리퀘스트(PR)는 받지 않습니다. 저장소 유지보수 PR은 [템플릿](.github/PULL_REQUEST_TEMPLATE.md)을 따릅니다. 이 문서는 포괄 라이선스를 새로 부여하지 않습니다. 데이터와 외부 자료는 각각의 [출처 안내](docs/data/SOURCES.ko.md)가 적용됩니다. [GitHub 이슈 양식 문법](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms).
+유지보수 PR은 [템플릿](.github/PULL_REQUEST_TEMPLATE.md)을 따릅니다. 이 문서는 새로운 포괄 라이선스나 접근 권한을 부여하지 않습니다. 데이터와 외부 자료는 각각의 [출처와 이용 조건](docs/data/SOURCES.ko.md)을 확인해 주세요. [GitHub 이슈 양식 문법](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms).

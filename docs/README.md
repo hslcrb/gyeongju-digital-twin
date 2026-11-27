@@ -380,7 +380,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 <a name="section-community"></a>
 
 <details>
-<summary>프로젝트 운영·기여 · Project & contribution · 運営・貢献 (5)</summary>
+<summary>프로젝트 운영·기여 · Project & contribution · 運営・貢献 (6)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
@@ -389,6 +389,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 | [경주 디지털 트윈 문서 편집 기준](community/EDITORIAL-GUIDE.ko.md) | [The Gyeongju Digital Twin editorial guide](community/EDITORIAL-GUIDE.en.md) | [慶州デジタルツイン 文書の編集ガイド](community/EDITORIAL-GUIDE.ja.md) |
 | [GitHub 이슈 양식 작성 안내](community/ISSUE-FORMS.ko.md) | [Guide to the issue forms](community/ISSUE-FORMS.en.md) | [Issue フォームの使い方](community/ISSUE-FORMS.ja.md) |
 | [문서 언어별 현황](community/LANGUAGE-COVERAGE.ko.md) | [Documentation language coverage](community/LANGUAGE-COVERAGE.en.md) | [ドキュメントの言語別対応状況](community/LANGUAGE-COVERAGE.ja.md) |
+| [이슈 양식 안내와 예시](community/ISSUE-FORMS.ko.md) | [Issue forms and examples](community/ISSUE-FORMS.en.md) | [Issue フォームと記入例](community/ISSUE-FORMS.ja.md) |
 
 </details>
 
