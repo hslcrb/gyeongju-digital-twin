@@ -1,0 +1,102 @@
+{
+  "isolatedFixture": {
+    "MSAA": 4,
+    "candidate": {
+      "x": 15.750662136169709,
+      "z": -2.2481129379909484,
+      "twinHeight": 0.5986578592170787,
+      "fieldHeight": 0.598537725139445,
+      "gap": 0.00012013407763367123,
+      "ok": true,
+      "blocked": true
+    },
+    "capture": [
+      {
+        "sample": {
+          "inside": 2,
+          "total": 51572,
+          "pools": 22,
+          "grounded": 2,
+          "minimum": -0.00012024771422147751,
+          "near": 978
+        },
+        "draws": 20,
+        "stable": {
+          "before": 22,
+          "after": 160,
+          "newlyAllocated": 138,
+          "ms": 243.5
+        },
+        "initialMs": 598.8999999985099
+      },
+      {
+        "sample": {
+          "inside": 0,
+          "total": 51550,
+          "pools": 22,
+          "grounded": 1,
+          "minimum": 9.415484964847565e-05,
+          "near": 971
+        },
+        "draws": 20,
+        "stable": {
+          "before": 22,
+          "after": 22,
+          "newlyAllocated": 0,
+          "ms": 245.60000000149012
+        },
+        "initialMs": 657.7999999970198
+      }
+    ]
+  },
+  "integrationRerun": {
+    "MSAA": 4,
+    "candidate": {
+      "x": 15.750662136169709,
+      "z": -2.2481129379909484,
+      "twinHeight": 0.5986578592170787,
+      "fieldHeight": 0.598537725139445,
+      "gap": 0.00012013407763367123,
+      "ok": true,
+      "blocked": true
+    },
+    "capture": [
+      {
+        "sample": {
+          "inside": 2,
+          "total": 51572,
+          "pools": 22,
+          "grounded": 2,
+          "minimum": -0.00012024771422147751,
+          "near": 978
+        },
+        "draws": 20,
+        "stable": {
+          "before": 22,
+          "after": 160,
+          "newlyAllocated": 138,
+          "ms": 258
+        },
+        "initialMs": 526.6000000014901
+      },
+      {
+        "sample": {
+          "inside": 0,
+          "total": 51550,
+          "pools": 22,
+          "grounded": 1,
+          "minimum": 9.415484964847565e-05,
+          "near": 971
+        },
+        "draws": 20,
+        "stable": {
+          "before": 22,
+          "after": 22,
+          "newlyAllocated": 0,
+          "ms": 309.8999999985099
+        },
+        "initialMs": 790
+      }
+    ]
+  }
+}

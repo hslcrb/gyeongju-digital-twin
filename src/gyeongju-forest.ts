@@ -1,4 +1,4 @@
-import {Box3,Color,DoubleSide,DataTexture,Group,InstancedMesh,LinearFilter,Matrix4,Mesh,MeshLambertMaterial,RedFormat,
+import {Box3,Color,DoubleSide,DataTexture,Group,LinearFilter,Matrix4,Mesh,MeshLambertMaterial,RedFormat,
   Object3D,Vector3,Vector4,type BufferGeometry,type Material,type MeshStandardMaterial,type Texture,type PerspectiveCamera,type WebGLRenderer} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
@@ -6,10 +6,12 @@ import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import woodland from '../data/gyerim-woodland.odbl.json';
 import {readForest,seed,treeSpecies,understoryCell,standAnchor,crownKey,crownProfile,type Species,type TreeSample} from './gyeongju-forest-data';
 import {regionalForestRanges} from './vegetation-distance';
+import {createForestInstanceBatches} from './forest-instance-batches';
+import {createForestClearance} from './forest-clearance';
 type Loader=(file:string)=>Promise<ArrayBuffer>;
 type Slice={geo:BufferGeometry;mat:Material|Material[];local:Matrix4};
 type Stock=Record<Species,Slice[]>;
-type Input={root:Group;renderer:WebGLRenderer;load:Loader;draw:()=>void;report?:(status:string)=>void};
+type Input={root:Group;renderer:WebGLRenderer;load:Loader;draw:()=>void;initialWorld?:Iterable<Group>;groundHeight?:(x:number,z:number)=>number;report?:(status:string)=>void};
 
 const refreshMetres=64;
 const guardMetres=96;
@@ -81,19 +83,12 @@ function nearStock(renderer:WebGLRenderer,load:Loader):Promise<Stock>{
 }
 
 const pose=new Object3D(), local=new Matrix4(), color=new Color();
-function put(tree:TreeSample,sampleScale:number,widthScale:number,baseH=tree.h){
+function put(tree:TreeSample,sampleScale:number,widthScale:number,baseH=tree.h,yaw=seed(tree.i,tree.j,4)*Math.PI*2){
   pose.position.set(tree.x*.001,baseH*.001,-tree.y*.001);
-  pose.rotation.set(0,seed(tree.i,tree.j,4)*Math.PI*2,0);
+  pose.rotation.set(0,yaw,0);
   pose.scale.set(sampleScale*widthScale,sampleScale,sampleScale*widthScale);
   pose.updateMatrix();
   return pose.matrix;
-}
-
-function clearInstances(group:Group) {
-  for(const child of [...group.children]){
-    const mesh=child as InstancedMesh;
-    mesh.dispose();group.remove(child);
-  }
 }
 
 /** Keep the authored depth/alpha test; screen-door fade only the added detail.
@@ -117,7 +112,7 @@ function fadeDetail(mat:Material,range:readonly [number,number]){
   mat.customProgramCacheKey=()=>key()+'|regional-detail:'+range.join('/');
 }
 
-export async function createGyeongjuForest({root,renderer,load,draw,report}:Input){
+export async function createGyeongjuForest({root,renderer,load,draw,initialWorld,groundHeight,report}:Input){
   const [coverage,stock]=await Promise.all([load('gyeongju-forest.bin'),readLeafStock(load)]);
   const field=readForest(coverage);
   const proxyStock=stock.mesh;
@@ -125,15 +120,61 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
   group.name='Gyeongju · ESA 2021 tree cover';
   group.add(low,mid,understory,near);
   root.add(group);
+  const batches=createForestInstanceBatches(),clearance=createForestClearance();
+  for(const layer of initialWorld??[])clearance.add(layer);
   const localGround=new Map<string,{rect:readonly [number,number,number,number];height:(x:number,z:number)=>number}>();
-  function transformCrown(t:TreeSample){
-    const {height,width}=crownProfile(t);
-    const x=t.x*.001,z=-t.y*.001;
-    let level=t.h;
-    for(const {rect:[minX,minZ,maxX,maxZ],height} of localGround.values()){
-      if(x>minX&&x<maxX&&z>minZ&&z<maxZ){level=height(x,z)*1000;break;}
+  type Placement={h:number;height:number;width:number;yaw:number};
+  const placement=new Map<number,{x:number;z:number;value:Placement|null}>();
+  const widthBound={} as Record<Species,number>;
+  stock.closeOak.computeBoundingBox();
+  for(const kind of treeSpecies){
+    // Enclose each permanent Blender crown in all horizontal rotations,
+    // with additional allowance for the full-detail crown and its branches.
+    widthBound[kind]=kind==='cherry'?.96:kind==='oak'?.76:.58;
+    if(kind==='oak'){
+      const {min,max}=stock.closeOak.boundingBox!;
+      widthBound[kind]=Math.max(widthBound[kind],Math.hypot(Math.max(-min.x,max.x),Math.max(-min.z,max.z)));
     }
-    return put(t,height*.001,width,level);
+    for(const tier of leafTiers){
+      const geo=proxyStock[tier][kind];
+      geo.computeBoundingBox();
+      const {min,max}=geo.boundingBox!;
+      widthBound[kind]=Math.max(widthBound[kind],Math.hypot(Math.max(-min.x,max.x),Math.max(-min.z,max.z)));
+    }
+  }
+  function stablePlacement(t:TreeSample){
+    // Forest data is bounded to 5,000 cells; j is 11*j+salt.
+    const key=t.i*65536+t.j;
+    const prior=placement.get(key);
+    if(prior!==undefined)return prior.value;
+    const {height,width}=crownProfile(t),x=t.x*.001,z=-t.y*.001;
+    let sample=groundHeight;
+    for(const {rect:[minX,minZ,maxX,maxZ],height} of localGround.values()){
+      if(x>minX&&x<maxX&&z>minZ&&z<maxZ){sample=height;break;}
+    }
+    // Anchor the trunk base on the highest actual contact sample under its
+    // immediate support. Discard an unstable rim rather than float above it.
+    const d=Math.min(.00029,height*.000023);
+    const center=sample?.(x,z);
+    const valid=center!==undefined&&Number.isFinite(center)&&(t.h<=3||center>0);
+    const ground=valid?center:t.h*.001;
+    const contacts=valid&&sample?[ground,sample(x-d,z),sample(x+d,z),sample(x,z-d),sample(x,z+d)].filter(Number.isFinite):[ground];
+    const top=Math.max(...contacts);
+    // Avoid perching an entire trunk on the uphill corner of a steep
+    // root pad. The center remains on/above the surface; a modest uphill
+    // root contact can naturally be partly embedded.
+    const anchor=Math.min(top,ground+.00012);
+    const blocked=top-ground>.00042||clearance.blocked(x,z,anchor,height*.001,height*.001*width*widthBound[t.species]+.00008);
+    const level=blocked?null:{h:anchor*1000,height,width,yaw:seed(t.i,t.j,4)*Math.PI*2};
+    // Preserve fixed identity across tiers and cap exploration memory.
+    if(placement.size>=100000)placement.clear();
+    placement.set(key,{x,z,value:level});
+    return level;
+  }
+  function transformCrown(t:TreeSample){
+    const placed=stablePlacement(t);
+    if(placed)return put(t,placed.height*.001,placed.width,placed.h,placed.yaw);
+    const {height,width}=crownProfile(t);return put(t,height*.001,width);
   }
   const silhouette=()=>new MeshLambertMaterial({map:stock.atlas,side:DoubleSide,alphaTest:.24});
   const lowMat=silhouette(),midMat=silhouette(),underMat=silhouette(),oakLeafMat=silhouette();
@@ -147,14 +188,13 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
     for(const kind of treeSpecies){
       const batch=trees.filter(t=>t.species===kind);
       if(!batch.length)continue;
-      const mesh=new InstancedMesh(proxyStock[tier][kind],material,batch.length);
+      const mesh=batches.get(tier+':'+kind,group,proxyStock[tier][kind],material,batch.length);
       for(let k=0;k<batch.length;k++){
         const t=batch[k],n=seed(t.i,t.j,12);
         mesh.setMatrixAt(k,transformCrown(t));
         mesh.setColorAt(k,color.setScalar(.79+.32*n));
       }
-      mesh.computeBoundingSphere();
-      group.add(mesh);
+      batches.commit(mesh);
     }
   }
 
@@ -180,20 +220,20 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
       if(x>=west&&x<=east&&y>=south&&y<=north)return false;
     for(const polygons of localWoodPolygons.values())for(const {outer,holes,bounds:[minX,minY,maxX,maxY]} of polygons)
       if(x>=minX&&x<=maxX&&y>=minY&&y<=maxY&&inRing(x,y,outer)&&!holes.some(hole=>inRing(x,y,hole)))return false;
-    if(!gyerimReady||x<487||x>771||y< -103||y>140)return true;
+    if(!gyerimReady||x<487||x>771||y< -103||y>140)return stablePlacement(tree)!==null;
     let inside=false;
     for(let i=1;i<outline.length;i++){
       const [ax,ay]=outline[i-1],[bx,by]=outline[i];
       if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;
     }
-    return !inside;
+    return !inside&&stablePlacement(tree)!==null;
   };
   const allFarTrees:TreeSample[]=[];
   for(let j=0;j<field.rows;j+=7)for(let i=0;i<field.cols;i+=7){
     const sample=standAnchor(field,i,j,7);if(sample)allFarTrees.push(sample);
   }
   const primaryKeys=new Set(allFarTrees.map(crownKey));
-  let farTrees=allFarTrees;
+  let farTrees=allFarTrees.filter(keep);
   silhouettes(low,farTrees,lowMat,'far');
   const texW=Math.ceil(field.cols/2),texH=Math.ceil(field.rows/2);
   const raster=new Uint8Array(texW*texH);
@@ -289,12 +329,23 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
     if(altitude<475&&!detailAttempted){
       detailAttempted=true;
       void nearStock(renderer,load).then(models=>{
+        // Published stock fits the reserved envelope. A future asset may
+        // be wider; reconcile its exclusion before drawing that detail.
+        const bounds=new Box3();
+        let changed=false;
+        for(const species of treeSpecies)for(const {geo,local} of models[species]){
+          if(!geo.boundingBox)geo.computeBoundingBox();
+          bounds.copy(geo.boundingBox!).applyMatrix4(local);
+          const radius=Math.hypot(Math.max(-bounds.min.x,bounds.max.x),Math.max(-bounds.min.z,bounds.max.z));
+          if(radius>widthBound[species]){widthBound[species]=radius;changed=true;}
+        }
         nearModels=models;
-        if(camera)refresh(camera,true);
+        if(changed){placement.clear();refreshLocalPlanting();}
+        else if(camera)refresh(camera,true);
         draw();
       }).catch(()=>report?.('mapped'));
     }
-    clearInstances(mid);clearInstances(near);clearInstances(understory);
+    batches.hide(mid);batches.hide(near);batches.hide(understory);
     stats.mid=stats.near=stats.under=0;
     if(altitude<ranges.mid[1]+guardMetres){
       const medium=localSamples(x,y,2,ranges.mid[1]+guardMetres,medPick);
@@ -314,17 +365,16 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
           const selected=picks.filter(t=>t.species===species);
           if(!selected.length)continue;
           const parts=species==='oak'?[...nearModels.oak,{geo:stock.closeOak,mat:oakLeafMat,local:new Matrix4()}]:nearModels[species];
-          for(const {geo,mat,local:geometryLocal} of parts){
+          for(const [index,{geo,mat,local:geometryLocal}] of parts.entries()){
             for(const m of Array.isArray(mat)?mat:[mat])if(m!==oakLeafMat&&!fadedParts.has(m)){
               fadeDetail(m,ranges.near);fadedParts.add(m);
             }
-            const batch=new InstancedMesh(geo,mat,selected.length);
+            const batch=batches.get('near:'+species+':'+index,near,geo,mat,selected.length);
             for(let i=0;i<selected.length;i++){
               const t=selected[i];
               batch.setMatrixAt(i,local.multiplyMatrices(transformCrown(t),geometryLocal));
             }
-            batch.computeBoundingSphere();
-            near.add(batch);
+            batches.commit(batch);
           }
         }
         stats.near=picks.length;
@@ -359,16 +409,34 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
       if(localGround.has(key))return;
       localGround.set(key,source);
     }else if(!localGround.delete(key))return;
-    refreshLocalPlanting();
+    invalidatePlacement();
   }
   function refreshLocalPlanting(){
-    farTrees=gyerimReady||roadInterior||localPlanting.size||localWoodPolygons.size?allFarTrees.filter(keep):allFarTrees;
-    clearInstances(low);silhouettes(low,farTrees,lowMat,'far');stats.far=farTrees.length;
+    farTrees=allFarTrees.filter(keep);
+    batches.hide(low);silhouettes(low,farTrees,lowMat,'far');stats.far=farTrees.length;
     if(camera)refresh(camera,true);
   }
   function setRoadPlantingMask(mask:(x:number,y:number)=>boolean){
     if(roadInterior===mask)return;
     roadInterior=mask;refreshLocalPlanting();
   }
-  return {update:refresh,decorate,setRoadPlantingMask,setLocalWoodland,setLocalPlanting,setLocalPlantingPolygons,clearLocalPlantingPolygons,setLocalGround,coverage:field.coverage,stats};
+  let scheduled=0;
+  function invalidatePlacement(dirty?:Box3){
+    // Only roots close enough for that layer to reach them need resampling.
+    // 0.12 km exceeds the validated crown envelope and root contact radius.
+    if(dirty)for(const [id,{x,z}] of placement){
+      if(x>=dirty.min.x-.12&&x<=dirty.max.x+.12&&z>=dirty.min.z-.12&&z<=dirty.max.z+.12)placement.delete(id);
+    }else placement.clear();
+    if(scheduled)return;
+    scheduled=requestAnimationFrame(()=>{
+      scheduled=0;refreshLocalPlanting();draw();
+    });
+  }
+  function protectWorld(layer:Group,groundChanged=false){
+    const dirty=new Box3();
+    const architectureChanged=clearance.add(layer,dirty);
+    if(groundChanged)dirty.union(new Box3().setFromObject(layer));
+    if(architectureChanged||groundChanged)invalidatePlacement(dirty.isEmpty()?undefined:dirty);
+  }
+  return {update:refresh,decorate,protectWorld,batchStats:batches.stats,setRoadPlantingMask,setLocalWoodland,setLocalPlanting,setLocalPlantingPolygons,clearLocalPlantingPolygons,setLocalGround,coverage:field.coverage,stats};
 }

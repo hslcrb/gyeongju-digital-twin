@@ -225,6 +225,8 @@ function draw(){
         const detail=[forest.stats.far,forest.stats.mid,forest.stats.near].join('/');
         if(map.dataset.forestTrees!==detail)map.dataset.forestTrees=detail;
         map.dataset.forestUnderstory=String(forest.stats.under);
+        const gpu=String(forest.batchStats.allocated);
+        if(map.dataset.forestGPUAllocations!==gpu)map.dataset.forestGPUAllocations=gpu;
       }
       camera.updateMatrixWorld();
       const seaMoving=eastSea.frame(now,camera,document.hidden,reducedSeaMotion.matches);
@@ -563,7 +565,8 @@ const world=createContinuousWorld(cityRoot,
         ?()=>model.visible&&mounted.has('geunhwa-middle-exterior.glb')&&plantedRoadTiles.every(name=>mounted.get(name)?.visible)
         :spec.asset==='cheoksa-north-rock.glb'?()=>mounted.has('gampo.glb')&&model.visible
         :spec.asset===DONG_TOLL_ASSET?()=>model.visible:undefined};
-      if(flightTerrain.add(model,groundSource)||addedGround){
+      const modelGroundChanged=flightTerrain.add(model,groundSource)||addedGround;
+      if(modelGroundChanged){
         redrapeAdministrative();
         flight.sync();
       }
@@ -748,6 +751,16 @@ const world=createContinuousWorld(cityRoot,
         map.dataset.nogokRail=railBridge.visible?'verified':'fallback';
       }
       batchStaticWorldMeshRepeats(spec.asset,model);
+      forest?.protectWorld(model,modelGroundChanged);
+      // These accepted terrain layers can become active after their own load.
+      if(forest&&plantedRoadTiles.includes(spec.asset)&&plantedRoadTiles.every(name=>mounted.get(name)?.visible)){
+        const schoolGround=mounted.get('geunhwa-continuous-grade.glb');
+        if(schoolGround?.visible)forest.protectWorld(schoolGround,true);
+      }
+      if(forest&&spec.asset==='gampo.glb'){
+        const coastalGround=mounted.get('cheoksa-north-rock.glb');
+        if(coastalGround?.visible)forest.protectWorld(coastalGround,true);
+      }
       for(const name of shading)exteriorNight.install(name,mounted.get(name)!);
       if(plantedRoadTiles.includes(spec.asset))syncRoadPlanting();
     }else{
@@ -975,7 +988,7 @@ async function openModel(){
       map.dataset.forest='loading';
       try {
         const {createGyeongjuForest}=await import('./gyeongju-forest');
-        forest=await createGyeongjuForest({root:cityRoot,renderer,draw,
+        forest=await createGyeongjuForest({root:cityRoot,renderer,draw,initialWorld:mounted.values(),groundHeight:flightTerrain.height,
           load:async file=>(await modelResponse(file,'esa-v200-forest-v1')).response.arrayBuffer(),
           report:status=>{map.dataset.forest=status;},
         });
