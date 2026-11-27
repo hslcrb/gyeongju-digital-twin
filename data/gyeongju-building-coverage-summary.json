@@ -1,0 +1,33 @@
+{
+  "referenceTimestamp": "2026-11-24T21:21:23Z",
+  "referenceSha256": "3ce3f69307ad1b78c493882c97f3640be715614996d23277a06ff6002075c1b8",
+  "comparison": "regional, city-detail and Gampo source data only; independent landmark meshes are not included; no-match candidate is not a missing visible building assertion",
+  "schema": [
+    "osmID",
+    "buildingTag",
+    "class",
+    "iou_or_coverage",
+    "eastM",
+    "northM",
+    "sourceLevels",
+    "sourceHeightM",
+    "existingSources",
+    "nearSourceIDs"
+  ],
+  "classCounts": {
+    "no-match-in-base-sources": 3756,
+    "apartments:no-match-in-base-sources": 730,
+    "shape-consistent-id": 4020,
+    "apartments:shape-consistent-id": 90,
+    "shape-review-id": 38,
+    "apartments:shape-review-id": 4
+  },
+  "existingSourceIDCount": 4069,
+  "existingSourceCounts": {
+    "regional source": 2189,
+    "city source": 4000,
+    "Gampo source": 63
+  },
+  "apartmentRows": 246,
+  "municipalWorkbookSha256": "96188b43a3dfd9e1f4ef97cd32b36a0b2b37d735941df88f646dbb83f5af64a2"
+}
