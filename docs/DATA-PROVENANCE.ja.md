@@ -55,3 +55,7 @@ node --test tests/data-provenance-manifest.test.mts
 ```
 
 Gitオブジェクトのない検証フォルダーでは、確認済みの`パス<TAB>blob SHA<TAB>バイト数`の一覧と該当コミットの正確なファイルを`--tree-tsv <一覧> --files <検証フォルダー>`で指定できる。サイズまたは内容が違えば出力しない。参照一覧は固定コミット用の[別インデックス](../scripts/data-provenance-evidence.json)であり、新しいコミットへ移るときにファイル名が同じという理由だけで既存の根拠を流用しない。
+
+## 出典と利用条件を照合する
+
+[ライセンスと再利用の案内](../LICENSE.ja.md)は、自作部分に一括の再利用許諾を新設せず、OSM、Copernicus DEM、WorldCover、Poly Haven、同梱トランスコーダー、恒星データを区別しています。[ファイル別の検証資料](gyeongju-data-provenance-7184082.json)は基準時点の253ファイルの内容を固定しています。追加のWebGL静止画には[個別の撮影記録](../data/photo-essay-provenance.json)があります。慶州の公式建築物台帳原票は引き続き未取得です。

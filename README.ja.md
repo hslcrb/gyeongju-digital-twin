@@ -39,4 +39,4 @@
 
 REMINEの皆さんもようこそ。[プロジェクト概要と制作の経緯](docs/FAQ.ja.md)
 
-[Blender 原本](docs/BLENDER-DOWNLOAD.ja.md) · [データの出典・建築物台帳の範囲](docs/DATA-PROVENANCE.ja.md) · [開発記録](docs/DEVLOG.ja.md)
+[Blender 原本](docs/BLENDER-DOWNLOAD.ja.md) · [データの出典・建築物台帳の範囲](docs/DATA-PROVENANCE.ja.md) · [開発記録](docs/DEVLOG.ja.md) · [ライセンスと再利用](LICENSE.ja.md)

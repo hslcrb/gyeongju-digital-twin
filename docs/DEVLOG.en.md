@@ -137,3 +137,7 @@ These editions preserve the baseline paragraphs, tables, dates, measurements and
 These editions preserve the baseline paragraphs, tables, dates, measurements and reproduction commands while translating the place, terrain, rendering and operations notes. Readers can switch between editions and the source. Executable code is unchanged; only explanatory comments and diagram wording may be translated. The [language inventory](LANGUAGE-COVERAGE.en.md) lists 199 paired editions, one companion-only devlog, and 33 pending baseline topics. The app, models and hosting settings did not change.
 
 The three README editions now separate the three reasons for making it—a fan birthday tribute, sharing Gyeongju, and the fun of building it—from what visitors can see and how the project was built. Each retains one lead image and the independent-project note.
+
+## November 27★, 2026: separate licensing from source provenance
+
+Public access is not the same as permission for reuse outside GitHub. The [licensing and reuse notice](../LICENSE.en.md) separates project-authored files, third-party assets and reference imagery. It links the 253-file baseline inventory and the new WebGL capture evidence. Official building-register originals remain unavailable. No new blanket grant was made.

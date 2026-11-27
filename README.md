@@ -39,4 +39,4 @@ PC에서는 `G` 보행, `F` 비행, `W/A/S/D` 이동. 모바일에서는 하단 
 
 리마인(REMINE) 여러분도 환영합니다. [프로젝트 소개와 제작 과정](docs/FAQ.ko.md)
 
-[Blender 원본](docs/BLENDER-DOWNLOAD.ko.md) · [데이터 출처·건축물대장 확인 범위](docs/DATA-PROVENANCE.ko.md) · [개발기](docs/DEVLOG.ko.md)
+[Blender 원본](docs/BLENDER-DOWNLOAD.ko.md) · [데이터 출처·건축물대장 확인 범위](docs/DATA-PROVENANCE.ko.md) · [개발기](docs/DEVLOG.ko.md) · [라이선스·재사용 안내](LICENSE.md)
