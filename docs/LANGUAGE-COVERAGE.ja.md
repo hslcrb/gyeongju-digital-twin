@@ -2,7 +2,7 @@
 
 [한국어](LANGUAGE-COVERAGE.ko.md) · [English](LANGUAGE-COVERAGE.en.md) · 日本語
 
-基準の233件のうち、133件に英語版と日本語版があります。開発記録1件は概要版で、残る99件は両言語への翻訳が終わっていません。
+基準の233件のうち、166件に英語版と日本語版があります。開発記録1件は概要版で、残る66件は両言語への翻訳が終わっていません。
 
 基準ブランチのMarkdown原文を漏れなく追跡しています。「未翻訳」は原文のみです。英語・日本語の開発記録は韓国語の全履歴の完訳ではなく、短い概要版です。静止画一覧では地図を検索しやすいよう、個別の地名を韓国語で残している箇所があります。
 
@@ -40,27 +40,27 @@
 | [`docs/BOMUN-NORTH-SHORE.ko.md`](BOMUN-NORTH-SHORE.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/BOMUN-NORTH-VERGE.ko.md`](BOMUN-NORTH-VERGE.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/BOMUN-PAVILION-EXTERIOR.ko.md`](BOMUN-PAVILION-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/BOMUN-STAGE-EXTERIOR.ko.md`](BOMUN-STAGE-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/BOMUN-STAGE-EXTERIOR.ko.md`](BOMUN-STAGE-EXTERIOR.ko.md) | [読む](BOMUN-STAGE-EXTERIOR.en.md) | [読む](BOMUN-STAGE-EXTERIOR.ja.md) |
 | [`docs/BOMUN-TWO-TOWER-EXTERIORS.ko.md`](BOMUN-TWO-TOWER-EXTERIORS.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/BOMUN-WATER.ko.md`](BOMUN-WATER.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/BOMUN-WEST-LAKESIDE.ko.md`](BOMUN-WEST-LAKESIDE.ko.md) | [読む](BOMUN-WEST-LAKESIDE.en.md) | [読む](BOMUN-WEST-LAKESIDE.ja.md) |
-| [`docs/BONGGIL-LANDWARD-SANDSCAPE.ko.md`](BONGGIL-LANDWARD-SANDSCAPE.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/BONGHWANGDAE-EXTERIOR.ko.md`](BONGHWANGDAE-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/BONGGIL-LANDWARD-SANDSCAPE.ko.md`](BONGGIL-LANDWARD-SANDSCAPE.ko.md) | [読む](BONGGIL-LANDWARD-SANDSCAPE.en.md) | [読む](BONGGIL-LANDWARD-SANDSCAPE.ja.md) |
+| [`docs/BONGHWANGDAE-EXTERIOR.ko.md`](BONGHWANGDAE-EXTERIOR.ko.md) | [読む](BONGHWANGDAE-EXTERIOR.en.md) | [読む](BONGHWANGDAE-EXTERIOR.ja.md) |
 | [`docs/BROWSER-TYPESCRIPT.ko.md`](BROWSER-TYPESCRIPT.ko.md) | [読む](BROWSER-TYPESCRIPT.en.md) | [読む](BROWSER-TYPESCRIPT.ja.md) |
 | [`docs/BUILDING-NIGHT-LIGHTING.ko.md`](BUILDING-NIGHT-LIGHTING.ko.md) | [読む](BUILDING-NIGHT-LIGHTING.en.md) | [読む](BUILDING-NIGHT-LIGHTING.ja.md) |
-| [`docs/BUKCHEON-FLOWER-VERGE.ko.md`](BUKCHEON-FLOWER-VERGE.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/BUKCHEON-FLOWER-VERGE.ko.md`](BUKCHEON-FLOWER-VERGE.ko.md) | [読む](BUKCHEON-FLOWER-VERGE.en.md) | [読む](BUKCHEON-FLOWER-VERGE.ja.md) |
 | [`docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md`](BULGUK-KINDERGARTEN-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/BULGUKSA-TERRAIN-SEAM.ko.md`](BULGUKSA-TERRAIN-SEAM.ko.md) | [読む](BULGUKSA-TERRAIN-SEAM.en.md) | [読む](BULGUKSA-TERRAIN-SEAM.ja.md) |
 | [`docs/BULGUKSA.ko.md`](BULGUKSA.ko.md) | [読む](BULGUKSA.en.md) | [読む](BULGUKSA.ja.md) |
 | [`docs/BUNHWANGSA.ko.md`](BUNHWANGSA.ko.md) | [読む](BUNHWANGSA.en.md) | [読む](BUNHWANGSA.ja.md) |
 | [`docs/CAFE-NEUNG-FRONTAGE.ko.md`](CAFE-NEUNG-FRONTAGE.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/CENTRAL-MARKET-PUBLIC-ARCADE.ko.md`](CENTRAL-MARKET-PUBLIC-ARCADE.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/CHEOKSA-NORTH-ROCK.ko.md`](CHEOKSA-NORTH-ROCK.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/CENTRAL-MARKET-PUBLIC-ARCADE.ko.md`](CENTRAL-MARKET-PUBLIC-ARCADE.ko.md) | [読む](CENTRAL-MARKET-PUBLIC-ARCADE.en.md) | [読む](CENTRAL-MARKET-PUBLIC-ARCADE.ja.md) |
+| [`docs/CHEOKSA-NORTH-ROCK.ko.md`](CHEOKSA-NORTH-ROCK.ko.md) | [読む](CHEOKSA-NORTH-ROCK.en.md) | [読む](CHEOKSA-NORTH-ROCK.ja.md) |
 | [`docs/CHEOMSEONGDAE.ko.md`](CHEOMSEONGDAE.ko.md) | [読む](CHEOMSEONGDAE.en.md) | [読む](CHEOMSEONGDAE.ja.md) |
 | [`docs/CHEONBUK-COMMUNITY.ko.md`](CHEONBUK-COMMUNITY.ko.md) | [読む](CHEONBUK-COMMUNITY.en.md) | [読む](CHEONBUK-COMMUNITY.ja.md) |
 | [`docs/CHEONGUN-PAGODAS.ko.md`](CHEONGUN-PAGODAS.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/CHEONMACHONG-PORTAL.ko.md`](CHEONMACHONG-PORTAL.ko.md) | [読む](CHEONMACHONG-PORTAL.en.md) | [読む](CHEONMACHONG-PORTAL.ja.md) |
-| [`docs/CITY-DETAIL.ko.md`](CITY-DETAIL.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/CITY-DETAIL.ko.md`](CITY-DETAIL.ko.md) | [読む](CITY-DETAIL.en.md) | [読む](CITY-DETAIL.ja.md) |
 | [`docs/CONTINUOUS-WORLD.ko.md`](CONTINUOUS-WORLD.ko.md) | [読む](CONTINUOUS-WORLD.en.md) | [読む](CONTINUOUS-WORLD.ja.md) |
 | [`docs/DAEREUNGWON-EXTERIOR.ko.md`](DAEREUNGWON-EXTERIOR.ko.md) | [読む](DAEREUNGWON-EXTERIOR.en.md) | [読む](DAEREUNGWON-EXTERIOR.ja.md) |
 | [`docs/DAEREUNGWON-STONEWALL.ko.md`](DAEREUNGWON-STONEWALL.ko.md) | [読む](DAEREUNGWON-STONEWALL.en.md) | [読む](DAEREUNGWON-STONEWALL.ja.md) |
@@ -88,20 +88,20 @@
 | [`docs/GAMPO-CORRIDOR.ko.md`](GAMPO-CORRIDOR.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/GAMPO-MARKET-MESH-PRECISION.ko.md`](GAMPO-MARKET-MESH-PRECISION.ko.md) | [読む](GAMPO-MARKET-MESH-PRECISION.en.md) | [読む](GAMPO-MARKET-MESH-PRECISION.ja.md) |
 | [`docs/GAMPO-NATURE.ko.md`](GAMPO-NATURE.ko.md) | [読む](GAMPO-NATURE.en.md) | [読む](GAMPO-NATURE.ja.md) |
-| [`docs/GAMPO-OFFICE.ko.md`](GAMPO-OFFICE.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/GAMPO-OFFICE.ko.md`](GAMPO-OFFICE.ko.md) | [読む](GAMPO-OFFICE.en.md) | [読む](GAMPO-OFFICE.ja.md) |
 | [`docs/GAMPO-PUBLIC-MARKET.ko.md`](GAMPO-PUBLIC-MARKET.ko.md) | [読む](GAMPO-PUBLIC-MARKET.en.md) | [読む](GAMPO-PUBLIC-MARKET.ja.md) |
 | [`docs/GAMPO-ROAD-MESH.ko.md`](GAMPO-ROAD-MESH.ko.md) | [読む](GAMPO-ROAD-MESH.en.md) | [読む](GAMPO-ROAD-MESH.ja.md) |
 | [`docs/GAMPO-SOUTH-BREAKWATER.ko.md`](GAMPO-SOUTH-BREAKWATER.ko.md) | [読む](GAMPO-SOUTH-BREAKWATER.en.md) | [読む](GAMPO-SOUTH-BREAKWATER.ja.md) |
 | [`docs/GAMPO-WATER-GEOMETRY.ko.md`](GAMPO-WATER-GEOMETRY.ko.md) | [読む](GAMPO-WATER-GEOMETRY.en.md) | [読む](GAMPO-WATER-GEOMETRY.ja.md) |
 | [`docs/GAMPO-YONGGUL.ko.md`](GAMPO-YONGGUL.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/GAMPO-YONGOREUM-PLAZA.ko.md`](GAMPO-YONGOREUM-PLAZA.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/GAMPO-YONGOREUM-PLAZA.ko.md`](GAMPO-YONGOREUM-PLAZA.ko.md) | [読む](GAMPO-YONGOREUM-PLAZA.en.md) | [読む](GAMPO-YONGOREUM-PLAZA.ja.md) |
 | [`docs/GAMPO.ko.md`](GAMPO.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/GEUMJANGDAE-PAVILION.ko.md`](GEUMJANGDAE-PAVILION.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/GEUNHWA-EARTH-FIELD.ko.md`](GEUNHWA-EARTH-FIELD.ko.md) | [読む](GEUNHWA-EARTH-FIELD.en.md) | [読む](GEUNHWA-EARTH-FIELD.ja.md) |
 | [`docs/GEUNHWA-GRADE.ko.md`](GEUNHWA-GRADE.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/GEUNHWA-MIDDLE-EXTERIOR.ko.md`](GEUNHWA-MIDDLE-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/GPU-INSTANCING-PAIRED-FOREST.ko.md`](GPU-INSTANCING-PAIRED-FOREST.ko.md) | [読む](GPU-INSTANCING-PAIRED-FOREST.en.md) | [読む](GPU-INSTANCING-PAIRED-FOREST.ja.md) |
-| [`docs/GWANSEONG-PINE-EDGE.ko.md`](GWANSEONG-PINE-EDGE.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/GWANSEONG-PINE-EDGE.ko.md`](GWANSEONG-PINE-EDGE.ko.md) | [読む](GWANSEONG-PINE-EDGE.en.md) | [読む](GWANSEONG-PINE-EDGE.ja.md) |
 | [`docs/GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md`](GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md) | [読む](GYEONGJU-ARTS-CENTER-EXTERIOR.en.md) | [読む](GYEONGJU-ARTS-CENTER-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md`](GYEONGJU-BUILDINGS-COVERAGE.ko.md) | [読む](GYEONGJU-BUILDINGS-COVERAGE.en.md) | [読む](GYEONGJU-BUILDINGS-COVERAGE.ja.md) |
 | [`docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md`](GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
@@ -112,14 +112,14 @@
 | [`docs/GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md`](GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/GYEONGJU-CIVIC-STADIUM-EXTERIOR.ko.md`](GYEONGJU-CIVIC-STADIUM-EXTERIOR.ko.md) | [読む](GYEONGJU-CIVIC-STADIUM-EXTERIOR.en.md) | [読む](GYEONGJU-CIVIC-STADIUM-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md`](GYEONGJU-EUPSEONG-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/GYEONGJU-EXPRESSWAYS.ko.md`](GYEONGJU-EXPRESSWAYS.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/GYEONGJU-EXPRESSWAYS.ko.md`](GYEONGJU-EXPRESSWAYS.ko.md) | [読む](GYEONGJU-EXPRESSWAYS.en.md) | [読む](GYEONGJU-EXPRESSWAYS.ja.md) |
 | [`docs/GYEONGJU-FORESTS.ko.md`](GYEONGJU-FORESTS.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/GYEONGJU-HICO-EXTERIOR.ko.md`](GYEONGJU-HICO-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/GYEONGJU-HICO-EXTERIOR.ko.md`](GYEONGJU-HICO-EXTERIOR.ko.md) | [読む](GYEONGJU-HICO-EXTERIOR.en.md) | [読む](GYEONGJU-HICO-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md`](GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/GYEONGJU-MUSEUM-EXTERIOR.ko.md`](GYEONGJU-MUSEUM-EXTERIOR.ko.md) | [読む](GYEONGJU-MUSEUM-EXTERIOR.en.md) | [読む](GYEONGJU-MUSEUM-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md`](GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/GYEONGJU-POST-OFFICE-EXTERIOR.ko.md`](GYEONGJU-POST-OFFICE-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md`](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/GYEONGJU-POST-OFFICE-EXTERIOR.ko.md`](GYEONGJU-POST-OFFICE-EXTERIOR.ko.md) | [読む](GYEONGJU-POST-OFFICE-EXTERIOR.en.md) | [読む](GYEONGJU-POST-OFFICE-EXTERIOR.ja.md) |
+| [`docs/GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md`](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md) | [読む](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.en.md) | [読む](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ja.md) |
 | [`docs/GYEONGJU-SIPWONPPANG-FRONTAGE.ko.md`](GYEONGJU-SIPWONPPANG-FRONTAGE.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/GYEONGJU-SKY-ATLAS.ko.md`](GYEONGJU-SKY-ATLAS.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/GYEONGJU-STATION-EXTERIOR.ko.md`](GYEONGJU-STATION-EXTERIOR.ko.md) | [読む](GYEONGJU-STATION-EXTERIOR.en.md) | [読む](GYEONGJU-STATION-EXTERIOR.ja.md) |
@@ -133,11 +133,11 @@
 | [`docs/GYERIM-WOODLAND.ko.md`](GYERIM-WOODLAND.ko.md) | [読む](GYERIM-WOODLAND.en.md) | [読む](GYERIM-WOODLAND.ja.md) |
 | [`docs/GYOCHON-CHOI-EXTERIOR.ko.md`](GYOCHON-CHOI-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/HASEO-JINRI-SHINGLE.ko.md`](HASEO-JINRI-SHINGLE.ko.md) | [読む](HASEO-JINRI-SHINGLE.en.md) | [読む](HASEO-JINRI-SHINGLE.ja.md) |
-| [`docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md`](HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md`](HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md) | [読む](HWANGNAM-BREAD-MAIN-EXTERIOR.en.md) | [読む](HWANGNAM-BREAD-MAIN-EXTERIOR.ja.md) |
 | [`docs/HWANGNAM-CIVIC.ko.md`](HWANGNAM-CIVIC.ko.md) | [読む](HWANGNAM-CIVIC.en.md) | [読む](HWANGNAM-CIVIC.ja.md) |
-| [`docs/HWANGNAM-JJONDEUGI-SIGN.ko.md`](HWANGNAM-JJONDEUGI-SIGN.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/HWANGNAM-JJONDEUGI-SIGN.ko.md`](HWANGNAM-JJONDEUGI-SIGN.ko.md) | [読む](HWANGNAM-JJONDEUGI-SIGN.en.md) | [読む](HWANGNAM-JJONDEUGI-SIGN.ja.md) |
 | [`docs/HWANGNAM-SAND-STOREFRONT.ko.md`](HWANGNAM-SAND-STOREFRONT.ko.md) | [読む](HWANGNAM-SAND-STOREFRONT.en.md) | [読む](HWANGNAM-SAND-STOREFRONT.ja.md) |
-| [`docs/HWANGNAMGWAN.ko.md`](HWANGNAMGWAN.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/HWANGNAMGWAN.ko.md`](HWANGNAMGWAN.ko.md) | [読む](HWANGNAMGWAN.en.md) | [読む](HWANGNAMGWAN.ja.md) |
 | [`docs/HWANGNYONG-HISTORY-CENTER.ko.md`](HWANGNYONG-HISTORY-CENTER.ko.md) | [読む](HWANGNYONG-HISTORY-CENTER.en.md) | [読む](HWANGNYONG-HISTORY-CENTER.ja.md) |
 | [`docs/HWANGNYONG-RUINS-EXTERIOR.ko.md`](HWANGNYONG-RUINS-EXTERIOR.ko.md) | [読む](HWANGNYONG-RUINS-EXTERIOR.en.md) | [読む](HWANGNYONG-RUINS-EXTERIOR.ja.md) |
 | [`docs/HWANGRIDAN-CENTER.ko.md`](HWANGRIDAN-CENTER.ko.md) | [読む](HWANGRIDAN-CENTER.en.md) | [読む](HWANGRIDAN-CENTER.ja.md) |
@@ -149,15 +149,15 @@
 | [`docs/HWANGSEONG-HYUNDAI1-HOUSING.ko.md`](HWANGSEONG-HYUNDAI1-HOUSING.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/HWANGSEONG-PARK-WOODLAND.ko.md`](HWANGSEONG-PARK-WOODLAND.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/HWARANG-ROAD-GRADE.ko.md`](HWARANG-ROAD-GRADE.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/HWARANG-VILLAGE-HALL.ko.md`](HWARANG-VILLAGE-HALL.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/HYANGDAN-GATE.ko.md`](HYANGDAN-GATE.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md`](HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/IGYEONDAE-PAVILION.ko.md`](IGYEONDAE-PAVILION.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/JANGHANG-WEST-PAGODA.ko.md`](JANGHANG-WEST-PAGODA.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/HWARANG-VILLAGE-HALL.ko.md`](HWARANG-VILLAGE-HALL.ko.md) | [読む](HWARANG-VILLAGE-HALL.en.md) | [読む](HWARANG-VILLAGE-HALL.ja.md) |
+| [`docs/HYANGDAN-GATE.ko.md`](HYANGDAN-GATE.ko.md) | [読む](HYANGDAN-GATE.en.md) | [読む](HYANGDAN-GATE.ja.md) |
+| [`docs/HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md`](HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md) | [読む](HYANGGYO-DAESEONGJEON-EXTERIOR.en.md) | [読む](HYANGGYO-DAESEONGJEON-EXTERIOR.ja.md) |
+| [`docs/IGYEONDAE-PAVILION.ko.md`](IGYEONDAE-PAVILION.ko.md) | [読む](IGYEONDAE-PAVILION.en.md) | [読む](IGYEONDAE-PAVILION.ja.md) |
+| [`docs/JANGHANG-WEST-PAGODA.ko.md`](JANGHANG-WEST-PAGODA.ko.md) | [読む](JANGHANG-WEST-PAGODA.en.md) | [読む](JANGHANG-WEST-PAGODA.ja.md) |
 | [`docs/JEONCHON-OUTER-ROCK.ko.md`](JEONCHON-OUTER-ROCK.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/JEONCHON-PINE-GROVE.ko.md`](JEONCHON-PINE-GROVE.ko.md) | [読む](JEONCHON-PINE-GROVE.en.md) | [読む](JEONCHON-PINE-GROVE.ja.md) |
 | [`docs/KIM-YUSIN-TOMB-EXTERIOR.ko.md`](KIM-YUSIN-TOMB-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/LAYER-INTEGRATION.ko.md`](LAYER-INTEGRATION.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/LAYER-INTEGRATION.ko.md`](LAYER-INTEGRATION.ko.md) | [読む](LAYER-INTEGRATION.en.md) | [読む](LAYER-INTEGRATION.ja.md) |
 | [`docs/LIFELONG-FAMILY-CENTER.ko.md`](LIFELONG-FAMILY-CENTER.ko.md) | [読む](LIFELONG-FAMILY-CENTER.en.md) | [読む](LIFELONG-FAMILY-CENTER.ja.md) |
 | [`docs/MISIL-CAFE-FRONTAGE.ko.md`](MISIL-CAFE-FRONTAGE.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/MOBILE-MOTION-RESOLUTION.ko.md`](MOBILE-MOTION-RESOLUTION.ko.md) | [読む](MOBILE-MOTION-RESOLUTION.en.md) | [読む](MOBILE-MOTION-RESOLUTION.ja.md) |
@@ -165,7 +165,7 @@
 | [`docs/MUNHWA-STATIONERY-FRONTAGE.ko.md`](MUNHWA-STATIONERY-FRONTAGE.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/MUNMU-DAEWANGAM.ko.md`](MUNMU-DAEWANGAM.ko.md) | [読む](MUNMU-DAEWANGAM.en.md) | [読む](MUNMU-DAEWANGAM.ja.md) |
 | [`docs/MUYEOL-ROYAL-TOMB-EXTERIOR.ko.md`](MUYEOL-ROYAL-TOMB-EXTERIOR.ko.md) | [読む](MUYEOL-ROYAL-TOMB-EXTERIOR.en.md) | [読む](MUYEOL-ROYAL-TOMB-EXTERIOR.ja.md) |
-| [`docs/NAJEONG-CAMP-INFO.ko.md`](NAJEONG-CAMP-INFO.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/NAJEONG-CAMP-INFO.ko.md`](NAJEONG-CAMP-INFO.ko.md) | [読む](NAJEONG-CAMP-INFO.en.md) | [読む](NAJEONG-CAMP-INFO.ja.md) |
 | [`docs/NAJEONG-CAMPGROUNDS.ko.md`](NAJEONG-CAMPGROUNDS.ko.md) | [読む](NAJEONG-CAMPGROUNDS.en.md) | [読む](NAJEONG-CAMPGROUNDS.ja.md) |
 | [`docs/NAJEONG-SAND-FRINGE.ko.md`](NAJEONG-SAND-FRINGE.ko.md) | [読む](NAJEONG-SAND-FRINGE.en.md) | [読む](NAJEONG-SAND-FRINGE.ja.md) |
 | [`docs/NAWON-FIVE-STORY-PAGODA.ko.md`](NAWON-FIVE-STORY-PAGODA.ko.md) | [読む](NAWON-FIVE-STORY-PAGODA.en.md) | [読む](NAWON-FIVE-STORY-PAGODA.ja.md) |
@@ -173,9 +173,9 @@
 | [`docs/NIGHT-LOCATION-INDEX-20261127.ko.md`](NIGHT-LOCATION-INDEX-20261127.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/NIGHT-PROGRESS-20261127.ko.md`](NIGHT-PROGRESS-20261127.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/NOGOK-RAIL-BRIDGE.ko.md`](NOGOK-RAIL-BRIDGE.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/OEDONG-MARKET.ko.md`](OEDONG-MARKET.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/OEDONG-MARKET.ko.md`](OEDONG-MARKET.ko.md) | [読む](OEDONG-MARKET.en.md) | [読む](OEDONG-MARKET.ja.md) |
 | [`docs/OEDONG-SEONGU-ENVELOPE.ko.md`](OEDONG-SEONGU-ENVELOPE.ko.md) | [読む](OEDONG-SEONGU-ENVELOPE.en.md) | [読む](OEDONG-SEONGU-ENVELOPE.ja.md) |
-| [`docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md`](OLD-GYEONGJU-STATION-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md`](OLD-GYEONGJU-STATION-EXTERIOR.ko.md) | [読む](OLD-GYEONGJU-STATION-EXTERIOR.en.md) | [読む](OLD-GYEONGJU-STATION-EXTERIOR.ja.md) |
 | [`docs/OREUNG-EXTERIOR.ko.md`](OREUNG-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/ORYU-PINE-STRIPS.ko.md`](ORYU-PINE-STRIPS.ko.md) | [読む](ORYU-PINE-STRIPS.en.md) | [読む](ORYU-PINE-STRIPS.ja.md) |
 | [`docs/PAIRED-LOD-DISTANCES.ko.md`](PAIRED-LOD-DISTANCES.ko.md) | [読む](PAIRED-LOD-DISTANCES.en.md) | [読む](PAIRED-LOD-DISTANCES.ja.md) |
@@ -193,19 +193,19 @@
 | [`docs/ROAD-TERRAIN-REVIEW.ko.md`](ROAD-TERRAIN-REVIEW.ko.md) | [読む](ROAD-TERRAIN-REVIEW.en.md) | [読む](ROAD-TERRAIN-REVIEW.ja.md) |
 | [`docs/ROADS.ko.md`](ROADS.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/ROUTE20-JOIN-REVIEW.ko.md`](ROUTE20-JOIN-REVIEW.ko.md) | [読む](ROUTE20-JOIN-REVIEW.en.md) | [読む](ROUTE20-JOIN-REVIEW.ja.md) |
-| [`docs/RYOMI-HANOK-FRONT.ko.md`](RYOMI-HANOK-FRONT.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/SAMNEUNG-EXTERIOR.ko.md`](SAMNEUNG-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/SANNAE-OFFICE.ko.md`](SANNAE-OFFICE.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/RYOMI-HANOK-FRONT.ko.md`](RYOMI-HANOK-FRONT.ko.md) | [読む](RYOMI-HANOK-FRONT.en.md) | [読む](RYOMI-HANOK-FRONT.ja.md) |
+| [`docs/SAMNEUNG-EXTERIOR.ko.md`](SAMNEUNG-EXTERIOR.ko.md) | [読む](SAMNEUNG-EXTERIOR.en.md) | [読む](SAMNEUNG-EXTERIOR.ja.md) |
+| [`docs/SANNAE-OFFICE.ko.md`](SANNAE-OFFICE.ko.md) | [読む](SANNAE-OFFICE.en.md) | [読む](SANNAE-OFFICE.ja.md) |
 | [`docs/SEOCHEON-LEFT-BANK.ko.md`](SEOCHEON-LEFT-BANK.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/SEOCHEON-SOUTH-CORRIDOR.ko.md`](SEOCHEON-SOUTH-CORRIDOR.ko.md) | [読む](SEOCHEON-SOUTH-CORRIDOR.en.md) | [読む](SEOCHEON-SOUTH-CORRIDOR.ja.md) |
 | [`docs/SEOKGURAM-EXTERIOR.ko.md`](SEOKGURAM-EXTERIOR.ko.md) | [読む](SEOKGURAM-EXTERIOR.en.md) | [読む](SEOKGURAM-EXTERIOR.ja.md) |
-| [`docs/SEONGDONG-MARKET-ENTRANCE.ko.md`](SEONGDONG-MARKET-ENTRANCE.ko.md) | 未翻訳 | 未翻訳 |
-| [`docs/SILLA-GREAT-BELL.ko.md`](SILLA-GREAT-BELL.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/SEONGDONG-MARKET-ENTRANCE.ko.md`](SEONGDONG-MARKET-ENTRANCE.ko.md) | [読む](SEONGDONG-MARKET-ENTRANCE.en.md) | [読む](SEONGDONG-MARKET-ENTRANCE.ja.md) |
+| [`docs/SILLA-GREAT-BELL.ko.md`](SILLA-GREAT-BELL.ko.md) | [読む](SILLA-GREAT-BELL.en.md) | [読む](SILLA-GREAT-BELL.ja.md) |
 | [`docs/SILLA-SCIENCE-MUSEUM.ko.md`](SILLA-SCIENCE-MUSEUM.ko.md) | [読む](SILLA-SCIENCE-MUSEUM.en.md) | [読む](SILLA-SCIENCE-MUSEUM.ja.md) |
 | [`docs/SKUNKWORKS-HANOK-CAFE.ko.md`](SKUNKWORKS-HANOK-CAFE.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/SOLGEO-MUSEUM-EXTERIOR.ko.md`](SOLGEO-MUSEUM-EXTERIOR.ko.md) | [読む](SOLGEO-MUSEUM-EXTERIOR.en.md) | [読む](SOLGEO-MUSEUM-EXTERIOR.ja.md) |
 | [`docs/SONGDAEMAL-INTERTIDAL.ko.md`](SONGDAEMAL-INTERTIDAL.ko.md) | [読む](SONGDAEMAL-INTERTIDAL.en.md) | [読む](SONGDAEMAL-INTERTIDAL.ja.md) |
-| [`docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md`](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md`](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md) | [読む](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.en.md) | [読む](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ja.md) |
 | [`docs/SONGHWA-LIBRARY.ko.md`](SONGHWA-LIBRARY.ko.md) | [読む](SONGHWA-LIBRARY.en.md) | [読む](SONGHWA-LIBRARY.ja.md) |
 | [`docs/SORABOL-CULTURAL-HALL-EXTERIOR.ko.md`](SORABOL-CULTURAL-HALL-EXTERIOR.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/SOURCES.ko.md`](SOURCES.ko.md) | [読む](SOURCES.en.md) | [読む](SOURCES.ja.md) |
@@ -236,7 +236,7 @@
 | [`docs/WORLD-COMPOSITION-PERF.ko.md`](WORLD-COMPOSITION-PERF.ko.md) | [読む](WORLD-COMPOSITION-PERF.en.md) | [読む](WORLD-COMPOSITION-PERF.ja.md) |
 | [`docs/WORLD-STREAM-AND-RUST.ko.md`](WORLD-STREAM-AND-RUST.ko.md) | [読む](WORLD-STREAM-AND-RUST.en.md) | [読む](WORLD-STREAM-AND-RUST.ja.md) |
 | [`docs/YANGDONG-GWANGAJEONG.ko.md`](YANGDONG-GWANGAJEONG.ko.md) | [読む](YANGDONG-GWANGAJEONG.en.md) | [読む](YANGDONG-GWANGAJEONG.ja.md) |
-| [`docs/YANGNAM-COLUMNAR-FAN.ko.md`](YANGNAM-COLUMNAR-FAN.ko.md) | 未翻訳 | 未翻訳 |
+| [`docs/YANGNAM-COLUMNAR-FAN.ko.md`](YANGNAM-COLUMNAR-FAN.ko.md) | [読む](YANGNAM-COLUMNAR-FAN.en.md) | [読む](YANGNAM-COLUMNAR-FAN.ja.md) |
 | [`docs/YANGNAM-RESIDENTS-HALL.ko.md`](YANGNAM-RESIDENTS-HALL.ko.md) | [読む](YANGNAM-RESIDENTS-HALL.en.md) | [読む](YANGNAM-RESIDENTS-HALL.ja.md) |
 | [`docs/YONGJANG-PAGODA.ko.md`](YONGJANG-PAGODA.ko.md) | 未翻訳 | 未翻訳 |
 | [`docs/photo-gallery/bomun.ko.md`](photo-gallery/bomun.ko.md) | [読む](photo-gallery/bomun.en.md) | [読む](photo-gallery/bomun.ja.md) |

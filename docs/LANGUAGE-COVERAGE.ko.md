@@ -2,7 +2,7 @@
 
 한국어 · [English](LANGUAGE-COVERAGE.en.md) · [日本語](LANGUAGE-COVERAGE.ja.md)
 
-기준 233종 중 133종은 영어와 일본어판이 모두 있습니다. 개발기 1종은 두 언어 동반판이 있으며, 나머지 99종은 두 언어 모두로 옮기지 않았습니다.
+기준 233종 중 166종은 영어와 일본어판이 모두 있습니다. 개발기 1종은 두 언어 동반판이 있으며, 나머지 66종은 두 언어 모두로 옮기지 않았습니다.
 
 이 표는 기준 브랜치의 파일을 빠짐없이 추적합니다. 미번역 항목은 원문을 읽을 수 있지만 번역을 완료했다고 보지 않습니다. 일본어·영어 개발기는 한국어 전체 기록이 아닌 짧은 동반판입니다. 기존 사진 목록의 일부 개별 지명은 지도 검색을 위해 한글로 남겼습니다.
 
@@ -40,27 +40,27 @@
 | [`docs/BOMUN-NORTH-SHORE.ko.md`](BOMUN-NORTH-SHORE.ko.md) | 미번역 | 미번역 |
 | [`docs/BOMUN-NORTH-VERGE.ko.md`](BOMUN-NORTH-VERGE.ko.md) | 미번역 | 미번역 |
 | [`docs/BOMUN-PAVILION-EXTERIOR.ko.md`](BOMUN-PAVILION-EXTERIOR.ko.md) | 미번역 | 미번역 |
-| [`docs/BOMUN-STAGE-EXTERIOR.ko.md`](BOMUN-STAGE-EXTERIOR.ko.md) | 미번역 | 미번역 |
+| [`docs/BOMUN-STAGE-EXTERIOR.ko.md`](BOMUN-STAGE-EXTERIOR.ko.md) | [읽기](BOMUN-STAGE-EXTERIOR.en.md) | [읽기](BOMUN-STAGE-EXTERIOR.ja.md) |
 | [`docs/BOMUN-TWO-TOWER-EXTERIORS.ko.md`](BOMUN-TWO-TOWER-EXTERIORS.ko.md) | 미번역 | 미번역 |
 | [`docs/BOMUN-WATER.ko.md`](BOMUN-WATER.ko.md) | 미번역 | 미번역 |
 | [`docs/BOMUN-WEST-LAKESIDE.ko.md`](BOMUN-WEST-LAKESIDE.ko.md) | [읽기](BOMUN-WEST-LAKESIDE.en.md) | [읽기](BOMUN-WEST-LAKESIDE.ja.md) |
-| [`docs/BONGGIL-LANDWARD-SANDSCAPE.ko.md`](BONGGIL-LANDWARD-SANDSCAPE.ko.md) | 미번역 | 미번역 |
-| [`docs/BONGHWANGDAE-EXTERIOR.ko.md`](BONGHWANGDAE-EXTERIOR.ko.md) | 미번역 | 미번역 |
+| [`docs/BONGGIL-LANDWARD-SANDSCAPE.ko.md`](BONGGIL-LANDWARD-SANDSCAPE.ko.md) | [읽기](BONGGIL-LANDWARD-SANDSCAPE.en.md) | [읽기](BONGGIL-LANDWARD-SANDSCAPE.ja.md) |
+| [`docs/BONGHWANGDAE-EXTERIOR.ko.md`](BONGHWANGDAE-EXTERIOR.ko.md) | [읽기](BONGHWANGDAE-EXTERIOR.en.md) | [읽기](BONGHWANGDAE-EXTERIOR.ja.md) |
 | [`docs/BROWSER-TYPESCRIPT.ko.md`](BROWSER-TYPESCRIPT.ko.md) | [읽기](BROWSER-TYPESCRIPT.en.md) | [읽기](BROWSER-TYPESCRIPT.ja.md) |
 | [`docs/BUILDING-NIGHT-LIGHTING.ko.md`](BUILDING-NIGHT-LIGHTING.ko.md) | [읽기](BUILDING-NIGHT-LIGHTING.en.md) | [읽기](BUILDING-NIGHT-LIGHTING.ja.md) |
-| [`docs/BUKCHEON-FLOWER-VERGE.ko.md`](BUKCHEON-FLOWER-VERGE.ko.md) | 미번역 | 미번역 |
+| [`docs/BUKCHEON-FLOWER-VERGE.ko.md`](BUKCHEON-FLOWER-VERGE.ko.md) | [읽기](BUKCHEON-FLOWER-VERGE.en.md) | [읽기](BUKCHEON-FLOWER-VERGE.ja.md) |
 | [`docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md`](BULGUK-KINDERGARTEN-EXTERIOR.ko.md) | 미번역 | 미번역 |
 | [`docs/BULGUKSA-TERRAIN-SEAM.ko.md`](BULGUKSA-TERRAIN-SEAM.ko.md) | [읽기](BULGUKSA-TERRAIN-SEAM.en.md) | [읽기](BULGUKSA-TERRAIN-SEAM.ja.md) |
 | [`docs/BULGUKSA.ko.md`](BULGUKSA.ko.md) | [읽기](BULGUKSA.en.md) | [읽기](BULGUKSA.ja.md) |
 | [`docs/BUNHWANGSA.ko.md`](BUNHWANGSA.ko.md) | [읽기](BUNHWANGSA.en.md) | [읽기](BUNHWANGSA.ja.md) |
 | [`docs/CAFE-NEUNG-FRONTAGE.ko.md`](CAFE-NEUNG-FRONTAGE.ko.md) | 미번역 | 미번역 |
-| [`docs/CENTRAL-MARKET-PUBLIC-ARCADE.ko.md`](CENTRAL-MARKET-PUBLIC-ARCADE.ko.md) | 미번역 | 미번역 |
-| [`docs/CHEOKSA-NORTH-ROCK.ko.md`](CHEOKSA-NORTH-ROCK.ko.md) | 미번역 | 미번역 |
+| [`docs/CENTRAL-MARKET-PUBLIC-ARCADE.ko.md`](CENTRAL-MARKET-PUBLIC-ARCADE.ko.md) | [읽기](CENTRAL-MARKET-PUBLIC-ARCADE.en.md) | [읽기](CENTRAL-MARKET-PUBLIC-ARCADE.ja.md) |
+| [`docs/CHEOKSA-NORTH-ROCK.ko.md`](CHEOKSA-NORTH-ROCK.ko.md) | [읽기](CHEOKSA-NORTH-ROCK.en.md) | [읽기](CHEOKSA-NORTH-ROCK.ja.md) |
 | [`docs/CHEOMSEONGDAE.ko.md`](CHEOMSEONGDAE.ko.md) | [읽기](CHEOMSEONGDAE.en.md) | [읽기](CHEOMSEONGDAE.ja.md) |
 | [`docs/CHEONBUK-COMMUNITY.ko.md`](CHEONBUK-COMMUNITY.ko.md) | [읽기](CHEONBUK-COMMUNITY.en.md) | [읽기](CHEONBUK-COMMUNITY.ja.md) |
 | [`docs/CHEONGUN-PAGODAS.ko.md`](CHEONGUN-PAGODAS.ko.md) | 미번역 | 미번역 |
 | [`docs/CHEONMACHONG-PORTAL.ko.md`](CHEONMACHONG-PORTAL.ko.md) | [읽기](CHEONMACHONG-PORTAL.en.md) | [읽기](CHEONMACHONG-PORTAL.ja.md) |
-| [`docs/CITY-DETAIL.ko.md`](CITY-DETAIL.ko.md) | 미번역 | 미번역 |
+| [`docs/CITY-DETAIL.ko.md`](CITY-DETAIL.ko.md) | [읽기](CITY-DETAIL.en.md) | [읽기](CITY-DETAIL.ja.md) |
 | [`docs/CONTINUOUS-WORLD.ko.md`](CONTINUOUS-WORLD.ko.md) | [읽기](CONTINUOUS-WORLD.en.md) | [읽기](CONTINUOUS-WORLD.ja.md) |
 | [`docs/DAEREUNGWON-EXTERIOR.ko.md`](DAEREUNGWON-EXTERIOR.ko.md) | [읽기](DAEREUNGWON-EXTERIOR.en.md) | [읽기](DAEREUNGWON-EXTERIOR.ja.md) |
 | [`docs/DAEREUNGWON-STONEWALL.ko.md`](DAEREUNGWON-STONEWALL.ko.md) | [읽기](DAEREUNGWON-STONEWALL.en.md) | [읽기](DAEREUNGWON-STONEWALL.ja.md) |
@@ -88,20 +88,20 @@
 | [`docs/GAMPO-CORRIDOR.ko.md`](GAMPO-CORRIDOR.ko.md) | 미번역 | 미번역 |
 | [`docs/GAMPO-MARKET-MESH-PRECISION.ko.md`](GAMPO-MARKET-MESH-PRECISION.ko.md) | [읽기](GAMPO-MARKET-MESH-PRECISION.en.md) | [읽기](GAMPO-MARKET-MESH-PRECISION.ja.md) |
 | [`docs/GAMPO-NATURE.ko.md`](GAMPO-NATURE.ko.md) | [읽기](GAMPO-NATURE.en.md) | [읽기](GAMPO-NATURE.ja.md) |
-| [`docs/GAMPO-OFFICE.ko.md`](GAMPO-OFFICE.ko.md) | 미번역 | 미번역 |
+| [`docs/GAMPO-OFFICE.ko.md`](GAMPO-OFFICE.ko.md) | [읽기](GAMPO-OFFICE.en.md) | [읽기](GAMPO-OFFICE.ja.md) |
 | [`docs/GAMPO-PUBLIC-MARKET.ko.md`](GAMPO-PUBLIC-MARKET.ko.md) | [읽기](GAMPO-PUBLIC-MARKET.en.md) | [읽기](GAMPO-PUBLIC-MARKET.ja.md) |
 | [`docs/GAMPO-ROAD-MESH.ko.md`](GAMPO-ROAD-MESH.ko.md) | [읽기](GAMPO-ROAD-MESH.en.md) | [읽기](GAMPO-ROAD-MESH.ja.md) |
 | [`docs/GAMPO-SOUTH-BREAKWATER.ko.md`](GAMPO-SOUTH-BREAKWATER.ko.md) | [읽기](GAMPO-SOUTH-BREAKWATER.en.md) | [읽기](GAMPO-SOUTH-BREAKWATER.ja.md) |
 | [`docs/GAMPO-WATER-GEOMETRY.ko.md`](GAMPO-WATER-GEOMETRY.ko.md) | [읽기](GAMPO-WATER-GEOMETRY.en.md) | [읽기](GAMPO-WATER-GEOMETRY.ja.md) |
 | [`docs/GAMPO-YONGGUL.ko.md`](GAMPO-YONGGUL.ko.md) | 미번역 | 미번역 |
-| [`docs/GAMPO-YONGOREUM-PLAZA.ko.md`](GAMPO-YONGOREUM-PLAZA.ko.md) | 미번역 | 미번역 |
+| [`docs/GAMPO-YONGOREUM-PLAZA.ko.md`](GAMPO-YONGOREUM-PLAZA.ko.md) | [읽기](GAMPO-YONGOREUM-PLAZA.en.md) | [읽기](GAMPO-YONGOREUM-PLAZA.ja.md) |
 | [`docs/GAMPO.ko.md`](GAMPO.ko.md) | 미번역 | 미번역 |
 | [`docs/GEUMJANGDAE-PAVILION.ko.md`](GEUMJANGDAE-PAVILION.ko.md) | 미번역 | 미번역 |
 | [`docs/GEUNHWA-EARTH-FIELD.ko.md`](GEUNHWA-EARTH-FIELD.ko.md) | [읽기](GEUNHWA-EARTH-FIELD.en.md) | [읽기](GEUNHWA-EARTH-FIELD.ja.md) |
 | [`docs/GEUNHWA-GRADE.ko.md`](GEUNHWA-GRADE.ko.md) | 미번역 | 미번역 |
 | [`docs/GEUNHWA-MIDDLE-EXTERIOR.ko.md`](GEUNHWA-MIDDLE-EXTERIOR.ko.md) | 미번역 | 미번역 |
 | [`docs/GPU-INSTANCING-PAIRED-FOREST.ko.md`](GPU-INSTANCING-PAIRED-FOREST.ko.md) | [읽기](GPU-INSTANCING-PAIRED-FOREST.en.md) | [읽기](GPU-INSTANCING-PAIRED-FOREST.ja.md) |
-| [`docs/GWANSEONG-PINE-EDGE.ko.md`](GWANSEONG-PINE-EDGE.ko.md) | 미번역 | 미번역 |
+| [`docs/GWANSEONG-PINE-EDGE.ko.md`](GWANSEONG-PINE-EDGE.ko.md) | [읽기](GWANSEONG-PINE-EDGE.en.md) | [읽기](GWANSEONG-PINE-EDGE.ja.md) |
 | [`docs/GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md`](GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md) | [읽기](GYEONGJU-ARTS-CENTER-EXTERIOR.en.md) | [읽기](GYEONGJU-ARTS-CENTER-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md`](GYEONGJU-BUILDINGS-COVERAGE.ko.md) | [읽기](GYEONGJU-BUILDINGS-COVERAGE.en.md) | [읽기](GYEONGJU-BUILDINGS-COVERAGE.ja.md) |
 | [`docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md`](GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md) | 미번역 | 미번역 |
@@ -112,14 +112,14 @@
 | [`docs/GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md`](GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md) | 미번역 | 미번역 |
 | [`docs/GYEONGJU-CIVIC-STADIUM-EXTERIOR.ko.md`](GYEONGJU-CIVIC-STADIUM-EXTERIOR.ko.md) | [읽기](GYEONGJU-CIVIC-STADIUM-EXTERIOR.en.md) | [읽기](GYEONGJU-CIVIC-STADIUM-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md`](GYEONGJU-EUPSEONG-EXTERIOR.ko.md) | 미번역 | 미번역 |
-| [`docs/GYEONGJU-EXPRESSWAYS.ko.md`](GYEONGJU-EXPRESSWAYS.ko.md) | 미번역 | 미번역 |
+| [`docs/GYEONGJU-EXPRESSWAYS.ko.md`](GYEONGJU-EXPRESSWAYS.ko.md) | [읽기](GYEONGJU-EXPRESSWAYS.en.md) | [읽기](GYEONGJU-EXPRESSWAYS.ja.md) |
 | [`docs/GYEONGJU-FORESTS.ko.md`](GYEONGJU-FORESTS.ko.md) | 미번역 | 미번역 |
-| [`docs/GYEONGJU-HICO-EXTERIOR.ko.md`](GYEONGJU-HICO-EXTERIOR.ko.md) | 미번역 | 미번역 |
+| [`docs/GYEONGJU-HICO-EXTERIOR.ko.md`](GYEONGJU-HICO-EXTERIOR.ko.md) | [읽기](GYEONGJU-HICO-EXTERIOR.en.md) | [읽기](GYEONGJU-HICO-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md`](GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md) | 미번역 | 미번역 |
 | [`docs/GYEONGJU-MUSEUM-EXTERIOR.ko.md`](GYEONGJU-MUSEUM-EXTERIOR.ko.md) | [읽기](GYEONGJU-MUSEUM-EXTERIOR.en.md) | [읽기](GYEONGJU-MUSEUM-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md`](GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md) | 미번역 | 미번역 |
-| [`docs/GYEONGJU-POST-OFFICE-EXTERIOR.ko.md`](GYEONGJU-POST-OFFICE-EXTERIOR.ko.md) | 미번역 | 미번역 |
-| [`docs/GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md`](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md) | 미번역 | 미번역 |
+| [`docs/GYEONGJU-POST-OFFICE-EXTERIOR.ko.md`](GYEONGJU-POST-OFFICE-EXTERIOR.ko.md) | [읽기](GYEONGJU-POST-OFFICE-EXTERIOR.en.md) | [읽기](GYEONGJU-POST-OFFICE-EXTERIOR.ja.md) |
+| [`docs/GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md`](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md) | [읽기](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.en.md) | [읽기](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ja.md) |
 | [`docs/GYEONGJU-SIPWONPPANG-FRONTAGE.ko.md`](GYEONGJU-SIPWONPPANG-FRONTAGE.ko.md) | 미번역 | 미번역 |
 | [`docs/GYEONGJU-SKY-ATLAS.ko.md`](GYEONGJU-SKY-ATLAS.ko.md) | 미번역 | 미번역 |
 | [`docs/GYEONGJU-STATION-EXTERIOR.ko.md`](GYEONGJU-STATION-EXTERIOR.ko.md) | [읽기](GYEONGJU-STATION-EXTERIOR.en.md) | [읽기](GYEONGJU-STATION-EXTERIOR.ja.md) |
@@ -133,11 +133,11 @@
 | [`docs/GYERIM-WOODLAND.ko.md`](GYERIM-WOODLAND.ko.md) | [읽기](GYERIM-WOODLAND.en.md) | [읽기](GYERIM-WOODLAND.ja.md) |
 | [`docs/GYOCHON-CHOI-EXTERIOR.ko.md`](GYOCHON-CHOI-EXTERIOR.ko.md) | 미번역 | 미번역 |
 | [`docs/HASEO-JINRI-SHINGLE.ko.md`](HASEO-JINRI-SHINGLE.ko.md) | [읽기](HASEO-JINRI-SHINGLE.en.md) | [읽기](HASEO-JINRI-SHINGLE.ja.md) |
-| [`docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md`](HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md) | 미번역 | 미번역 |
+| [`docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md`](HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md) | [읽기](HWANGNAM-BREAD-MAIN-EXTERIOR.en.md) | [읽기](HWANGNAM-BREAD-MAIN-EXTERIOR.ja.md) |
 | [`docs/HWANGNAM-CIVIC.ko.md`](HWANGNAM-CIVIC.ko.md) | [읽기](HWANGNAM-CIVIC.en.md) | [읽기](HWANGNAM-CIVIC.ja.md) |
-| [`docs/HWANGNAM-JJONDEUGI-SIGN.ko.md`](HWANGNAM-JJONDEUGI-SIGN.ko.md) | 미번역 | 미번역 |
+| [`docs/HWANGNAM-JJONDEUGI-SIGN.ko.md`](HWANGNAM-JJONDEUGI-SIGN.ko.md) | [읽기](HWANGNAM-JJONDEUGI-SIGN.en.md) | [읽기](HWANGNAM-JJONDEUGI-SIGN.ja.md) |
 | [`docs/HWANGNAM-SAND-STOREFRONT.ko.md`](HWANGNAM-SAND-STOREFRONT.ko.md) | [읽기](HWANGNAM-SAND-STOREFRONT.en.md) | [읽기](HWANGNAM-SAND-STOREFRONT.ja.md) |
-| [`docs/HWANGNAMGWAN.ko.md`](HWANGNAMGWAN.ko.md) | 미번역 | 미번역 |
+| [`docs/HWANGNAMGWAN.ko.md`](HWANGNAMGWAN.ko.md) | [읽기](HWANGNAMGWAN.en.md) | [읽기](HWANGNAMGWAN.ja.md) |
 | [`docs/HWANGNYONG-HISTORY-CENTER.ko.md`](HWANGNYONG-HISTORY-CENTER.ko.md) | [읽기](HWANGNYONG-HISTORY-CENTER.en.md) | [읽기](HWANGNYONG-HISTORY-CENTER.ja.md) |
 | [`docs/HWANGNYONG-RUINS-EXTERIOR.ko.md`](HWANGNYONG-RUINS-EXTERIOR.ko.md) | [읽기](HWANGNYONG-RUINS-EXTERIOR.en.md) | [읽기](HWANGNYONG-RUINS-EXTERIOR.ja.md) |
 | [`docs/HWANGRIDAN-CENTER.ko.md`](HWANGRIDAN-CENTER.ko.md) | [읽기](HWANGRIDAN-CENTER.en.md) | [읽기](HWANGRIDAN-CENTER.ja.md) |
@@ -149,15 +149,15 @@
 | [`docs/HWANGSEONG-HYUNDAI1-HOUSING.ko.md`](HWANGSEONG-HYUNDAI1-HOUSING.ko.md) | 미번역 | 미번역 |
 | [`docs/HWANGSEONG-PARK-WOODLAND.ko.md`](HWANGSEONG-PARK-WOODLAND.ko.md) | 미번역 | 미번역 |
 | [`docs/HWARANG-ROAD-GRADE.ko.md`](HWARANG-ROAD-GRADE.ko.md) | 미번역 | 미번역 |
-| [`docs/HWARANG-VILLAGE-HALL.ko.md`](HWARANG-VILLAGE-HALL.ko.md) | 미번역 | 미번역 |
-| [`docs/HYANGDAN-GATE.ko.md`](HYANGDAN-GATE.ko.md) | 미번역 | 미번역 |
-| [`docs/HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md`](HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md) | 미번역 | 미번역 |
-| [`docs/IGYEONDAE-PAVILION.ko.md`](IGYEONDAE-PAVILION.ko.md) | 미번역 | 미번역 |
-| [`docs/JANGHANG-WEST-PAGODA.ko.md`](JANGHANG-WEST-PAGODA.ko.md) | 미번역 | 미번역 |
+| [`docs/HWARANG-VILLAGE-HALL.ko.md`](HWARANG-VILLAGE-HALL.ko.md) | [읽기](HWARANG-VILLAGE-HALL.en.md) | [읽기](HWARANG-VILLAGE-HALL.ja.md) |
+| [`docs/HYANGDAN-GATE.ko.md`](HYANGDAN-GATE.ko.md) | [읽기](HYANGDAN-GATE.en.md) | [읽기](HYANGDAN-GATE.ja.md) |
+| [`docs/HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md`](HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md) | [읽기](HYANGGYO-DAESEONGJEON-EXTERIOR.en.md) | [읽기](HYANGGYO-DAESEONGJEON-EXTERIOR.ja.md) |
+| [`docs/IGYEONDAE-PAVILION.ko.md`](IGYEONDAE-PAVILION.ko.md) | [읽기](IGYEONDAE-PAVILION.en.md) | [읽기](IGYEONDAE-PAVILION.ja.md) |
+| [`docs/JANGHANG-WEST-PAGODA.ko.md`](JANGHANG-WEST-PAGODA.ko.md) | [읽기](JANGHANG-WEST-PAGODA.en.md) | [읽기](JANGHANG-WEST-PAGODA.ja.md) |
 | [`docs/JEONCHON-OUTER-ROCK.ko.md`](JEONCHON-OUTER-ROCK.ko.md) | 미번역 | 미번역 |
 | [`docs/JEONCHON-PINE-GROVE.ko.md`](JEONCHON-PINE-GROVE.ko.md) | [읽기](JEONCHON-PINE-GROVE.en.md) | [읽기](JEONCHON-PINE-GROVE.ja.md) |
 | [`docs/KIM-YUSIN-TOMB-EXTERIOR.ko.md`](KIM-YUSIN-TOMB-EXTERIOR.ko.md) | 미번역 | 미번역 |
-| [`docs/LAYER-INTEGRATION.ko.md`](LAYER-INTEGRATION.ko.md) | 미번역 | 미번역 |
+| [`docs/LAYER-INTEGRATION.ko.md`](LAYER-INTEGRATION.ko.md) | [읽기](LAYER-INTEGRATION.en.md) | [읽기](LAYER-INTEGRATION.ja.md) |
 | [`docs/LIFELONG-FAMILY-CENTER.ko.md`](LIFELONG-FAMILY-CENTER.ko.md) | [읽기](LIFELONG-FAMILY-CENTER.en.md) | [읽기](LIFELONG-FAMILY-CENTER.ja.md) |
 | [`docs/MISIL-CAFE-FRONTAGE.ko.md`](MISIL-CAFE-FRONTAGE.ko.md) | 미번역 | 미번역 |
 | [`docs/MOBILE-MOTION-RESOLUTION.ko.md`](MOBILE-MOTION-RESOLUTION.ko.md) | [읽기](MOBILE-MOTION-RESOLUTION.en.md) | [읽기](MOBILE-MOTION-RESOLUTION.ja.md) |
@@ -165,7 +165,7 @@
 | [`docs/MUNHWA-STATIONERY-FRONTAGE.ko.md`](MUNHWA-STATIONERY-FRONTAGE.ko.md) | 미번역 | 미번역 |
 | [`docs/MUNMU-DAEWANGAM.ko.md`](MUNMU-DAEWANGAM.ko.md) | [읽기](MUNMU-DAEWANGAM.en.md) | [읽기](MUNMU-DAEWANGAM.ja.md) |
 | [`docs/MUYEOL-ROYAL-TOMB-EXTERIOR.ko.md`](MUYEOL-ROYAL-TOMB-EXTERIOR.ko.md) | [읽기](MUYEOL-ROYAL-TOMB-EXTERIOR.en.md) | [읽기](MUYEOL-ROYAL-TOMB-EXTERIOR.ja.md) |
-| [`docs/NAJEONG-CAMP-INFO.ko.md`](NAJEONG-CAMP-INFO.ko.md) | 미번역 | 미번역 |
+| [`docs/NAJEONG-CAMP-INFO.ko.md`](NAJEONG-CAMP-INFO.ko.md) | [읽기](NAJEONG-CAMP-INFO.en.md) | [읽기](NAJEONG-CAMP-INFO.ja.md) |
 | [`docs/NAJEONG-CAMPGROUNDS.ko.md`](NAJEONG-CAMPGROUNDS.ko.md) | [읽기](NAJEONG-CAMPGROUNDS.en.md) | [읽기](NAJEONG-CAMPGROUNDS.ja.md) |
 | [`docs/NAJEONG-SAND-FRINGE.ko.md`](NAJEONG-SAND-FRINGE.ko.md) | [읽기](NAJEONG-SAND-FRINGE.en.md) | [읽기](NAJEONG-SAND-FRINGE.ja.md) |
 | [`docs/NAWON-FIVE-STORY-PAGODA.ko.md`](NAWON-FIVE-STORY-PAGODA.ko.md) | [읽기](NAWON-FIVE-STORY-PAGODA.en.md) | [읽기](NAWON-FIVE-STORY-PAGODA.ja.md) |
@@ -173,9 +173,9 @@
 | [`docs/NIGHT-LOCATION-INDEX-20261127.ko.md`](NIGHT-LOCATION-INDEX-20261127.ko.md) | 미번역 | 미번역 |
 | [`docs/NIGHT-PROGRESS-20261127.ko.md`](NIGHT-PROGRESS-20261127.ko.md) | 미번역 | 미번역 |
 | [`docs/NOGOK-RAIL-BRIDGE.ko.md`](NOGOK-RAIL-BRIDGE.ko.md) | 미번역 | 미번역 |
-| [`docs/OEDONG-MARKET.ko.md`](OEDONG-MARKET.ko.md) | 미번역 | 미번역 |
+| [`docs/OEDONG-MARKET.ko.md`](OEDONG-MARKET.ko.md) | [읽기](OEDONG-MARKET.en.md) | [읽기](OEDONG-MARKET.ja.md) |
 | [`docs/OEDONG-SEONGU-ENVELOPE.ko.md`](OEDONG-SEONGU-ENVELOPE.ko.md) | [읽기](OEDONG-SEONGU-ENVELOPE.en.md) | [읽기](OEDONG-SEONGU-ENVELOPE.ja.md) |
-| [`docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md`](OLD-GYEONGJU-STATION-EXTERIOR.ko.md) | 미번역 | 미번역 |
+| [`docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md`](OLD-GYEONGJU-STATION-EXTERIOR.ko.md) | [읽기](OLD-GYEONGJU-STATION-EXTERIOR.en.md) | [읽기](OLD-GYEONGJU-STATION-EXTERIOR.ja.md) |
 | [`docs/OREUNG-EXTERIOR.ko.md`](OREUNG-EXTERIOR.ko.md) | 미번역 | 미번역 |
 | [`docs/ORYU-PINE-STRIPS.ko.md`](ORYU-PINE-STRIPS.ko.md) | [읽기](ORYU-PINE-STRIPS.en.md) | [읽기](ORYU-PINE-STRIPS.ja.md) |
 | [`docs/PAIRED-LOD-DISTANCES.ko.md`](PAIRED-LOD-DISTANCES.ko.md) | [읽기](PAIRED-LOD-DISTANCES.en.md) | [읽기](PAIRED-LOD-DISTANCES.ja.md) |
@@ -193,19 +193,19 @@
 | [`docs/ROAD-TERRAIN-REVIEW.ko.md`](ROAD-TERRAIN-REVIEW.ko.md) | [읽기](ROAD-TERRAIN-REVIEW.en.md) | [읽기](ROAD-TERRAIN-REVIEW.ja.md) |
 | [`docs/ROADS.ko.md`](ROADS.ko.md) | 미번역 | 미번역 |
 | [`docs/ROUTE20-JOIN-REVIEW.ko.md`](ROUTE20-JOIN-REVIEW.ko.md) | [읽기](ROUTE20-JOIN-REVIEW.en.md) | [읽기](ROUTE20-JOIN-REVIEW.ja.md) |
-| [`docs/RYOMI-HANOK-FRONT.ko.md`](RYOMI-HANOK-FRONT.ko.md) | 미번역 | 미번역 |
-| [`docs/SAMNEUNG-EXTERIOR.ko.md`](SAMNEUNG-EXTERIOR.ko.md) | 미번역 | 미번역 |
-| [`docs/SANNAE-OFFICE.ko.md`](SANNAE-OFFICE.ko.md) | 미번역 | 미번역 |
+| [`docs/RYOMI-HANOK-FRONT.ko.md`](RYOMI-HANOK-FRONT.ko.md) | [읽기](RYOMI-HANOK-FRONT.en.md) | [읽기](RYOMI-HANOK-FRONT.ja.md) |
+| [`docs/SAMNEUNG-EXTERIOR.ko.md`](SAMNEUNG-EXTERIOR.ko.md) | [읽기](SAMNEUNG-EXTERIOR.en.md) | [읽기](SAMNEUNG-EXTERIOR.ja.md) |
+| [`docs/SANNAE-OFFICE.ko.md`](SANNAE-OFFICE.ko.md) | [읽기](SANNAE-OFFICE.en.md) | [읽기](SANNAE-OFFICE.ja.md) |
 | [`docs/SEOCHEON-LEFT-BANK.ko.md`](SEOCHEON-LEFT-BANK.ko.md) | 미번역 | 미번역 |
 | [`docs/SEOCHEON-SOUTH-CORRIDOR.ko.md`](SEOCHEON-SOUTH-CORRIDOR.ko.md) | [읽기](SEOCHEON-SOUTH-CORRIDOR.en.md) | [읽기](SEOCHEON-SOUTH-CORRIDOR.ja.md) |
 | [`docs/SEOKGURAM-EXTERIOR.ko.md`](SEOKGURAM-EXTERIOR.ko.md) | [읽기](SEOKGURAM-EXTERIOR.en.md) | [읽기](SEOKGURAM-EXTERIOR.ja.md) |
-| [`docs/SEONGDONG-MARKET-ENTRANCE.ko.md`](SEONGDONG-MARKET-ENTRANCE.ko.md) | 미번역 | 미번역 |
-| [`docs/SILLA-GREAT-BELL.ko.md`](SILLA-GREAT-BELL.ko.md) | 미번역 | 미번역 |
+| [`docs/SEONGDONG-MARKET-ENTRANCE.ko.md`](SEONGDONG-MARKET-ENTRANCE.ko.md) | [읽기](SEONGDONG-MARKET-ENTRANCE.en.md) | [읽기](SEONGDONG-MARKET-ENTRANCE.ja.md) |
+| [`docs/SILLA-GREAT-BELL.ko.md`](SILLA-GREAT-BELL.ko.md) | [읽기](SILLA-GREAT-BELL.en.md) | [읽기](SILLA-GREAT-BELL.ja.md) |
 | [`docs/SILLA-SCIENCE-MUSEUM.ko.md`](SILLA-SCIENCE-MUSEUM.ko.md) | [읽기](SILLA-SCIENCE-MUSEUM.en.md) | [읽기](SILLA-SCIENCE-MUSEUM.ja.md) |
 | [`docs/SKUNKWORKS-HANOK-CAFE.ko.md`](SKUNKWORKS-HANOK-CAFE.ko.md) | 미번역 | 미번역 |
 | [`docs/SOLGEO-MUSEUM-EXTERIOR.ko.md`](SOLGEO-MUSEUM-EXTERIOR.ko.md) | [읽기](SOLGEO-MUSEUM-EXTERIOR.en.md) | [읽기](SOLGEO-MUSEUM-EXTERIOR.ja.md) |
 | [`docs/SONGDAEMAL-INTERTIDAL.ko.md`](SONGDAEMAL-INTERTIDAL.ko.md) | [읽기](SONGDAEMAL-INTERTIDAL.en.md) | [읽기](SONGDAEMAL-INTERTIDAL.ja.md) |
-| [`docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md`](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md) | 미번역 | 미번역 |
+| [`docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md`](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md) | [읽기](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.en.md) | [읽기](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ja.md) |
 | [`docs/SONGHWA-LIBRARY.ko.md`](SONGHWA-LIBRARY.ko.md) | [읽기](SONGHWA-LIBRARY.en.md) | [읽기](SONGHWA-LIBRARY.ja.md) |
 | [`docs/SORABOL-CULTURAL-HALL-EXTERIOR.ko.md`](SORABOL-CULTURAL-HALL-EXTERIOR.ko.md) | 미번역 | 미번역 |
 | [`docs/SOURCES.ko.md`](SOURCES.ko.md) | [읽기](SOURCES.en.md) | [읽기](SOURCES.ja.md) |
@@ -236,7 +236,7 @@
 | [`docs/WORLD-COMPOSITION-PERF.ko.md`](WORLD-COMPOSITION-PERF.ko.md) | [읽기](WORLD-COMPOSITION-PERF.en.md) | [읽기](WORLD-COMPOSITION-PERF.ja.md) |
 | [`docs/WORLD-STREAM-AND-RUST.ko.md`](WORLD-STREAM-AND-RUST.ko.md) | [읽기](WORLD-STREAM-AND-RUST.en.md) | [읽기](WORLD-STREAM-AND-RUST.ja.md) |
 | [`docs/YANGDONG-GWANGAJEONG.ko.md`](YANGDONG-GWANGAJEONG.ko.md) | [읽기](YANGDONG-GWANGAJEONG.en.md) | [읽기](YANGDONG-GWANGAJEONG.ja.md) |
-| [`docs/YANGNAM-COLUMNAR-FAN.ko.md`](YANGNAM-COLUMNAR-FAN.ko.md) | 미번역 | 미번역 |
+| [`docs/YANGNAM-COLUMNAR-FAN.ko.md`](YANGNAM-COLUMNAR-FAN.ko.md) | [읽기](YANGNAM-COLUMNAR-FAN.en.md) | [읽기](YANGNAM-COLUMNAR-FAN.ja.md) |
 | [`docs/YANGNAM-RESIDENTS-HALL.ko.md`](YANGNAM-RESIDENTS-HALL.ko.md) | [읽기](YANGNAM-RESIDENTS-HALL.en.md) | [읽기](YANGNAM-RESIDENTS-HALL.ja.md) |
 | [`docs/YONGJANG-PAGODA.ko.md`](YONGJANG-PAGODA.ko.md) | 미번역 | 미번역 |
 | [`docs/photo-gallery/bomun.ko.md`](photo-gallery/bomun.ko.md) | [읽기](photo-gallery/bomun.en.md) | [읽기](photo-gallery/bomun.ja.md) |

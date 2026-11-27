@@ -2,7 +2,7 @@
 
 [한국어](LANGUAGE-COVERAGE.ko.md) · English · [日本語](LANGUAGE-COVERAGE.ja.md)
 
-Of 233 baseline document topics, 133 have both English and Japanese editions. One topic (the devlog) has companion editions. The remaining 99 do not yet have both translations.
+Of 233 baseline document topics, 166 have both English and Japanese editions. One topic (the devlog) has companion editions. The remaining 66 do not yet have both translations.
 
 The table tracks every baseline Markdown source, even when no translation is available. The English and Japanese development logs are shorter companions, not full translations of the Korean history. Individual place names in the stills index retain Korean where it helps map search.
 
@@ -40,27 +40,27 @@ The table tracks every baseline Markdown source, even when no translation is ava
 | [`docs/BOMUN-NORTH-SHORE.ko.md`](BOMUN-NORTH-SHORE.ko.md) | Not translated | Not translated |
 | [`docs/BOMUN-NORTH-VERGE.ko.md`](BOMUN-NORTH-VERGE.ko.md) | Not translated | Not translated |
 | [`docs/BOMUN-PAVILION-EXTERIOR.ko.md`](BOMUN-PAVILION-EXTERIOR.ko.md) | Not translated | Not translated |
-| [`docs/BOMUN-STAGE-EXTERIOR.ko.md`](BOMUN-STAGE-EXTERIOR.ko.md) | Not translated | Not translated |
+| [`docs/BOMUN-STAGE-EXTERIOR.ko.md`](BOMUN-STAGE-EXTERIOR.ko.md) | [Read](BOMUN-STAGE-EXTERIOR.en.md) | [Read](BOMUN-STAGE-EXTERIOR.ja.md) |
 | [`docs/BOMUN-TWO-TOWER-EXTERIORS.ko.md`](BOMUN-TWO-TOWER-EXTERIORS.ko.md) | Not translated | Not translated |
 | [`docs/BOMUN-WATER.ko.md`](BOMUN-WATER.ko.md) | Not translated | Not translated |
 | [`docs/BOMUN-WEST-LAKESIDE.ko.md`](BOMUN-WEST-LAKESIDE.ko.md) | [Read](BOMUN-WEST-LAKESIDE.en.md) | [Read](BOMUN-WEST-LAKESIDE.ja.md) |
-| [`docs/BONGGIL-LANDWARD-SANDSCAPE.ko.md`](BONGGIL-LANDWARD-SANDSCAPE.ko.md) | Not translated | Not translated |
-| [`docs/BONGHWANGDAE-EXTERIOR.ko.md`](BONGHWANGDAE-EXTERIOR.ko.md) | Not translated | Not translated |
+| [`docs/BONGGIL-LANDWARD-SANDSCAPE.ko.md`](BONGGIL-LANDWARD-SANDSCAPE.ko.md) | [Read](BONGGIL-LANDWARD-SANDSCAPE.en.md) | [Read](BONGGIL-LANDWARD-SANDSCAPE.ja.md) |
+| [`docs/BONGHWANGDAE-EXTERIOR.ko.md`](BONGHWANGDAE-EXTERIOR.ko.md) | [Read](BONGHWANGDAE-EXTERIOR.en.md) | [Read](BONGHWANGDAE-EXTERIOR.ja.md) |
 | [`docs/BROWSER-TYPESCRIPT.ko.md`](BROWSER-TYPESCRIPT.ko.md) | [Read](BROWSER-TYPESCRIPT.en.md) | [Read](BROWSER-TYPESCRIPT.ja.md) |
 | [`docs/BUILDING-NIGHT-LIGHTING.ko.md`](BUILDING-NIGHT-LIGHTING.ko.md) | [Read](BUILDING-NIGHT-LIGHTING.en.md) | [Read](BUILDING-NIGHT-LIGHTING.ja.md) |
-| [`docs/BUKCHEON-FLOWER-VERGE.ko.md`](BUKCHEON-FLOWER-VERGE.ko.md) | Not translated | Not translated |
+| [`docs/BUKCHEON-FLOWER-VERGE.ko.md`](BUKCHEON-FLOWER-VERGE.ko.md) | [Read](BUKCHEON-FLOWER-VERGE.en.md) | [Read](BUKCHEON-FLOWER-VERGE.ja.md) |
 | [`docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md`](BULGUK-KINDERGARTEN-EXTERIOR.ko.md) | Not translated | Not translated |
 | [`docs/BULGUKSA-TERRAIN-SEAM.ko.md`](BULGUKSA-TERRAIN-SEAM.ko.md) | [Read](BULGUKSA-TERRAIN-SEAM.en.md) | [Read](BULGUKSA-TERRAIN-SEAM.ja.md) |
 | [`docs/BULGUKSA.ko.md`](BULGUKSA.ko.md) | [Read](BULGUKSA.en.md) | [Read](BULGUKSA.ja.md) |
 | [`docs/BUNHWANGSA.ko.md`](BUNHWANGSA.ko.md) | [Read](BUNHWANGSA.en.md) | [Read](BUNHWANGSA.ja.md) |
 | [`docs/CAFE-NEUNG-FRONTAGE.ko.md`](CAFE-NEUNG-FRONTAGE.ko.md) | Not translated | Not translated |
-| [`docs/CENTRAL-MARKET-PUBLIC-ARCADE.ko.md`](CENTRAL-MARKET-PUBLIC-ARCADE.ko.md) | Not translated | Not translated |
-| [`docs/CHEOKSA-NORTH-ROCK.ko.md`](CHEOKSA-NORTH-ROCK.ko.md) | Not translated | Not translated |
+| [`docs/CENTRAL-MARKET-PUBLIC-ARCADE.ko.md`](CENTRAL-MARKET-PUBLIC-ARCADE.ko.md) | [Read](CENTRAL-MARKET-PUBLIC-ARCADE.en.md) | [Read](CENTRAL-MARKET-PUBLIC-ARCADE.ja.md) |
+| [`docs/CHEOKSA-NORTH-ROCK.ko.md`](CHEOKSA-NORTH-ROCK.ko.md) | [Read](CHEOKSA-NORTH-ROCK.en.md) | [Read](CHEOKSA-NORTH-ROCK.ja.md) |
 | [`docs/CHEOMSEONGDAE.ko.md`](CHEOMSEONGDAE.ko.md) | [Read](CHEOMSEONGDAE.en.md) | [Read](CHEOMSEONGDAE.ja.md) |
 | [`docs/CHEONBUK-COMMUNITY.ko.md`](CHEONBUK-COMMUNITY.ko.md) | [Read](CHEONBUK-COMMUNITY.en.md) | [Read](CHEONBUK-COMMUNITY.ja.md) |
 | [`docs/CHEONGUN-PAGODAS.ko.md`](CHEONGUN-PAGODAS.ko.md) | Not translated | Not translated |
 | [`docs/CHEONMACHONG-PORTAL.ko.md`](CHEONMACHONG-PORTAL.ko.md) | [Read](CHEONMACHONG-PORTAL.en.md) | [Read](CHEONMACHONG-PORTAL.ja.md) |
-| [`docs/CITY-DETAIL.ko.md`](CITY-DETAIL.ko.md) | Not translated | Not translated |
+| [`docs/CITY-DETAIL.ko.md`](CITY-DETAIL.ko.md) | [Read](CITY-DETAIL.en.md) | [Read](CITY-DETAIL.ja.md) |
 | [`docs/CONTINUOUS-WORLD.ko.md`](CONTINUOUS-WORLD.ko.md) | [Read](CONTINUOUS-WORLD.en.md) | [Read](CONTINUOUS-WORLD.ja.md) |
 | [`docs/DAEREUNGWON-EXTERIOR.ko.md`](DAEREUNGWON-EXTERIOR.ko.md) | [Read](DAEREUNGWON-EXTERIOR.en.md) | [Read](DAEREUNGWON-EXTERIOR.ja.md) |
 | [`docs/DAEREUNGWON-STONEWALL.ko.md`](DAEREUNGWON-STONEWALL.ko.md) | [Read](DAEREUNGWON-STONEWALL.en.md) | [Read](DAEREUNGWON-STONEWALL.ja.md) |
@@ -88,20 +88,20 @@ The table tracks every baseline Markdown source, even when no translation is ava
 | [`docs/GAMPO-CORRIDOR.ko.md`](GAMPO-CORRIDOR.ko.md) | Not translated | Not translated |
 | [`docs/GAMPO-MARKET-MESH-PRECISION.ko.md`](GAMPO-MARKET-MESH-PRECISION.ko.md) | [Read](GAMPO-MARKET-MESH-PRECISION.en.md) | [Read](GAMPO-MARKET-MESH-PRECISION.ja.md) |
 | [`docs/GAMPO-NATURE.ko.md`](GAMPO-NATURE.ko.md) | [Read](GAMPO-NATURE.en.md) | [Read](GAMPO-NATURE.ja.md) |
-| [`docs/GAMPO-OFFICE.ko.md`](GAMPO-OFFICE.ko.md) | Not translated | Not translated |
+| [`docs/GAMPO-OFFICE.ko.md`](GAMPO-OFFICE.ko.md) | [Read](GAMPO-OFFICE.en.md) | [Read](GAMPO-OFFICE.ja.md) |
 | [`docs/GAMPO-PUBLIC-MARKET.ko.md`](GAMPO-PUBLIC-MARKET.ko.md) | [Read](GAMPO-PUBLIC-MARKET.en.md) | [Read](GAMPO-PUBLIC-MARKET.ja.md) |
 | [`docs/GAMPO-ROAD-MESH.ko.md`](GAMPO-ROAD-MESH.ko.md) | [Read](GAMPO-ROAD-MESH.en.md) | [Read](GAMPO-ROAD-MESH.ja.md) |
 | [`docs/GAMPO-SOUTH-BREAKWATER.ko.md`](GAMPO-SOUTH-BREAKWATER.ko.md) | [Read](GAMPO-SOUTH-BREAKWATER.en.md) | [Read](GAMPO-SOUTH-BREAKWATER.ja.md) |
 | [`docs/GAMPO-WATER-GEOMETRY.ko.md`](GAMPO-WATER-GEOMETRY.ko.md) | [Read](GAMPO-WATER-GEOMETRY.en.md) | [Read](GAMPO-WATER-GEOMETRY.ja.md) |
 | [`docs/GAMPO-YONGGUL.ko.md`](GAMPO-YONGGUL.ko.md) | Not translated | Not translated |
-| [`docs/GAMPO-YONGOREUM-PLAZA.ko.md`](GAMPO-YONGOREUM-PLAZA.ko.md) | Not translated | Not translated |
+| [`docs/GAMPO-YONGOREUM-PLAZA.ko.md`](GAMPO-YONGOREUM-PLAZA.ko.md) | [Read](GAMPO-YONGOREUM-PLAZA.en.md) | [Read](GAMPO-YONGOREUM-PLAZA.ja.md) |
 | [`docs/GAMPO.ko.md`](GAMPO.ko.md) | Not translated | Not translated |
 | [`docs/GEUMJANGDAE-PAVILION.ko.md`](GEUMJANGDAE-PAVILION.ko.md) | Not translated | Not translated |
 | [`docs/GEUNHWA-EARTH-FIELD.ko.md`](GEUNHWA-EARTH-FIELD.ko.md) | [Read](GEUNHWA-EARTH-FIELD.en.md) | [Read](GEUNHWA-EARTH-FIELD.ja.md) |
 | [`docs/GEUNHWA-GRADE.ko.md`](GEUNHWA-GRADE.ko.md) | Not translated | Not translated |
 | [`docs/GEUNHWA-MIDDLE-EXTERIOR.ko.md`](GEUNHWA-MIDDLE-EXTERIOR.ko.md) | Not translated | Not translated |
 | [`docs/GPU-INSTANCING-PAIRED-FOREST.ko.md`](GPU-INSTANCING-PAIRED-FOREST.ko.md) | [Read](GPU-INSTANCING-PAIRED-FOREST.en.md) | [Read](GPU-INSTANCING-PAIRED-FOREST.ja.md) |
-| [`docs/GWANSEONG-PINE-EDGE.ko.md`](GWANSEONG-PINE-EDGE.ko.md) | Not translated | Not translated |
+| [`docs/GWANSEONG-PINE-EDGE.ko.md`](GWANSEONG-PINE-EDGE.ko.md) | [Read](GWANSEONG-PINE-EDGE.en.md) | [Read](GWANSEONG-PINE-EDGE.ja.md) |
 | [`docs/GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md`](GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md) | [Read](GYEONGJU-ARTS-CENTER-EXTERIOR.en.md) | [Read](GYEONGJU-ARTS-CENTER-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md`](GYEONGJU-BUILDINGS-COVERAGE.ko.md) | [Read](GYEONGJU-BUILDINGS-COVERAGE.en.md) | [Read](GYEONGJU-BUILDINGS-COVERAGE.ja.md) |
 | [`docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md`](GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md) | Not translated | Not translated |
@@ -112,14 +112,14 @@ The table tracks every baseline Markdown source, even when no translation is ava
 | [`docs/GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md`](GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md) | Not translated | Not translated |
 | [`docs/GYEONGJU-CIVIC-STADIUM-EXTERIOR.ko.md`](GYEONGJU-CIVIC-STADIUM-EXTERIOR.ko.md) | [Read](GYEONGJU-CIVIC-STADIUM-EXTERIOR.en.md) | [Read](GYEONGJU-CIVIC-STADIUM-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md`](GYEONGJU-EUPSEONG-EXTERIOR.ko.md) | Not translated | Not translated |
-| [`docs/GYEONGJU-EXPRESSWAYS.ko.md`](GYEONGJU-EXPRESSWAYS.ko.md) | Not translated | Not translated |
+| [`docs/GYEONGJU-EXPRESSWAYS.ko.md`](GYEONGJU-EXPRESSWAYS.ko.md) | [Read](GYEONGJU-EXPRESSWAYS.en.md) | [Read](GYEONGJU-EXPRESSWAYS.ja.md) |
 | [`docs/GYEONGJU-FORESTS.ko.md`](GYEONGJU-FORESTS.ko.md) | Not translated | Not translated |
-| [`docs/GYEONGJU-HICO-EXTERIOR.ko.md`](GYEONGJU-HICO-EXTERIOR.ko.md) | Not translated | Not translated |
+| [`docs/GYEONGJU-HICO-EXTERIOR.ko.md`](GYEONGJU-HICO-EXTERIOR.ko.md) | [Read](GYEONGJU-HICO-EXTERIOR.en.md) | [Read](GYEONGJU-HICO-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md`](GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md) | Not translated | Not translated |
 | [`docs/GYEONGJU-MUSEUM-EXTERIOR.ko.md`](GYEONGJU-MUSEUM-EXTERIOR.ko.md) | [Read](GYEONGJU-MUSEUM-EXTERIOR.en.md) | [Read](GYEONGJU-MUSEUM-EXTERIOR.ja.md) |
 | [`docs/GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md`](GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md) | Not translated | Not translated |
-| [`docs/GYEONGJU-POST-OFFICE-EXTERIOR.ko.md`](GYEONGJU-POST-OFFICE-EXTERIOR.ko.md) | Not translated | Not translated |
-| [`docs/GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md`](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md) | Not translated | Not translated |
+| [`docs/GYEONGJU-POST-OFFICE-EXTERIOR.ko.md`](GYEONGJU-POST-OFFICE-EXTERIOR.ko.md) | [Read](GYEONGJU-POST-OFFICE-EXTERIOR.en.md) | [Read](GYEONGJU-POST-OFFICE-EXTERIOR.ja.md) |
+| [`docs/GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md`](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ko.md) | [Read](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.en.md) | [Read](GYEONGJU-SIPWONPPANG-FRONTAGE-AUDIT.ja.md) |
 | [`docs/GYEONGJU-SIPWONPPANG-FRONTAGE.ko.md`](GYEONGJU-SIPWONPPANG-FRONTAGE.ko.md) | Not translated | Not translated |
 | [`docs/GYEONGJU-SKY-ATLAS.ko.md`](GYEONGJU-SKY-ATLAS.ko.md) | Not translated | Not translated |
 | [`docs/GYEONGJU-STATION-EXTERIOR.ko.md`](GYEONGJU-STATION-EXTERIOR.ko.md) | [Read](GYEONGJU-STATION-EXTERIOR.en.md) | [Read](GYEONGJU-STATION-EXTERIOR.ja.md) |
@@ -133,11 +133,11 @@ The table tracks every baseline Markdown source, even when no translation is ava
 | [`docs/GYERIM-WOODLAND.ko.md`](GYERIM-WOODLAND.ko.md) | [Read](GYERIM-WOODLAND.en.md) | [Read](GYERIM-WOODLAND.ja.md) |
 | [`docs/GYOCHON-CHOI-EXTERIOR.ko.md`](GYOCHON-CHOI-EXTERIOR.ko.md) | Not translated | Not translated |
 | [`docs/HASEO-JINRI-SHINGLE.ko.md`](HASEO-JINRI-SHINGLE.ko.md) | [Read](HASEO-JINRI-SHINGLE.en.md) | [Read](HASEO-JINRI-SHINGLE.ja.md) |
-| [`docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md`](HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md) | Not translated | Not translated |
+| [`docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md`](HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md) | [Read](HWANGNAM-BREAD-MAIN-EXTERIOR.en.md) | [Read](HWANGNAM-BREAD-MAIN-EXTERIOR.ja.md) |
 | [`docs/HWANGNAM-CIVIC.ko.md`](HWANGNAM-CIVIC.ko.md) | [Read](HWANGNAM-CIVIC.en.md) | [Read](HWANGNAM-CIVIC.ja.md) |
-| [`docs/HWANGNAM-JJONDEUGI-SIGN.ko.md`](HWANGNAM-JJONDEUGI-SIGN.ko.md) | Not translated | Not translated |
+| [`docs/HWANGNAM-JJONDEUGI-SIGN.ko.md`](HWANGNAM-JJONDEUGI-SIGN.ko.md) | [Read](HWANGNAM-JJONDEUGI-SIGN.en.md) | [Read](HWANGNAM-JJONDEUGI-SIGN.ja.md) |
 | [`docs/HWANGNAM-SAND-STOREFRONT.ko.md`](HWANGNAM-SAND-STOREFRONT.ko.md) | [Read](HWANGNAM-SAND-STOREFRONT.en.md) | [Read](HWANGNAM-SAND-STOREFRONT.ja.md) |
-| [`docs/HWANGNAMGWAN.ko.md`](HWANGNAMGWAN.ko.md) | Not translated | Not translated |
+| [`docs/HWANGNAMGWAN.ko.md`](HWANGNAMGWAN.ko.md) | [Read](HWANGNAMGWAN.en.md) | [Read](HWANGNAMGWAN.ja.md) |
 | [`docs/HWANGNYONG-HISTORY-CENTER.ko.md`](HWANGNYONG-HISTORY-CENTER.ko.md) | [Read](HWANGNYONG-HISTORY-CENTER.en.md) | [Read](HWANGNYONG-HISTORY-CENTER.ja.md) |
 | [`docs/HWANGNYONG-RUINS-EXTERIOR.ko.md`](HWANGNYONG-RUINS-EXTERIOR.ko.md) | [Read](HWANGNYONG-RUINS-EXTERIOR.en.md) | [Read](HWANGNYONG-RUINS-EXTERIOR.ja.md) |
 | [`docs/HWANGRIDAN-CENTER.ko.md`](HWANGRIDAN-CENTER.ko.md) | [Read](HWANGRIDAN-CENTER.en.md) | [Read](HWANGRIDAN-CENTER.ja.md) |
@@ -149,15 +149,15 @@ The table tracks every baseline Markdown source, even when no translation is ava
 | [`docs/HWANGSEONG-HYUNDAI1-HOUSING.ko.md`](HWANGSEONG-HYUNDAI1-HOUSING.ko.md) | Not translated | Not translated |
 | [`docs/HWANGSEONG-PARK-WOODLAND.ko.md`](HWANGSEONG-PARK-WOODLAND.ko.md) | Not translated | Not translated |
 | [`docs/HWARANG-ROAD-GRADE.ko.md`](HWARANG-ROAD-GRADE.ko.md) | Not translated | Not translated |
-| [`docs/HWARANG-VILLAGE-HALL.ko.md`](HWARANG-VILLAGE-HALL.ko.md) | Not translated | Not translated |
-| [`docs/HYANGDAN-GATE.ko.md`](HYANGDAN-GATE.ko.md) | Not translated | Not translated |
-| [`docs/HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md`](HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md) | Not translated | Not translated |
-| [`docs/IGYEONDAE-PAVILION.ko.md`](IGYEONDAE-PAVILION.ko.md) | Not translated | Not translated |
-| [`docs/JANGHANG-WEST-PAGODA.ko.md`](JANGHANG-WEST-PAGODA.ko.md) | Not translated | Not translated |
+| [`docs/HWARANG-VILLAGE-HALL.ko.md`](HWARANG-VILLAGE-HALL.ko.md) | [Read](HWARANG-VILLAGE-HALL.en.md) | [Read](HWARANG-VILLAGE-HALL.ja.md) |
+| [`docs/HYANGDAN-GATE.ko.md`](HYANGDAN-GATE.ko.md) | [Read](HYANGDAN-GATE.en.md) | [Read](HYANGDAN-GATE.ja.md) |
+| [`docs/HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md`](HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md) | [Read](HYANGGYO-DAESEONGJEON-EXTERIOR.en.md) | [Read](HYANGGYO-DAESEONGJEON-EXTERIOR.ja.md) |
+| [`docs/IGYEONDAE-PAVILION.ko.md`](IGYEONDAE-PAVILION.ko.md) | [Read](IGYEONDAE-PAVILION.en.md) | [Read](IGYEONDAE-PAVILION.ja.md) |
+| [`docs/JANGHANG-WEST-PAGODA.ko.md`](JANGHANG-WEST-PAGODA.ko.md) | [Read](JANGHANG-WEST-PAGODA.en.md) | [Read](JANGHANG-WEST-PAGODA.ja.md) |
 | [`docs/JEONCHON-OUTER-ROCK.ko.md`](JEONCHON-OUTER-ROCK.ko.md) | Not translated | Not translated |
 | [`docs/JEONCHON-PINE-GROVE.ko.md`](JEONCHON-PINE-GROVE.ko.md) | [Read](JEONCHON-PINE-GROVE.en.md) | [Read](JEONCHON-PINE-GROVE.ja.md) |
 | [`docs/KIM-YUSIN-TOMB-EXTERIOR.ko.md`](KIM-YUSIN-TOMB-EXTERIOR.ko.md) | Not translated | Not translated |
-| [`docs/LAYER-INTEGRATION.ko.md`](LAYER-INTEGRATION.ko.md) | Not translated | Not translated |
+| [`docs/LAYER-INTEGRATION.ko.md`](LAYER-INTEGRATION.ko.md) | [Read](LAYER-INTEGRATION.en.md) | [Read](LAYER-INTEGRATION.ja.md) |
 | [`docs/LIFELONG-FAMILY-CENTER.ko.md`](LIFELONG-FAMILY-CENTER.ko.md) | [Read](LIFELONG-FAMILY-CENTER.en.md) | [Read](LIFELONG-FAMILY-CENTER.ja.md) |
 | [`docs/MISIL-CAFE-FRONTAGE.ko.md`](MISIL-CAFE-FRONTAGE.ko.md) | Not translated | Not translated |
 | [`docs/MOBILE-MOTION-RESOLUTION.ko.md`](MOBILE-MOTION-RESOLUTION.ko.md) | [Read](MOBILE-MOTION-RESOLUTION.en.md) | [Read](MOBILE-MOTION-RESOLUTION.ja.md) |
@@ -165,7 +165,7 @@ The table tracks every baseline Markdown source, even when no translation is ava
 | [`docs/MUNHWA-STATIONERY-FRONTAGE.ko.md`](MUNHWA-STATIONERY-FRONTAGE.ko.md) | Not translated | Not translated |
 | [`docs/MUNMU-DAEWANGAM.ko.md`](MUNMU-DAEWANGAM.ko.md) | [Read](MUNMU-DAEWANGAM.en.md) | [Read](MUNMU-DAEWANGAM.ja.md) |
 | [`docs/MUYEOL-ROYAL-TOMB-EXTERIOR.ko.md`](MUYEOL-ROYAL-TOMB-EXTERIOR.ko.md) | [Read](MUYEOL-ROYAL-TOMB-EXTERIOR.en.md) | [Read](MUYEOL-ROYAL-TOMB-EXTERIOR.ja.md) |
-| [`docs/NAJEONG-CAMP-INFO.ko.md`](NAJEONG-CAMP-INFO.ko.md) | Not translated | Not translated |
+| [`docs/NAJEONG-CAMP-INFO.ko.md`](NAJEONG-CAMP-INFO.ko.md) | [Read](NAJEONG-CAMP-INFO.en.md) | [Read](NAJEONG-CAMP-INFO.ja.md) |
 | [`docs/NAJEONG-CAMPGROUNDS.ko.md`](NAJEONG-CAMPGROUNDS.ko.md) | [Read](NAJEONG-CAMPGROUNDS.en.md) | [Read](NAJEONG-CAMPGROUNDS.ja.md) |
 | [`docs/NAJEONG-SAND-FRINGE.ko.md`](NAJEONG-SAND-FRINGE.ko.md) | [Read](NAJEONG-SAND-FRINGE.en.md) | [Read](NAJEONG-SAND-FRINGE.ja.md) |
 | [`docs/NAWON-FIVE-STORY-PAGODA.ko.md`](NAWON-FIVE-STORY-PAGODA.ko.md) | [Read](NAWON-FIVE-STORY-PAGODA.en.md) | [Read](NAWON-FIVE-STORY-PAGODA.ja.md) |
@@ -173,9 +173,9 @@ The table tracks every baseline Markdown source, even when no translation is ava
 | [`docs/NIGHT-LOCATION-INDEX-20261127.ko.md`](NIGHT-LOCATION-INDEX-20261127.ko.md) | Not translated | Not translated |
 | [`docs/NIGHT-PROGRESS-20261127.ko.md`](NIGHT-PROGRESS-20261127.ko.md) | Not translated | Not translated |
 | [`docs/NOGOK-RAIL-BRIDGE.ko.md`](NOGOK-RAIL-BRIDGE.ko.md) | Not translated | Not translated |
-| [`docs/OEDONG-MARKET.ko.md`](OEDONG-MARKET.ko.md) | Not translated | Not translated |
+| [`docs/OEDONG-MARKET.ko.md`](OEDONG-MARKET.ko.md) | [Read](OEDONG-MARKET.en.md) | [Read](OEDONG-MARKET.ja.md) |
 | [`docs/OEDONG-SEONGU-ENVELOPE.ko.md`](OEDONG-SEONGU-ENVELOPE.ko.md) | [Read](OEDONG-SEONGU-ENVELOPE.en.md) | [Read](OEDONG-SEONGU-ENVELOPE.ja.md) |
-| [`docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md`](OLD-GYEONGJU-STATION-EXTERIOR.ko.md) | Not translated | Not translated |
+| [`docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md`](OLD-GYEONGJU-STATION-EXTERIOR.ko.md) | [Read](OLD-GYEONGJU-STATION-EXTERIOR.en.md) | [Read](OLD-GYEONGJU-STATION-EXTERIOR.ja.md) |
 | [`docs/OREUNG-EXTERIOR.ko.md`](OREUNG-EXTERIOR.ko.md) | Not translated | Not translated |
 | [`docs/ORYU-PINE-STRIPS.ko.md`](ORYU-PINE-STRIPS.ko.md) | [Read](ORYU-PINE-STRIPS.en.md) | [Read](ORYU-PINE-STRIPS.ja.md) |
 | [`docs/PAIRED-LOD-DISTANCES.ko.md`](PAIRED-LOD-DISTANCES.ko.md) | [Read](PAIRED-LOD-DISTANCES.en.md) | [Read](PAIRED-LOD-DISTANCES.ja.md) |
@@ -193,19 +193,19 @@ The table tracks every baseline Markdown source, even when no translation is ava
 | [`docs/ROAD-TERRAIN-REVIEW.ko.md`](ROAD-TERRAIN-REVIEW.ko.md) | [Read](ROAD-TERRAIN-REVIEW.en.md) | [Read](ROAD-TERRAIN-REVIEW.ja.md) |
 | [`docs/ROADS.ko.md`](ROADS.ko.md) | Not translated | Not translated |
 | [`docs/ROUTE20-JOIN-REVIEW.ko.md`](ROUTE20-JOIN-REVIEW.ko.md) | [Read](ROUTE20-JOIN-REVIEW.en.md) | [Read](ROUTE20-JOIN-REVIEW.ja.md) |
-| [`docs/RYOMI-HANOK-FRONT.ko.md`](RYOMI-HANOK-FRONT.ko.md) | Not translated | Not translated |
-| [`docs/SAMNEUNG-EXTERIOR.ko.md`](SAMNEUNG-EXTERIOR.ko.md) | Not translated | Not translated |
-| [`docs/SANNAE-OFFICE.ko.md`](SANNAE-OFFICE.ko.md) | Not translated | Not translated |
+| [`docs/RYOMI-HANOK-FRONT.ko.md`](RYOMI-HANOK-FRONT.ko.md) | [Read](RYOMI-HANOK-FRONT.en.md) | [Read](RYOMI-HANOK-FRONT.ja.md) |
+| [`docs/SAMNEUNG-EXTERIOR.ko.md`](SAMNEUNG-EXTERIOR.ko.md) | [Read](SAMNEUNG-EXTERIOR.en.md) | [Read](SAMNEUNG-EXTERIOR.ja.md) |
+| [`docs/SANNAE-OFFICE.ko.md`](SANNAE-OFFICE.ko.md) | [Read](SANNAE-OFFICE.en.md) | [Read](SANNAE-OFFICE.ja.md) |
 | [`docs/SEOCHEON-LEFT-BANK.ko.md`](SEOCHEON-LEFT-BANK.ko.md) | Not translated | Not translated |
 | [`docs/SEOCHEON-SOUTH-CORRIDOR.ko.md`](SEOCHEON-SOUTH-CORRIDOR.ko.md) | [Read](SEOCHEON-SOUTH-CORRIDOR.en.md) | [Read](SEOCHEON-SOUTH-CORRIDOR.ja.md) |
 | [`docs/SEOKGURAM-EXTERIOR.ko.md`](SEOKGURAM-EXTERIOR.ko.md) | [Read](SEOKGURAM-EXTERIOR.en.md) | [Read](SEOKGURAM-EXTERIOR.ja.md) |
-| [`docs/SEONGDONG-MARKET-ENTRANCE.ko.md`](SEONGDONG-MARKET-ENTRANCE.ko.md) | Not translated | Not translated |
-| [`docs/SILLA-GREAT-BELL.ko.md`](SILLA-GREAT-BELL.ko.md) | Not translated | Not translated |
+| [`docs/SEONGDONG-MARKET-ENTRANCE.ko.md`](SEONGDONG-MARKET-ENTRANCE.ko.md) | [Read](SEONGDONG-MARKET-ENTRANCE.en.md) | [Read](SEONGDONG-MARKET-ENTRANCE.ja.md) |
+| [`docs/SILLA-GREAT-BELL.ko.md`](SILLA-GREAT-BELL.ko.md) | [Read](SILLA-GREAT-BELL.en.md) | [Read](SILLA-GREAT-BELL.ja.md) |
 | [`docs/SILLA-SCIENCE-MUSEUM.ko.md`](SILLA-SCIENCE-MUSEUM.ko.md) | [Read](SILLA-SCIENCE-MUSEUM.en.md) | [Read](SILLA-SCIENCE-MUSEUM.ja.md) |
 | [`docs/SKUNKWORKS-HANOK-CAFE.ko.md`](SKUNKWORKS-HANOK-CAFE.ko.md) | Not translated | Not translated |
 | [`docs/SOLGEO-MUSEUM-EXTERIOR.ko.md`](SOLGEO-MUSEUM-EXTERIOR.ko.md) | [Read](SOLGEO-MUSEUM-EXTERIOR.en.md) | [Read](SOLGEO-MUSEUM-EXTERIOR.ja.md) |
 | [`docs/SONGDAEMAL-INTERTIDAL.ko.md`](SONGDAEMAL-INTERTIDAL.ko.md) | [Read](SONGDAEMAL-INTERTIDAL.en.md) | [Read](SONGDAEMAL-INTERTIDAL.ja.md) |
-| [`docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md`](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md) | Not translated | Not translated |
+| [`docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md`](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md) | [Read](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.en.md) | [Read](SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ja.md) |
 | [`docs/SONGHWA-LIBRARY.ko.md`](SONGHWA-LIBRARY.ko.md) | [Read](SONGHWA-LIBRARY.en.md) | [Read](SONGHWA-LIBRARY.ja.md) |
 | [`docs/SORABOL-CULTURAL-HALL-EXTERIOR.ko.md`](SORABOL-CULTURAL-HALL-EXTERIOR.ko.md) | Not translated | Not translated |
 | [`docs/SOURCES.ko.md`](SOURCES.ko.md) | [Read](SOURCES.en.md) | [Read](SOURCES.ja.md) |
@@ -236,7 +236,7 @@ The table tracks every baseline Markdown source, even when no translation is ava
 | [`docs/WORLD-COMPOSITION-PERF.ko.md`](WORLD-COMPOSITION-PERF.ko.md) | [Read](WORLD-COMPOSITION-PERF.en.md) | [Read](WORLD-COMPOSITION-PERF.ja.md) |
 | [`docs/WORLD-STREAM-AND-RUST.ko.md`](WORLD-STREAM-AND-RUST.ko.md) | [Read](WORLD-STREAM-AND-RUST.en.md) | [Read](WORLD-STREAM-AND-RUST.ja.md) |
 | [`docs/YANGDONG-GWANGAJEONG.ko.md`](YANGDONG-GWANGAJEONG.ko.md) | [Read](YANGDONG-GWANGAJEONG.en.md) | [Read](YANGDONG-GWANGAJEONG.ja.md) |
-| [`docs/YANGNAM-COLUMNAR-FAN.ko.md`](YANGNAM-COLUMNAR-FAN.ko.md) | Not translated | Not translated |
+| [`docs/YANGNAM-COLUMNAR-FAN.ko.md`](YANGNAM-COLUMNAR-FAN.ko.md) | [Read](YANGNAM-COLUMNAR-FAN.en.md) | [Read](YANGNAM-COLUMNAR-FAN.ja.md) |
 | [`docs/YANGNAM-RESIDENTS-HALL.ko.md`](YANGNAM-RESIDENTS-HALL.ko.md) | [Read](YANGNAM-RESIDENTS-HALL.en.md) | [Read](YANGNAM-RESIDENTS-HALL.ja.md) |
 | [`docs/YONGJANG-PAGODA.ko.md`](YONGJANG-PAGODA.ko.md) | Not translated | Not translated |
 | [`docs/photo-gallery/bomun.ko.md`](photo-gallery/bomun.ko.md) | [Read](photo-gallery/bomun.en.md) | [Read](photo-gallery/bomun.ja.md) |
