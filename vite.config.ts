@@ -1,4 +1,7 @@
 import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+import {deriveSkunkworksCurrentProxy} from './scripts/derive-skunkworks-current-proxy.mjs';
+import {proveSkunkworksSpacing} from './scripts/prove-skunkworks-spacing.mjs';
 import {verifiedNogokRailBridge} from './scripts/nogok-rail-bridge-readiness.mjs';
 import {deriveDaereungwonWall,sameVerifiedWall} from './scripts/derive-daereungwon-wall-spans.mjs';
 import {inspectExistingHousing} from './scripts/check-hwangseong-hyundai-host.mjs';
@@ -476,12 +479,23 @@ if(hwangnamBreadProxy)console.info('Hwangnam Bread main: 20 owner faces matched 
 const hwangnamBreadPlaces=hwangnamBreadData&&hwangnamBreadProxy
   ? JSON.parse(hwangnamBreadData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of hwangnamBreadPlaces)detail([place.id],'hwangnam-bread-main-exterior.glb',5,place.detail,false,place.frameDirection);
+const skunkworksData=bytes('./src/skunkworks-hanok-places.json');
+const skunkworksAsset=skunkworksData&&bytes('./assets/skunkworks-hanok-exterior.glb');
+const skunkworksCandidate=citySource&&skunkworksAsset
+  ? await deriveSkunkworksCurrentProxy(citySource,[gyochonProxy,transitProxy,eupseongProxy,sorabolProxy,hyanggyoProxy,lifelongProxy,hwangnamBreadProxy],console.warn):null;
+const skunkworksFit=skunkworksCandidate?await proveSkunkworksSpacing(assetsDirectory,join(assetsDirectory,'skunkworks-hanok-exterior.glb'),skunkworksCandidate)
+  .catch((error:unknown)=>{console.warn('Skunkworks fit held:',error);return null;}):null;
+const skunkworksProxy=skunkworksFit?.ready?skunkworksCandidate:null;
+console.info('Skunkworks owned frontage:',skunkworksProxy?'ACTIVE':'REFERENCE ONLY');
+const skunkworksPlaces=skunkworksData&&skunkworksProxy?JSON.parse(skunkworksData.toString('utf8')) as ExtraPlace[]:[];
+for(const p of skunkworksPlaces)detail([p.id],'skunkworks-hanok-exterior.glb',8,p.detail,false,p.frameDirection);
 const proxyOwners=Object.fromEntries(Object.entries({
   'gyochon-choi-exterior.glb':gyochonProxy,'gyeongju-bus-terminals-exterior.glb':transitProxy,'gyeongju-eupseong-exterior.glb':eupseongProxy,
   'sorabol-cultural-hall-exterior.glb':sorabolProxy,
   'hyanggyo-daeseongjeon-exterior.glb':hyanggyoProxy,
   'gyeongju-lifelong-family-exterior-city.glb':lifelongProxy,
   'hwangnam-bread-main-exterior.glb':hwangnamBreadProxy,
+  'skunkworks-hanok-exterior.glb':skunkworksProxy,
 }).flatMap(([asset,p])=>p?[[asset,{cityDetailSha256:p.cityDetailSha256,meshCounts:p.meshCounts,trianglesByMesh:p.trianglesByMesh}]]:[]));
 const tongiljeonData=bytes('./src/tongiljeon-place.json');
 const tongiljeonPlaces=tongiljeonData&&bytes('./assets/tongiljeon-exterior.glb')
@@ -751,7 +765,7 @@ export default defineConfig({
     __NOGOK_PROOF__:JSON.stringify(nogokProof),
     __BIRDPARK_ROAD_PROOF__:JSON.stringify(birdparkRoadProof),
     __CHEONBUK_ROAD_HOSTS__:JSON.stringify(cheonbukPlaces.length?cheonbukHostShas:{}),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...visibleStorefronts,...hwangnamCivicPlaces,...hwangnamBreadPlaces,...hwangnamSandPlaces,...ryomiPlaces,...misilPlaces,...munhwaPlaces,...templePlaces,...bunhwangPlaces,...marketPlaces,...daldongnaePlaces,...stonewallPlaces,...housingPlaces,...pocketPlaces,...seongdongPlaces,...seokguramPlaces,...yangdongPlaces,...hyangdanGatePlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...sportsPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...birdparkPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...verifiedCampPlaces,...najeongInfoPlaces,...gampoBaradaPlaces,...yongoreumPlazaPlaces,...cheoksaPlaces,...jeonchonOutcropPlaces,...haseoJinriPlaces,...gyochonPlaces,...hyanggyoPlaces,...oreungPlaces,...bomunNorthShorePlaces,...bomunNorthPlaces,...gwanseongPlaces,...bukcheonFlowersPlaces,...danseokHillPlaces,...tohamWoodyPlaces,...sungdeokjeonPlaces,...oksanPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...songhwaPlaces,...sorabolPlaces,...lifelongPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...sillaSciencePlaces,...hicoPlaces,...wooyangPlaces,...gampoMarketPlaces,...gampoOfficePlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...cheongunPlaces,...janghangPlaces,...yongjangPlaces,...muyeolPlaces,...wonseongPlaces,...sannaeOfficePlaces,...cheonbukPlaces,...angangOfficePlaces,...yangnamHallPlaces,...oedongMarketPlaces,...kimYusinPlaces,...wiseCentennialPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...terminalPaintPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...taggedRoadPlaces,...nogokPlaces,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...visibleStorefronts,...hwangnamCivicPlaces,...hwangnamBreadPlaces,...skunkworksPlaces,...hwangnamSandPlaces,...ryomiPlaces,...misilPlaces,...munhwaPlaces,...templePlaces,...bunhwangPlaces,...marketPlaces,...daldongnaePlaces,...stonewallPlaces,...housingPlaces,...pocketPlaces,...seongdongPlaces,...seokguramPlaces,...yangdongPlaces,...hyangdanGatePlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...sportsPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...birdparkPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...verifiedCampPlaces,...najeongInfoPlaces,...gampoBaradaPlaces,...yongoreumPlazaPlaces,...cheoksaPlaces,...jeonchonOutcropPlaces,...haseoJinriPlaces,...gyochonPlaces,...hyanggyoPlaces,...oreungPlaces,...bomunNorthShorePlaces,...bomunNorthPlaces,...gwanseongPlaces,...bukcheonFlowersPlaces,...danseokHillPlaces,...tohamWoodyPlaces,...sungdeokjeonPlaces,...oksanPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...songhwaPlaces,...sorabolPlaces,...lifelongPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...sillaSciencePlaces,...hicoPlaces,...wooyangPlaces,...gampoMarketPlaces,...gampoOfficePlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...cheongunPlaces,...janghangPlaces,...yongjangPlaces,...muyeolPlaces,...wonseongPlaces,...sannaeOfficePlaces,...cheonbukPlaces,...angangOfficePlaces,...yangnamHallPlaces,...oedongMarketPlaces,...kimYusinPlaces,...wiseCentennialPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...terminalPaintPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...taggedRoadPlaces,...nogokPlaces,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 
