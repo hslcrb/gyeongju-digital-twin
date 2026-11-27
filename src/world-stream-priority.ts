@@ -26,6 +26,13 @@ export function worldStreamOrder<T extends StreamLayer>(
   const essential=new Set<string>();
   if(x>=-850&&x<=1120&&y>=-330&&y<=2390)essential.add('city-detail.glb');
   if(x>=24700&&x<=27500&&y>=-6000&&y<=250)essential.add('gampo.glb');
+  if(active.id==='cheonmachong-portal')essential.add('daereungwon-exterior.glb');
+  if(active.id==='songdaemal-rock-shore')essential.add('songdaemal-lighthouse-exterior.glb');
+  if(active.id==='geunhwa-girls-middle'){
+    essential.add('geunhwa-continuous-grade.glb');
+    essential.add('road-network-northeast.glb');
+    essential.add('geunhwa-earth-field.glb');
+  }
   const physical=target&&hasExactRoadHost(target);
   if(physical)roads.forEach(x=>essential.add(x));
   if(active.id==='dong-toll'){

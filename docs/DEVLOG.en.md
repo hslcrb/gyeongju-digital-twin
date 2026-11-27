@@ -86,3 +86,13 @@ The combined local build passed TypeScript/Vite and all **528 tests**. The brows
 The project home now points visitors to a first walk, browser controls, Blender sources, and a [documentation index](README.md). Prior descriptions and actual Blender renders were retained in the [scene archive](TOUR-AND-RENDERS.ko.md). A welcome for REMINE identifies this as an unofficial fan-made project and does not change viewer or repository access.
 
 Both contribution guides explain how to file place requests and feedback without writing code, and explicitly say we do not accept external pull requests for now. Mermaid diagrams trace the mesh-to-frame pipeline, issue intake, the freshwater/coast split, and optional current-frame edge pass. The download guide distinguishes the baseline Blender world, subsequent place-level source files, research-only candidates, and the assembled browser view.
+
+## 2026-11-27 · Rocky shoreline, freshwater trees and public landmarks
+
+The [Songdaemal rock shore](SONGDAEMAL-INTERTIDAL.ko.md) was modeled from official public photos as four rock patches and a wash surface clipped to the existing sea footprint. It shares swell timing rather than simulating a second, unrelated sea. Sand beaches were not converted to rock. Verified [freshwater masks](FOREST-FRESHWATER.ko.md) suppress submerged roots at all LODs while keeping the islands and dry shore.
+
+The [Cheonmachong public exterior](CHEONMACHONG-PORTAL.ko.md) adds a stone portal and mesh lettering. The original city proxy mound obscured the feature only after the browser composed all layers, so we exclude just that sealed connected proxy when its newer counterparts are present. At [Geunhwa Middle School](GEUNHWA-EARTH-FIELD.ko.md), only about 914 m² of source-checked northern earth surface is represented; no full field or surveyed grade is claimed.
+
+## 2026-11-27 · Mobile layout, real touch checks and pixel budget
+
+The [mobile place dock](MOBILE-PLACE-DOCK.ko.md) scrolls horizontally and sits below the map; tools do not overlap the walking or flight pad. Portrait, landscape and desktop paths were tested in Chromium. Moving the camera on high-density touch displays used [47.1% fewer drawing-buffer pixels](MOBILE-MOTION-RESOLUTION.ko.md) in the measured case, restoring native resolution when still, with the same MSAA sample count. Physical-device FPS was not measured. The optional [spatial chroma pass](SPATIAL-AA-CHROMA.ko.md) reduced error on the equal-luminance color-edge fixture, without changing the native default.
