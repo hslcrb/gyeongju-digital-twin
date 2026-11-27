@@ -34,10 +34,12 @@ RELEASES_LIMIT = 4 * 1024 * 1024
 MEMBER_LIMIT = 64
 MANIFEST_LIMIT = 32 * 1024
 PERMISSIONS = {"activeTab", "scripting"}
+WORKER = {"service_worker": "release-worker.js", "type": "module"}
+ALARM_RELEASE = (1, 3, 0)
 REQUIRED_FILES = {"manifest.json", "popup.html", "popup.js", "popup.css", "probe.js", "report.js"}
 EXT_FILE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.(?:js|html|css|json)", re.ASCII)
 MT_FIELDS = {"manifest_version", "name", "version", "description", "minimum_chrome_version",
-             "permissions", "action"}
+             "permissions", "action", "background"}
 A_FIELDS = {"default_popup", "default_title"}
 BUNDLED_HELPERS = {"chrome-observer-updater.py", "updater.py"}
 RESERVED_NAME = re.compile(r"(?i:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])")
@@ -119,15 +121,20 @@ def manifest_version(data):
     manifest = parse_json(data)
     if not isinstance(manifest, dict) or set(manifest) - MT_FIELDS or manifest.get("manifest_version") != 3:
         raise UpdateError("Unexpected Chrome extension manifest keys")
+    version = version_tuple(manifest.get("version"))
+    allowed = PERMISSIONS | {"alarms"} if version >= ALARM_RELEASE else PERMISSIONS
+    if ((version >= ALARM_RELEASE and manifest.get("background") != WORKER)
+            or (version < ALARM_RELEASE and "background" in manifest)):
+        raise UpdateError("Unexpected Chrome background declaration")
     permissions = manifest.get("permissions")
-    if (not isinstance(permissions, list) or len(permissions) != len(PERMISSIONS)
-            or any(not isinstance(value, str) or value not in PERMISSIONS for value in permissions)
-            or set(permissions) != PERMISSIONS):
+    if (not isinstance(permissions, list) or len(permissions) != len(allowed)
+            or any(not isinstance(value, str) or value not in allowed for value in permissions)
+            or set(permissions) != allowed):
         raise UpdateError("Unexpected Chrome permissions")
     action = manifest.get("action")
     if not isinstance(action, dict) or set(action) - A_FIELDS or action.get("default_popup") != "popup.html":
         raise UpdateError("Unexpected Chrome popup declaration")
-    return version_tuple(manifest.get("version"))
+    return version
 
 
 def find_release(current, getter=fetch):
@@ -223,7 +230,8 @@ def inspect_zip(package, version):
                 files[relative] = payload
     except (zipfile.BadZipFile, NotImplementedError, RuntimeError, EOFError, zlib.error) as error:
         raise UpdateError("Invalid Chrome observer ZIP") from error
-    if not REQUIRED_FILES.issubset(files):
+    required = REQUIRED_FILES | {"release-worker.js", "release-check.js"} if version >= ALARM_RELEASE else REQUIRED_FILES
+    if not required.issubset(files):
         raise UpdateError("Extension bundle is incomplete")
     if manifest_version(files["manifest.json"]) != version:
         raise UpdateError("Chrome version does not match the GitHub release tag")
