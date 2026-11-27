@@ -39,3 +39,8 @@ npm run build
 - Optimization comparisons are documented separately in [Vegetation LOD](PAIRED-LOD-DISTANCES.en.md) and [Place menu performance](PLACE-MENU-PERFORMANCE.ko.md). Each explains whether the output remained the same, which operations were reduced, and what the measurement cannot establish.
 
 [Korean devlog](../devlog/DEVLOG.ko.md) · [How browser review code was migrated](BROWSER-TYPESCRIPT.ko.md) · [Offline tools](STANDALONE-TOOLS-TYPESCRIPT.ko.md) · [Still-image gallery](../photo-gallery/STILL-PHOTO-GALLERY.ko.md)
+
+## 2026-11-27★ · 40 more converted files
+The table above captures the v0.2.0 release. Later work added [seven Blender reconstruction tools](https://github.com/hslcrb/gyeongju-digital-twin/pull/133), [nine measurement and proof tools](https://github.com/hslcrb/gyeongju-digital-twin/pull/134), and [24 terrain, site and rolling-stock checks](https://github.com/hslcrb/gyeongju-digital-twin/pull/135) to the project's strict type checks. On the same baseline, **321 of 411** files have migrated. **90** first-party JavaScript files remain: six tools and 84 tests or helpers. The third-party Basis transcoder stays as distributed and is counted separately. See the [remaining-file list](measurements/remaining-javascript.tsv).
+
+All **561/561** Node tests passed and the production Vite bundle built with the existing configuration. The [development log](../devlog/DEVLOG.en.md) records the five performance changes, their equivalence checks, and benchmark limits. These are not end-to-end page timings or physical-phone FPS measurements.
