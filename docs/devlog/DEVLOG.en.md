@@ -1007,3 +1007,13 @@ Rather than adding remote execution to an unpacked extension, the update runs in
 ## November 27★ evening: returning to a performance issue after sign-in
 
 One action opens the designated GitHub issue form. GitHub handles session checks and authentication; a real signed-out redirect preserved the form and its metrics in `return_to`. The extension does not read credentials, codes or sessions. An optional reproducible activity and numeric-only draft can be reopened for 30 minutes if the sign-in tab closes. Attachments and public posting still use GitHub’s own controls. We tested the Chromium popup transition, expiration, explicit deletion and the field allowlist.
+
+## November 27★ evening: grounded road sections and the rest of a roof
+
+[Evidence baseline](../transport/ROAD-AND-FACADE-EVIDENCE.en.md) · [Ryomi roof and stills](../places/downtown/RYOMI-ROOF-COMPLETION.en.md) · [Road sections and Blender](../transport/ROAD-GROUND-EDGES.en.md)
+
+We verified the 19 road catalogue GLBs against Git, checked official photographs and dates for Poseok-ro, Gampo, Bomun and Dongcheon, and listed NGII survey availability without claiming to have ingested its full city data. Some surfaces followed the terrain but ended as open ribbons. Of 67,461 edge pairs, only 4,566 matched a route and 168 met the clearance and overlap constraints. The southeast Blender pass adds 3.695 km of separate pavement-edge segments on routes 945, 14 and 904, not centerline mileage. The 16 cm gravel shoulder and sloping mesh connect to the DSM. The old running surfaces, markings, grades, tunnels and bridges stay intact. The 12-source integrity gate, 23,736 outward samples, targeted Chromium fallback and six original Cycles stills document the limited intervention.
+
+At Ryomi, city photography, an OSM footprint and aerial imagery support the north roof and both hips. The new faces extend the detailed roof without changing the front, city proxy walls or anchor. The existing 64 front samples stayed identical; 35 rear samples showed 0.082–0.380 m clearance and eight side samples hit. Detailed rear windows and other unverified areas remain in the [exterior coverage ledger](../engineering/EXISTING-EXTERIOR-COVERAGE.en.md).
+
+[Observer 1.3.0](https://github.com/hslcrb/gyeongju-digital-twin/releases/tag/chrome-observer-v1.3.0) uses an hourly Chrome alarm for an anonymous metadata check, not an OS scheduler. It does not automatically download ZIPs or install code. Live GitHub CORS and official asset selection were verified; a one-time ZIP migration is needed from earlier releases.
