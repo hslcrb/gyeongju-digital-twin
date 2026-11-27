@@ -17,11 +17,11 @@
 
 ```sh
 python scripts/derive-jungdo-tower.py jungdo.osm data/gyeongju-jungdo-tower-exterior.json
-node scripts/inspect-jungdo-tower-context.mjs assets data/gyeongju-jungdo-tower-context.json
+node scripts/inspect-jungdo-tower-context.ts assets data/gyeongju-jungdo-tower-context.json
 python scripts/prepare-jungdo-tower-place.py src/gyeongju-jungdo-tower-exterior-place.json
 blender -b -t 8 --python-exit-code 1 --python scripts/build-jungdo-tower.py -- build-jungdo --render
 gltfpack -i build-jungdo/gyeongju-jungdo-tower-exterior.glb -o assets/gyeongju-jungdo-tower-exterior.glb -cc -vp 16 -vn 10 -km
-node --test tests/gyeongju-jungdo-tower-exterior.test.mjs
+node --test tests/gyeongju-jungdo-tower-exterior.test.mts
 npm run build
 CHROMIUM=chromium SHOT_DIR=build-jungdo node tests/browser-gyeongju-jungdo-tower-exterior.ts
 ```

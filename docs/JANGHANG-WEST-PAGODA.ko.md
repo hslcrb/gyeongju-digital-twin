@@ -16,7 +16,7 @@
 
 ```sh
 python scripts/derive-janghang-west-pagoda.py janghang.osm data/janghang-west-pagoda.json
-node scripts/inspect-janghang-west-context.mjs assets data/janghang-west-context.json
+node scripts/inspect-janghang-west-context.ts assets data/janghang-west-context.json
 python scripts/prepare-janghang-west-place.py src/janghang-west-pagoda-place.json
 blender -b -t 8 --python-exit-code 1 --python scripts/build-janghang-west-pagoda.py -- build-janghang --render
 gltfpack -i build-janghang/janghang-west-pagoda.glb -o assets/janghang-west-pagoda.glb -cc -vp 16 -vn 10 -km

@@ -16,7 +16,7 @@
 
 ```sh
 python scripts/derive-sannae-office.py /path/osm.xml /path/official-map.html data/sannae-office.json
-node scripts/inspect-sannae-context.mjs assets data/sannae-context.json
+node scripts/inspect-sannae-context.ts assets data/sannae-context.json
 blender -b -t 8 --python-exit-code 1 --python scripts/build-sannae-office.py -- out/sannae --render
 python scripts/prepare-sannae-place.py out/sannae/grade.json src/sannae-office-place.json
 node_modules/.bin/gltfpack -i out/sannae/sannae-office.glb -o assets/sannae-office.glb -cc -vp 16 -vn 10 -km

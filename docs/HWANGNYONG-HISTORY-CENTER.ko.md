@@ -21,7 +21,7 @@
 blender -b --python-exit-code 1 --python scripts/build-hwangnyong-history-center.py -- /tmp/hwangnyong --render
 npx --no-install gltfpack -i /tmp/hwangnyong/hwangnyong-history-center.glb \
   -o assets/hwangnyong-history-center.glb -cc -vp 16 -vn 10 -kn -km
-node --test tests/hwangnyong-history-center.test.mjs
+node --test tests/hwangnyong-history-center.test.mts
 npm run build
 CHROMIUM=chromium SHOT_DIR=/tmp/hwangnyong-web node tests/browser-hwangnyong-history-center.ts
 ```

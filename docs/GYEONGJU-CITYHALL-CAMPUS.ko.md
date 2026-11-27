@@ -41,7 +41,7 @@
     blender -b --python-exit-code 19 --python scripts/gyeongju-cityhall-exterior.blender.py -- /tmp/cityhall-before --scope main --proof --render
     blender -b --python-exit-code 19 --python scripts/gyeongju-cityhall-exterior.blender.py -- /tmp/cityhall-after --scope campus --proof --render
     node_modules/.bin/gltfpack -i /tmp/cityhall-after/gyeongju-cityhall-exterior.glb -o assets/gyeongju-cityhall-exterior.glb -cc -noq -kn -km
-    node --test tests/gyeongju-cityhall-exterior.test.mjs
+    node --test tests/gyeongju-cityhall-exterior.test.mts
     npm run build
     CITYHALL_ONLY=1 WIDTH=1280 CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/cityhall-web node tests/browser-gyeongju-cityhall-exterior.ts
     CITYHALL_ONLY=1 WIDTH=390 CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/cityhall-web node tests/browser-gyeongju-cityhall-exterior.ts

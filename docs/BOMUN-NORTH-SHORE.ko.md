@@ -30,7 +30,7 @@
 node scripts/extract-bomun-shore-terrain.ts assets/gyeongju.glb data/bomun-north-shore-terrain.json
 python scripts/analyze-bomun-shore.py path/to/osm.xml path/to/bomun-north.odbl.json
 blender -b -t 4 --python scripts/build-bomun-shore.py -- --render
-node scripts/pack-bomun-shore.mjs models/bomun-north-shore.raw.glb assets/bomun-north-shore.glb
+node scripts/pack-bomun-shore.mts models/bomun-north-shore.raw.glb assets/bomun-north-shore.glb
 BOMUN_REGIONAL_GLB="$PWD/assets/gyeongju.glb" node --test tests/bomun-north-shore.test.mjs
 python scripts/prepare.py path/to/repo > integration.patch
 ```

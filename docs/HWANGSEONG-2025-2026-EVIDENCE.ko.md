@@ -13,4 +13,4 @@
 
 기존 공개 대표 외관 외에 새 입면, 내부, 부지, 동선은 만들지 않았다. 출처의 인물·행사·표지판 이미지를 산출물에 복제하지 않았다. 모델이 바뀌지 않았으므로 교체 Blender·GLB 및 차이가 있는 것처럼 보이는 전후 렌더를 만들지 않았다. 기존 이름·학교 주소와 과거 사진 근사 모델이라는 설명은 그대로 유효하다.
 
-기존 `node --test tests/hwangseong-exterior.test.mjs` 3개 통과(월드 위치, Meshopt 로드 및 외관 이름, 새 GLB 장착 시에만 기존 도식이 숨는 동작).
+기존 `node --test tests/hwangseong-exterior.test.mts` 3개 통과(월드 위치, Meshopt 로드 및 외관 이름, 새 GLB 장착 시에만 기존 도식이 숨는 동작).

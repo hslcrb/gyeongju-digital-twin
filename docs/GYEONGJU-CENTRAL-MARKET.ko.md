@@ -19,7 +19,7 @@
 ```sh
 blender -b --python-exit-code 1 -P scripts/build-central-market.py -- out/city-detail.blend out/central-market
 npx --no-install gltfpack -i out/central-market/gyeongju-central-market-city-raw.glb -o assets/gyeongju-central-market-city.glb -cc -kn -ke -noq
-node --test tests/gyeongju-central-market.test.mjs
+node --test tests/gyeongju-central-market.test.mts
 ```
 
 출력 원본은 도시 작업의 편집용 Blender 파일에서 `terrain/land`를 읽는다. 원근 렌더용 길 건너 바탕과 스튜디오 소품은 GLB에서 제외했다.

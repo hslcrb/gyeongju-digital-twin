@@ -17,11 +17,11 @@
 
 ```sh
 python scripts/derive-angang-office.py /path/osm.xml /path/official-site.html data/angang-office.json
-node scripts/inspect-angang-context.mjs assets data/angang-context.json
+node scripts/inspect-angang-context.ts assets data/angang-context.json
 blender -b -t 8 --python-exit-code 1 --python scripts/build-angang-office.py -- out/angang --render
 python scripts/prepare-angang-place.py out/angang/grade.json src/angang-office-place.json
 node_modules/.bin/gltfpack -i out/angang/angang-office.glb -o assets/angang-office.glb -cc -vp 16 -vn 10 -km
-node --test tests/angang-office.test.mjs
+node --test tests/angang-office.test.mts
 npm run build
 CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-angang-office.ts
 ```

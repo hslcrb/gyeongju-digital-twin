@@ -24,7 +24,7 @@
       /usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc
     npx --no-install gltfpack -i out/portal/cheonmachong-portal-raw.glb \
       -o assets/cheonmachong-portal.glb -cc -vpf -vn 12 -kn -km -ke
-    node --test tests/cheonmachong-portal.test.mjs
+    node --test tests/cheonmachong-portal.test.mts
 
 ### 웹에서만 겹쳐 보였던 이전 봉분
 

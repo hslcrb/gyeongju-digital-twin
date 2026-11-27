@@ -25,7 +25,7 @@ blender -b --python-exit-code 1 -P scripts/build-old-gyeongju-station-exterior.p
   --out out --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
 npx --no-install gltfpack -i out/old-gyeongju-station-exterior.glb -o assets/old-gyeongju-station-exterior.glb -c -kn -km -ke -vpf -vp 20
 cp out/old-gyeongju-station-exterior-metrics.json data/
-node --test tests/old-gyeongju-station-exterior.test.mjs
+node --test tests/old-gyeongju-station-exterior.test.mts
 blender -b out/old-gyeongju-station-exterior.blend -P scripts/render-old-gyeongju-station-exterior.py -- \
  --terrain out/world-editable/city-detail.glb --metrics data/old-gyeongju-station-exterior-metrics.json --out docs/renders
 ```

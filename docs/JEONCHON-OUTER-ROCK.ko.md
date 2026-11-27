@@ -17,7 +17,7 @@
 
 ## 재현·검증
 
-`extract-jeonchon-rock.py` → `extract-jeonchon-rock-terrain.ts` → `build-jeonchon-rock.py` → `pack-jeonchon-rock.mjs`. 최소 형상 데이터는 `data/jeonchon-outer-rock.odbl.json`, 장소 데이터는 `src/jeonchon-outer-rock-places.json`.
+`extract-jeonchon-rock.py` → `extract-jeonchon-rock-terrain.ts` → `build-jeonchon-rock.py` → `pack-jeonchon-rock.mts`. 최소 형상 데이터는 `data/jeonchon-outer-rock.odbl.json`, 장소 데이터는 `src/jeonchon-outer-rock-places.json`.
 
 `JEONCHON_REGIONAL_ASSETS=assets node --test tests/jeonchon-outer-rock.test.mjs`: 기존 실제 지역 GLB와 1,142개 암반 광선, 변부 667개 광선. 암반의 sampled 지상 높이 차 최대 1.105m(현장 측량값이 아니다), 기존 표시 바다와 최소 수직거리 7.696m, 해안선과 최소 수평거리 2.165m, 기존 감포 암벽 컷과 최소 3.645m. 변부는 최대 +0.02312m, 기존 시설 제외 경계 밖 최소 0.747m(각 표본 값). 새 해수면·방파제·도로·접근선 노드가 없고, 삼각형으로 닫힌 세 부피 및 주변 기존 자산과 비겹침도 검증한다.
 

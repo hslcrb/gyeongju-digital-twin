@@ -19,7 +19,7 @@
 python scripts/extract-gyeongju-civic-stadium.py --osm /path/to/public-osm-area.xml
 blender -b --python-exit-code 1 --python scripts/gyeongju-civic-stadium-exterior.blender.py -- /tmp/gyeongju-stadium --render
 node_modules/.bin/gltfpack -i /tmp/gyeongju-stadium/gyeongju-civic-stadium-exterior.glb -o assets/gyeongju-civic-stadium-exterior.glb -cc -noq -kn -km
-node --test tests/gyeongju-civic-stadium-exterior.test.mjs
+node --test tests/gyeongju-civic-stadium-exterior.test.mts
 npm run build
 CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/gyeongju-stadium node tests/browser-gyeongju-civic-stadium-exterior.ts
 ```

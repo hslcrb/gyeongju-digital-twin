@@ -44,7 +44,7 @@ node scripts/unpack-world-glbs.mjs /tmp/hs-housing-stage gyeongju.glb road-netwo
 blender -b --python-exit-code 1 -P scripts/build-hwangseong-hyundai-housing.py -- --plan data/hwangseong-hyundai1-plan.json --terrain /tmp/hs-housing-stage/gyeongju.glb --repo "$PWD" --out /tmp/hs-housing-pilot
 npx --no-install gltfpack -i /tmp/hs-housing-pilot/hwangseong-hyundai1-raw.glb -o /tmp/hs-housing-pilot/hwangseong-hyundai1-exterior.glb -cc -kn -ke -vpf -vn 12
 blender -b /tmp/hs-housing-pilot/hwangseong-hyundai1-pilot.blend --python-exit-code 1 -P scripts/render-hwangseong-hyundai-housing.py -- /tmp/hs-housing-stage /tmp/hs-housing-pilot
-node --test tests/hwangseong-hyundai1-pilot.test.mjs
+node --test tests/hwangseong-hyundai1-pilot.test.mts
 ```
 
 OSM 윤곽 © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). 원본 사진은 형상과 지붕 색 계열의 참고이며, 사진 파일·투영 텍스처는 모델에 들어 있지 않다. [계획 데이터](../data/hwangseong-hyundai1-plan.json)에는 공식 현황 파일 SHA, 행 번호와 원래 OSM way를 함께 남겼다. 향후 일괄 건물 작업에서 같은 두 way가 확인되면 중복 생성하지 않는다.

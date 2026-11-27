@@ -22,7 +22,7 @@
 python scripts/extract-bunhwangsa-georef.py --osm /path/to/local.osm
 blender -b --python-exit-code 1 --python scripts/bunhwangsa.blender.py -- /tmp/bunhwangsa --render
 node_modules/.bin/gltfpack -i /tmp/bunhwangsa/bunhwangsa.glb -o assets/bunhwangsa.glb -cc -noq -kn -km
-node --test tests/bunhwangsa.test.mjs
+node --test tests/bunhwangsa.test.mts
 npm run build
 CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/bunhwangsa node tests/browser-bunhwangsa.ts
 ```

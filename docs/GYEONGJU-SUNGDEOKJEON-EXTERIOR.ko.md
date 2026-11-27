@@ -16,11 +16,11 @@
 
 ```sh
 python scripts/derive-sungdeokjeon.py historic-public.osm data/gyeongju-sungdeokjeon-exterior.json
-node scripts/inspect-sungdeokjeon-context.mjs assets data/gyeongju-sungdeokjeon-context.json
+node scripts/inspect-sungdeokjeon-context.ts assets data/gyeongju-sungdeokjeon-context.json
 python scripts/prepare-sungdeokjeon-place.py src/gyeongju-sungdeokjeon-exterior-place.json
 blender -b -t 8 --python-exit-code 1 --python scripts/build-sungdeokjeon.py -- build-sungdeokjeon --render
 gltfpack -i build-sungdeokjeon/gyeongju-sungdeokjeon-exterior.glb -o assets/gyeongju-sungdeokjeon-exterior.glb -cc -vp 16 -vn 10 -km
-node --test tests/gyeongju-sungdeokjeon-exterior.test.mjs
+node --test tests/gyeongju-sungdeokjeon-exterior.test.mts
 npm run build
 CHROMIUM=chromium SHOT_DIR=build-sungdeokjeon node tests/browser-gyeongju-sungdeokjeon-exterior.ts
 ```

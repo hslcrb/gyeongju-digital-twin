@@ -21,7 +21,7 @@
 python scripts/extract-cityhall-exterior.py --osm /path/to/public-osm-area.xml
 blender -b --python-exit-code 1 --python scripts/gyeongju-cityhall-exterior.blender.py -- /tmp/cityhall --render
 node_modules/.bin/gltfpack -i /tmp/cityhall/gyeongju-cityhall-exterior.glb -o assets/gyeongju-cityhall-exterior.glb -cc -noq -kn -km
-node --test tests/gyeongju-cityhall-exterior.test.mjs
+node --test tests/gyeongju-cityhall-exterior.test.mts
 npm run build
 CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/cityhall node tests/browser-gyeongju-cityhall-exterior.ts
 ```

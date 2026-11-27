@@ -16,7 +16,7 @@ python scripts/prepare-bomun-mulneoul.py out/bomun.osm data/gyeongju-scene.json.
 node scripts/unpack-world-glbs.mjs out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-bomun-mulneoul.py -- data/bomun-mulneoul.odbl.json out/mulneoul out/world-editable/gyeongju.glb
 npx --no-install gltfpack -i out/mulneoul/bomun-mulneoul.raw.glb -o assets/bomun-mulneoul.glb -cc -kn -km -ke -noq
-node --test tests/bomun-mulneoul.test.mjs
+node --test tests/bomun-mulneoul.test.mts
 ```
 
 Blender Python에서 Shapely 2.1이 필요하다. 참고 영상이나 사진 자체는 배포하지 않는다.

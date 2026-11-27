@@ -45,7 +45,7 @@ blender -b --python-exit-code 1 --python scripts/build-gyeongju-tower.py -- data
 gltfpack -i build-tower/gyeongju-tower-city-raw.glb -o assets/gyeongju-tower-city.glb -cc -kn -ke -noq
 blender -b --python-exit-code 1 --python scripts/build-jungdo-tower.py -- build-jungdo
 gltfpack -i build-jungdo/gyeongju-jungdo-tower-exterior.glb -o assets/gyeongju-jungdo-tower-exterior.glb -cc -vp 16 -vn 10 -km
-node tests/gyeongju-tower.test.mjs
-node --test tests/gyeongju-jungdo-tower-exterior.test.mjs tests/bomun-two-tower-appearance.test.mjs
+node tests/gyeongju-tower.test.mts
+node --test tests/gyeongju-jungdo-tower-exterior.test.mts tests/bomun-two-tower-appearance.test.mts
 blender -b --python-exit-code 1 --python scripts/render-bomun-two-towers.py -- build-tower/gyeongju-tower-city.blend build-jungdo/gyeongju-jungdo-tower-exterior.blend docs/renders/bomun-two-towers-project-spacing.jpg
 ```

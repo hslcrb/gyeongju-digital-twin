@@ -19,7 +19,7 @@ Chromium SwiftShader, 4× MSAA, 1,000×620. 실제 ESA 커버와 표시 DSM, 수
 - 드로 콜은 이 장면에서 앞뒤 **20회**. GPU 배치 22개를 먼저 데운 후 같은 카메라 위치를 8회 오가며 **새 할당 138 → 0**. 버퍼 재할당 검사이며 실기기 FPS 측정이 아니다.
 - 처음 실제 지면과 건축물을 검사하는 비용은 추가된다. 카메라 이동 시간과 [측정 원본](forest-clearance-measurements.json)을 별도로 남겼다. 분리 시험의 갱신 8회는 약 243.5→245.6ms였고 전체 통합 작업과 함께 돌린 재현에서는 258.0→309.9ms였다. 버퍼 재할당은 양쪽 재현에서 감소했지만 CPU 시간 또는 FPS가 개선됐다고 보지 않는다.
 
-단위 검증: node --test tests/forest-clearance.test.mjs
+단위 검증: node --test tests/forest-clearance.test.mts
 
 실제 WebGL 재현은 기존 비교 모듈을 임시 파일로 추출하고, Chromium 경로를 지정해 실행한다. 비교 모듈은 커밋하지 않는다.
 

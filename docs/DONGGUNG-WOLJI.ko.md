@@ -16,10 +16,10 @@
 ```bash
 curl -fL 'https://api.openstreetmap.org/api/0.6/map?bbox=129.224,35.831,129.230,35.838' -o raw/wolji.osm
 python scripts/prepare-wolji.py raw/wolji.osm data/gyeongju-scene.json.gz data/donggung-wolji-layout.odbl.json
-node scripts/prepare-forest-blender-stock.mjs raw/blender-stock
+node scripts/prepare-forest-blender-stock.mts raw/blender-stock
 blender -b --python-exit-code 1 -P scripts/build-donggung-wolji.py -- data/donggung-wolji-layout.odbl.json data/gyeongju-scene.json.gz out/wolji --pine-stock raw/blender-stock/pine.gltf --render
 npx --no-install gltfpack -i out/wolji/donggung-wolji-raw.glb -o assets/donggung-wolji.glb -cc -vpf -vn 12 -kn -km -ke
-node --test tests/donggung-wolji.test.mjs
+node --test tests/donggung-wolji.test.mts
 ```
 
 Shapely 2.1이 Blender 내장 Python에도 필요하다. 기사나 지도는 시간이 지나면 바뀔 수 있으므로 처음 모델과 같은 모양은 저장한 축소 지도에서 재현한다. 실제 GLB를 열어 육지와 물의 경계, 두 섬 위치의 수면 구멍, 세 누각에서 각각 분리된 메시를 확인했다. Blender Cycles로 호수 맞은편 시점과 전체 조감도를 검수했다.

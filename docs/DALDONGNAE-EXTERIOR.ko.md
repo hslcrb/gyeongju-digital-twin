@@ -38,4 +38,4 @@
     blender -b --python-exit-code 1 --python scripts/build-daldongnae-exterior.py -- build-daldongnae
     gltfpack -i build-daldongnae/daldongnae-exterior-raw.glb -o assets/daldongnae-exterior.glb -cc -kn -ke -vpf -vp 16 -vn 12
     blender -b --python-exit-code 1 --python scripts/render-daldongnae-exterior.py -- build-daldongnae/daldongnae-exterior.blend data/daldongnae-ground.json docs/renders
-    node --test tests/daldongnae-exterior.test.mjs
+    node --test tests/daldongnae-exterior.test.mts

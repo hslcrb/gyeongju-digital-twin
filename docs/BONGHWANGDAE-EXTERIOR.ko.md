@@ -22,7 +22,7 @@ node scripts/extract-bonghwangdae-city-terrain.ts /path/to/city-detail.glb raw/c
 PYTHONPATH=/path/to/shapely python scripts/extract-bonghwangdae.py /path/to/osm.xml /path/to/daereungwon-exterior.json data/bonghwangdae-exterior.odbl.json
 BLENDER_VENDOR=/path/to/blender-compatible-shapely blender -b -t 14 --python-exit-code 1 --python scripts/build-bonghwangdae-exterior.py -- /path/to/repo data/bonghwangdae-exterior.odbl.json models --render
 node_modules/.bin/gltfpack -i models/bonghwangdae-exterior.raw.glb -o assets/bonghwangdae-exterior.glb -kn -ke -cc
-node --test tests/bonghwangdae-exterior.test.mjs
+node --test tests/bonghwangdae-exterior.test.mts
 ```
 
 항공 원본을 다시 대조하려면 scripts/reference-bonghwangdae-ortho.py로 타일을 로컬에만 읽는다. 추출·렌더 전용 임시 파일과 참조 사진은 웹 자산에 포함하지 않는다.

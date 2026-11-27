@@ -21,7 +21,7 @@
 | 아직 별도 노드인 불투명 단일 프리미티브 후보 | 76 그룹 · 319개 노드 | 비슷한 이름이 아니라 같은 메시 번호 기준 |
 | 이 조건에서 별도 메시 번호이며 인덱스·속성 참조가 모두 같은 추가 별칭 | 0 그룹 | 다른 범위에 재할당된 바이트까지 같지 않다는 뜻은 아님 |
 
-도심 `city-detail.glb`는 로컬 사본의 blob이 기준과 달라 집계에서 뺐다. `gyeongju-world-park`, `hwangnamgwan`, `hwangridan-center`, `road-detail`, `road-network-northeast`, `road-network-northwest`, `road-network-southeast`, `woljeonggyo`의 8개 GLB는 이 로컬 검증 작업에 기준 바이트가 없었다. 이 9개를 다른 버전으로 대체해 완료라고 세지 않았다. 기준 SHA가 있는 [전체 139개 목록](gpu-instancing-baseline-manifest.json), [파일별 결과·미확인 사유](gpu-instancing-baseline-audit.json), [재실행 스크립트](../scripts/audit-gpu-instancing.mjs)를 따로 둔다. 이 회차는 파일을 새로 받는 기능이나 CDN 인증 변경이 아니다.
+도심 `city-detail.glb`는 로컬 사본의 blob이 기준과 달라 집계에서 뺐다. `gyeongju-world-park`, `hwangnamgwan`, `hwangridan-center`, `road-detail`, `road-network-northeast`, `road-network-northwest`, `road-network-southeast`, `woljeonggyo`의 8개 GLB는 이 로컬 검증 작업에 기준 바이트가 없었다. 이 9개를 다른 버전으로 대체해 완료라고 세지 않았다. 기준 SHA가 있는 [전체 139개 목록](gpu-instancing-baseline-manifest.json), [파일별 결과·미확인 사유](gpu-instancing-baseline-audit.json), [재실행 스크립트](../scripts/audit-gpu-instancing.mts)를 따로 둔다. 이 회차는 파일을 새로 받는 기능이나 CDN 인증 변경이 아니다.
 
 ## 2. 병목: 식생은 이미 배치했지만 가까운 단독 메시가 남아 있었다
 
@@ -100,7 +100,7 @@
 
 ```sh
 npm ci
-node scripts/audit-gpu-instancing.mjs assets docs/gpu-instancing-baseline-manifest.json > gpu-inventory.json
+node scripts/audit-gpu-instancing.mts assets docs/gpu-instancing-baseline-manifest.json > gpu-inventory.json
 node --test tests/paired-model-lod.test.mjs tests/static-world-batches.test.mjs
 CHROMIUM=/path/to/chromium PROOF_IMAGE_DIR=./gpu-captures node tests/measure-paired-gpu.ts > gpu-webgl.json
 npm run build

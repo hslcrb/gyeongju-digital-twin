@@ -19,7 +19,7 @@
 python scripts/extract-hwangseong-georef.py --pbf /path/to/south-korea-snapshot.osm.pbf
 blender -b --python-exit-code 1 --python scripts/hwangseong-elementary-exterior.py -- /tmp/hwangseong --render
 node_modules/.bin/gltfpack -i /tmp/hwangseong/hwangseong-elementary-exterior.glb -o assets/hwangseong-elementary-exterior.glb -c -noq -kn -km
-node --test tests/hwangseong-exterior.test.mjs
+node --test tests/hwangseong-exterior.test.mts
 npm run build
 CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/hwangseong node tests/browser-hwangseong.ts
 ```

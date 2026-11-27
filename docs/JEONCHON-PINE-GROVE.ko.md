@@ -18,4 +18,4 @@
 
 ![송림 줄기와 바늘 메시, 두 번째 Cycles 렌더](renders/jeonchon-pine-canopy.jpg)
 
-[Blender 편집 원본](../models/night11-full/README.md). 현재 뷰어는 두 지정 메시가 동시에 올라왔을 때만 숲을 교체한다. 재현할 때 `scripts/sample-jeonchon-pine-ground.mjs`와 `scripts/build-jeonchon-pine-grove.py`를 사용한다. `node --test tests/jeonchon-pine-grove.test.mjs tests/jeonchon-readiness.test.mjs`에서 실제 지역판정과 실패·순서·원복을 검사한다.
+[Blender 편집 원본](../models/night11-full/README.md). 현재 뷰어는 두 지정 메시가 동시에 올라왔을 때만 숲을 교체한다. 재현할 때 `scripts/sample-jeonchon-pine-ground.ts`와 `scripts/build-jeonchon-pine-grove.py`를 사용한다. `node --test tests/jeonchon-pine-grove.test.mts tests/jeonchon-readiness.test.mts`에서 실제 지역판정과 실패·순서·원복을 검사한다.

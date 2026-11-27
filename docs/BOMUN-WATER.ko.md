@@ -25,7 +25,7 @@
 ## 재현
 
 ```bash
-node scripts/extract-bomun-water-outline.mjs assets/gyeongju.glb /tmp/bomun-outline.json
+node scripts/extract-bomun-water-outline.ts assets/gyeongju.glb /tmp/bomun-outline.json
 BLENDER_VENDOR=/path/to/blender-compatible-shapely blender -b --python-exit-code 1 \
   --python scripts/build-bomun-water.blender.py -- /tmp/bomun-outline.json /tmp/bomun-build
 npx gltfpack -i /tmp/bomun-build/bomun-water.glb -o assets/bomun-water.glb -cc -noq -kn -ke -kv

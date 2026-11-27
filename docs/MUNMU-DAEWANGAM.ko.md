@@ -11,7 +11,7 @@
 ```sh
 blender -b --python-exit-code 1 -P scripts/build-munmu-daewangam.py -- data/munmu-daewangam-layout.json out/munmu
 npx --no-install gltfpack -i out/munmu/munmu-daewangam.raw.glb -o assets/munmu-daewangam.glb -cc -kn -km -ke -vp 20 -vpf
-node --test tests/munmu-daewangam.test.mjs
+node --test tests/munmu-daewangam.test.mts
 ```
 
 생성에 Blender Python의 Shapely 2.1이 필요하다. 음영용 형상과 간격이 근사이므로 출입·보트 항로·문화유산 조사에 사용하지 않는다.

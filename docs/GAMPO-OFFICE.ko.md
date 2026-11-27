@@ -17,7 +17,7 @@
 
 ### 실행
 
-    node scripts/inspect-gampo-office.mjs
+    node scripts/inspect-gampo-office.ts
     blender -b --python-exit-code 1 --python scripts/build-gampo-office.py -- out/gampo-office --render
     node_modules/.bin/gltfpack -i out/gampo-office/gampo-office.glb -o assets/gampo-office.glb -cc -vp 16 -vn 10 -km
     node --test tests/gampo-office.test.mjs

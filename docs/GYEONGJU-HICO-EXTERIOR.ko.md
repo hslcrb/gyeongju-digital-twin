@@ -22,10 +22,10 @@
 - `hico` 장소의 상세 GLB는 Vite에서 선택 등록하고, 파일 유무에 따라 기존 장면과 독립적으로 로드한다. Chrome 화면은 실제 로컬 빌드에서 `?place=hico`를 방문한 검증이다. 사이트에 배포한 결과를 뜻하지 않는다.
 
 ```sh
-node scripts/inspect-hico-context.mjs assets data/gyeongju-hico-context.json
+node scripts/inspect-hico-context.ts assets data/gyeongju-hico-context.json
 blender -b --python-exit-code 1 --python scripts/build-gyeongju-hico-exterior.py -- /tmp/hico --render
 npx --no-install gltfpack -i /tmp/hico/gyeongju-hico-exterior.glb -o assets/gyeongju-hico-exterior.glb -cc -noq -kn -km
-node --test tests/gyeongju-hico-exterior.test.mjs
+node --test tests/gyeongju-hico-exterior.test.mts
 npm run build
 CHROMIUM=chromium SHOT_DIR=/tmp/hico-web node tests/browser-gyeongju-hico-exterior.ts
 ```

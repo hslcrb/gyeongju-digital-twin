@@ -29,5 +29,5 @@
 blender -b --python-exit-code 1 --python scripts/build-central-market.py -- out/city/city-detail.blend out/central-market --mesh-only
 npx gltfpack -i out/central-market/gyeongju-central-market-city-raw.glb -o assets/gyeongju-central-market-city.glb -cc -kn -ke -vpf -vp 16 -vn 12
 blender -b --python-exit-code 1 --python scripts/verify-central-market.py -- out/city/city-detail.blend out/central-market/gyeongju-central-market-city.blend
-node --test tests/gyeongju-central-market.test.mjs tests/central-market-arcade.test.mjs tests/central-market-lighting.test.mjs
+node --test tests/gyeongju-central-market.test.mts tests/central-market-arcade.test.mts tests/central-market-lighting.test.mts
 ```

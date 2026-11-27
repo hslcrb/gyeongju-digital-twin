@@ -26,6 +26,6 @@
 - 기존 벽을 지우지 않는 덧면이라 상세가 준비되지 않으면 본체가 그대로 남는다. 웹 등록은 인증한 정확한 도시·중앙 도로·앞면 GLB 버전에서만 한다. 호스트가 로드되기 전에는 앞면을 숨긴다. Blender 전역 조립에서도 같은 호스트 조합이 없거나 바뀌면 참조 컬렉션을 숨긴다.
 - Cycles 비교의 땅과 주변 벽은 실제 프로젝트 도시 삼각형을 사용했다. 사진과 일치하는 현실의 모든 디테일을 실측했다는 뜻은 아니다.
 
-1. 도시 표본은 **scripts/sample-cafe-neung-context.mjs**에 assets 폴더, data/cafe-neung-plan.json, 출력 JSON 경로를 차례로 넘긴다.
+1. 도시 표본은 **scripts/sample-cafe-neung-context.ts**에 assets 폴더, data/cafe-neung-plan.json, 출력 JSON 경로를 차례로 넘긴다.
 2. **scripts/build-cafe-neung.py**는 Blender 배치 모드에서 계획 JSON 경로, 출력 폴더, NotoSansCJK-Regular.ttc 경로 순으로 받는다. 웹 최적화는 gltfpack 옵션 **-c -kn -km -ke -vpf -vp 20**을 사용한다.
 3. **scripts/render-cafe-neung-matched.py**에는 Blender 출력과 도시 표본 JSON, 렌더 저장 폴더를 넘긴다. Blender 파일은 **scripts/verify-cafe-neung-native.py**, GLB 및 도시 검수는 **node --test tests/cafe-neung-frontage.test.mjs**로 재실행한다.

@@ -18,8 +18,8 @@
 ## 재생성
 
 ```sh
-node scripts/sample-gampo-public-market.mjs out/gampo-market-terrain.json
+node scripts/sample-gampo-public-market.ts out/gampo-market-terrain.json
 blender -b --python-exit-code 1 --python scripts/build-gampo-public-market.py -- out/gampo-market-terrain.json out/gampo-market --mesh-only
-node scripts/pack-gampo-market-local.mjs out/gampo-market/gampo-public-market-exterior-raw.glb out/gampo-market/gampo-public-market-placement.json assets/gampo-public-market-exterior-city.glb
-node --test tests/gampo-public-market.test.mjs tests/gampo-market-world-precision.test.mjs
+node scripts/pack-gampo-market-local.mts out/gampo-market/gampo-public-market-exterior-raw.glb out/gampo-market/gampo-public-market-placement.json assets/gampo-public-market-exterior-city.glb
+node --test tests/gampo-public-market.test.mjs tests/gampo-market-world-precision.test.mts
 ```

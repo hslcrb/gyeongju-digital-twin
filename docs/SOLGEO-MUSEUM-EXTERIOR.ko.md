@@ -24,7 +24,7 @@ blender -b --python-exit-code 1 -P scripts/build-solgeo-museum-exterior.py -- \
   --repo . --source data/solgeo-museum-exterior.json --terrain out/world-editable/gyeongju.glb --out out
 npx --no-install gltfpack -i out/solgeo-museum-exterior.glb -o assets/solgeo-museum-exterior.glb -c -kn -km -ke -vpf -vp 20
 cp out/solgeo-museum-exterior-metrics.json data/
-node --test tests/solgeo-museum-exterior.test.mjs
+node --test tests/solgeo-museum-exterior.test.mts
 blender -b out/solgeo-museum-exterior.blend -P scripts/render-solgeo-museum-exterior.py -- \
   --metrics data/solgeo-museum-exterior-metrics.json --terrain out/world-editable/gyeongju.glb --out docs/renders
 ```

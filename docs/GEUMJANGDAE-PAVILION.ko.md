@@ -15,7 +15,7 @@
 
 - 월드 1단위 1km, x=동, y=높이, −z=북. 앵커 [−.9015678825,.0732588426,−3.1943615813]. 실제 gyeongju.glb 지역 DSM에 직접 레이캐스트해 기단 하단을 맞췄다. 현장의 단차를 측량하지 않았고, 렌더의 프로젝트 DSM 경사로 보이는 기단 노출이 실제 높이와 같다고 단정할 수 없다.
 - 월드 편집용 Blender 및 GLB에는 누각 외부 자산만 있다. 지역 DSM, 형산강, 서천, 길, 보행선, 수면을 변경하거나 자르지 않는다. 강 방향과 외부 보는 고정 시점은 위치 JSON에 기록했다. 별도의 경내·수변 동선으로 이어지지 않는다.
-- 재현: `scripts/derive-geumjangdae-pavilion.py`로 공개 항공·OSM 도형을 바탕으로 앵커 배치, `scripts/sample-geumjangdae-pavilion.mjs`로 실제 기존 지표 접점을 추출, Blender의 `scripts/build-geumjangdae-pavilion.py`가 editable .blend와 Cycles 2컷을 만든다. 웹 GLB는 gltfpack -cc -kn -ke -vpf -vn 12로 압축한다. `scripts/verify-geumjangdae-pavilion.blender.py`와 `tests/geumjangdae-pavilion.test.mjs`는 Blender 재열기 및 Meshopt 재로딩에서 열린 기둥·지붕·앵커·기단 접지를 확인한다.
+- 재현: `scripts/derive-geumjangdae-pavilion.py`로 공개 항공·OSM 도형을 바탕으로 앵커 배치, `scripts/sample-geumjangdae-pavilion.ts`로 실제 기존 지표 접점을 추출, Blender의 `scripts/build-geumjangdae-pavilion.py`가 editable .blend와 Cycles 2컷을 만든다. 웹 GLB는 gltfpack -cc -kn -ke -vpf -vn 12로 압축한다. `scripts/verify-geumjangdae-pavilion.blender.py`와 `tests/geumjangdae-pavilion.test.mts`는 Blender 재열기 및 Meshopt 재로딩에서 열린 기둥·지붕·앵커·기단 접지를 확인한다.
 
 ![공개 누각 기둥 사이에서 형산강 방향을 바라본 고정 시점, Blender Cycles](renders/geumjangdae-pavilion-vista.jpg)
 

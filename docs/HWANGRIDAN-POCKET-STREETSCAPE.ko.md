@@ -39,7 +39,7 @@
 ## 재생성
 
 ```sh
-node scripts/extract-hwangridan-pocket-host.mjs assets /tmp/hwangridan-pocket-host.json
+node scripts/extract-hwangridan-pocket-host.ts assets /tmp/hwangridan-pocket-host.json
 blender -b -t 6 --python-exit-code 1 --python scripts/build-hwangridan-pocket.py -- \
   --plan data/hwangridan-pocket-plan.json --host /tmp/hwangridan-pocket-host.json \
   --materials assets/materials/hwangridan-pocket --out /tmp/hwangridan-pocket

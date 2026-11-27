@@ -17,8 +17,8 @@
 ## 다시 검사
 
 ```bash
-node scripts/audit-road-catalogue.mjs assets --require-complete
-node scripts/audit-birdpark-road-ownership.mjs .
+node scripts/audit-road-catalogue.mts assets --require-complete
+node scripts/audit-birdpark-road-ownership.mts .
 python scripts/review-birdpark-road-crossfall.py data
 node scripts/birdpark-road-ownership.ts .
 node --test tests/birdpark-road-transition.test.mjs tests/road-planting-mask.test.mjs

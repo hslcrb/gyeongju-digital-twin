@@ -20,10 +20,10 @@
 curl -fL 'https://api.openstreetmap.org/api/0.6/map?bbox=129.48,35.779,129.53,35.844' -o raw/map-35.779.osm
 curl -fL 'https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_E129_00_DEM/Copernicus_DSM_COG_10_N35_00_E129_00_DEM.tif' -o raw/dem.tif
 python scripts/prepare-gampo-nature.py raw/map-35.779.osm raw/dem.tif data/gyeongju-scene.json.gz data/gampo-nature-shore.json.gz
-node scripts/prepare-forest-blender-stock.mjs raw/blender-stock
+node scripts/prepare-forest-blender-stock.mts raw/blender-stock
 blender -b --python-exit-code 1 -P scripts/build-gampo-nature.py -- data/gampo-nature-shore.json.gz out/gampo-nature --pine-stock raw/blender-stock/pine.gltf --render
 npx --no-install gltfpack -i out/gampo-nature/gampo-nature-coast.glb -o assets/gampo-nature-coast.glb -cc -vpf -vn 12 -kn -km -ke
-node --test tests/gampo-nature.test.mjs
+node --test tests/gampo-nature.test.mts
 ```
 
 OSM API 원본은 편집에 따라 달라질 수 있다. 배치한 파생 데이터는 압축 파일에 포함해 기존 개요 데이터와 맞춘 상태를 재현할 수 있다. 실제 GLB 복호화 검사에서 경계와 세 위치·얕은 물의 색·암석 메시가 유지되고, 바다 면의 법선이 위쪽을 향하며, 웹에 나무 복제나 외부 자산 요청이 없음을 확인했다.

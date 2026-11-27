@@ -17,7 +17,7 @@
 
 ```sh
 python scripts/derive-oksan-seowon.py oksan-public.osm data/gyeongju-oksan-seowon-exterior.json
-node scripts/inspect-oksan-seowon-context.mjs assets data/gyeongju-oksan-seowon-context.json
+node scripts/inspect-oksan-seowon-context.ts assets data/gyeongju-oksan-seowon-context.json
 python scripts/prepare-oksan-seowon-places.py src/gyeongju-oksan-seowon-exterior-places.json
 blender -b -t 8 --python-exit-code 1 --python scripts/build-oksan-seowon.py -- build-oksan --render
 gltfpack -i build-oksan/gyeongju-oksan-seowon-exterior.glb -o assets/gyeongju-oksan-seowon-exterior.glb -cc -vp 16 -vn 10 -km

@@ -19,7 +19,7 @@ curl -fL 'https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_
 python scripts/prepare-yangdong-gwangajeong.py raw/yangdong.osm raw/dem-35.tif data/gyeongju-scene.json.gz data/yangdong-gwangajeong.odbl.json
 blender -b --python-exit-code 1 -P scripts/build-yangdong-gwangajeong.py -- data/yangdong-gwangajeong.odbl.json data/gyeongju-scene.json.gz out/yangdong --render
 npx --no-install gltfpack -i out/yangdong/yangdong-gwangajeong-raw.glb -o assets/yangdong-gwangajeong.glb -cc -noq -kn -km -ke
-node --test tests/yangdong-gwangajeong.test.mjs
+node --test tests/yangdong-gwangajeong.test.mts
 ```
 
 Shapely 2.1을 Python과 Blender 내장 Python에서 사용한다. BLENDER_VENDOR 환경 변수에 패키지 디렉터리를 지정할 수 있다. 저장된 부지 데이터로 초기 형상을 재현할 수 있다.

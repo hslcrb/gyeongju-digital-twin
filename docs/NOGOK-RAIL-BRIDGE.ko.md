@@ -38,7 +38,7 @@
 
 ```sh
 # data/nogok-rail-bridge.odbl.json = OSM 입력 Way와 노드 위치 (원본 반환 해시 포함)
-node scripts/extract-nogok-rendered-faces.mjs assets/gyeongju.glb assets/road-network-southwest.glb data/nogok-rail-bridge.odbl.json /tmp/nogok-rendered.json
+node scripts/extract-nogok-rendered-faces.ts assets/gyeongju.glb assets/road-network-southwest.glb data/nogok-rail-bridge.odbl.json /tmp/nogok-rendered.json
 blender -b --python-exit-code 1 --python scripts/build-nogok-rail-bridge.py -- data/nogok-rail-bridge.odbl.json /tmp/nogok-rendered.json /tmp/nogok-model
 # 프로젝트 Meshopt 빌드 도구
 npx gltfpack -i /tmp/nogok-model/nogok-rail-bridge.glb -o assets/nogok-rail-bridge.glb -cc -kn -km -ke

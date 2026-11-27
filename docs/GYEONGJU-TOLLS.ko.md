@@ -41,7 +41,7 @@ blender -b --python-exit-code 1 -P scripts/build-gyeongju-tolls.py -- \
 for asset in out/tolls/*.glb; do
   npx --no-install gltfpack -i "$asset" -o "assets/${asset##*/}" -c -kn -km -ke -vpf -vp 20
 done
-node --test tests/gyeongju-tolls.test.mjs
+node --test tests/gyeongju-tolls.test.mts
 blender -b out/tolls/gyeongju-toll-gates.blend -P scripts/render-gyeongju-tolls.py -- \
   --metrics data/gyeongju-toll-metrics.json --terrain out/world-editable/gyeongju.glb --out docs/renders
 ```

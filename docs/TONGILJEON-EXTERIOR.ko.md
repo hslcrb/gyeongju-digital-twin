@@ -14,7 +14,7 @@
 - 중심은 WGS84 위도 **35.79849180**, 경도 **129.23878745**. 경주 프로젝트 원점 기준 동쪽 2505.03m, 북쪽 -3725.94m(즉 남쪽 3725.94m)다. 원본 DSM 시각 높이 212.9297m, 모델 본전 기단 아래에 적용한 시각 지면 212.0297m다. 둘 다 프로젝트의 2배 지형 배율 값이며 현장 고도가 아니다.
 - 기존 지역 DSM은 이 자리를 가로질러 상당히 기울어, 그대로 본전을 올리면 지형이 한쪽을 가린다. 편집 원본의 `Tongiljeon_DSM_PhysicalInset`은 사진에서 읽히는 낮은 테라스와 좁은 마당을 근사하면서, 주변 네 변에서는 원본 DSM 표본값에 돌아온다. 법정 경계가 아니며 이 밖의 남산 지형은 남긴다. 지역 DSM은 앞의 지형 메시가 로드된 경우에만 metrics의 `terrainCutKm` 사각형을 가려 두 메시가 겹치지 않게 한다. 비행 지면 샘플에도 통일전 보정 메시를 기본 DSM보다 우선한다.
 - 장소 키 `tongiljeon`, 초점 노드 `tongiljeon-focus`, 뷰어 파일 `assets/tongiljeon-exterior.glb`. Blender 편집 원본 `out/native/tongiljeon-exterior.blend`. 해당 오브젝트를 통합 도시 Blender에 병합할 수 있다. 공개 정면·마당과 범위가 겹치는 기존 고유 전각 프록시는 소스 이름 검색에서 확인되지 않았다.
-- `node --test tests/tongiljeon-exterior.test.mjs`에서 Three.js Meshopt 로더, 좌표, 노드, 실제 배포 지역 DSM과 보정의 네 경계 높이, 내부 테라스와 마당의 높이, 주요 메시와 타일 지붕 폭을 검증한다. 별도 개발 폴더에서는 `TONGILJEON_PROJECT_TERRAIN`에 배포용 `gyeongju.glb`를 지정한다.
+- `node --test tests/tongiljeon-exterior.test.mts`에서 Three.js Meshopt 로더, 좌표, 노드, 실제 배포 지역 DSM과 보정의 네 경계 높이, 내부 테라스와 마당의 높이, 주요 메시와 타일 지붕 폭을 검증한다. 별도 개발 폴더에서는 `TONGILJEON_PROJECT_TERRAIN`에 배포용 `gyeongju.glb`를 지정한다.
 - 명판 글자 재생성이 필요하면 시스템의 Noto Serif CJK Bold(폰트 자체는 이 에셋에 포함하지 않음)를 `pyftsubset /usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc --font-number=1 --text=統一殿 --output-file=plaque.otf`로 필요한 글자만 준비하고 Blender 빌더의 `--plaque-font`에 지정한다. 배포 모델에는 변환된 문자 메시만 들어간다.
 
 | 본전 정면 | 마당과 회랑 |

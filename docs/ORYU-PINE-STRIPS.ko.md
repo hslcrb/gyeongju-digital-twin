@@ -15,7 +15,7 @@
 
 - 월드 1단위=1km, x=동, y=높이, −z=북. 기준 [26.918, 0, 1.215]. 실제 배포된 앱의 Terrain_GampoNature_북부를 대상으로 아래 방향 광선을 쏴 각 나무의 지면을 맞췄다. 실측 표고 자료가 아니다.
 - 기존 지형·물·셰이더에는 마스크 추가 0, 변경 0. 조립용 웹 GLB에는 43개 수피/43개 잎 묶음이 있고, 편집용 Blender에는 대조 지형·카메라·조명도 들어 있다. 배포 GLB에는 기존 해변이나 물이 중복되지 않는다.
-- 저장소의 [두 솔숲 대표 위치](../data/oryu-pine-stand.json)와 기존 해안 GLB를 `node scripts/sample-oryu-pine-ground.mjs out/oryu-pine-ground.json`으로 샘플링한 뒤, `blender -b --python-exit-code 1 -P scripts/build-oryu-pines.py -- out/oryu-pine-ground.json out/oryu`로 만든다. `scripts/export-oryu-pines-web.py`는 같은 나무·뿌리·가지와 잎 다발의 중심을 유지한 채 가까운 바늘 다발을 일부 줄인다. gltfpack은 `-cc -kn -km -ke -vpf -vn 8` 옵션. `node --test tests/oryu-pine-strips.test.mjs`는 실제 Three.js/Meshopt 로딩, 좌표·접지·투명판 미사용을 검사한다.
+- 저장소의 [두 솔숲 대표 위치](../data/oryu-pine-stand.json)와 기존 해안 GLB를 `node scripts/sample-oryu-pine-ground.ts out/oryu-pine-ground.json`으로 샘플링한 뒤, `blender -b --python-exit-code 1 -P scripts/build-oryu-pines.py -- out/oryu-pine-ground.json out/oryu`로 만든다. `scripts/export-oryu-pines-web.py`는 같은 나무·뿌리·가지와 잎 다발의 중심을 유지한 채 가까운 바늘 다발을 일부 줄인다. gltfpack은 `-cc -kn -km -ke -vpf -vn 8` 옵션. `node --test tests/oryu-pine-strips.test.mts`는 실제 Three.js/Meshopt 로딩, 좌표·접지·투명판 미사용을 검사한다.
 - 웹 전역 숲 교체는 불필요하다. 포커스는 위치 JSON의 lookWorld와 cameraWorld를 사용한다.
 
 ![솔숲 두 조각과 사이 공백의 Cycles 렌더](renders/oryu-pine-canopy.jpg)

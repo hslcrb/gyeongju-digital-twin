@@ -11,7 +11,7 @@
 
 장소 키는 `hwangnyong-ruins`, 초점 노드는 `hwangnyong-ruins-focus`이다. 중심 WGS84 위도 35.83732011, 경도 129.23310578, 프로젝트 원점에서 동쪽 1992.83m·북쪽 591.57m, 시각 지면 고도 약 113.02m. 고도 배율 2를 적용하는 앱 Places 필드에는 `visualBaseM/2`를 쓰며, 프로젝트 렌더 고도는 실제 측량값이 아니다. 기존 역사문화관과 기본 DSM은 그대로 둔다.
 
-편집 원본은 `out/native/hwangnyong-ruins-exterior.blend`, 최적화 뷰어 메시 파일은 `assets/hwangnyong-ruins-exterior.glb`에 있다. 렌더의 주변 지형은 기존 DSM을 다시 샘플한 검증 배경이고 GLB에 중복으로 넣지 않았다. `node --test tests/hwangnyong-ruins-exterior.test.mjs`는 Meshopt 로더, 이름과 위치, 실제 배포용 지역 DSM의 중앙 및 가장자리 접지 여부를 확인한다.
+편집 원본은 `out/native/hwangnyong-ruins-exterior.blend`, 최적화 뷰어 메시 파일은 `assets/hwangnyong-ruins-exterior.glb`에 있다. 렌더의 주변 지형은 기존 DSM을 다시 샘플한 검증 배경이고 GLB에 중복으로 넣지 않았다. `node --test tests/hwangnyong-ruins-exterior.test.mts`는 Meshopt 로더, 이름과 위치, 실제 배포용 지역 DSM의 중앙 및 가장자리 접지 여부를 확인한다.
 
 | 두 유구의 배치 | 목탑지 노출석 |
 |---|---|

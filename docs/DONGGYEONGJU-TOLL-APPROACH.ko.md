@@ -31,6 +31,6 @@ Blender에서 두 램프와 광장을 실제 표면 하나로 합치고, 측벽�
 ## 재생성
 
 1. 외부 TIFF가 있다면 **scripts/prepare-dong-toll-approach.py**에 GLO-30 TIFF, 공개 OSM 도로 데이터, 출력 JSON을 차례로 넘긴다. 입력을 다시 구하지 않아도 저장소에 파생 표본과 로컬 지도 선형이 있다.
-2. **node scripts/sample-dong-toll-approach.mjs assets/gyeongju.glb assets/road-network-southeast.glb**로 실제 지형·노면 삼각형의 JSON을 추출한다.
+2. **node scripts/sample-dong-toll-approach.ts assets/gyeongju.glb assets/road-network-southeast.glb**로 실제 지형·노면 삼각형의 JSON을 추출한다.
 3. **scripts/build-dong-toll-approach.py**는 Blender 배치 모드에서 context JSON, 경주 DSM 요약, 실제 원본 표본 JSON, 기존 models/gyeongju-toll-gates.blend, 출력 디렉터리를 순서대로 받는다. Blender Python 환경에 Shapely 2.1을 두고 **BLENDER_VENDOR**로 경로를 지정한다. 생성 GLB를 **gltfpack -cc -vpf -vp 20 -vn 10 -kn -km -ke**로 패킹한다.
 4. **node --test tests/dong-toll-approach.test.mjs**로 패킹된 삼각면과 원본의 경계·마스크·오류 상태를 점검한다. 별도 기준 재감사는 **node scripts/audit-toll-road-overlap.mts**로 실행한다.

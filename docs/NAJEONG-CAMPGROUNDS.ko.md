@@ -12,10 +12,10 @@
 ## 재현
 
 ```bash
-WORLD_ASSETS="$(pwd)/assets/" node scripts/sample-najeong-campgrounds.mjs scripts/najeong-camp-plan.json /tmp/najeong-campgrounds-context.json
+WORLD_ASSETS="$(pwd)/assets/" node scripts/sample-najeong-campgrounds.ts scripts/najeong-camp-plan.json /tmp/najeong-campgrounds-context.json
 blender -b --python scripts/build-najeong-campgrounds.py -- /tmp/najeong-campgrounds-context.json /tmp/najeong-campgrounds
 npx --no-install gltfpack -i /tmp/najeong-campgrounds/najeong-campgrounds-raw.glb -o /tmp/najeong-campgrounds/najeong-campgrounds-city.glb -cc -kn -ke -vpf -vn 12
-node scripts/verify-najeong-campgrounds.mjs "$(pwd)/assets" assets/najeong-campgrounds-city.glb data/najeong-campgrounds-metrics.json --require-complete-roads
+node scripts/verify-najeong-campgrounds.mts "$(pwd)/assets" assets/najeong-campgrounds-city.glb data/najeong-campgrounds-metrics.json --require-complete-roads
 ```
 
 로컬 4개 도로 자산은 main Git blob과 일치했고 24,000개 도로 삼각형 대조에서 겹침 0, 4,391개 실제 압축 GLB 정점에서 기존 지형 대비 높이 약 4.2–8.2cm, 백사장 및 잔풀 경계 겹침 0이다. 나머지 도로 자산이 없는 로컬 결과로 운영 검사를 대신하지 않는다. 완전 도로 검사는 `--require-complete-roads`에서 미존재/교차가 있으면 실패한다.

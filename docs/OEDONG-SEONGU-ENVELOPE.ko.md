@@ -34,10 +34,10 @@
 ```bash
 PYTHONPATH=/path/to/pyosmium python scripts/derive-oedong-envelope.py \
   /path/to/south-korea.osm.pbf data/gyeongju-buildings-20261124.odbl.json.gz data/oedong-seongu-envelope.odbl.json
-node scripts/inspect-oedong-envelope.mjs assets data/oedong-seongu-envelope.odbl.json out/context.json
+node scripts/inspect-oedong-envelope.ts assets data/oedong-seongu-envelope.odbl.json out/context.json
 BLENDER_VENDOR=/path/to/blender-python-shapely blender -b --python-exit-code 1 \
   -P scripts/build-oedong-envelope.py -- data/oedong-seongu-envelope.odbl.json out/context.json out
 npx --no-install gltfpack -i out/oedong-seongu-envelope-raw.glb \
   -o assets/oedong-seongu-envelope.glb -cc -vpf -vn 12 -kn -km -ke
-node --test tests/oedong-seongu-envelope.test.mjs
+node --test tests/oedong-seongu-envelope.test.mts
 ```

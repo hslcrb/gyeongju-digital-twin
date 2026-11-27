@@ -17,7 +17,7 @@
 [근화여중 후면 접근](renders/flight-geunhwa-rear-approach.jpg) · [근화여중 후면 충돌](renders/flight-geunhwa-rear-block.jpg) · [근화여중 상공 통과](renders/flight-geunhwa-rear-overflight.jpg) · [실제 빌드 십원빵 정면 충돌](renders/flight-sipwon-stops.png) · [실제 빌드 십원빵 상공 통과](renders/flight-sipwon-over-roof.png) · [실제 빌드 토함산 하강 정지](renders/flight-toham-ground-stop.png)
 
 ```sh
-node --test tests/flight-sweep-clearance-regression.test.mjs tests/flight-controls.test.mjs tests/flight-solids.test.mjs tests/flight-terrain.test.mjs
+node --test tests/flight-sweep-clearance-regression.test.mts tests/flight-controls.test.mjs tests/flight-solids.test.mjs tests/flight-terrain.test.mts
 npm run build
 MOUNTAIN=1 DEPLOY_DIST=dist PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node tests/browser-flight-solid.ts
 ```
