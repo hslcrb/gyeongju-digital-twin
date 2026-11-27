@@ -51,3 +51,46 @@ test('local terrain colour feathers into the existing DSM instead of a rectangul
  }
  assert.ok(edge>175&&inner>350);
 });
+
+test('three real compressed pavilion roofs have continuous hips and constant-pitch end tile courses',async()=>{
+ const layout=JSON.parse(await read('data/donggung-wolji-layout.odbl.json'));
+ const b=await read('assets/donggung-wolji.glb');
+ const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(Uint8Array.from(b).buffer,'');
+ scene.updateWorldMatrix(true,true);
+ for(const p of layout.pavilions){
+  const [x0,y0]=p.center,ca=Math.cos(p.angle),sa=Math.sin(p.angle),U=p.long/2,V=p.wide/2;
+  const roof=scene.getObjectByName('Wolji_'+p.key+'_HippedRoof');
+  const ceramic=scene.getObjectByName('Wolji_'+p.key+'_CeramicCourses');
+  assert.ok(roof.isMesh&&ceramic?.children.length===2);
+  const mesh=ceramic.children.find(v=>v.material.name==='Wolji · tile');assert.ok(mesh);
+  const geom=mesh.geometry,pos=geom.getAttribute('position'),index=geom.index;
+  const a=new Vector3();
+  function local(i){
+   a.fromBufferAttribute(pos,i).applyMatrix4(mesh.matrixWorld);
+   const dx=1000*a.x-x0,dy=-1000*a.z-y0;
+   return [dx*ca+dy*sa,-dx*sa+dy*ca,a.y*1000];
+  }
+  let paired=0,total=0;
+  for(let i=0;i<index.count;i+=3){
+   const vs=[0,1,2].map(j=>local(index.getX(i+j)));
+   if(!vs.every(([x,y])=>Math.abs(x)>.705*U&&Math.abs(y)<V*(Math.abs(x)/U-.70)/.30-.005))continue;
+   total++;
+   const pairs=[[vs[0],vs[1]],[vs[1],vs[2]],[vs[2],vs[0]]];
+   if(pairs.some(([p,q])=>Math.abs(p[1]-q[1])<.008&&Math.abs(p[0]-q[0])>.0005))paired++;
+  }
+  assert.ok(total>180&&paired>=total*.89,p.key+' end courses squeeze sideways: '+paired+'/'+total);
+  function vertical(x,y){
+   return new Raycaster(new Vector3((x0+x*ca-y*sa)/1000,1,-(y0+x*sa+y*ca)/1000),new Vector3(0,-1,0)).intersectObject(roof,false);
+  }
+  for(const sx of [-1,1])for(const sy of [-1,1]){
+   for(const t of [.18,.27,.43,.63,.81,.9]){
+    // At each hip, check both neighboring roof fields and look for a seam,
+    // backwards winding or double-covered roof surfaces.
+    const x=sx*U*(1-.30*t),y=sy*V*(1-t);
+    const h0=vertical(x-.008*sx,y+.008*sy),h1=vertical(x+.008*sx,y-.008*sy);
+    assert.equal(h0.length,1);assert.equal(h1.length,1);
+    assert.ok(Math.abs(h0[0].point.y-h1[0].point.y)<.00006);
+   }
+  }
+ }
+});
