@@ -4,7 +4,6 @@ type GroundSource={asset:string;active?:()=>boolean};
 const span=.125;
 const up=1e-7;
 const idx=(v:number)=>Math.floor(v/span);
-const key=(x:number,z:number)=>x+':'+z;
 const priorityFor=(name:string)=>{
   // Physical dry inset and visible water surface only, never a riverbed.
   if(/^Seocheon_Local_(?:Bank_Paired_DSM|Water_Visible_Only|ExposedSand_Airphoto_Only)/.test(name))return 4;
@@ -34,7 +33,7 @@ function authoredGround(mesh:Mesh,asset?:string){
 }
 /** Index actual world-space rendered faces, including later local mesh replacements. */
 export function createFlightTerrain(){
-  const buckets=new Map<string,Face[]>();
+  const rows=new Map<number,Map<number,Face[]>>();
   const large:Face[]=[];
   const seen=new WeakSet<Object3D>();
   let regional=false,maximum=0;
@@ -64,9 +63,13 @@ export function createFlightTerrain(){
         const z0=idx(Math.min(a.z,b.z,c.z)),z1=idx(Math.max(a.z,b.z,c.z));
         if(priority===1)regional=true;
         if((x1-x0+1)*(z1-z0+1)>180){large.push(face);continue;}
-        for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){
-          const k=key(x,z),items=buckets.get(k);
-          if(items)items.push(face);else buckets.set(k,[face]);
+        for(let z=z0;z<=z1;z++){
+          let row=rows.get(z);
+          if(!row)rows.set(z,row=new Map());
+          for(let x=x0;x<=x1;x++){
+            const items=row.get(x);
+            if(items)items.push(face);else row.set(x,[face]);
+          }
         }
       }
     });
@@ -82,7 +85,8 @@ export function createFlightTerrain(){
       const y=ay+u*(by-ay)+v*(cy-ay);
       if(priority>best){best=priority;high=y;} else high=Math.max(high,y);
     };
-    for(const tri of buckets.get(key(idx(x),idx(z)))??[])test(tri);
+    const local=rows.get(idx(z))?.get(idx(x));
+    if(local)for(const tri of local)test(tri);
     for(const tri of large)test(tri);
     return Number.isFinite(high)?Math.max(0,high):undefined;
   }
@@ -117,8 +121,14 @@ export function createFlightTerrain(){
       for(const t of [lo,lo+(hi-lo)*.5,hi])
         high=Math.max(high,height(x0+dx*t,z0+dz*t));
     };
-    for(let z=zMin;z<=zMax;z++)for(let x=xMin;x<=xMax;x++)
-      for(const f of buckets.get(key(x,z))??[])test(f);
+    for(let z=zMin;z<=zMax;z++){
+      const row=rows.get(z);
+      if(!row)continue;
+      for(let x=xMin;x<=xMax;x++){
+        const local=row.get(x);
+        if(local)for(const f of local)test(f);
+      }
+    }
     for(const f of large)test(f);
     return high;
   }
