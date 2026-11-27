@@ -1,3 +1,4 @@
+import {installExpresswayAsphalt} from './expressway-furniture-materials';
 import {createWalkSurfaces} from './walk-surfaces';
 import {createWalkGrass} from './walk-grass';
 import {worldStreamOrder} from './world-stream-priority';
@@ -68,6 +69,7 @@ type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
+declare const __EXPRESSWAY_FURNITURE__:Record<string,string>|null;
 declare const __DONG_TOLL_PROOF__:DongTollProof|null;
 declare const __NOGOK_PROOF__:NogokProof|null;
 declare const __BIRDPARK_ROAD_PROOF__:Parameters<typeof syncBirdparkRoadOwnership>[0];
@@ -323,6 +325,9 @@ controls.addEventListener('change',draw);
 let sphere:Sphere|undefined;
 const initialStatus='경주시 전역 · 한 장면';
 const mounted=new Map<string,Group>();
+const verifiedRoadFurniture=()=>!!__EXPRESSWAY_FURNITURE__&&Object.entries(__EXPRESSWAY_FURNITURE__).every(
+  ([asset,sha])=>mounted.get(asset)?.userData.expresswayFurnitureSha===sha);
+
 const failures=new Map<string,unknown>();
 const streamLayers=[...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAYERS__];
 let selected:Place|undefined;
@@ -552,11 +557,13 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
   const wantCivicHost=Object.hasOwn(__CHEONBUK_ROAD_HOSTS__,asset);
   const wantBirdpark=asset===__BIRDPARK_ROAD_PROOF__?.route||asset===__BIRDPARK_ROAD_PROOF__?.owner;
   const wantDongToll=!!__DONG_TOLL_PROOF__&&Object.hasOwn(__DONG_TOLL_PROOF__.assets,asset);
-  if((wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark||wantDongToll)&&globalThis.crypto?.subtle){
+  const wantFurniture=!!__EXPRESSWAY_FURNITURE__&&Object.hasOwn(__EXPRESSWAY_FURNITURE__,asset);
+  if((wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark||wantDongToll||wantFurniture)&&globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
     const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
     if(wantPaintHost&&sha)scene.userData.terminalPaintHostSha256=sha;
     if(wantCivicHost&&sha)scene.userData.verifiedCivicRoadSha256=sha;
+    if(wantFurniture&&sha)scene.userData.expresswayFurnitureSha=sha;
     if(wantDongToll&&sha)scene.userData.dongTollSha=sha;
     if(wantBirdpark&&sha)scene.userData.birdparkRoadSHA256=sha;
     if(wantCity)cityMasks.set(scene,prepareLayeredProxyExclusion(scene,__CITY_PROXY_OWNERS__,sha));
@@ -729,7 +736,7 @@ const world=createContinuousWorld(cityRoot,
       failures.delete(spec.asset);
       // New GLBs need a first pass. Previously decorated GLBs need another
       // only when the composition clones their material object.
-      const shading=applyWorldComposition(mounted,__SHOP_CUTS__,__DONG_TOLL_PROOF__);
+      const shading=applyWorldComposition(mounted,__SHOP_CUTS__,__DONG_TOLL_PROOF__,verifiedRoadFurniture());
       const dongApproach=mounted.get(DONG_TOLL_ASSET);
       if(dongApproach&&__DONG_TOLL_PROOF__){
         const state=dongApproach.visible?'verified':'fallback';
@@ -746,6 +753,10 @@ const world=createContinuousWorld(cityRoot,
         }
       }
       if(spec.asset==='gampo.glb'||spec.asset==='cheoksa-north-rock.glb')flight.sync();
+      const roadway=mounted.get('gyeongju-expressways.glb');
+      if(roadway&&(spec.asset==='gyeongju-expressways.glb'||shading.has('gyeongju-expressways.glb')))installExpresswayAsphalt(roadway);
+      const furniture=mounted.get('gyeongju-expressway-furniture.glb');
+      if(furniture)map.dataset.expresswayFurniture=furniture.visible?'verified':'fallback';
       shading.add(spec.asset);
       for(const name of shading){
         const layer=mounted.get(name)!;
@@ -983,7 +994,7 @@ async function openModel(){
     const regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__,true);
     cityRoot.add(regionalModel);
     mounted.set('gyeongju.glb',regionalModel);
-    applyWorldComposition(mounted,__SHOP_CUTS__,__DONG_TOLL_PROOF__);
+    applyWorldComposition(mounted,__SHOP_CUTS__,__DONG_TOLL_PROOF__,verifiedRoadFurniture());
     eastSea.install(regionalModel);
     exteriorNight.install('gyeongju.glb',regionalModel);
     walkSurfaces.add(regionalModel);

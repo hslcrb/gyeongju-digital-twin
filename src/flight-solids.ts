@@ -19,6 +19,8 @@ const provenShell=/^(?:02_Enclosure_(?:CreamShadow|BrickWarm)|04_BrickPiers_Bric
 export function isFlightSolid(node:Object3D){
   // These repeat over real raised structures and must not be discarded as
   // generic paving simply because their source material is asphalt.
+  const rail=/^Expressway_Guard_(?:Bridge|Ramp|Slope)_(?:1|20|65)_metal(?:_tile_\d+)?$/;
+  if(rail.test(node.name)||rail.test(node.parent?.name??''))return true;
   if(/^DongToll_Fixture_\d+$/.test(node.name)||/^PublicSurrounding_ForecourtBollards_/.test(node.name))return true;
   if(/^(?:DeckEdge_Bridge_|Expressway_Bridge_|OSM_교량_데크_메시)/.test(node.name))return true;
   if(provenShell.test(node.name))return true;

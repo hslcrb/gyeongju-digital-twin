@@ -1,3 +1,4 @@
+import {verifiedExpresswayFurniture} from './scripts/expressway-furniture-readiness.mjs';
 import {verifiedDongToll} from './scripts/dong-toll-approach-readiness.mjs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
@@ -142,6 +143,17 @@ detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', 0,
 detail(['gampo'], 'gampo.glb', 1, '감포항 확대 · 공개 지도 해안·방파제 · 시설은 근사');
 detail(['bomun'],'bomun-water.glb',2,'보문호 · 공개 지도 호안 안에 재삼각화한 담수 수면 · 수심은 시각적 근사');
 if(geunhwaGrade.ready)detail([],'geunhwa-continuous-grade.glb',6,'근화여중 연속 지형 · 동북 도로 원본 검증');
+const furnitureData=bytes('./data/gyeongju-expressway-furniture-proof.json');
+const furnitureProof=furnitureData?JSON.parse(furnitureData.toString('utf8')):null;
+const furnitureReady=verifiedExpresswayFurniture(furnitureProof,bytes('./assets/gyeongju-expressways.glb'),
+  model,bytes('./assets/gyeongju-expressway-furniture.glb'));
+const expresswayFurnitureFiles=furnitureReady?{
+  'gyeongju.glb':furnitureProof.terrainSHA256,
+  'gyeongju-expressways.glb':furnitureProof.hostSHA256,
+  'gyeongju-expressway-furniture.glb':furnitureProof.overlaySHA256,
+}:null;
+console.info('Expressway furniture:',expresswayFurnitureFiles?'CERTIFIED':'ORIGINAL RETAINED');
+if(expresswayFurnitureFiles)detail([],'gyeongju-expressway-furniture.glb',9,'고속국도 1·20·65호선 · 검증한 도색 메시와 표시용 가드레일');
 const dongTollData=bytes('./data/dong-toll-approach-proof.json');
 const dongTollProof=verifiedDongToll(dongTollData?JSON.parse(dongTollData.toString('utf8')):null,
   name=>bytes('./assets/'+name));
@@ -795,6 +807,7 @@ export default defineConfig({
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
     __CITY_PROXY_OWNERS__:JSON.stringify(proxyOwners),
     __GAMPO_PROXY_OWNERS__:JSON.stringify(gampoProxyOwners),
+    __EXPRESSWAY_FURNITURE__:JSON.stringify(expresswayFurnitureFiles),
     __DONG_TOLL_PROOF__:JSON.stringify(dongTollProof),
     __NOGOK_PROOF__:JSON.stringify(nogokProof),
     __BIRDPARK_ROAD_PROOF__:JSON.stringify(birdparkRoadProof),
