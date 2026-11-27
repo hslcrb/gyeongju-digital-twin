@@ -1,3 +1,4 @@
+import {CENTRAL_MARKET_ASSET,createCentralMarketLighting} from './central-market-lighting';
 import {syncBirdparkRoadOwnership} from './birdpark-road-transition';
 import {decodeRoadPlantingMask} from './road-planting-mask';
 import {batchStaticWorldMeshRepeats} from './static-world-batches';
@@ -128,6 +129,7 @@ scene.fog=skyFog;
 const cityRoot=new Group();
 cityRoot.name='Gyeongju continuous coordinate scene';
 scene.add(cityRoot);
+const updateCentralMarketLighting=createCentralMarketLighting(cityRoot);
 const ambient=new AmbientLight(0xecf3ff,1.55);
 scene.add(ambient);
 const sun=new DirectionalLight(0xfff4d5,2.0);
@@ -351,6 +353,7 @@ function setIllumination(){
   night=astro.altitude < -4.5;
   const warm=astro.warmth;
   const degree=astro.altitude;
+  updateCentralMarketLighting(selected?.id,mounted.has(CENTRAL_MARKET_ASSET),degree);
   const magicHour=degree >= -7 && degree <= 11 ? (astro.direction[0]>0?'해뜰녘':'매직아워') : '';
   const weather=sampleForecast(forecast,naturalTime);
   const preset=chooseWeatherPreset(naturalTime,astro.altitude,weather);
@@ -735,6 +738,7 @@ const world=createContinuousWorld(cityRoot,
         status.textContent=mode==='waiting'?'일치하는 원 노면을 불러오지 못해 도색은 숨겼어요. 기존 도로는 그대로예요.':chosen.note;
       }
     }
+    if(spec.asset===CENTRAL_MARKET_ASSET)setIllumination();
     if(mounted.has('najeong-camp-info-exterior-city.glb'))map.dataset.najeongInfoGround=mounted.get('najeong-camp-info-exterior-city.glb')?.visible?'ready':'ground-missing';
     if(mounted.has('gyeongju-sipwonppang-frontage.glb'))
       map.dataset.sipwonFrontage=mounted.get('gyeongju-sipwonppang-frontage.glb')?.visible?'ready':'waiting';

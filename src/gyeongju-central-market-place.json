@@ -1,13 +1,47 @@
-[{
-  "id":"central-market",
-  "name":"경주 중앙시장",
-  "group":"교통·생활",
-  "lat":35.8446260,
-  "lon":129.2061618,
-  "xy":[-436.65,1403.15],
-  "zoom":38,
-  "elevation":39.35314435958863,
-  "source":"https://gyeongju.go.kr/tour/page.do?mnu_uid=4826",
-  "detail":"화랑로 북편 공개 입면과 중앙야시장 입구 · 경주시 공개 사진 기준 근사",
-  "eyeOffsetMetres":[-1,5.8,-31]
-}]
+[
+  {
+    "id": "central-market",
+    "name": "경주 중앙시장",
+    "group": "교통·생활",
+    "lat": 35.844626,
+    "lon": 129.2061618,
+    "xy": [
+      -429.65,
+      1402.55
+    ],
+    "zoom": 41,
+    "elevation": 41.14814435958862,
+    "source": "https://gyeongju.go.kr/tour/page.do?mnu_uid=4826",
+    "detail": "화랑로 북편 공개 입면 전경 · 경주시 공개 사진과 지도 기반 · 시기별 색상과 치수는 근사",
+    "eyeOffsetMetres": [
+      -7.0,
+      4.25,
+      -38.9
+    ],
+    "frameFovDegrees": 59,
+    "minHorizontalFovDegrees": 76
+  },
+  {
+    "id": "central-night-market-arcade",
+    "name": "경주 중앙시장 · 야시장 아케이드",
+    "group": "교통·생활",
+    "lat": 35.844626,
+    "lon": 129.2061618,
+    "xy": [
+      -435.5,
+      1401.2
+    ],
+    "zoom": 19,
+    "elevation": 39.658144359588626,
+    "source": "https://www.gyeongju.go.kr/tour/page.do?area_uid=61&cmd=2&code_uid=1012&mnu_uid=4716",
+    "detail": "화랑로에서 본 북편 지붕 아래 공개 영역 · 한옥형 판매대와 낮은 평상은 대표 구성, 개별 점포·운영 상태는 재현하지 않음",
+    "eyeOffsetMetres": [
+      18.85,
+      0.91,
+      -1.19
+    ],
+    "frameFovDegrees": 56,
+    "minHorizontalFovDegrees": 44,
+    "frameNearMetres": 0.22
+  }
+]
