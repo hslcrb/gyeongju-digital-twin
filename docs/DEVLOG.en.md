@@ -2,7 +2,7 @@
 
 [한국어 전체 개발기](DEVLOG.ko.md) · [Contribution guide](../CONTRIBUTING.en.md)
 
-The Korean log preserves the dated working history from November 24, 2026. This companion describes the major construction decisions, failed attempts, and release evidence in English through the November 27 Donggyeongju Toll Plaza rollout. It is not a line-by-line translation of the historic entries.
+The Korean log preserves the dated working history from November 24, 2026. This companion describes the major construction decisions, failed attempts, and release evidence in English through the November 27★ Donggyeongju Toll Plaza rollout. It is not a line-by-line translation of the historic entries.
 
 ## November 24: establish a world before detailing the city
 
@@ -20,7 +20,7 @@ The [regional Blender model](../models/gyeongju-world.blend) is a broad editable
 
 For building coverage, 7,814 public building outlines were compared against three baseline scenes. The audit grouped 3,756 unmatched candidates by administrative area and 500 m cell; another 38 records need footprint review. An unmatched candidate is not proof that a facility is absent, because separate detailed assets may already represent part of it. The Oedong test building uses only the public outline, height and floor tags rather than inventing a facade. Its scope and limits are in the [building audit and architecture](WORLD-ARCHITECTURE-AND-REVIEW.ko.md) and [Oedong envelope report](OEDONG-SEONGU-ENVELOPE.ko.md). The government bulk download for the province returned HTTP 503 during this work. Citywide cadastral matching and building-by-building visual reconstruction remain incomplete.
 
-## November 27: replace the surface that actually owns the road
+## November 27★: replace the surface that actually owns the road
 
 Several location fixes looked similar in a screenshot but had different causes. The [Hwarang exhibition approach](HWARANG-ROAD-GRADE.ko.md) had a shallow rectangular depression tied to a terrain patch. The [Geunhwa approach](GEUNHWA-GRADE.ko.md) instead needed the terrain fitted to the original northeast road tile, with the road left where it was. The final check sampled 2,309 points without finding a newly covered, missing or buried road at those checks. The [Bird Park frontage](BIRD-PARK-PUBLIC-FRONTAGE.ko.md) initially failed against the actual deployment road rather than a smaller local substitute. The overlapping porch pavement was reduced instead of disabling the check; it cleared the 554 surrounding road faces in the checked set.
 
@@ -57,7 +57,7 @@ Regional vegetation already uses GPU instancing grouped by species, distance tie
 
 Use the [Korean](../CONTRIBUTING.md) or [English](../CONTRIBUTING.en.md) guide. Both lead to the same two issue forms. A clear location or safe `?place=` parameter, viewing direction, current and expected behavior, and the device or viewport make a screenshot far more useful. The repository remains private. Issue intake, an internal PR, and a verified production release should remain distinct in the record.
 
-## November 27 follow-up: forest buffers, collision paths and startup order
+## November 27★ follow-up: forest buffers, collision paths and startup order
 
 The performance request covered three different problems. Loading a distant asset early delays the selected view, rebuilding instance objects can interrupt a camera move, and a visible wall can be missing from the collision index. These changes preserve the editable Blender sources and existing GLB bytes. They do not establish a citywide frame-rate guarantee.
 
@@ -67,7 +67,7 @@ The performance request covered three different problems. Loading a distant asse
 
 The combined camera, streaming and forest revision passed TypeScript/Vite and all 510 local Node checks. This set did not modify any source Blender file or GLB. The individual reports distinguish observed failures and verification witnesses from terrain and buildings that were not inspected in this pass.
 
-## November 27 follow-up: expressway surfaces, City Hall, and walking
+## November 27★ follow-up: expressway surfaces, City Hall, and walking
 
 This pass treats expressways separately from the ordinary road network. The regional source already contains closed volume for the asphalt deck and shoulders. Fine paint lost much of its projected width when packed in the original large coordinate frame. The original packed file retained 32,627 nondegenerate paint faces in the comparison; the replacement retained 68,379 of 68,390. Thin paint is now a closed mesh registered against the actual emitted surface, with local tile origins to retain fine positions. Guardrails are fitted to checked shoulders and selected bridge, slope, and ramp segments. Their placement is an interpretation of eligible geometry, not a census of installed barriers. The 22 mapped tunnel links are not drawn as above-ground road strips. The asphalt retains broad aggregate and roughness variation, with small detail reduced at distance to avoid added aliasing. The existing expressway geometry and exact Donggyeongju boundary inputs remain intact. [Expressway geometry, scope and rendered comparisons](EXPRESSWAY-FURNITURE.ko.md).
 
@@ -81,23 +81,23 @@ One Route 20 bridge-to-mainline join was tested separately and was **not enabled
 
 The combined local build passed TypeScript/Vite and all **528 tests**. The browser check showed the three-route furniture and the existing Donggyeongju fix together. A separate 390-pixel check entered the City Hall public parking view and started walking. Deployment verification is tracked separately from these local checks.
 
-## 2026-11-27 · Start with the walk, then find the evidence
+## 2026-11-27★ · Start with the walk, then find the evidence
 
 The project home now points visitors to a first walk, browser controls, Blender sources, and a [documentation index](README.md). Prior descriptions and actual Blender renders were retained in the [scene archive](TOUR-AND-RENDERS.ko.md). A welcome for REMINE identifies this as an unofficial fan-made project and does not change viewer or repository access.
 
 Both contribution guides explain how to file place requests and feedback without writing code, and explicitly say we do not accept external pull requests for now. Mermaid diagrams trace the mesh-to-frame pipeline, issue intake, the freshwater/coast split, and optional current-frame edge pass. The download guide distinguishes the baseline Blender world, subsequent place-level source files, research-only candidates, and the assembled browser view.
 
-## 2026-11-27 · Rocky shoreline, freshwater trees and public landmarks
+## 2026-11-27★ · Rocky shoreline, freshwater trees and public landmarks
 
 The [Songdaemal rock shore](SONGDAEMAL-INTERTIDAL.ko.md) was modeled from official public photos as four rock patches and a wash surface clipped to the existing sea footprint. It shares swell timing rather than simulating a second, unrelated sea. Sand beaches were not converted to rock. Verified [freshwater masks](FOREST-FRESHWATER.ko.md) suppress submerged roots at all LODs while keeping the islands and dry shore.
 
 The [Cheonmachong public exterior](CHEONMACHONG-PORTAL.ko.md) adds a stone portal and mesh lettering. The original city proxy mound obscured the feature only after the browser composed all layers, so we exclude just that sealed connected proxy when its newer counterparts are present. At [Geunhwa Middle School](GEUNHWA-EARTH-FIELD.ko.md), only about 914 m² of source-checked northern earth surface is represented; no full field or surveyed grade is claimed.
 
-## 2026-11-27 · Mobile layout, real touch checks and pixel budget
+## 2026-11-27★ · Mobile layout, real touch checks and pixel budget
 
 The [mobile place dock](MOBILE-PLACE-DOCK.ko.md) scrolls horizontally and sits below the map; tools do not overlap the walking or flight pad. Portrait, landscape and desktop paths were tested in Chromium. Moving the camera on high-density touch displays used [47.1% fewer drawing-buffer pixels](MOBILE-MOTION-RESOLUTION.ko.md) in the measured case, restoring native resolution when still, with the same MSAA sample count. Physical-device FPS was not measured. The optional [spatial chroma pass](SPATIAL-AA-CHROMA.ko.md) reduced error on the equal-luminance color-edge fixture, without changing the native default.
 
-## 2026-11-27 · v0.2.0: typed tooling, repeatable optimization and evidence
+## 2026-11-27★ · v0.2.0: typed tooling, repeatable optimization and evidence
 
 We moved 281 first-party JavaScript sources to strict TypeScript across build tooling, browser proofs and Node tests, and separated seven inline HTML modules. The 22 legacy tools and 108 test-side scripts that remain are documented; legacy Node test files still run alongside the typed ones. The isolated Vite migration produced 196 common outputs byte-for-byte unchanged. Standalone geometry tools were compared with the old implementations, and the mesh optimizer is pinned rather than taken from a shared local installation. [Migration and verification](TYPESCRIPT-MIGRATION.ko.md).
 
@@ -106,13 +106,13 @@ For vegetation, unchanged camera position now avoids repeated distance math whil
 The [provenance guide](DATA-PROVENANCE.ko.md) indexes 253 source/data files together with the limits of official building-register access. The [still gallery](STILL-PHOTO-GALLERY.ko.md) links 676 baseline still assets by place; 254 day/night shots have their own index. No official parcel-level building register or national integrated SHP was added.
 
 
-## November 27: public viewer and repository navigation
+## November 27★: public viewer and repository navigation
 
 The desktop sidebar and mobile **Tools** panel now link to this GitHub repository in a new tab. The link preserves the scene, has visible keyboard focus, and uses the unchanged white Invertocat SVG from [GitHub Primer](https://primer.github.io/design/foundations/icons/octovisuals/). It adds no overlay to the 3D viewport.
 
 Only the three Cloudflare Access applications for this project were removed: the production hostname, the Pages origin and the project's Pages deployment-hostname wildcard. Other projects' access policies, DNS and deployment integration were not changed. The repository owner made the GitHub repository public.
 
-## November 27: one lead image, a deeper gallery, and clearer docs
+## November 27★: one lead image, a deeper gallery, and clearer docs
 
 The old README tried to explain all the models on the landing page. The Korean, English and Japanese editions now show one lead image, a short first route and the issue-reporting channel. The new FAQ distinguishes the role of ChatGPT Dots from official endorsement and states what is missing from the building-register data.
 
@@ -120,19 +120,19 @@ The [stills archive](STILL-PHOTO-GALLERY.en.md) retains 676 pinned historic asse
 
 The wording now says that feedback is accepted through GitHub Issues only. The [editorial guide](EDITORIAL-GUIDE.en.md) records the choice of terms and the [language inventory](LANGUAGE-COVERAGE.en.md) marks missing translations and companion editions. The [branch review](BRANCH-POLICY.en.md) removed 113 of 118 remote references after checking ancestry and retained main and four branches with unique commits. No access controls or model data changed in this step.
 
-## November 27, 15:30 KST: 53 more English and Japanese editions
+## November 27★, 15:30 KST: 53 more English and Japanese editions
 
 These editions preserve the baseline paragraphs, tables, dates, measurements and reproduction commands while translating the place, terrain, rendering and operations notes. Readers can switch between editions and the source. Executable code is unchanged; only explanatory comments and diagram wording may be translated. The [language inventory](LANGUAGE-COVERAGE.en.md) lists 94 paired editions, one companion-only devlog, and 138 pending baseline topics. The app, models and hosting settings did not change.
 
-## November 27, 15:34 KST: 39 more English and Japanese editions
+## November 27★, 15:34 KST: 39 more English and Japanese editions
 
 These editions preserve the baseline paragraphs, tables, dates, measurements and reproduction commands while translating the place, terrain, rendering and operations notes. Readers can switch between editions and the source. Executable code is unchanged; only explanatory comments and diagram wording may be translated. The [language inventory](LANGUAGE-COVERAGE.en.md) lists 133 paired editions, one companion-only devlog, and 99 pending baseline topics. The app, models and hosting settings did not change.
 
-## November 27, 15:38 KST: 33 more English and Japanese editions
+## November 27★, 15:38 KST: 33 more English and Japanese editions
 
 These editions preserve the baseline paragraphs, tables, dates, measurements and reproduction commands while translating the place, terrain, rendering and operations notes. Readers can switch between editions and the source. Executable code is unchanged; only explanatory comments and diagram wording may be translated. The [language inventory](LANGUAGE-COVERAGE.en.md) lists 166 paired editions, one companion-only devlog, and 66 pending baseline topics. The app, models and hosting settings did not change.
 
-## November 27, 15:42 KST: 33 more English and Japanese editions
+## November 27★, 15:42 KST: 33 more English and Japanese editions
 
 These editions preserve the baseline paragraphs, tables, dates, measurements and reproduction commands while translating the place, terrain, rendering and operations notes. Readers can switch between editions and the source. Executable code is unchanged; only explanatory comments and diagram wording may be translated. The [language inventory](LANGUAGE-COVERAGE.en.md) lists 199 paired editions, one companion-only devlog, and 33 pending baseline topics. The app, models and hosting settings did not change.
 
@@ -141,3 +141,9 @@ The three README editions now separate the three reasons for making it—a fan b
 ## November 27★, 2026: separate licensing from source provenance
 
 Public access is not the same as permission for reuse outside GitHub. The [licensing and reuse notice](../LICENSE.en.md) separates project-authored files, third-party assets and reference imagery. It links the 253-file baseline inventory and the new WebGL capture evidence. Official building-register originals remain unavailable. No new blanket grant was made.
+
+## November 27★, 15:52 KST: 33 more English and Japanese editions
+
+These editions preserve the baseline paragraphs, tables, dates, measurements and reproduction commands while translating the place, terrain, rendering and operations notes. Readers can switch between editions and the source. Executable code is unchanged; only explanatory comments and diagram wording may be translated. The [language inventory](LANGUAGE-COVERAGE.en.md) lists 232 paired editions, one companion-only devlog, and 0 pending baseline topics. The app, models and hosting settings did not change.
+
+The [build guide](BUILD-HOWTO.en.md) separates rebuilding the original world from a 40 m exercise for first-time builders. Blender 4.3.2, Vite 7.2.2 and Chromium exercised the actual GLB HTTP 200 response, 40 × 4 × 40 m bounds and viewport resize. This does not measure physical-device FPS or a full regional rebuild.
