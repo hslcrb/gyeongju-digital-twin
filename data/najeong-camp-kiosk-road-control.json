@@ -1,0 +1,15 @@
+{
+  "asset": "road-network-southeast.glb",
+  "gitBlob": "c2b25b84cbbd39ed035c57f5cb33c2c5c96ac697",
+  "mesh": "Surface_Public_Asphalt_6_-2",
+  "triangleIndices": [6321, 6322, 6323],
+  "basis": "local X/Y metres relative to old kiosk anchor; third entry is absolute map height metres",
+  "vertices": [
+    [9.486660928, 0.873338815, 10.437011719],
+    [5.683719048, 5.837035021, 11.199951172],
+    [5.581270826, 0.955297393, 10.360717773],
+    [8.933440527, -25.488044378, 8.560180664],
+    [5.028050425, -25.406085800, 8.514404297]
+  ],
+  "indices": [[0,1,2], [0,2,3], [3,2,4]]
+}

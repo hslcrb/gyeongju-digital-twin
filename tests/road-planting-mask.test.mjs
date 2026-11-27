@@ -1,10 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
-import {gunzipSync} from 'node:zlib';
+import {gunzipSync,gzipSync} from 'node:zlib';
 import {loadSource} from './load-source.mjs';
 import {createRoadPlantingAsset,encodeRoadPlantingMask,plantingRoadWidth} from '../scripts/road-planting-asset.mjs';
-const {readRoadPlantingMask}=await loadSource('../src/road-planting-mask.ts');
+const {readRoadPlantingMask,decodeRoadPlantingMask}=await loadSource('../src/road-planting-mask.ts');
 const raw=rows=>readRoadPlantingMask(Uint8Array.from(encodeRoadPlantingMask(rows).data).buffer);
 const route=(id,t,...path)=>[id,t,[path]];
 test('planting only excludes proven road interiors, keeps both shoulders and grade-separated ways',()=>{
@@ -43,4 +43,13 @@ test('complete release emits a bounded mask from the same pinned graph as all de
  let logs=[];
  const plugin=createRoadPlantingAsset(new URL('../',import.meta.url),(...x)=>{logs.push(x);});
  assert.match(plugin.config().define.__ROAD_PLANTING_MASK_REV__,/^"[a-f0-9]{12}"$/,JSON.stringify(logs));
+});
+
+test('transport decompresses the exact cells and rejects a damaged gzip stream',async()=>{
+ const {data}=encodeRoadPlantingMask([route(400,{highway:'primary',width:'8 m'},[-200,0],[1000,0])]);
+ const zipped=gzipSync(data);
+ assert.ok(zipped.length<data.length);
+ const p=await decodeRoadPlantingMask(new Response(zipped));
+ assert.ok(p.contains(10,.2)&&!p.contains(10,4.2));
+ await assert.rejects(decodeRoadPlantingMask(new Response(zipped.subarray(0,24))));
 });

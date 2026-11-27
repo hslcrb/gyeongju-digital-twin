@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {proveBirdparkRoadOwnership} from './scripts/birdpark-road-ownership.mjs';
 import {createRoadPlantingAsset} from './scripts/road-planting-asset.mjs';
 import {inspectCampRoads} from './scripts/najeong-camp-road-projection.mjs';
 import {cheonbukRoadGate} from './scripts/cheonbuk-road-coverage.mjs';
@@ -111,6 +112,7 @@ if(readyRide?.ktx){
     station.detail='드라켄 승강장 · 무궁화호 / KTX-산천';
   }
 }
+const birdparkRoadProof=await proveBirdparkRoadOwnership(new URL('./',import.meta.url));
 const details: Record<string, unknown> = {};
 const background: unknown[] = [];
 function detail(ids: string[], asset: string, priority: number, note: string, frameAsset?: boolean, frameDirection?: [number,number,number], frameNode?: string) {
@@ -356,19 +358,23 @@ if(campGroundInfo&&campGroundPlaces&&campGroundAsset&&naturePlaces.length){
   if(proof.certified)verifiedCampPlaces=JSON.parse(campGroundPlaces.toString('utf8')) as CampGroundPlace[];
   console.info('Najeong campgrounds certification:',verifiedCampPlaces.length?'ACTIVE':'REFERENCE_ONLY',
     'tested='+proof.tested,'projections='+proof.overlaps,'missing='+proof.missing.join(','));
-  const k=bytes('./data/najeong-camp-info-placement.json');
-  if(k&&proof.missing.length===0){
-    const info=await inspectCampRoads(dir,JSON.parse(k.toString('utf8'))).catch(()=>undefined);
-    if(info)console.info('Najeong kiosk evidence:',JSON.stringify(info.reports.flatMap(({name,hits}:{name:string;hits:unknown[]})=>
-      hits.length?[{name,hits}]:[])).slice(0,1900));
-  }
 }
 for(const p of verifiedCampPlaces)detail([p.id],'najeong-campgrounds-city.glb',5,p.detail,true,p.frameDirection);
 if(verifiedCampPlaces.length)detail([],'najeong-campgrounds-city.glb',5,'나정 캠핑장의 확인된 포장과 야영면');
 const najeongInfoData=bytes('./src/najeong-camp-info-places.json');
-const najeongInfoPlaces=najeongInfoData&&bytes('./assets/najeong-camp-info-exterior-city.glb')&&bytes('./assets/gampo-nature-coast.glb')
-  ? JSON.parse(najeongInfoData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
+const najeongInfoPlacement=bytes('./data/najeong-camp-info-placement.json');
+let najeongInfoPlaces:CampGroundPlace[]=[];
+if(najeongInfoData&&najeongInfoPlacement&&bytes('./assets/najeong-camp-info-exterior-city.glb')&&naturePlaces.length){
+  const directory=fileURLToPath(new URL('./assets/',import.meta.url));
+  const placement=JSON.parse(najeongInfoPlacement.toString('utf8'));
+  const road=await inspectCampRoads(directory,placement)
+    .catch(()=>({certified:false,missing:['check-error'],overlaps:-1,tested:0,reports:[]}));
+  if(road.certified)najeongInfoPlaces=JSON.parse(najeongInfoData.toString('utf8'));
+  console.info('Najeong kiosk certification:',najeongInfoPlaces.length?'ACTIVE':'REFERENCE_ONLY',
+    'tested='+road.tested,'projections='+road.overlaps,'missing='+road.missing.join(','));
+}
 for(const place of najeongInfoPlaces)detail([place.id],'najeong-camp-info-exterior-city.glb',5,place.detail,false,place.frameDirection);
+if(najeongInfoPlaces.length)detail([],'najeong-camp-info-exterior-city.glb',5,'나정 오토캠핑장 공개 안내실');
 const gampoBaradaData=bytes('./src/gampo-barada-places.json');
 const gampoBaradaPlaces=gampoBaradaData&&bytes('./assets/gampo-barada-frontage.glb')&&bytes('./assets/gampo.glb')
   ? JSON.parse(gampoBaradaData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
@@ -687,6 +693,7 @@ export default defineConfig({
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
     __CITY_PROXY_OWNERS__:JSON.stringify(proxyOwners),
     __GAMPO_PROXY_OWNERS__:JSON.stringify(gampoProxyOwners),
+    __BIRDPARK_ROAD_PROOF__:JSON.stringify(birdparkRoadProof),
     __CHEONBUK_ROAD_HOSTS__:JSON.stringify(cheonbukPlaces.length?cheonbukHostShas:{}),
     __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...visibleStorefronts,...hwangnamCivicPlaces,...hwangnamBreadPlaces,...hwangnamSandPlaces,...ryomiPlaces,...misilPlaces,...munhwaPlaces,...templePlaces,...bunhwangPlaces,...marketPlaces,...seongdongPlaces,...seokguramPlaces,...yangdongPlaces,...hyangdanGatePlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...sportsPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...birdparkPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...verifiedCampPlaces,...najeongInfoPlaces,...gampoBaradaPlaces,...yongoreumPlazaPlaces,...cheoksaPlaces,...jeonchonOutcropPlaces,...haseoJinriPlaces,...gyochonPlaces,...hyanggyoPlaces,...oreungPlaces,...bomunNorthShorePlaces,...bomunNorthPlaces,...gwanseongPlaces,...bukcheonFlowersPlaces,...danseokHillPlaces,...tohamWoodyPlaces,...sungdeokjeonPlaces,...oksanPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...songhwaPlaces,...sorabolPlaces,...lifelongPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...sillaSciencePlaces,...hicoPlaces,...wooyangPlaces,...gampoMarketPlaces,...gampoOfficePlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...cheongunPlaces,...janghangPlaces,...yongjangPlaces,...muyeolPlaces,...wonseongPlaces,...sannaeOfficePlaces,...cheonbukPlaces,...angangOfficePlaces,...yangnamHallPlaces,...oedongMarketPlaces,...kimYusinPlaces,...wiseCentennialPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...terminalPaintPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },

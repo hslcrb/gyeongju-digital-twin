@@ -1,4 +1,5 @@
-import {readRoadPlantingMask} from './road-planting-mask';
+import {syncBirdparkRoadOwnership} from './birdpark-road-transition';
+import {decodeRoadPlantingMask} from './road-planting-mask';
 import {batchStaticWorldMeshRepeats} from './static-world-batches';
 import {createPairedModelLod} from './paired-model-lod';
 import {createTohamWoodyLod} from './toham-woody-lod';
@@ -54,6 +55,7 @@ type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
+declare const __BIRDPARK_ROAD_PROOF__:Parameters<typeof syncBirdparkRoadOwnership>[0];
 declare const __ROAD_PLANTING_MASK_REV__:string;
 declare const __BACKGROUND_LAYERS__:WorldLayer[];
 declare const __SHOP_CUTS__:Rect[];
@@ -476,14 +478,13 @@ async function modelResponse(asset:string, revision:string) {
 const plantedRoadTiles=['central','northwest','northeast','southwest','southeast'].map(x=>'road-network-'+x+'.glb');
 let roadPlantingPending=false;
 function syncRoadPlanting(){
-  if(!forest||roadPlantingPending||!__ROAD_PLANTING_MASK_REV__||
+  if(!forest||roadPlantingPending||!__ROAD_PLANTING_MASK_REV__||typeof DecompressionStream==='undefined'||
     !plantedRoadTiles.every(name=>mounted.get(name)?.visible))return;
   roadPlantingPending=true;
-  void modelResponse('road-planting-mask.bin',__ROAD_PLANTING_MASK_REV__)
-    .then(({response})=>response.arrayBuffer())
-    .then(raw=>{
+  void modelResponse('road-planting-mask.bin.gz',__ROAD_PLANTING_MASK_REV__)
+    .then(({response})=>decodeRoadPlantingMask(response))
+    .then(mask=>{
       if(!plantedRoadTiles.every(name=>mounted.get(name)?.visible))return;
-      const mask=readRoadPlantingMask(raw);
       forest?.setRoadPlantingMask(mask.contains);
       map.dataset.roadPlanting='active';
       draw();
@@ -512,11 +513,13 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
   const wantGampo=asset==='gampo.glb'&&gampoProxyAssets.length;
   const wantPaintHost=asset==='road-network-central.glb'||asset==='city-detail.glb';
   const wantCivicHost=Object.hasOwn(__CHEONBUK_ROAD_HOSTS__,asset);
-  if((wantCity||wantGampo||wantPaintHost||wantCivicHost)&&globalThis.crypto?.subtle){
+  const wantBirdpark=asset===__BIRDPARK_ROAD_PROOF__?.route||asset===__BIRDPARK_ROAD_PROOF__?.owner;
+  if((wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark)&&globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
     const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
     if(wantPaintHost&&sha)scene.userData.terminalPaintHostSha256=sha;
     if(wantCivicHost&&sha)scene.userData.verifiedCivicRoadSha256=sha;
+    if(wantBirdpark&&sha)scene.userData.birdparkRoadSHA256=sha;
     if(wantCity)cityMasks.set(scene,prepareLayeredProxyExclusion(scene,__CITY_PROXY_OWNERS__,sha));
     if(wantGampo)gampoMasks.set(scene,prepareLayeredProxyExclusion(scene,__GAMPO_PROXY_OWNERS__,sha));
   }
@@ -709,6 +712,12 @@ const world=createContinuousWorld(cityRoot,
       const installed=updateJjondeugiSignOwnership(mounted.get('hwangridan-streetfronts.glb'),
         mounted.get('hwangnam-jjondeugi-sign.glb'),mounted.has('city-detail.glb'));
       map.dataset.jjondeugiSign=installed?'verified':'fallback';
+    }
+    const birdProof=__BIRDPARK_ROAD_PROOF__;
+    if(birdProof&&(spec.asset===birdProof.route||plantedRoadTiles.includes(spec.asset))){
+      const available=plantedRoadTiles.every(name=>mounted.get(name)?.visible);
+      const removed=syncBirdparkRoadOwnership(birdProof,mounted,available);
+      map.dataset.birdparkRoadOwner=removed?'verified':'fallback';
     }
     const cheonbuk=mounted.get('cheonbuk-community-exterior-city.glb');
     if(cheonbuk&&(spec.asset==='cheonbuk-community-exterior-city.glb'||Object.hasOwn(__CHEONBUK_ROAD_HOSTS__,spec.asset))){

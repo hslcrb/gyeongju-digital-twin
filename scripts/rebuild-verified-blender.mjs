@@ -16,6 +16,8 @@ const files=line.map(s=>s+'.glb');
 const roads=['central','northwest','northeast','southwest','southeast'].map(x=>'road-network-'+x+'.glb').concat('road-detail.glb');
 if((await Promise.all(roads.map(n=>exists(join(repo,'assets',n))))).every(Boolean))
   files.push(...roads.filter(n=>!files.includes(n)));
+if(roads.every(n=>files.includes(n))&&!files.includes('gampo-corridor.glb')&&await exists(join(repo,'assets','gampo-corridor.glb')))
+  files.push('gampo-corridor.glb');
 const blend=process.env.BLENDER??'blender';
 const cache=dirname(output);
 await mkdir(cache,{recursive:true});

@@ -5,7 +5,8 @@ import {Vector3,Matrix4} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
-const assets=process.argv[2]||new URL('../assets/',import.meta.url).pathname;
+const args=process.argv.slice(2);
+const assets=args.find(a=>!a.startsWith('--'))||new URL('../assets/',import.meta.url).pathname;
 const requireComplete=process.argv.includes('--require-complete');
 const catalogue=[
  ['gyeongju','regional-fallback',/^(?:motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|pedestrian|footway)(?:$|_)/],

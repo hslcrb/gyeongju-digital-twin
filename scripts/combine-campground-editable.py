@@ -1,4 +1,4 @@
-"""Bundle the Najeong campground and the independent editable reference kiosk."""
+"""Bundle the Najeong campground and the road-checked, locally adjustable kiosk."""
 from pathlib import Path
 import bpy,sys
 from mathutils import Vector
@@ -7,7 +7,7 @@ s=bpy.context.scene
 s.name='나정 오토캠핑장 · 세계 좌표 편집'
 with bpy.data.libraries.load(str(booth),link=False) as (a,b):
     b.collections=a.collections
-outer=bpy.data.collections.new('참고 · 현장 기반 안내실 (웹 도로 검증과 독립)')
+outer=bpy.data.collections.new('나정 공개 안내실 · 0.36m 좌표 보정')
 s.collection.children.link(outer)
 for c in b.collections:
     if c is not None and c.objects and any(o.name.startswith('NajeongCampInfo_') for o in c.objects):
