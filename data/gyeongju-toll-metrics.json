@@ -11,8 +11,16 @@
     "widthM": 63.37,
     "depthM": 11.48,
     "evidence": "2025 KEC exterior photograph + OSM roof footprint",
-    "meshObjects": 29,
-    "vertices": 19629
+    "meshObjects": 37,
+    "vertices": 26765,
+    "publicExterior2025": {
+      "source": "Korea Expressway Corporation opening PDF page 3",
+      "ordinarySideOrangeFrames": 3,
+      "independentRoofTiers": 3,
+      "roadBaselineUnchanged": true,
+      "drivewayGuidance": false,
+      "temporaryEventFurnitureAdded": false
+    }
   },
   {
     "id": "seo-toll",

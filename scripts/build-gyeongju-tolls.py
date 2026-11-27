@@ -20,7 +20,7 @@ palette={'asphalt':(.087,.091,.091),'joint':(.059,.062,.064),'white':(.79,.79,.7
   'blue':(.11,.36,.51),'rose':(.48,.198,.235),'black':(.047,.049,.051),'yellow':(.83,.48,.076),
   'concrete':(.43,.455,.46),'roof':(.046,.058,.066),'roof-rib':(.076,.086,.094),
   'wood':(.228,.148,.088),'teal':(.118,.247,.215),'brown':(.352,.122,.063),
-  'glass':(.075,.159,.179),'silver':(.43,.49,.52),'sign':(.027,.184,.099),'glyph':(.91,.948,.925)}
+  'glass':(.075,.159,.179),'silver':(.43,.49,.52),'sign':(.027,.184,.099),'glyph':(.91,.948,.925),'verdigris':(.085,.31,.246),'mint':(.30,.54,.395),'clay':(.56,.24,.083),'roofEnd':(.049,.061,.065),'enamel':(.81,.806,.757)}
 mats={}
 for k,color in palette.items():
     m=bpy.data.materials.new(k);m.diffuse_color=(*color,1);m.use_nodes=True
@@ -54,6 +54,12 @@ class Gate:
     def pos(self,u,v):
         u+=self.u0;v+=self.v0
         return self.c*u-self.s*v,self.s*u+self.c*v
+    def tube(self,k,tag,A,B,r,n=6):
+        P,Q=Vector(A),Vector(B);direction=(Q-P).normalized()
+        U=direction.cross(Vector((0,0,1)) if abs(direction.z)<.92 else Vector((1,0,0))).normalized()
+        V=direction.cross(U)
+        self.add(k,tag,[P0+r*(math.cos(i*math.tau/n)*U+math.sin(i*math.tau/n)*V) for P0 in (P,Q) for i in range(n)],
+                 [*((i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)),tuple(reversed(range(n))),tuple(range(n,2*n))])
     def floor(self,u,v):
         x,y=self.pos(u,v)
         return grade(x,y)+.42-self.z
@@ -120,7 +126,7 @@ def roof_hanok(g,x,w,l,z,h):
     # Curved cross-section retained in the roof surface, with separate tile seams, eave/fascia, gable and ridge.
     def profile(u,v):
         t=abs(v)/(l*.5); a=abs((u-x)/(w*.5))
-        return z+h*(1-t)**1.40+.32*a**5*(.46+.54*t)
+        return z+h*(1-t)**1.48+.67*a**7*t**4+.15*a**6
     row=12;n=math.ceil(w/.69)
     pts=[(x-w*.5+w*i/n,-l*.5+l*j/row) for j in range(row+1) for i in range(n+1)]
     g.add('roof','곡면 기와 지붕',[(u,v,profile(u,v)) for u,v in pts],
@@ -140,11 +146,34 @@ def roof_hanok(g,x,w,l,z,h):
         for j in range(row):
             a,b=-l*.5+l*j/row,-l*.5+l*(j+1)/row
             g.add('white','흰색 합각 테두리',[(u,v,profile(u,v)+dz) for dz in (-.15,.045) for v in (a,b)],[(0,1,3,2)])
-    g.box('white','용마루',x,0,z+h+.10,w,.23,.18)
+    # The 2025 road operator aerial shows white side lines, rising dark
+    # eave corners and distinct end finials; use volume, not painted decals.
+    for side in (-1,1):
+        edge=x+side*w*.5
+        for travel in (-1,1):
+            qs=[(edge-side*(.08+.88*(1-i/14)**1.80),travel*l*.5*i/14,0) for i in range(15)]
+            for (u,v,_),(uu,vv,_) in zip(qs,qs[1:]):
+                g.tube('enamel','경주TG 입체 백색 내림마루',(u,v,profile(u,v)+.10),(uu,vv,profile(uu,vv)+.10),.097)
+            for i in range(9):
+                u0=edge-side*(1.64-i*1.64/9);u1=edge-side*(1.64-(i+1)*1.64/9); v=travel*l*.5
+                g.tube('roofEnd','경주TG 상승 곡선 추녀 끝',(u0,v,profile(u0,v)+.015),(u1,v,profile(u1,v)+.015),.121)
+        top=profile(edge-side*.34,0)
+        g.tube('roofEnd','경주TG 검은 용마루 끝 장식',(edge-side*.35,0,top),(edge-side*.16,0,top+.33),.13)
+        g.box('enamel','경주TG 용마루 끝 기단',edge-side*.37,0,top+.07,.61,.29,.15)
+    for i in range(n):
+        u=x-w*.5+w*i/n; uu=x-w*.5+w*(i+1)/n
+        g.tube('enamel','입체 백색 용마루',(u,0,profile(u,0)+.12),(uu,0,profile(uu,0)+.12),.144)
     g.box('brown','한옥 처마 구조',x,0,z-.25,w-.15,l-.52,.46)
-    for j in range(1,math.floor(w/.9)):
-        u=x-w/2+j*.9
-        for side in (-1,1):g.box('teal','처마 아래 서까래',u,side*(l/2-.51),z-.21,.135,.82,.21)
+    for j in range(1,math.floor(w/.66)):
+        u=x-w/2+j*.66
+        for side in (-1,1):
+            v=side*(l/2-.42)
+            h2=profile(u,v)
+            g.box('teal','처마 아래 서까래',u,v,h2-.295,.14,.63,.18)
+            g.box('verdigris','경주TG 청록 처마 소판',u,v+side*.29,h2-.386,.49,.077,.18)
+            if j%3==0:
+                g.box('mint','경주TG 밝은 처마 소판 가장자리',u,v+side*.337,h2-.345,.24,.023,.044)
+
 
 def traditional(g):
     # Readable from operator image, not a lane-level as-built survey. Each wide direction has two unpartitioned Hi-Pass lanes.
@@ -157,6 +186,10 @@ def traditional(g):
             g.strip('blue','공식 다차로 하이패스 2+2 · 표현',x,.28,y0,y1,.045)
     for x in ordinary:
         g.booth(x)
+        if x<0:
+            z=g.floor(x,0)
+            g.box('clay','경주TG 사진에서 보이는 주황 수납부스 창틀',x,-1.31,z+1.75,1.16,.104,.64)
+            g.box('glass','경주TG 주황 창틀 안쪽 유리',x,-1.367,z+1.77,.87,.026,.39)
         for y0,y1 in ((-31,-11),(11,31)):g.strip('rose','현장 사진의 일반차로 유도색',x,.23,y0,y1,.046)
     for x in [-29.7,-13.7,0,12.6,29.7]:
         g.mast('석재·목구조 기둥',x,0,6.04)
@@ -192,10 +225,17 @@ for row in rows:
     (traditional if g.id=='toll' else modern)(g)
     models.append(g)
 metrics=[g.flush() for g in models]
+metrics[0]['publicExterior2025']={'source':'Korea Expressway Corporation opening PDF page 3','ordinarySideOrangeFrames':3,'independentRoofTiers':3,'roadBaselineUnchanged':True,'drivewayGuidance':False,'temporaryEventFurnitureAdded':False}
 bpy.context.scene.unit_settings.system='METRIC'
 bpy.context.scene['Coordinate note']='Scene position in kilometres as required by Gyeongju WebGL; geographic source in input JSON.'
-bpy.ops.wm.save_as_mainfile(filepath=str((a.out/'gyeongju-toll-gates.blend').resolve()))
+bpy.data.fonts.remove(font,do_unlink=True)
+bpy.ops.wm.save_as_mainfile(filepath=str((a.out/'gyeongju-toll-gates.blend').resolve()),compress=True)
 for g in models:
     for o in bpy.context.scene.objects:o.select_set(o.name in g.collection.objects)
     bpy.ops.export_scene.gltf(filepath=str((a.out/('gyeongju-'+g.id+'.glb')).resolve()),use_selection=True,export_format='GLB',export_extras=True)
+# Also provide the uncombined main toll collection as a portable editable file.
+for g in models[1:]:
+    for ob in list(g.collection.objects):bpy.data.objects.remove(ob,do_unlink=True)
+    bpy.data.collections.remove(g.collection)
+bpy.ops.wm.save_as_mainfile(filepath=str((a.out/'gyeongju-toll-exterior.blend').resolve()),compress=True)
 (a.out/'gyeongju-toll-metrics.json').write_text(json.dumps(metrics,ensure_ascii=False,indent=2)+'\n')
