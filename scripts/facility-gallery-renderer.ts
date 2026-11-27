@@ -1,6 +1,6 @@
 import {AmbientLight, Box3, Color, Group, HemisphereLight, DirectionalLight, Mesh, MeshStandardMaterial,
   PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer,
-  ACESFilmicToneMapping, PCFSoftShadowMap, BackSide} from 'three';
+  ACESFilmicToneMapping, PCFSoftShadowMap, BackSide, InstancedMesh, Texture, type Material, type BufferGeometry, type Object3D} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
@@ -55,27 +55,35 @@ scene.add(sky);
 
 const ktx2=new KTX2Loader().setTranscoderPath('/basis/').detectSupport(renderer);
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2);
-let current;
-function eachMaterial(root,fn){root.traverse(o=>{
- if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material]){if(m)fn(m,o);}
+type FacilityMode='day'|'night';
+type FacilitySpec={asset:string;family?:string;node?:string;nodes?:string;fitBox?:[number,number,number,number,number,number];direction?:[number,number,number];distance?:number;floor?:boolean};
+type FrameStats={calls:number;triangles:number};
+type ModelStats={dimensions:[number,number,number];triangles:number;meshes:number};
+declare global { interface Window {
+  loadFacility:(spec:FacilitySpec)=>Promise<ModelStats>;
+  captureFacility:(mode:FacilityMode)=>FrameStats;
+} }
+let current:Object3D|undefined;
+function eachMaterial(root:Object3D,fn:(m:Material,o:Mesh)=>void){root.traverse(o=>{
+ if(o instanceof Mesh)for(const m of Array.isArray(o.material)?o.material:[o.material]){if(m)fn(m,o);}
 });}
 function release(){
  if(!current)return;
- const materials=new Set(),textures=new Set(),geometries=new Set();
+ const materials=new Set<Material>(),textures=new Set<Texture>(),geometries=new Set<BufferGeometry>();
  eachMaterial(current,(m,o)=>{
   materials.add(m);geometries.add(o.geometry);
-  for(const property of Object.values(m))if(property?.isTexture)textures.add(property);
+  for(const property of Object.values(m))if(property instanceof Texture)textures.add(property);
  });
  current.removeFromParent();
  for(const x of textures)x.dispose();for(const x of materials)x.dispose();for(const x of geometries)x.dispose();
  current=undefined;
 }
-function fit(root,spec){
+function fit(root:Object3D,spec:FacilitySpec){
  root.updateMatrixWorld(true);
- let fitObject=root;
+ let fitObject:Object3D=root;
  if(spec.nodes){
-  const rx=new RegExp(spec.nodes,'i'),nodes=[];
-  root.traverse(o=>{if(o.isMesh&&rx.test(o.name))nodes.push(o);});
+  const rx=new RegExp(spec.nodes,'i'),nodes:Mesh[]=[];
+  root.traverse(o=>{if(o instanceof Mesh&&rx.test(o.name))nodes.push(o);});
   if(!nodes.length)throw Error('Missing authored mesh selection '+spec.nodes);
   const clones=nodes.map(o=>{const p=o.clone(false);p.matrix.copy(o.matrixWorld);p.matrixAutoUpdate=false;return p;});
   root.clear();root.add(...clones);root.updateMatrixWorld(true);
@@ -100,7 +108,7 @@ function fit(root,spec){
  world.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
  const wideX=dims.x*scale,wideZ=dims.z*scale,high=dims.y*scale;
  const look=new Vector3(0,high*(spec.family==='landscape'?.22:.47),0);
- const given=spec.direction??[.98,spec.family==='landscape'?.72:.51,1.37];
+ const given:[number,number,number]=spec.direction??[.98,spec.family==='landscape'?.72:.51,1.37];
  const direction=new Vector3(...given).normalize();
  let distance=Math.max(9.45,(wideX+wideZ)*.85,high*1.82+1.7);
  const corners=[-1,1].flatMap(i=>[0,1].flatMap(j=>[-1,1].map(k=>new Vector3(i*wideX/2,j*high,k*wideZ/2))));
@@ -124,7 +132,7 @@ window.loadFacility=async spec=>{
  let faces=0,meshes=0;
  eachMaterial(root,(_m,o)=>{
   if(o.userData.galleryViewCounted)return;
-  o.userData.galleryViewCounted=true;meshes++;const n=o.count??1;
+  o.userData.galleryViewCounted=true;meshes++;const n=o instanceof InstancedMesh?o.count:1;
   faces+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*n;
   o.receiveShadow=true;o.castShadow=n<180;
  });
