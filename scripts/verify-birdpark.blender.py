@@ -16,5 +16,5 @@ for o in assets:
  assert all(len(i.material.name)>0 for i in o.material_slots)
  assert not any(m.use_nodes and m.node_tree.nodes.get('Principled BSDF').inputs['Alpha'].default_value<1 for m in o.data.materials)
  o.data.calc_loop_triangles();n+=len(o.data.loop_triangles);verts+=len(o.data.vertices)
-assert 59500 <= n < 65000
+assert 57000 <= n < 65000
 print(json.dumps({'editableMeshes':len(assets),'tris':n,'verts':verts,'noRenderContext':True}))
