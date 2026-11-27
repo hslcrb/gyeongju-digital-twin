@@ -27,7 +27,7 @@ WORLD_ASSETS="$(pwd)/assets/" node scripts/sample-najeong-camp-context.mjs scrip
 blender -b --python scripts/build-najeong-camp-info.py -- /tmp/najeong-camp-info-context.json /tmp/najeong-camp-info
 npx --no-install gltfpack -i /tmp/najeong-camp-info/najeong-camp-info-exterior-raw.glb -o /tmp/najeong-camp-info/najeong-camp-info-exterior-city.glb -cc -kn -ke -vpf -vn 12
 node scripts/verify-najeong-kiosk-registration.mjs
-node scripts/najeong-camp-road-projection.mjs "$(pwd)/assets" data/najeong-camp-info-placement.json
+node scripts/najeong-camp-road-projection.ts "$(pwd)/assets" data/najeong-camp-info-placement.json
 ```
 
 최종 웹 자산은 46,420바이트, 32메시, 3,432삼각형이다. 기존 해안·도로·나무 자산에는 변경이 없다.

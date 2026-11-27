@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Box3,Vector3,Raycaster} from 'three';
-import {deriveBusCurrentProxy,deriveEupseongCurrentProxy,deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.mjs';
+import {deriveBusCurrentProxy,deriveEupseongCurrentProxy,deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.ts';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const A='gyeongju-eupseong-exterior',get=p=>readFile(new URL('../'+p,import.meta.url));

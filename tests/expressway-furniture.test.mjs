@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import {Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {verifiedExpresswayFurniture} from '../scripts/expressway-furniture-readiness.mjs';
+import {verifiedExpresswayFurniture} from '../scripts/expressway-furniture-readiness.ts';
 import {expresswayHostMark,expresswayFurnitureReady,expresswayFurnitureFeature,route65Furniture} from '../src/expressway-furniture-binding.ts';
 const d=resolve(process.env.EXPRESSWAY_FIXTURE_ASSETS||'assets');
 const proof=JSON.parse(await readFile('data/gyeongju-expressway-furniture-proof.json'));

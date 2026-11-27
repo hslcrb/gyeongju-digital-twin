@@ -8,7 +8,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const read=(p)=>readFileSync(new URL('../'+p,import.meta.url));
 const d=JSON.parse(read('data/gyochon-choi-exterior.json'));
 const c=JSON.parse(read('data/gyochon-choi-context.json'));
-import {deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.mjs';
+import {deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.ts';
 const [place]=JSON.parse(read('src/gyochon-choi-exterior-place.json'));
 const ids=Object.values(d.buildings).map(o=>o.way);
 const [X,Y]=d.projectedCenter,theta=d.rotationDegrees*Math.PI/180;

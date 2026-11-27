@@ -6,7 +6,7 @@ const root=process.env.HW_POCKET_DELIVERY??resolve('.');
 const hostDir=process.env.HW_POCKET_HOST??join(root,'assets');
 const plan=JSON.parse(await readFile(join(root,'data','hwangridan-pocket-plan.json'),'utf8'));
 const asset=join(root,'assets','hwangridan-pocket-streetscape.glb');
-import {bounds, geoms, load, proveHwangridanPocket} from '../scripts/hwangridan-pocket-readiness.mjs';
+import {bounds, geoms, load, proveHwangridanPocket} from '../scripts/hwangridan-pocket-readiness.ts';
 test('packed pocket GLB has physical slab, stonework, landscape, and packed photo materials',async()=>{
  const [scene]=await load(asset);const stat0=await stat(asset);assert(stat0.size<1_030_000,stat0.size+' bytes');
  assert(scene.getObjectByName('hwangridan-pocket-focus'));

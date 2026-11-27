@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import {Vector3,Raycaster,DoubleSide} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {verifiedNogokRailBridge} from '../scripts/nogok-rail-bridge-readiness.mjs';
+import {verifiedNogokRailBridge} from '../scripts/nogok-rail-bridge-readiness.ts';
 import {setNogokRailReplacement} from '../src/nogok-rail-ownership.ts';
 const dir=resolve(process.env.NOGOK_FIXTURE_ASSETS||'assets');
 const info=JSON.parse(await readFile('data/nogok-rail-bridge-metrics.json'));

@@ -20,7 +20,7 @@
 node scripts/audit-road-catalogue.mjs assets --require-complete
 node scripts/audit-birdpark-road-ownership.mjs .
 python scripts/review-birdpark-road-crossfall.py data
-node scripts/birdpark-road-ownership.mjs .
+node scripts/birdpark-road-ownership.ts .
 node --test tests/birdpark-road-transition.test.mjs tests/road-planting-mask.test.mjs
 ```
 

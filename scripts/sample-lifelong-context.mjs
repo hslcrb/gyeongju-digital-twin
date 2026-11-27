@@ -3,7 +3,7 @@ const D=JSON.parse(await readFile(process.argv[2]??new URL('./lifelong-plan.json
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { Vector3, Raycaster } from 'three';
-import { deriveLifelongCurrentProxy } from '../scripts/derive-lifelong-current-proxy.mjs';
+import { deriveLifelongCurrentProxy } from '../scripts/derive-lifelong-current-proxy.ts';
 const base=process.env.WORLD_ASSETS??new URL('../assets/',import.meta.url).pathname;
 async function open(path){const b=await readFile(base+path),{scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');scene.updateMatrixWorld(true);return scene}
 const owner=await deriveLifelongCurrentProxy(await readFile(base+'city-detail.glb'));

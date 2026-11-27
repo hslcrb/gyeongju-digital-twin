@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
 import {Vector3,Raycaster,Box3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {inspectCampRoads} from '../scripts/najeong-camp-road-projection.mjs';
+import {inspectCampRoads} from '../scripts/najeong-camp-road-projection.ts';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const dir=process.env.WORLD_ASSETS??fileURLToPath(new URL('../assets/',import.meta.url));
 const [asset=new URL('../assets/najeong-camp-info-exterior-city.glb',import.meta.url),config=new URL('../data/najeong-camp-info-placement.json',import.meta.url),roadSrc]=process.argv.slice(2);

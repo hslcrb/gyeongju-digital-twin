@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {Vector3,Raycaster,Box3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {verifiedHwarangGrade} from '../scripts/hwarang-grade-readiness.mjs';
+import {verifiedHwarangGrade} from '../scripts/hwarang-grade-readiness.ts';
 const fixture=process.env.HWARANG_FIXTURE_ASSETS?new URL('file://'+process.env.HWARANG_FIXTURE_ASSETS+'/'):new URL('../assets/',import.meta.url);
 const read=(base,n)=>readFile(new URL(n,base));
 const hall=await read(new URL('../assets/',import.meta.url),'hwarang-village-hall-grade.glb');

@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import {Vector3,Raycaster} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {inspectGeunhwaGrade} from '../scripts/geunhwa-grade-road-readiness.mjs';
+import {inspectGeunhwaGrade} from '../scripts/geunhwa-grade-road-readiness.ts';
 const fixture=resolve(process.env.GEUNHWA_FIXTURE_ASSETS||'assets');
 const [regional,school,grade]=await Promise.all([fixture+'/gyeongju.glb',fixture+'/geunhwa-middle-exterior.glb','assets/geunhwa-continuous-grade.glb'].map(f=>readFile(f)));
 const parse=async f=>{const s=(await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(Uint8Array.from(f).buffer,'')).scene;s.updateMatrixWorld(true);return s;};

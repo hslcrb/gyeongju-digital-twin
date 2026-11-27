@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {Raycaster,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {inspectCampRoads} from './najeong-camp-road-projection.mjs';
+import {inspectCampRoads} from './najeong-camp-road-projection.ts';
 const [assets,asset,metrics]=process.argv.slice(2).filter(x=>!x.startsWith('--'));
 const requireRoads=process.argv.includes('--require-complete-roads');
 const M=JSON.parse(await readFile(metrics,'utf8'));

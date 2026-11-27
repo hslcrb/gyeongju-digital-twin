@@ -1,29 +1,29 @@
-import {verifiedExpresswayFurniture} from './scripts/expressway-furniture-readiness.mjs';
-import {verifiedDongToll} from './scripts/dong-toll-approach-readiness.mjs';
+import {verifiedExpresswayFurniture} from './scripts/expressway-furniture-readiness.ts';
+import {verifiedDongToll} from './scripts/dong-toll-approach-readiness.ts';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
-import {deriveSkunkworksCurrentProxy} from './scripts/derive-skunkworks-current-proxy.mjs';
-import {proveSkunkworksSpacing} from './scripts/prove-skunkworks-spacing.mjs';
-import {verifiedNogokRailBridge} from './scripts/nogok-rail-bridge-readiness.mjs';
-import {deriveDaereungwonWall,sameVerifiedWall} from './scripts/derive-daereungwon-wall-spans.mjs';
-import {inspectExistingHousing} from './scripts/check-hwangseong-hyundai-host.mjs';
-import {proveHwangridanPocket} from './scripts/hwangridan-pocket-readiness.mjs';
-import {verifiedHwarangGrade} from './scripts/hwarang-grade-readiness.mjs';
-import {inspectGeunhwaGrade} from './scripts/geunhwa-grade-road-readiness.mjs';
-import {geunhwaEarthFieldReady} from './scripts/geunhwa-earth-field-readiness.mjs';
+import {deriveSkunkworksCurrentProxy} from './scripts/derive-skunkworks-current-proxy.ts';
+import {proveSkunkworksSpacing} from './scripts/prove-skunkworks-spacing.ts';
+import {verifiedNogokRailBridge} from './scripts/nogok-rail-bridge-readiness.ts';
+import {deriveDaereungwonWall,sameVerifiedWall} from './scripts/derive-daereungwon-wall-spans.ts';
+import {inspectExistingHousing} from './scripts/check-hwangseong-hyundai-host.ts';
+import {proveHwangridanPocket} from './scripts/hwangridan-pocket-readiness.ts';
+import {verifiedHwarangGrade} from './scripts/hwarang-grade-readiness.ts';
+import {inspectGeunhwaGrade} from './scripts/geunhwa-grade-road-readiness.ts';
+import {geunhwaEarthFieldReady} from './scripts/geunhwa-earth-field-readiness.ts';
 import {fileURLToPath} from 'node:url';
-import {proveBirdparkRoadOwnership} from './scripts/birdpark-road-ownership.mjs';
-import {createRoadPlantingAsset} from './scripts/road-planting-asset.mjs';
-import {inspectCampRoads} from './scripts/najeong-camp-road-projection.mjs';
-import {cheonbukRoadGate} from './scripts/cheonbuk-road-coverage.mjs';
+import {proveBirdparkRoadOwnership} from './scripts/birdpark-road-ownership.ts';
+import {createRoadPlantingAsset} from './scripts/road-planting-asset.ts';
+import {inspectCampRoads} from './scripts/najeong-camp-road-projection.ts';
+import {cheonbukRoadGate} from './scripts/cheonbuk-road-coverage.ts';
 import {existsSync, readFileSync} from 'node:fs';
 import {defineConfig} from 'vite';
 import regionalPlaces from './src/places.json';
-import {deriveHwangnamBreadCurrentProxy} from './scripts/derive-hwangnam-bread-current-proxy.mjs';
-import {deriveLifelongCurrentProxy} from './scripts/derive-lifelong-current-proxy.mjs';
-import {deriveHyanggyoCurrentProxy} from './scripts/derive-hyanggyo-current-proxy.mjs';
-import {deriveSorabolCurrentProxy} from './scripts/derive-sorabol-current-proxy.mjs';
-import {deriveBusCurrentProxy,deriveEupseongCurrentProxy,deriveGyochonCurrentProxy} from './scripts/derive-gyochon-proxy-triangles.mjs';
+import {deriveHwangnamBreadCurrentProxy} from './scripts/derive-hwangnam-bread-current-proxy.ts';
+import {deriveLifelongCurrentProxy} from './scripts/derive-lifelong-current-proxy.ts';
+import {deriveHyanggyoCurrentProxy} from './scripts/derive-hyanggyo-current-proxy.ts';
+import {deriveSorabolCurrentProxy} from './scripts/derive-sorabol-current-proxy.ts';
+import {deriveBusCurrentProxy,deriveEupseongCurrentProxy,deriveGyochonCurrentProxy} from './scripts/derive-gyochon-proxy-triangles.ts';
 
 function bytes(path: string) {
   const url = new URL(path, import.meta.url);
@@ -211,12 +211,12 @@ const portalPlaces=portalReady?[{
 for(const place of portalPlaces)detail([place.id],'cheonmachong-portal.glb',4,place.detail);
 const assetsDirectory=fileURLToPath(new URL('./assets/',import.meta.url));
 type ExtraPlace={id:string;detail:string;frameDirection:[number,number,number]};
-async function exactFeaturePlaces(placePath:string,asset:string,planPath:string,
-    verified:(plan:unknown)=>Promise<boolean>,priority:number){
+async function exactFeaturePlaces<Plan>(placePath:string,asset:string,planPath:string,
+    verified:(plan:Plan)=>Promise<boolean>,priority:number){
   const placeData=bytes('./src/'+placePath),plan=bytes('./data/'+planPath);
   if(!placeData||!plan||!bytes('./assets/'+asset))return [];
   let ready=false;
-  try{ready=await verified(JSON.parse(plan.toString('utf8')));}
+  try{ready=await verified(JSON.parse(plan.toString('utf8')) as Plan);}
   catch(error){console.warn(asset,'local fit held:',error instanceof Error?error.message:String(error));}
   console.info(asset,ready?'ACTIVE':'REFERENCE ONLY');
   if(!ready)return [];
@@ -225,11 +225,11 @@ async function exactFeaturePlaces(placePath:string,asset:string,planPath:string,
   return places;
 }
 const stonewallPlaces=await exactFeaturePlaces('daereungwon-stonewall-places.json','daereungwon-stonewall-city.glb',
-  'daereungwon-stonewall-plan.json',async p=>sameVerifiedWall(await deriveDaereungwonWall(assetsDirectory,p),p),7);
+  'daereungwon-stonewall-plan.json',async (p:Parameters<typeof deriveDaereungwonWall>[1]&Parameters<typeof sameVerifiedWall>[1])=>sameVerifiedWall(await deriveDaereungwonWall(assetsDirectory,p),p),7);
 const housingPlaces=await exactFeaturePlaces('hwangseong-hyundai1-places.json','hwangseong-hyundai1-exterior.glb',
-  'hwangseong-hyundai1-plan.json',async p=>(await inspectExistingHousing(assetsDirectory,p)).clear,9);
+  'hwangseong-hyundai1-plan.json',async (p:Parameters<typeof inspectExistingHousing>[1])=>(await inspectExistingHousing(assetsDirectory,p)).clear,9);
 const pocketPlaces=await exactFeaturePlaces('hwangridan-pocket-places.json','hwangridan-pocket-streetscape.glb',
-  'hwangridan-pocket-plan.json',async p=>(await proveHwangridanPocket(assetsDirectory,p)).ready,8);
+  'hwangridan-pocket-plan.json',async (p:Parameters<typeof proveHwangridanPocket>[1])=>(await proveHwangridanPocket(assetsDirectory,p)).ready,8);
 
 
 const seokguramData=bytes('./src/seokguram-exterior-place.json');

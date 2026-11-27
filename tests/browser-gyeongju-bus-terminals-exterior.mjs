@@ -5,7 +5,7 @@ import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
-import {deriveBusCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.mjs';
+import {deriveBusCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.ts';
 const buildMask=await deriveBusCurrentProxy(readFileSync(new URL('../assets/city-detail.glb',import.meta.url)));
 const root=resolve('.'),requestPaths=[],errors=[];
 const page=`<!doctype html><html lang="ko"><meta charset="utf-8"><title>경주 버스터미널 · 외관 검증</title>

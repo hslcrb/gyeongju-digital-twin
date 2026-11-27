@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {Raycaster, Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {sameVerifiedWall} from './derive-daereungwon-wall-spans.mjs';
+import {sameVerifiedWall} from './derive-daereungwon-wall-spans.ts';
 const base=new URL('../',import.meta.url);
 const assets=process.argv[2]??fileURLToPath(new URL('assets/',base));
 const plan=process.argv[3]??new URL('data/daereungwon-stonewall-plan.json',base);
@@ -20,7 +20,7 @@ assert(P.totalLengthM>=360&&P.totalLengthM<380);assert(P.baselineSafetyM>=.30);
 const dir=await mkdtemp(join(tmpdir(),'daereungwon-wall-regression-'));
 try {
  const out=join(dir,'actual.json');
- execFileSync(process.execPath,[fileURLToPath(new URL('./derive-daereungwon-wall-spans.mjs',import.meta.url)),assets,plan.toString().replace(/^file:\/\//,''),out],{encoding:'utf8'});
+ execFileSync(process.execPath,[fileURLToPath(new URL('./derive-daereungwon-wall-spans.ts',import.meta.url)),assets,plan.toString().replace(/^file:\/\//,''),out],{encoding:'utf8'});
  assert(sameVerifiedWall(JSON.parse(await readFile(out,'utf8')),P),'The exact current four GLBs must support every authored wall span');
 } finally {await rm(dir,{recursive:true,force:true})}
 async function load(path){

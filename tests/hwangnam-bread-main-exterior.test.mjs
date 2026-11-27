@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {Box3,Vector3,Raycaster} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {deriveHwangnamBreadCurrentProxy} from '../scripts/derive-hwangnam-bread-current-proxy.mjs';
+import {deriveHwangnamBreadCurrentProxy} from '../scripts/derive-hwangnam-bread-current-proxy.ts';
 const A='hwangnam-bread-main-exterior',load=s=>readFile(new URL('../'+s,import.meta.url));
 const m=JSON.parse(await load('data/'+A+'-metrics.json')),d=JSON.parse(await load('data/'+A+'.json'));
 const b=await load('assets/'+A+'.glb'),j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));

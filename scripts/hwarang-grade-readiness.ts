@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto';
-const sha=b=>createHash('sha256').update(b).digest('hex');
+const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
 /** Gate the expanded terrain cut on both original authority assets and exact inlay. */
-export function verifiedHwarangGrade(summary,asset,regional,central){
+type HwarangSummary={centralRoadUntouched:boolean;regionalSHA256:string;centralRoadSHA256:string;hallGradeSHA256:string;worldRect:number[];approach:string;newDatum:number};
+export function verifiedHwarangGrade(summary:HwarangSummary|null|undefined,asset:Buffer|undefined,regional:Buffer|undefined,central:Buffer|undefined){
  if(!summary||!asset||!regional||!central)return null;
  if(summary.centralRoadUntouched!==true||
     summary.regionalSHA256!==sha(regional)||
