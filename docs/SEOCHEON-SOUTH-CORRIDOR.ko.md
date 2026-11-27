@@ -17,7 +17,7 @@
 
 - 원본 DSM과 외곽 396쌍: 외부 침범과 내부 표면 누락 0. 303개 육지쌍 최대 Δ0.002295m, 외곽 시각 전이 93개 최대 Δ0.055749m. 두 물 메시 사이 145.2m 내 363 쌍(양쪽 1cm)에서 이중 면·빈 점 0, 최대 Δ0.000030m. 물/모래/육지의 내부 샘플 중첩 0. 이는 디지털 정합 값이고 실세계 측량 정확도가 아니다.
 - 식생은 이전과 같은 63개의 근경/원경 위치 행렬, 억새·갈대형 1,912개와 버드나무형 5개. 길을 신설하지 않았다.
-- `scripts/extract-seocheon-extension.py`는 B10 `data/seocheon-left-bank.odbl.json`과 같은 OSM 원본에서 확장 GeoJSON의 입력 `data/seocheon-corridor.odbl.json`을 만든다. 이어 기존 지역 GLB를 추출한 지표로 `build-seocheon-left-bank.py`와 `pack-seocheon.mjs`를 실행한다. `node --test tests/seocheon-corridor.test.mjs` (기본 지역 GLB 경로를 운영에서는 `SEOCHEON_REGIONAL_GLB=assets/gyeongju.glb`로 지정).
+- `scripts/extract-seocheon-extension.py`는 B10 `data/seocheon-left-bank.odbl.json`과 같은 OSM 원본에서 확장 GeoJSON의 입력 `data/seocheon-corridor.odbl.json`을 만든다. 이어 기존 지역 GLB를 추출한 지표로 `build-seocheon-left-bank.py`와 `pack-seocheon.mts`를 실행한다. `node --test tests/seocheon-corridor.test.mts` (기본 지역 GLB 경로를 운영에서는 `SEOCHEON_REGIONAL_GLB=assets/gyeongju.glb`로 지정).
 - Cycles 및 브라우저 같은 카메라 전후 이미지를 따로 남겼다. 운영의 모든 계절, 강 평균 유량, 공개 접근을 증명하는 시뮬레이션은 아니다.
 - 실제 브라우저: 데스크톱·390px, 두 장소, 근경 식생 15/48, 전역 0/0, 390px 강제 GLB 실패시 원래 지역 지표 표시 확인. 전후 거리·방향이 같은 원경에서 기존과 신규 둘 다 5개의 먼 수관을 유지하고, 물만 이전 단절선 이후에도 이어진다.
 

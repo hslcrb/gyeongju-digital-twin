@@ -12,7 +12,7 @@
 
 - 장소 키 `muyeol-royal-tomb`; 초점 `muyeol-royal-tomb-focus`; WGS84 봉분 중심 (35.824965, 129.187725). 경주 원점에서 동쪽 −2098.2375m, 북쪽 −782.2563m. 지형 시각 높이 103.5410m, 2배 시각 고도 정책의 Places 값 51.7705m. 능비는 위도 35.825134, 경도 129.188548(동쪽 −2024.0442m, 북쪽 −763.4644m). 프로젝트 높이는 실측 표고가 아니다.
 - 봉분 가장자리는 원래 지역 DSM을 따라가며 살짝 그 안으로 끝난다. 비각 바닥은 수평 석판에 따로 깊이를 준 가장자리 기단으로 지면과 연결했다. 기존 지역 지형이나 도로를 절단하지 않는다. 도시 브라우저 비행 모드에서는 `Muyeol_Royal_Mound_GrassExterior`를 주변 DSM보다 높은 탐색 우선순위로 인덱싱하면 봉분 잔디와 부딪히지 않는다. 기존 시가지·배동 삼릉 등 다른 시설 모델은 여기로 옮기지 않았다.
-- Blender 작업 원본 [13회차 편집 원본의 봉분·비각 장면](../models/gyeongju-night-facilities-13.blend), 최적화 파일 `assets/muyeol-royal-tomb-exterior.glb`. `node --test tests/muyeol-royal-tomb-exterior.test.mjs`에서 Three.js/Meshopt, 위치, 폭과 높이, 귀부 위치, 비문·비신 제외, 실제 배포용 regional DSM의 봉분부 10점과 비각 접합부 4점을 확인한다. 별도 폴더에서 `MUYEOL_PROJECT_TERRAIN` 변수를 해당 원본 GLB에 지정한다. 주변 산림·건물은 작업 렌더에 추가하지 않았다.
+- Blender 작업 원본 [13회차 편집 원본의 봉분·비각 장면](../models/gyeongju-night-facilities-13.blend), 최적화 파일 `assets/muyeol-royal-tomb-exterior.glb`. `node --test tests/muyeol-royal-tomb-exterior.test.mts`에서 Three.js/Meshopt, 위치, 폭과 높이, 귀부 위치, 비문·비신 제외, 실제 배포용 regional DSM의 봉분부 10점과 비각 접합부 4점을 확인한다. 별도 폴더에서 `MUYEOL_PROJECT_TERRAIN` 변수를 해당 원본 GLB에 지정한다. 주변 산림·건물은 작업 렌더에 추가하지 않았다.
 
 | 봉분 | 외부에서 보는 능비 |
 |---|---|

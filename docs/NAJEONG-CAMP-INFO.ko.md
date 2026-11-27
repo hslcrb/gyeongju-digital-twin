@@ -23,10 +23,10 @@
 ## 재현
 
 ```bash
-WORLD_ASSETS="$(pwd)/assets/" node scripts/sample-najeong-camp-context.mjs scripts/najeong-camp-plan.json /tmp/najeong-camp-info-context.json
+WORLD_ASSETS="$(pwd)/assets/" node scripts/sample-najeong-camp-context.ts scripts/najeong-camp-plan.json /tmp/najeong-camp-info-context.json
 blender -b --python scripts/build-najeong-camp-info.py -- /tmp/najeong-camp-info-context.json /tmp/najeong-camp-info
 npx --no-install gltfpack -i /tmp/najeong-camp-info/najeong-camp-info-exterior-raw.glb -o /tmp/najeong-camp-info/najeong-camp-info-exterior-city.glb -cc -kn -ke -vpf -vn 12
-node scripts/verify-najeong-kiosk-registration.mjs
+node scripts/verify-najeong-kiosk-registration.mts
 node scripts/najeong-camp-road-projection.ts "$(pwd)/assets" data/najeong-camp-info-placement.json
 ```
 

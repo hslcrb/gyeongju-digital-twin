@@ -15,6 +15,6 @@
 - 모델상의 폭은 약 7.8m, 길이 약 80m. 실제 폭·표고를 실측한 것이 아니다. 활성 기존 지형에서 읽힌 마른 모래 및 육지 높이에 중앙부 약 4~15cm 이내의 낮은 시각용 캡을 더하고, 기존 메시 삼각형이 닿지 않던 점 7개는 바로 옆 높이를 보간했다. 경계는 약 2.4cm 아래로 자연스럽게 묻었고, 새 표면과 작은 잔풀만 들어 있어 기존 리소스의 해안선 수정, 물 교체, 절개가 없다.
 - 바늘형 잔풀은 삼각형이며 이미지 투명판은 사용하지 않는다. 구간은 지도에서 확인되는 기존 경관로 바다 쪽에만 두었다. OSM 보행로 중심선과 가장 가까운 지점 2.67m, OSM 해안선과 최소 57.57m, 전촌 백사장 경계와 약 244m 떨어진다(프로젝트 평면 환산). 보행 시설로 해석하지 않는다. 렌더에는 비교용 기존 해안 표면이 보이지만 배포 바이너리에는 새 표면·잔풀 두 메시만 있다. 배경은 물의 정지 표현이며 앱의 실시간 물과 별개다.
 - 월드 x=동, y=높이, −z=북이며 1단위는 1km. 앵커 [25.275, 0, 5.469]는 공개 자료 기반 기술 기준점이지 현장 경관·접근 좌표 안내가 아니다. 시점과 QA 샘플은 위치 JSON에 있다.
-- 재현: [식재 배치](../data/najeong-sand-fringe-layout.json)로 `node scripts/sample-najeong-sand-fringe.mjs out/najeong-base-sampling.json`을 실행한다. Blender의 `scripts/build-najeong-sand-fringe.py`로 생성한 뒤 gltfpack `-cc -kn -km -ke -vpf -vn 12`로 압축한다. `node --test tests/najeong-sand-fringe.test.mjs`에서 실제 GLB의 접지·비접촉을 확인할 수 있다.
+- 재현: [식재 배치](../data/najeong-sand-fringe-layout.json)로 `node scripts/sample-najeong-sand-fringe.ts out/najeong-base-sampling.json`을 실행한다. Blender의 `scripts/build-najeong-sand-fringe.py`로 생성한 뒤 gltfpack `-cc -kn -km -ke -vpf -vn 12`로 압축한다. `node --test tests/najeong-sand-fringe.test.mts`에서 실제 GLB의 접지·비접촉을 확인할 수 있다.
 
 ![잔풀 경계와 기존 백사장을 나란히 보는 Cycles](renders/najeong-sand-fringe-fringe.jpg)

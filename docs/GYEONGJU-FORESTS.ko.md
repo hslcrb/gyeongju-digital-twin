@@ -25,7 +25,7 @@
 ## 로컬 검증 및 증거
 
 - 전역 산맥/산림 [브라우저 캡처](renders/gyeongju-forest-regional.jpg), [토함산](renders/gyeongju-forest-tohamsan.jpg), [낭산](renders/gyeongju-forest-lowland.jpg), [모바일 390px](renders/gyeongju-forest-mobile.jpg).
-- `node --test tests/gyeongju-forest.test.mjs`: 실자료 마스크 해시·경계·수종 및 배치 재현성과 CC0 모델 해시 세 검사. `npm run build` 및 `node tests/browser-forest.ts`: 실제 Chromium + 소프트웨어 WebGL에서 1280px·390px를 띄워 전역 초기 3D 다운로드 없음, 토함산 이동 후 4개 GLB 및 Basis 로드, 셰이더 오류 없음, 단일 캔버스를 확인했다. 기기 실측 FPS나 공개 배포 성공을 뜻하지 않는다.
+- `node --test tests/gyeongju-forest.test.mts`: 실자료 마스크 해시·경계·수종 및 배치 재현성과 CC0 모델 해시 세 검사. `npm run build` 및 `node tests/browser-forest.ts`: 실제 Chromium + 소프트웨어 WebGL에서 1280px·390px를 띄워 전역 초기 3D 다운로드 없음, 토함산 이동 후 4개 GLB 및 Basis 로드, 셰이더 오류 없음, 단일 캔버스를 확인했다. 기기 실측 FPS나 공개 배포 성공을 뜻하지 않는다.
 - 별도의 [편집용 토함산 Blender 샘플](../models/gyeongju-forest-sample.blend)은 토함산 서사면 약 2.0×1.7km의 DSM·피복 발췌와 4종 원본 메쉬/소재, 편집 가능한 컬렉션 인스턴스를 담았다. [실제 Cycles 서사면 렌더](renders/gyeongju-forest-cycles-toham.jpg), [수종 4종 비교 렌더](renders/gyeongju-forest-cycles-species.jpg): 왼쪽부터 소나무·참나무·벚나무·은행나무. 이 샘플은 확인용이며 경주시 통합 Blender 원본을 대체하지 않는다.
 
 ### 재현
@@ -33,7 +33,7 @@
 ```sh
 python scripts/derive-gyeongju-forest.py --region data/gyeongju-scene.json.gz --tiles /path/to/worldcover-tiles --output assets/gyeongju-forest.bin --manifest data/gyeongju-forest-coverage.json
 python scripts/extract-gyeongju-mountains.py --pbf /path/to/south-korea-latest.osm.pbf --region data/gyeongju-scene.json.gz --output src/gyeongju-mountains.json
-node scripts/prepare-forest-blender-stock.mjs /tmp/gyeongju-forest-stock
+node scripts/prepare-forest-blender-stock.mts /tmp/gyeongju-forest-stock
 blender -b --python-exit-code 1 --python scripts/gyeongju-forest.blender.py -- --stock /tmp/gyeongju-forest-stock --output /tmp/gyeongju-forest-cycles
 ```
 

@@ -13,7 +13,7 @@
 - 프로젝트 원점 기준 동쪽 113.1380m, 북쪽 6850.4970m. 지역 DSM의 시각 고도 157.8191m이며 2배 시각 지형 배율을 사용하는 Places 고도값은 78.9095m다. 현장 표고가 아니다.
 - 지역 DSM은 기단 아래에 비스듬한 경사를 만든다. `Nawon_DSM_PhysicalInset` 보정 메시로 사진에서 보이는 작은 마당을 근사해 기단 아래 경사를 줄이고, 네 변에서 기존 DSM 높이로 이어진다. 이 GLB가 로드됐을 때만 지역 지형의 `terrainCutKm` 범위를 가려 두 지형이 겹치지 않게 한다. 비행 지면 확인에는 보정 메시를 우선한다. 마을·도로·산림 지형을 새로 만들지 않았다.
 - 장소 키 `nawon-five-story-pagoda`, 초점 `nawon-five-story-pagoda-focus`, 브라우저 자산 `assets/nawon-five-story-pagoda.glb`, 편집 원본 `out/native/nawon-five-story-pagoda.blend`. 두 렌더에는 프로젝트 DSM을 검증 배경으로 사용했으나 GLB에는 가까운 마당만 들어간다.
-- `node --test tests/nawon-five-story-pagoda.test.mjs`: Three.js/Meshopt 로딩, 두 기단, 5층 옥개석과 너비 변화, 남은 노반, 배포 DSM 접지 4변 및 기단 표본 4곳을 검증한다. 별도 폴더에서는 `NAWON_PROJECT_TERRAIN`에 배포용 `gyeongju.glb`를 지정한다.
+- `node --test tests/nawon-five-story-pagoda.test.mts`: Three.js/Meshopt 로딩, 두 기단, 5층 옥개석과 너비 변화, 남은 노반, 배포 DSM 접지 4변 및 기단 표본 4곳을 검증한다. 별도 폴더에서는 `NAWON_PROJECT_TERRAIN`에 배포용 `gyeongju.glb`를 지정한다.
 
 | 석탑 정면 측각 | 산자락과 가까운 지면 |
 |---|---|

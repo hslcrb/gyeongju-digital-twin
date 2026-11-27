@@ -32,7 +32,7 @@ blender -b --python-exit-code 1 -P scripts/build-daereungwon-exterior.py -- \
   --repo . --source data/daereungwon-exterior.json --terrain out/world-editable/city-detail.glb --out out
 npx --no-install gltfpack -i out/daereungwon-exterior.glb -o assets/daereungwon-exterior.glb -c -kn -km -ke -vpf -vp 20
 cp out/daereungwon-exterior-metrics.json data/
-node --test tests/daereungwon-exterior.test.mjs
+node --test tests/daereungwon-exterior.test.mts
 blender -b out/daereungwon-exterior.blend -P scripts/render-daereungwon-exterior.py -- \
   --city out/world-editable/city-detail.glb --out docs/renders
 ```

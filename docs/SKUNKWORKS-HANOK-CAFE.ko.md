@@ -39,7 +39,7 @@
 ## 다시 만들기
 
 ```sh
-node scripts/extract-skunkworks-host.mjs assets /tmp/skunkworks-host.json
+node scripts/extract-skunkworks-host.ts assets /tmp/skunkworks-host.json
 blender -b -t 6 --python-exit-code 1 --python scripts/build-skunkworks-exterior.py -- \
   --plan data/skunkworks-facade-source.json --host /tmp/skunkworks-host.json \
   --materials assets/materials/skunkworks --out /tmp/skunkworks

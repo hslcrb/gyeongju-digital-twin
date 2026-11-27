@@ -17,11 +17,11 @@ Blender 원본은 기단, 외벽, 세 독립 지붕과 국부 메시, 목재 서
 ```sh
 # 승인된 공개 OSM bbox XML을 먼저 준비한다.
 python scripts/derive-gyeongju-city-library.py library.osm data/gyeongju-city-library-exterior.json
-node scripts/inspect-city-library-context.mjs assets data/gyeongju-city-library-ground.json
+node scripts/inspect-city-library-context.ts assets data/gyeongju-city-library-ground.json
 python scripts/derive-gyeongju-city-library.py library.osm data/gyeongju-city-library-exterior.json --ground data/gyeongju-city-library-ground.json
 blender -b -t 8 --python-exit-code 1 --python scripts/build-gyeongju-city-library.py -- build-library --render
 gltfpack -i build-library/gyeongju-city-library-exterior.glb -o assets/gyeongju-city-library-exterior.glb -cc -vp 16 -vn 10 -kn -km
-node --test tests/gyeongju-city-library-exterior.test.mjs
+node --test tests/gyeongju-city-library-exterior.test.mts
 npm run build
 CHROMIUM=chromium SHOT_DIR=build-library node tests/browser-gyeongju-city-library-exterior.ts
 ```

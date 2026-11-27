@@ -14,12 +14,12 @@
 curl -fL 'https://api.openstreetmap.org/api/0.6/map?bbox=129.2155,35.8297,129.222,35.8355' -o out/gyerim.osm
 python scripts/extract-gyerim-woodland.py out/gyerim.osm data/gyerim-woodland.odbl.json
 node scripts/unpack-world-glbs.mjs out/world-editable
-node scripts/prepare-forest-blender-stock.mjs out/blender-stock
+node scripts/prepare-forest-blender-stock.mts out/blender-stock
 blender -b --python-exit-code 1 -P scripts/build-gyerim-woodland.py -- \
   --data data/gyerim-woodland.odbl.json --city out/world-editable/city-detail.glb \
   --oak out/blender-stock/oak.gltf --leaf-atlas assets/forest-leaf-lod.glb \
   --blend out/gyerim-woodland.blend --glb out/gyerim-woodland.raw.glb --render docs/renders/gyerim-woodland.jpg
 npx --no-install gltfpack -i out/gyerim-woodland.raw.glb -o out/gyerim-woodland.packed.glb -c -km -ke -vp 20 -vpf -mi
-node scripts/pack-gyerim-woodland.mjs out/gyerim-woodland.packed.glb assets/gyerim-woodland.glb
-node --test tests/gyerim-woodland.test.mjs
+node scripts/pack-gyerim-woodland.mts out/gyerim-woodland.packed.glb assets/gyerim-woodland.glb
+node --test tests/gyerim-woodland.test.mts
 ```

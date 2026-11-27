@@ -25,7 +25,7 @@
 node scripts/extract-oreung-terrain.ts /path/to/gyeongju.glb raw/regional.json
 PYTHONPATH=/path/to/shapely python scripts/extract-oreung.py /path/to/site.osm data/oreung-exterior.odbl.json
 BLENDER_VENDOR=/path/to/blender-compatible-shapely blender -b -t 14 --python-exit-code 1 --python scripts/build-oreung-exterior.py -- data/oreung-exterior.odbl.json raw/regional.json models --render
-node scripts/pack-oreung-keep-instances.mjs models/oreung-exterior.raw.glb assets/oreung-exterior.glb
+node scripts/pack-oreung-keep-instances.mts models/oreung-exterior.raw.glb assets/oreung-exterior.glb
 node --test tests/oreung-exterior.test.mjs
 ```
 

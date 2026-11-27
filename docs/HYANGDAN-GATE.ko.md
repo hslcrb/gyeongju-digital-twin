@@ -21,7 +21,7 @@
 
 ```sh
 python scripts/derive-hyangdan-gate.py /path/to/osm-bbox.xml data/hyangdan-gate.json
-node scripts/inspect-hyangdan-context.mjs assets data/hyangdan-context.json
+node scripts/inspect-hyangdan-context.ts assets data/hyangdan-context.json
 blender -b -t 10 --python-exit-code 1 --python scripts/build-hyangdan-gate.py -- out/hyangdan --render
 python scripts/prepare-hyangdan-place.py out/hyangdan/grade.json src/hyangdan-gate-place.json
 node_modules/.bin/gltfpack -i out/hyangdan/hyangdan-gate.glb -o assets/hyangdan-gate.glb -cc -vp 16 -vn 10 -km

@@ -27,6 +27,6 @@ GLB는 1,360,544 B, 이미지 텍스처 없음. 색과 법선만 정규화 8비�
 node scripts/extract-hwangseong-park-terrain.ts /path/to/gyeongju.glb raw/regional.json
 PYTHONPATH=/path/to/shapely python scripts/extract-hwangseong-park.py /path/to/site.osm data/gyeongju-civic-stadium-exterior.json data/gyeongju-arts-center-exterior.json data/hwangseong-park-woodland.odbl.json
 BLENDER_VENDOR=/path/to/blender-compatible-shapely blender -b -t 14 --python-exit-code 1 --python scripts/build-hwangseong-park.py -- data/hwangseong-park-woodland.odbl.json raw/regional.json models --render
-node scripts/pack-hwangseong-park.mjs models/hwangseong-park-woodland.raw.glb assets/hwangseong-park-woodland.glb
+node scripts/pack-hwangseong-park.mts models/hwangseong-park-woodland.raw.glb assets/hwangseong-park-woodland.glb
 node --test tests/hwangseong-park-woodland.test.mjs
 ```

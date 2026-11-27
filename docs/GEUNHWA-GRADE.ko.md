@@ -34,7 +34,7 @@
 같은 검토 카메라에서 실제 학교, 광역 지형, 동북 도로 타일을 비교한 렌더다. 기존 렌더의 밝은 하늘색은 잘린 지형 너머 배경이며, 전체 사이트에서는 흙이나 다른 레이어가 이를 일부 가린다. Blender는 같은 원본 도로에서 검토 창에 걸친 삼각형만 가져왔다. 이 검토용 이미지는 전체 숲이나 모든 주변 레이어를 전부 표시한 시내 뷰가 아니다.
 
 ## 재현
-1. `node scripts/audit-geunhwa-ground.mjs /path/to/baseline-repo`로 실제 기준 지형과 근화여중 원본을 대조한다.
+1. `node scripts/audit-geunhwa-ground.mts /path/to/baseline-repo`로 실제 기준 지형과 근화여중 원본을 대조한다.
 2. [OSM 입력](../data/geunhwa-grade-context.odbl.json)을 사용한다. 원본이 필요하면 파일 안의 OSM API 주소로 지도를 내려받고 `python scripts/collect-geunhwa-grade-context.py original.osm context.json`으로 준비한다. © OpenStreetMap contributors, ODbL 1.0.
 3. `node scripts/extract-geunhwa-published-terrain.ts <기준-gyeongju.glb> /tmp/renderer.json <원본-road-network-northeast.glb>`을 실행한다. 이어 `blender -b --python scripts/regrade-geunhwa-ground.py -- data/geunhwa-grade-context.odbl.json /tmp/renderer.json /tmp/geunhwa-grade`로 Blender와 GLB를 만들 수 있다. Blender Python의 Shapely 2.1 이상이 필요하다.
 4. `GEUNHWA_FIXTURE_ASSETS=/path/to/baseline-assets GEUNHWA_EXACT_NE=/path/to/road-network-northeast.glb node --test tests/geunhwa-road-grade.test.mjs`. 브라우저 검증은 저장소 루트에서 `npm run dev` 실행 후 `CHROMIUM_BIN=chromium node scripts/geunhwa-web-proof/run-browser.ts`로 확인한다. 원본 GLB와 모듈은 현재 저장소 경로에서 가져온다.

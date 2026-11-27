@@ -18,7 +18,7 @@
 
 ```sh
 python scripts/derive-wonseong-tomb.py /path/to/osm-bbox.xml data/wonseong-tomb.json
-node scripts/inspect-wonseong-context.mjs assets data/wonseong-context.json
+node scripts/inspect-wonseong-context.ts assets data/wonseong-context.json
 blender -b -t 8 --python-exit-code 1 --python scripts/build-wonseong-tomb.py -- out/wonseong --render
 python scripts/prepare-wonseong-place.py out/wonseong/grade.json src/wonseong-tomb-place.json
 node_modules/.bin/gltfpack -i out/wonseong/wonseong-tomb.glb -o assets/wonseong-tomb.glb -cc -vp 16 -vn 10 -km

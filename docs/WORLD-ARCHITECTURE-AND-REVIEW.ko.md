@@ -41,7 +41,7 @@ flowchart TD
 ```sh
 node scripts/report-building-review.mts > /tmp/building-review.json
 cmp docs/building-review-by-district.json /tmp/building-review.json
-node --test tests/building-review-queue.test.mjs
+node --test tests/building-review-queue.test.mts
 npm run build
 ```
 

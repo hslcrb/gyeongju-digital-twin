@@ -29,7 +29,7 @@ blender -b --python-exit-code 1 -P scripts/build-songdaemal-lighthouse-exterior.
   --repo . --source data/songdaemal-lighthouse-exterior.json --terrain out/world-editable/gampo.glb --out out
 npx --no-install gltfpack -i out/songdaemal-lighthouse-exterior.glb -o assets/songdaemal-lighthouse-exterior.glb -c -kn -km -ke -vpf -vp 20
 cp out/songdaemal-lighthouse-exterior-metrics.json data/
-node --test tests/songdaemal-lighthouse-exterior.test.mjs
+node --test tests/songdaemal-lighthouse-exterior.test.mts
 blender -b out/songdaemal-lighthouse-exterior.blend -P scripts/render-songdaemal-lighthouse-exterior.py -- \
   --metrics data/songdaemal-lighthouse-exterior-metrics.json --terrain out/world-editable/gampo.glb --out docs/renders
 ```

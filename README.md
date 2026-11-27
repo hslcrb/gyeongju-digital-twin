@@ -3,7 +3,7 @@
 
 공개 지도와 지형 자료에 Blender로 만든 건물·길·숲·수면을 얹은 비공식 3D 경주입니다. 경주의 모습을 기억하고 살펴보는 데 쓰는 작업이며, 실제 측량 자료나 시설 이용 안내가 아닙니다. 건물과 시설은 확인되는 범위부터 만들고 있습니다.
 
-[경주 열기](https://twin.gyeongju.rhee.life/) · [장소 제안·오류 접수](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose) · [Blender 다운로드 안내](docs/BLENDER-DOWNLOAD.ko.md) · [문서 전체 길잡이](docs/README.md)
+[경주 열기](https://twin.gyeongju.rhee.life/) · [스틸컷 사진첩](docs/STILL-PHOTO-GALLERY.ko.md) · [데이터·건축물대장 확인 범위](docs/DATA-PROVENANCE.ko.md) · [장소 제안·오류 접수](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose) · [Blender 다운로드 안내](docs/BLENDER-DOWNLOAD.ko.md) · [문서 전체 길잡이](docs/README.md)
 
 ![황리단길과 대릉원의 지붕, 골목과 녹지를 담은 Blender 조감](docs/renders/gyeongju-hwangridan.jpg)
 

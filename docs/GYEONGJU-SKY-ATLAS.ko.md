@@ -17,7 +17,7 @@
 ```sh
 python scripts/sky-presets.py
 blender -b --python-exit-code 1 -P scripts/build-gyeongju-sky-lab.py -- out/sky-lab --render
-node --test tests/street-astronomy.test.mjs tests/street-weather.test.mjs
+node --test tests/street-astronomy.test.mts tests/street-weather.test.mts
 npm run build
 ```
 
@@ -43,7 +43,7 @@ npm run build
 mkdir -p out
 node scripts/export-night-optics.mjs > out/night-optics.json
 blender -b --python-exit-code 1 -P scripts/build-night-optical-lab.blender.py -- models/gyeongju-weather-worlds.blend out/night-optics.json out/gyeongju-night-optical-lab.blend --render
-node --test tests/night-weather-optics.test.mjs tests/street-weather.test.mjs tests/street-astronomy.test.mjs
+node --test tests/night-weather-optics.test.mts tests/street-weather.test.mts tests/street-astronomy.test.mts
 npm run build
 # Playwright와 Chromium이 설치된 환경의 실제 렌더 검수
 node tests/browser-night-weather.ts

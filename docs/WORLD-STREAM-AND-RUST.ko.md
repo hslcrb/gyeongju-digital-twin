@@ -30,7 +30,7 @@ Three r180의 Meshopt 디코더는 이미 WebAssembly이며 SIMD와 워커 풀�
 [Three r180 Meshopt 소스](https://github.com/mrdoob/three.js/blob/r180/examples/jsm/libs/meshopt_decoder.module.js) · [Three r180 GLTFLoader](https://github.com/mrdoob/three.js/blob/r180/examples/jsm/loaders/GLTFLoader.js)
 
 ```sh
-node --test tests/world-stream-priority.test.mjs
+node --test tests/world-stream-priority.test.mts
 PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node scripts/bench-world-stream.cjs BASE_DIST CANDIDATE_DIST
 PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node scripts/bench-meshopt-workers.cjs
 ```

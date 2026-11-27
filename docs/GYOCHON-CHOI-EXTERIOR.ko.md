@@ -29,7 +29,7 @@
 - Vite의 `gyochon-choi` 선택은 이번 빌드에서 입증한 바이너리에만 등록된다. 첨부 비교용 브라우저는 새 GLB와 기존 도시 GLB를 함께 사용한 **로컬 검수 화면**이며, 운영 도메인 확인이 아니다.
 
 ```sh
-node scripts/inspect-gyochon-choi-context.mjs assets /tmp/gyochon-context.json
+node scripts/inspect-gyochon-choi-context.ts assets /tmp/gyochon-context.json
 python scripts/derive-gyochon-proxy-candidates.py data/city-detail.json.gz data/gyeongju-scene.json.gz /tmp/gyochon-owners.json
 node scripts/derive-gyochon-proxy-triangles.ts assets/city-detail.glb /tmp/gyochon-owners.json /tmp/gyochon-mask.json
 blender -b --python-exit-code 1 --python scripts/build-gyochon-choi-exterior.py -- /tmp/gyochon --render

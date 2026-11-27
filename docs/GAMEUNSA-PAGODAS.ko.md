@@ -14,5 +14,5 @@
 python scripts/prepare-gameunsa-pagodas.py out/gameunsa.osm out/dem-N35E129.tif data/gyeongju-scene.json.gz data/gameunsa-pagodas.odbl.json
 blender -b --python-exit-code 1 -P scripts/build-gameunsa-pagodas.py -- data/gameunsa-pagodas.odbl.json out/gameunsa
 npx --no-install gltfpack -i out/gameunsa/gameunsa-pagodas.raw.glb -o assets/gameunsa-pagodas.glb -cc -kn -km -ke -noq
-node --test tests/gameunsa-pagodas.test.mjs
+node --test tests/gameunsa-pagodas.test.mts
 ```

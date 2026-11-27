@@ -8,6 +8,6 @@
 
 사진의 흰색 조류 구조와 유리 온실에 가까운 후보는 [동궁원·버드파크](https://www.gyeongju.go.kr/epg/portal/page.do?menuId=410) 남서쪽 접근부다. 같은 카메라 좌표는 미확정이다. 해당 창 안에는 경감로 국도 4호선 [OSM way 1200047854](https://www.openstreetmap.org/way/1200047854)가 있고, 광역 대체 노면과 감포 연결 모델 양쪽에 후보 차도가 있어 중복 면도 별도로 확인할 가치가 있다.
 
-- [도로 레이어 전수 목록·로컬 대조](road-catalogue-local.json)는 15개 레이어의 로드와 바깥 범위를 검사했고, 누락된 네 GLB를 적었다. `node scripts/audit-road-catalogue.mjs --require-complete`는 빠진 레이어가 하나라도 있으면 실패한다.
+- [도로 레이어 전수 목록·로컬 대조](road-catalogue-local.json)는 15개 레이어의 로드와 바깥 범위를 검사했고, 누락된 네 GLB를 적었다. `node scripts/audit-road-catalogue.mts --require-complete`는 빠진 레이어가 하나라도 있으면 실패한다.
 - [실제 소스 구간 단면](birdpark-road-crossfall-local.json)은 기존 250m DSM/수직 2배 표현에 맞춘 82개 횡단면 중 최대 횡경사 43.739%를 확인했다. 예시 횡단면을 4%로만 낮추면 약 1.37m 절토와 1.97m 성토가 필요하고, 낮은 쪽은 10m 안에서 기존 지형에 연결되지 않았다. 이 수치는 실측값이 아니며, 실물 근거로 삼아 특정 경계·옹벽을 주장하지 않는다.
 - 단면만 수정하면 도로가 뜨거나 묻힐 수 있으므로, 이 분석의 검토용 프로파일을 현재 도로에 배포하지 않았다.

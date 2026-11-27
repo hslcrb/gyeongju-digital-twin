@@ -28,7 +28,7 @@
 ## 반복 검사
 
 ```sh
-node --test tests/walk-motion.test.mjs tests/walk-surfaces.test.mjs tests/walk-grass.test.mjs tests/flight-controls.test.mjs
+node --test tests/walk-motion.test.mts tests/walk-surfaces.test.mts tests/walk-grass.test.mts tests/flight-controls.test.mjs
 npm run build
 ```
 

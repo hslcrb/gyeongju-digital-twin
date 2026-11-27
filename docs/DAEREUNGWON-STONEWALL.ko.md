@@ -40,7 +40,7 @@ node scripts/derive-daereungwon-wall-spans.ts "$PWD/assets" data/daereungwon-sto
 blender -b --python-exit-code 1 -P scripts/build-daereungwon-stonewall.py -- --plan /tmp/daereungwon-wall-plan.json --terrain /tmp/daereungwon-wall-input/city-detail.glb --repo "$PWD" --out /tmp/daereungwon-wall-output
 npx --no-install gltfpack -i /tmp/daereungwon-wall-output/daereungwon-stonewall-raw.glb -o /tmp/daereungwon-wall-output/daereungwon-stonewall-city.glb -cc -kn -ke -vpf -vn 12
 blender -b /tmp/daereungwon-wall-output/daereungwon-stonewall.blend --python-exit-code 1 -P scripts/render-daereungwon-stonewall.py -- /tmp/daereungwon-wall-input /tmp/daereungwon-wall-output
-node --test tests/daereungwon-stonewall.test.mjs
+node --test tests/daereungwon-stonewall.test.mts
 ```
 
 위치·외곽선 © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). 사진은 형태와 재료를 확인하는 출처이며 결과물에 복제하지 않았다.

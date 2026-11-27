@@ -16,7 +16,7 @@ blender -b -P scripts/build-poseok-lanes.py -- \
   --survey data/road-streetscape.osm.odbl.json.gz \
   --base out/world-editable/road-network-central.glb \
   --out assets/poseok-lane-markings.glb --metrics data/poseok-lane-markings.json
-node --test tests/poseok-lane-markings.test.mjs
+node --test tests/poseok-lane-markings.test.mts
 blender -b -P scripts/render-poseok-lanes.py -- \
   --editable out/world-editable --paint assets/poseok-lane-markings.glb \
   --metrics data/poseok-lane-markings.json --output docs/renders/poseok-lane-markings.jpg

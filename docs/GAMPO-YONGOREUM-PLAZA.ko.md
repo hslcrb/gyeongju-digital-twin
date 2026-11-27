@@ -27,7 +27,7 @@
 python scripts/extract-plaza.py path/to/park.osm data/gampo-yongoreum-plaza.odbl.json
 node scripts/extract-plaza-terrain.ts assets/gampo.glb data/plaza-gampo-terrain.json
 blender -b -t 4 --python scripts/build-plaza.py -- data/gampo-yongoreum-plaza.odbl.json data/plaza-gampo-terrain.json build --render
-node scripts/pack-plaza.mjs build/gampo-yongoreum-plaza.raw.glb assets/gampo-yongoreum-plaza.glb
+node scripts/pack-plaza.mts build/gampo-yongoreum-plaza.raw.glb assets/gampo-yongoreum-plaza.glb
 GAMPO_ASSETS="$PWD/assets" node --test tests/gampo-yongoreum-plaza.test.mjs
 npm run build
 ```

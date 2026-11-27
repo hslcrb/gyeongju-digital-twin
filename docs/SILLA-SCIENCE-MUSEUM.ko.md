@@ -14,7 +14,7 @@
 
 - 월드 1단위=1km, x=동·y=높이·−z=북. 월드 앵커 [9.0464094905,.3797198006,2.7634736043]. 실제 앱 지역 Copernicus DSM을 레이캐스트해서 받침 위치를 정했다. 기존 자세에서는 언덕 쪽 석축 높이가 차이 나며, 모델 속 접점 높이가 현장의 측량값은 아니다. 원호형 앞돌을 기존 지형에 소폭 겹쳐 붙이고 바깥 끝을 묻었다. 기존 지형 절개나 길 교체는 없다.
 - 월드 편집형 Blender와 최적화 GLB에는 공개 외관과 조금의 앞돌만 들어 있다. 렌더용 로컬 원본은 기존 지역 지면, 카메라·조명 따로 보관. Blender 실제 재열기와 Three.js Meshopt 실제 런타임으로 기단·앞돌 접점, 아치가 열린 듯 보이되 뒤막음을 통과하지 않는지, 불국사·석굴암의 기존 자산과 자리 중복이 없는지 확인한다.
-- 재현: `scripts/derive-silla-science-museum.py`(사진·항공·좌표 비교), `scripts/sample-silla-science-museum.mjs`(배포 지표), Blender의 `scripts/build-silla-science-museum.py`, gltfpack -cc -kn -ke -vpf -vn 12, `scripts/verify-silla-science-museum.blender.py` 및 `tests/silla-science-museum.test.mjs`.
+- 재현: `scripts/derive-silla-science-museum.py`(사진·항공·좌표 비교), `scripts/sample-silla-science-museum.ts`(배포 지표), Blender의 `scripts/build-silla-science-museum.py`, gltfpack -cc -kn -ke -vpf -vn 12, `scripts/verify-silla-science-museum.blender.py` 및 `tests/silla-science-museum.test.mjs`.
 
 ![조형과 앞 석상에 가까운 사선 Cycles 렌더](renders/silla-science-museum-stone.jpg)
 

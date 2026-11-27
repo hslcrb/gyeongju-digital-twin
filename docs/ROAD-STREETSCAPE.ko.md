@@ -41,7 +41,7 @@ blender -b --python-exit-code 1 --python scripts/build-road-streetscape.py -- \
   --blend out/gyeongju-road-streetscape.blend --glb out/road-streetscape-raw.glb \
   --stats data/road-streetscape-metrics.json
 gltfpack -i out/road-streetscape-raw.glb -o assets/road-streetscape.glb -c -kn -km -ke -vpf -vp 20
-node --test tests/road-streetscape.test.mjs
+node --test tests/road-streetscape.test.mts
 ```
 
 최종 웹 GLB에서 두 공용 틀이 다른 기둥과 위치에 같은 메시 ID로 배치되는지, GLB가 경계와 각 재질을 기대대로 읽는지, 텍스처 항목이 없는지 Node의 Three.js 파서에서 확인했다. 표지·신호·포장 3D를 Blender에서 도심 데이터와 겹쳐 시각 검토했다. 렌더에 들어간 주변 건물은 기존 공개 지도 기반 근사다.

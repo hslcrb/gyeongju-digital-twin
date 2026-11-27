@@ -26,7 +26,7 @@ blender -b --python-exit-code 1 -P scripts/build-gyeongju-arts-center-exterior.p
   --repo . --source data/gyeongju-arts-center-exterior.json --terrain out/world-editable/gyeongju.glb --out out
 npx --no-install gltfpack -i out/gyeongju-arts-center-exterior.glb -o assets/gyeongju-arts-center-exterior.glb -c -kn -km -ke -vpf -vp 20
 cp out/gyeongju-arts-center-exterior-metrics.json data/
-node --test tests/gyeongju-arts-center-exterior.test.mjs
+node --test tests/gyeongju-arts-center-exterior.test.mts
 blender -b out/gyeongju-arts-center-exterior.blend -P scripts/render-gyeongju-arts-center-exterior.py -- \
   --terrain out/world-editable/gyeongju.glb --metrics data/gyeongju-arts-center-exterior-metrics.json --out docs/renders
 ```

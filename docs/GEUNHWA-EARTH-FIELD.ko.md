@@ -14,7 +14,7 @@
 Cycles 검수는 기존 실제 삼각형으로 만든 같은 시점의 전후 비교다. 실제 압축 GLB는 단일 메시·297개 삼각형이며 텍스처는 없다. GLB 검사에서 3,200개 넘는 표본을 쏴 기존 연속 지형 위 13–21mm 범위를 확인했다.
 
     python scripts/derive-geunhwa-earth-field.py data/geunhwa-earth-field.json
-    node scripts/inspect-geunhwa-earth-field.mjs assets out/geunhwa-yard-context.json
+    node scripts/inspect-geunhwa-earth-field.ts assets out/geunhwa-yard-context.json
     BLENDER_VENDOR=/path/to/shapely blender -b --python-exit-code 1 -P scripts/build-geunhwa-earth-field.py -- data/geunhwa-earth-field.json out/geunhwa-yard-context.json out
     npx --no-install gltfpack -i out/geunhwa-earth-field-raw.glb -o assets/geunhwa-earth-field.glb -cc -kn -km -ke -vpf -vp 16 -vn 12 -vc 12
-    node --test tests/geunhwa-earth-field.test.mjs
+    node --test tests/geunhwa-earth-field.test.mts

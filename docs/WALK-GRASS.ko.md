@@ -17,5 +17,5 @@ Chromium SwiftShader 4×MSAA의 고정 카메라 검수 컷이다. 테스트용�
 효과가 보일 때만 드로 콜이 **1회 증가**했다. 차도에서 걸은 프레임과 효과가 다 사라진 프레임은 원래 화면과 픽셀 단위로 같았으며, 도로 쪽 뿌리는 0개였다. 이는 국소 GPU 경로 확인이며 실제 기기의 FPS를 추정한 것은 아니다. [측정 원본](walk-grass-measurements.json)
 
     blender -b --python-exit-code 1 -P scripts/build-walk-grass-stock.py -- "$PWD"
-    node --test tests/walk-grass.test.mjs
+    node --test tests/walk-grass.test.mts
     CHROMIUM=/path/to/chromium node tests/measure-walk-grass.ts

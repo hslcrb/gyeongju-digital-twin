@@ -6,7 +6,7 @@ import {existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const root=new URL('../',import.meta.url);
 test('decode the road catalogue (19 families in the complete checkout, not one proxy)',()=>{
- const local=fileURLToPath(new URL('scripts/audit-road-catalogue.mjs',root));
+ const local=fileURLToPath(new URL('scripts/audit-road-catalogue.mts',root));
  const hasReleaseSource=existsSync(new URL('data/road-detail.osm.odbl.json.gz',root));
  const proof=parseFixture<{roads:{asset:string;family:string;triangles:number;meshes:number}[];missing:string[];fullyAudited:boolean}>(execFileSync(process.execPath,[local,...(hasReleaseSource?['--require-complete']:[])],{encoding:'utf8'}));
  assert.ok(Array.isArray(proof.roads)&&proof.roads.length>=15);

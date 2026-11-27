@@ -16,11 +16,11 @@
 
 ```sh
 python scripts/derive-yongjang-pagoda.py /path/to/osm-bbox.xml data/yongjang-pagoda.json
-node scripts/inspect-yongjang-context.mjs assets data/yongjang-context.json
+node scripts/inspect-yongjang-context.ts assets data/yongjang-context.json
 blender -b -t 10 --python-exit-code 1 --python scripts/build-yongjang-pagoda.py -- out/yongjang --render
 python scripts/prepare-yongjang-place.py out/yongjang/grade.json src/yongjang-pagoda-place.json
 node_modules/.bin/gltfpack -i out/yongjang/yongjang-pagoda.glb -o assets/yongjang-pagoda.glb -cc -vp 16 -vn 10 -km
-node --test tests/yongjang-pagoda.test.mjs
+node --test tests/yongjang-pagoda.test.mts
 npm run build
 CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-yongjang-pagoda.ts
 ```

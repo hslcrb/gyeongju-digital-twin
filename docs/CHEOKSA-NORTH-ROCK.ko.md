@@ -27,7 +27,7 @@
 python scripts/extract-cheoksa.py path/to/cheoksa.osm data/cheoksa-north-rock.odbl.json
 node scripts/extract-cheoksa-terrain.ts assets/gampo.glb data/gampo-terrain.json
 blender -b -t 4 --python scripts/build-cheoksa-rock.py -- data/cheoksa-north-rock.odbl.json data/gampo-terrain.json raw-build --render
-node scripts/pack-cheoksa-rock.mjs raw-build/cheoksa-north-rock.glb assets/cheoksa-north-rock.glb
+node scripts/pack-cheoksa-rock.mts raw-build/cheoksa-north-rock.glb assets/cheoksa-north-rock.glb
 CHEOKSA_REGIONAL_ASSETS="$PWD/assets" node --test tests/cheoksa-north-rock.test.mjs
 npm run build
 ```

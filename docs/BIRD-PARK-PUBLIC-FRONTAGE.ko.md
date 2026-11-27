@@ -50,7 +50,7 @@
 
 - [월드 좌표에 배치된 Blender 원본](../models/gyeongju-birdpark-exterior-city.blend) · [웹 GLB](../assets/gyeongju-birdpark-exterior-city.glb) · [배치와 검수 표본](../data/gyeongju-birdpark-placement.json)
 
-    node scripts/sample-birdpark-context.mjs data/birdpark-plan.json /tmp/birdpark-context.json
+    node scripts/sample-birdpark-context.ts data/birdpark-plan.json /tmp/birdpark-context.json
     blender -b --python scripts/build-birdpark.py -- /tmp/birdpark-context.json out/birdpark --mesh-only
     node_modules/.bin/gltfpack -i out/birdpark/gyeongju-birdpark-exterior-raw.glb -o assets/gyeongju-birdpark-exterior-city.glb -c -kn -km -ke -vpf -vp 20
     blender -b --python scripts/verify-birdpark.blender.py -- out/birdpark/gyeongju-birdpark-exterior-city.blend

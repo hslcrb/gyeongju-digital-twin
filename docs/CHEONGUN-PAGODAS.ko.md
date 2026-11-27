@@ -21,7 +21,7 @@
 
 ```sh
 python scripts/derive-cheongun-pagodas.py /path/to/osm-bbox.xml data/cheongun-pagodas.json
-node scripts/inspect-cheongun-context.mjs assets data/cheongun-context.json
+node scripts/inspect-cheongun-context.ts assets data/cheongun-context.json
 blender -b -t 10 --python-exit-code 1 --python scripts/build-cheongun-pagodas.py -- out/cheongun --render
 python scripts/prepare-cheongun-places.py out/cheongun/grade.json src/cheongun-pagodas-place.json
 node_modules/.bin/gltfpack -i out/cheongun/cheongun-pagodas.glb -o assets/cheongun-pagodas.glb -cc -vp 16 -vn 10 -km

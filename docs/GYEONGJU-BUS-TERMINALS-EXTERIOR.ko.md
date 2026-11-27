@@ -24,7 +24,7 @@
 - Chromium은 신규 자산과 동결된 기준 도심 GLB를 함께 렌더한 로컬 검수다. 사진과 마스크가 운영 배포를 확인했다는 뜻은 아니다. 기존 통합 시 위치별 카메라를 사용하며 전체 자산 바운딩으로 카메라를 다시 맞추지 않는다.
 
 ```sh
-node scripts/inspect-terminal-context.mjs assets data/gyeongju-bus-terminal-context.json
+node scripts/inspect-terminal-context.ts assets data/gyeongju-bus-terminal-context.json
 python scripts/derive-terminal-proxy-candidates.py data/city-detail.json.gz data/gyeongju-scene.json.gz /tmp/terminal-owner.json
 node scripts/derive-terminal-proxy-triangles.mjs assets/city-detail.glb /tmp/terminal-owner.json data/gyeongju-bus-terminal-proxy-triangles.json
 blender -b --python-exit-code 1 --python scripts/build-gyeongju-bus-terminals.py -- /tmp/terminal --render

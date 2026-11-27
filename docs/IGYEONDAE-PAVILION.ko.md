@@ -19,4 +19,4 @@
 
 ![공개 누각에서 기둥 너머로 보는 기존 동해 배경, Blender Cycles](renders/igyeondae-pavilion-vista.jpg)
 
-[12회차 Blender 원본](../models/gyeongju-night-facilities-12.blend). 도시 뷰어에는 외관과 대왕암 조망을 별도로 넣었다. 멀리 약 735m의 대왕암을 보더라도 가까운 기둥을 잘라내지 않도록 이 조망 카메라만 가까운 클립면을 0.22m로 설정한다. 기존 가까운 외관과 나머지 도시 카메라는 원래 범위를 유지한다. 원본에 사용할 지표 샘플은 `node scripts/sample-igyeondae-ground.mjs`로 만든다.
+[12회차 Blender 원본](../models/gyeongju-night-facilities-12.blend). 도시 뷰어에는 외관과 대왕암 조망을 별도로 넣었다. 멀리 약 735m의 대왕암을 보더라도 가까운 기둥을 잘라내지 않도록 이 조망 카메라만 가까운 클립면을 0.22m로 설정한다. 기존 가까운 외관과 나머지 도시 카메라는 원래 범위를 유지한다. 원본에 사용할 지표 샘플은 `node scripts/sample-igyeondae-ground.ts`로 만든다.

@@ -26,7 +26,7 @@ CSS 레이아웃, 카메라 투영, 소재, 메시와 시야 범위는 그대로
 [브라우저 계측 원자료](mobile-motion-measurement.json)
 
 ```sh
-node --test tests/mobile-motion-resolution.test.mjs
+node --test tests/mobile-motion-resolution.test.mts
 BEFORE_DIST=/path/to/base AFTER_DIST=/path/to/patched PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node tests/browser-mobile-motion-resolution.ts
 ```
 

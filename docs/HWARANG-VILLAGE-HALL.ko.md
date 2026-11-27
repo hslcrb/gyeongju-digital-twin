@@ -23,7 +23,7 @@ python scripts/reference-ortho.py
 python scripts/prepare-hwarang-village.py raw/hwarang.osm raw/copernicus-N35.tif data/gyeongju-scene.json.gz raw/esri-18.jpg data/hwarang-village-layout.odbl.json
 blender -b --python-exit-code 1 -P scripts/build-hwarang-village-hall.py -- data/hwarang-village-layout.odbl.json data/gyeongju-scene.json.gz out/hwarang --render
 npx --no-install gltfpack -i out/hwarang/hwarang-village-hall-raw.glb -o assets/hwarang-village-hall.glb -cc -vpf -vp 22 -vn 12 -kn -km -ke
-node --test tests/hwarang-village.test.mjs
+node --test tests/hwarang-village.test.mts
 ```
 
 Shapely 2.1 및 Pillow를 사용한다. Blender의 Python에서 Shapely 패키지를 가져오는 위치는 BLENDER_VENDOR로 지정할 수 있다. Noto Sans CJK가 설치된 환경에서는 외부 글자를 읽어 별도 메시로 변환하며, 글꼴 파일을 전송하지 않는다. 실제 Meshopt GLB에서 정밀 지형 시작과 끝, 포장광장과 상부 덮개의 분리 및 별도 기둥·기와·석벽을 확인했다. Cycles로 입구, 지형과 건물의 관계, 기와 차양의 세 장면을 렌더했다.

@@ -19,9 +19,9 @@
 
 ## 재현·검증
 
-`extract-seocheon.py`(OSM·검증 범위) → `extract-seocheon-terrain.ts`(실제 지역 GLB) → `build-seocheon-left-bank.py`(Blender 장면·원시 GLB·Cycles) → `pack-seocheon.mjs`(웹 GLB·Meshopt 및 인스턴스 LOD). 원본 Blender와 웹 GLB는 따로 보관한다.
+`extract-seocheon.py`(OSM·검증 범위) → `extract-seocheon-terrain.ts`(실제 지역 GLB) → `build-seocheon-left-bank.py`(Blender 장면·원시 GLB·Cycles) → `pack-seocheon.mts`(웹 GLB·Meshopt 및 인스턴스 LOD). 원본 Blender와 웹 GLB는 따로 보관한다.
 
-`node --test tests/seocheon-left-bank.test.mjs`는 실제 지역 GLB 및 새 GLB에서 수직으로 raycast해 경계에 새 겹침이 없는지 확인하며, 내부 수면과 모래톱의 투영 중복 및 63 짝의 일치도 확인한다. Chromium에서 실 사이트 코드에 모형을 통합해 데스크톱, 390px 화면, 근거리/원거리와 전역 복귀를 검증한다. 이 테스트 중 요청을 차단하는 경우를 제외하고 물과 식생은 실제 GLB에서 로드된다.
+`node --test tests/seocheon-left-bank.test.mts`는 실제 지역 GLB 및 새 GLB에서 수직으로 raycast해 경계에 새 겹침이 없는지 확인하며, 내부 수면과 모래톱의 투영 중복 및 63 짝의 일치도 확인한다. Chromium에서 실 사이트 코드에 모형을 통합해 데스크톱, 390px 화면, 근거리/원거리와 전역 복귀를 검증한다. 이 테스트 중 요청을 차단하는 경우를 제외하고 물과 식생은 실제 GLB에서 로드된다.
 
 실검수 결과: 지역 직사각형 외곽 396점에서 새 모델의 침범 0, 바로 안쪽에서도 지면 누락 0. 원 DSM 대비 육지 293쌍 최대 0.001199m, 양 끝 전이부 103쌍 최대 0.055749m(장면의 수학적 대조값이지 지도 정확도가 아니다). 중앙 수면 749개 점과 노출 모래 231개 점을 포함한 내부 샘플에서 투영 중복 0. Chromium 실제 근경 15/48(near/far), 데스크톱과 390px 모델 로드, 전역 복귀 시 0/0, 390px에 GLB 요청을 고의로 실패시켰을 때 기존 지역 표시 유지. 사진형 증거 대신 직접 렌더링한 3개 Cycles 및 브라우저 캡처를 남긴다.
 

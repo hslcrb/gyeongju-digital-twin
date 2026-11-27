@@ -96,3 +96,11 @@ The [Cheonmachong public exterior](CHEONMACHONG-PORTAL.ko.md) adds a stone porta
 ## 2026-11-27 · Mobile layout, real touch checks and pixel budget
 
 The [mobile place dock](MOBILE-PLACE-DOCK.ko.md) scrolls horizontally and sits below the map; tools do not overlap the walking or flight pad. Portrait, landscape and desktop paths were tested in Chromium. Moving the camera on high-density touch displays used [47.1% fewer drawing-buffer pixels](MOBILE-MOTION-RESOLUTION.ko.md) in the measured case, restoring native resolution when still, with the same MSAA sample count. Physical-device FPS was not measured. The optional [spatial chroma pass](SPATIAL-AA-CHROMA.ko.md) reduced error on the equal-luminance color-edge fixture, without changing the native default.
+
+## 2026-11-27 · v0.2.0: typed tooling, repeatable optimization and evidence
+
+We moved 281 first-party JavaScript sources to strict TypeScript across build tooling, browser proofs and Node tests, and separated seven inline HTML modules. The 22 legacy tools and 108 test-side scripts that remain are documented; legacy Node test files still run alongside the typed ones. The isolated Vite migration produced 196 common outputs byte-for-byte unchanged. Standalone geometry tools were compared with the old implementations, and the mesh optimizer is pinned rather than taken from a shared local installation. [Migration and verification](TYPESCRIPT-MIGRATION.ko.md).
+
+For vegetation, unchanged camera position now avoids repeated distance math while preserving frustum updates. In 48 real GLB WebGL comparisons, pixels, draw calls and triangle counts matched. Rotation distance queries fell from 1,020 to zero, and translation square-root calls fell from 1,872 to 306. The place menu retained 209 controls but reduced its click listeners from 210 to two. These are specific operation counts, not whole-application FPS gains. [Vegetation](PAIRED-LOD-DISTANCES.ko.md) · [Place menu](PLACE-MENU-PERFORMANCE.ko.md).
+
+The [provenance guide](DATA-PROVENANCE.ko.md) indexes 253 source/data files together with the limits of official building-register access. The [still gallery](STILL-PHOTO-GALLERY.ko.md) links 676 baseline still assets by place; 254 day/night shots have their own index. No official parcel-level building register or national integrated SHP was added.

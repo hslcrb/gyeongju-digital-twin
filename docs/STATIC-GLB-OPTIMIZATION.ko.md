@@ -4,7 +4,7 @@
 
 ### 재현
 
-일반 개발 빌드는 `npm run build`, 단위 테스트는 `node --test tests/static-glb-transforms.test.mjs`. 아래 측정 빌드는 결과 계측을 위한 브라우저 함수만 임시 추가하므로, 별도 작업 트리에서 실행하고 배포하지 않는다.
+일반 개발 빌드는 `npm run build`, 단위 테스트는 `node --test tests/static-glb-transforms.test.mts`. 아래 측정 빌드는 결과 계측을 위한 브라우저 함수만 임시 추가하므로, 별도 작업 트리에서 실행하고 배포하지 않는다.
 
 ```sh
 mkdir -p out

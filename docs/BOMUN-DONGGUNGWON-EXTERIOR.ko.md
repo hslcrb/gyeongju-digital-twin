@@ -29,7 +29,7 @@ blender -b --python-exit-code 1 -P scripts/build-bomun-donggungwon-exterior.py -
   --out out --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
 npx --no-install gltfpack -i out/bomun-donggungwon-exterior.glb -o assets/bomun-donggungwon-exterior.glb -c -kn -km -ke -vpf -vp 20
 cp out/bomun-donggungwon-exterior-metrics.json data/
-node --test tests/bomun-donggungwon-exterior.test.mjs
+node --test tests/bomun-donggungwon-exterior.test.mts
 blender -b out/bomun-donggungwon-exterior.blend -P scripts/render-bomun-donggungwon-exterior.py -- \
   --metrics data/bomun-donggungwon-exterior-metrics.json --terrain out/world-editable/gyeongju.glb --out docs/renders
 ```

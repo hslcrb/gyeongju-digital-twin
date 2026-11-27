@@ -103,6 +103,6 @@
 
 ```sh
 npm ci
-CHROMIUM=/path/to/chromium node scripts/render-facility-gallery.cjs . out/facility-gallery data/facility-gallery.json
+CHROMIUM=/path/to/chromium node scripts/render-facility-gallery.mts . out/facility-gallery data/facility-gallery.json
 python3 scripts/compose-facility-gallery.py out/facility-gallery out/facility-atlas   --index out/FACILITY-DAY-NIGHT-GALLERY.ko.md --provenance out/facility-gallery-report.json
 ```

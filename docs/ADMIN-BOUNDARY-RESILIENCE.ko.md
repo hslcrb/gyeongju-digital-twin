@@ -15,4 +15,4 @@
 - 지도를 여는 데 필요한 앱의 처음 다운로드와 이용 권한은 여전히 필요하다. 기존 Access·헤더는 바꾸지 않았다. 앱이 열린 이후 경계 기능만 따로 CDN/로그인 응답에 실패하는 경로를 없앤 것이다.
 - 이전 분리 번들의 압축 16.85kB 안팎을 초기 JS에 옮기는 비용이 있다. 레이어 지형 계산은 누를 때까지 생성하지 않는다. 프로덕션 회선에 따른 초기 체감 시간은 따로 측정하지 않았다.
 
-[390폭 실행 화면](renders/admin-boundary-inline-390.jpg) · [1280폭 실행 화면](renders/admin-boundary-inline-1280.jpg) · [정상·실패·재사용 회귀 테스트](../tests/admin-boundary.test.mjs)
+[390폭 실행 화면](renders/admin-boundary-inline-390.jpg) · [1280폭 실행 화면](renders/admin-boundary-inline-1280.jpg) · [정상·실패·재사용 회귀 테스트](../tests/admin-boundary.test.mts)
