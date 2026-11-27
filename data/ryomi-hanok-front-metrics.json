@@ -29,7 +29,7 @@
       0.9860990797269392
     ]
   ],
-  "meshCount": 11,
+  "meshCount": 14,
   "terrainCut": null,
   "cityProxyCut": null,
   "foundationGroundProbesM": [
@@ -65,5 +65,16 @@
     ]
   ],
   "tilePanCount": 816,
-  "oldRoofSkylineOverlapMode": "front cap spaced above old mapped pitch; preserve back and neighbor"
+  "oldRoofSkylineOverlapMode": "front cap spaced above old mapped pitch; preserve back and neighbor",
+  "roofCompletion": {
+    "sourceOsmWay": "1481128754",
+    "rearEaveLocalVMetres": 6.38,
+    "newMeshes": [
+      "Ryomi_Inferred_North_Roof",
+      "Ryomi_Inferred_West_Hip",
+      "Ryomi_Inferred_East_Hip"
+    ],
+    "rearWallOpeningsVerified": false,
+    "proxyRetained": true
+  }
 }
