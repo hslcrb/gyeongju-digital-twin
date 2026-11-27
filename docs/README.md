@@ -163,7 +163,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 <a name="section-transport"></a>
 
 <details>
-<summary>도로·철도·교통 · Roads, rail & transit · 道路・鉄道・交通 (25)</summary>
+<summary>도로·철도·교통 · Roads, rail & transit · 道路・鉄道・交通 (26)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
@@ -192,6 +192,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 | [감포 중앙도로 준공 자료 대조](transport/GAMPO-CENTRAL-ROAD-EVIDENCE.ko.md) | [Gampo road source timeline](transport/GAMPO-CENTRAL-ROAD-EVIDENCE.en.md) | [甘浦道路の資料年表](transport/GAMPO-CENTRAL-ROAD-EVIDENCE.ja.md) |
 | [감포 중앙도로 측면 메시 검수](transport/GAMPO-CENTRAL-EDGE.ko.md) | [Gampo edge correction](transport/GAMPO-CENTRAL-EDGE.en.md) | [甘浦の道路側面](transport/GAMPO-CENTRAL-EDGE.ja.md) |
 | [황리단길 포석로1068번길 노면 포장](transport/POSEOK1068-PAVING.ko.md) | [Poseok-ro 1068beon-gil paving](transport/POSEOK1068-PAVING.en.md) | [鮑石路1068番ギルの舗装](transport/POSEOK1068-PAVING.ja.md) |
+| [황리단길 포석로 본선 보도·연석](transport/POSEOK-MAIN-SIDEWALK.ko.md) | [Main Poseok-ro sidewalk and curb](transport/POSEOK-MAIN-SIDEWALK.en.md) | [鮑石路本線の歩道と縁石](transport/POSEOK-MAIN-SIDEWALK.ja.md) |
 
 </details>
 
