@@ -104,3 +104,10 @@ We moved 281 first-party JavaScript sources to strict TypeScript across build to
 For vegetation, unchanged camera position now avoids repeated distance math while preserving frustum updates. In 48 real GLB WebGL comparisons, pixels, draw calls and triangle counts matched. Rotation distance queries fell from 1,020 to zero, and translation square-root calls fell from 1,872 to 306. The place menu retained 209 controls but reduced its click listeners from 210 to two. These are specific operation counts, not whole-application FPS gains. [Vegetation](PAIRED-LOD-DISTANCES.ko.md) · [Place menu](PLACE-MENU-PERFORMANCE.ko.md).
 
 The [provenance guide](DATA-PROVENANCE.ko.md) indexes 253 source/data files together with the limits of official building-register access. The [still gallery](STILL-PHOTO-GALLERY.ko.md) links 676 baseline still assets by place; 254 day/night shots have their own index. No official parcel-level building register or national integrated SHP was added.
+
+
+## November 27: public viewer and repository navigation
+
+The desktop sidebar and mobile **Tools** panel now link to this GitHub repository in a new tab. The link preserves the scene, has visible keyboard focus, and uses the unchanged white Invertocat SVG from [GitHub Primer](https://primer.github.io/design/foundations/icons/octovisuals/). It adds no overlay to the 3D viewport.
+
+Only the three Cloudflare Access applications for this project were removed: the production hostname, the Pages origin and the project's Pages deployment-hostname wildcard. Other projects' access policies, DNS and deployment integration were not changed. The repository owner made the GitHub repository public.
