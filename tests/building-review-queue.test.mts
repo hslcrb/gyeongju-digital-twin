@@ -15,7 +15,7 @@ test('typed building intake separates ownership and aggregate review from real v
  assert.throws(()=>decodeBuildingReviewRow(row('w3','unknown')),/Invalid/);
 });
 test('published aggregate never drops a source row or equates review candidates with missing real buildings',()=>{
- const q=parseFixture<{candidateCount:number;units:{unverified:number;ruralResidential:number}[]}>(readFileSync(new URL('../docs/building-review-by-district.json',import.meta.url),'utf8'));
+ const q=parseFixture<{candidateCount:number;units:{unverified:number;ruralResidential:number}[]}>(readFileSync(new URL('../docs/data/building-review-by-district.json',import.meta.url),'utf8'));
  assert.equal(q.units.length,23);assert.equal(q.candidateCount,7814);
  assert.equal(q.units.reduce((n,u)=>n+u.unverified,0),3756);
  assert.equal(q.units.reduce((n,u)=>n+u.ruralResidential,0),71);

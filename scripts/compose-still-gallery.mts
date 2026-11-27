@@ -59,15 +59,15 @@ function assemble(rows:GalleryStill[]){return rows.map(r=>link(label(r),r)).join
 const latest=m.covers.find(c=>c.name==='latest.webp');
 assert(latest);
 const page=['# 경주 디지털 트윈 사진첩','','한국어 · [English](STILL-PHOTO-GALLERY.en.md) · [日本語](STILL-PHOTO-GALLERY.ja.md)','','실제 경주 사진이 아닌 디지털 트윈 렌더·뷰어 정지 컷입니다.','',
-  `**전체 스틸컷 ${m.rows.length+5}개** = 기존 고정본 ${m.rows.length}개 + 이번 화보 5개 · [127개 모델의 낮·밤 254컷](photo-gallery/studio.ko.md)`,'','## 경주, 아침에서 밤까지','','[새로 찍은 스틸컷 다섯 장](photo-gallery/essay.ko.md): 불국사·보문정·송대말·월정교·경주 중앙시장.','','## 앞서 보강한 장면','',
-  '![근화여중 운동장, 천마총, 송대말, 황리단길 쌈지공원, 스컹크웍스, 카페 능](renders/still-gallery/latest.webp)','',
+  `**전체 스틸컷 ${m.rows.length+5}개** = 기존 고정본 ${m.rows.length}개 + 이번 화보 5개 · [127개 모델의 낮·밤 254컷](studio.ko.md)`,'','## 경주, 아침에서 밤까지','','[새로 찍은 스틸컷 다섯 장](essay.ko.md): 불국사·보문정·송대말·월정교·경주 중앙시장.','','## 앞서 보강한 장면','',
+  '![근화여중 운동장, 천마총, 송대말, 황리단길 쌈지공원, 스컹크웍스, 카페 능](../renders/still-gallery/latest.webp)','',
   ...LATEST.map(k=>{const r=byStem.get(k);assert(r);return '- '+link(r.site,r);}),
   '','## 지역별 사진첩','','| 지역 | 장면 | 원본 파일 |','| --- | --- | ---: |',
 ];
 for(const [id,[title,caption]] of Object.entries(GROUPS)){
   const group=table.get(id);
   assert(group&&group.size);
-  const lines=[`# ${title}`,'',`한국어 · [English](${id}.en.md) · [日本語](${id}.ja.md)`,'','[사진첩 처음](../STILL-PHOTO-GALLERY.ko.md) · [낮·밤 254컷](studio.ko.md)','',
+  const lines=[`# ${title}`,'',`한국어 · [English](${id}.en.md) · [日本語](${id}.ja.md)`,'','[사진첩 처음](STILL-PHOTO-GALLERY.ko.md) · [낮·밤 254컷](studio.ko.md)','',
     `![대표 장면](../renders/still-gallery/${id}.webp)`,'','| 장소 | 낮·시간 미표기 | 밤·해질녘 |','| --- | --- | --- |'];
   for(const [site,views] of group){
     const sorted=[...views].sort((a,b)=>Number(a.light!=='day')-Number(b.light!=='day')
@@ -76,14 +76,14 @@ for(const [id,[title,caption]] of Object.entries(GROUPS)){
     lines.push(`| ${site} | ${assemble(sorted.filter(x=>x.light!=='night'))} | ${assemble(sorted.filter(x=>x.light==='night'))} |`);
   }
   write(`docs/photo-gallery/${id}.ko.md`,lines);
-  page.push(`| [${title}](photo-gallery/${id}.ko.md) | ${caption} | ${[...group.values()].reduce((n,v)=>n+v.length,0)} |`);
+  page.push(`| [${title}](${id}.ko.md) | ${caption} | ${[...group.values()].reduce((n,v)=>n+v.length,0)} |`);
 }
-page.push('','[낮·밤 촬영판 46장](photo-gallery/studio.ko.md) · [원본 이미지 목록](../data/still-gallery-manifest.json)');
-write('docs/STILL-PHOTO-GALLERY.ko.md',page);
-const template=readFileSync(join(repo,'docs/FACILITY-DAY-NIGHT-GALLERY.ko.md'),'utf8');
-const studio=['# 시설 낮·밤 254컷','','한국어 · [English](studio.en.md) · [日本語](studio.ja.md)','','[사진첩 처음](../STILL-PHOTO-GALLERY.ko.md) · 실제 GLB를 같은 카메라로 찍은 모델 127개, 편집판 46장.',
+page.push('','[낮·밤 촬영판 46장](studio.ko.md) · [원본 이미지 목록](../../data/still-gallery-manifest.json)');
+write('docs/photo-gallery/STILL-PHOTO-GALLERY.ko.md',page);
+const template=readFileSync(join(repo,'docs/photo-gallery/FACILITY-DAY-NIGHT-GALLERY.ko.md'),'utf8');
+const studio=['# 시설 낮·밤 254컷','','한국어 · [English](studio.en.md) · [日本語](studio.ja.md)','','[사진첩 처음](STILL-PHOTO-GALLERY.ko.md) · 실제 GLB를 같은 카메라로 찍은 모델 127개, 편집판 46장.',
   '','## 전체 편집판','','| 분야 | 장소 | 낮 · 밤 |','| --- | --- | --- |'];
-const sheets=[...template.matchAll(/^\|\s*([^|]+?)\s*\|\s*\[([^\]]+)\]\(renders\/facility-atlas\/[^)]+\)\s*\|\s*([^|]+?)\s*\|/gm)];
+const sheets=[...template.matchAll(/^\|\s*([^|]+?)\s*\|\s*\[([^\]]+)\]\(\.\.\/renders\/facility-atlas\/[^)]+\)\s*\|\s*([^|]+?)\s*\|/gm)];
 assert.equal(sheets.length,m.facilityBoards);
 for(const [,family,filename,title] of sheets){
   const r=table.get('studio')?.get(filename)?.[0];assert(r);
