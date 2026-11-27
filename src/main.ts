@@ -296,7 +296,7 @@ function fit(){
   camera.aspect=w/h;
   if(!flight.active&&selected?.facadeFrame)camera.fov=streetFov(selected.facadeFrame[0],selected.facadeFrame[2]);
   if(!flight.active&&selected?.minHorizontalFovDegrees)camera.fov=authoredFov(selected);
-  camera.updateProjectionMatrix();
+  flight.fitProjection();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));
   renderer.setSize(w,h,false);
   draw();

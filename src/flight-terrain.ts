@@ -135,11 +135,23 @@ export function sweepFlight(eye:{x:number;y:number;z:number},dx:number,dy:number
   for(let i=0;i<steps;i++){
     let top=(!above?options.peak?.(eye.x,eye.z,eye.x+sx,eye.z+sz):undefined)??height(eye.x+sx,eye.z+sz);
     if(!Number.isFinite(top))top=floor;
-    const y=Math.max(top+flightClearance,Math.min(85,eye.y+sy));
+    const targetY=eye.y+sy;
+    const corridor=top+flightClearance;
+    // Raising only the destination permits a diagonal segment through the
+    // leading face of a ridge, even if its endpoint clears the highest point.
+    // First gain the corridor height in place, stopping at roofs and decks.
+    if(eye.y<corridor){
+      const lift=corridor-eye.y;
+      const reach=options.stop?.(from.set(eye.x,eye.y,eye.z),movement.set(0,lift,0))??1;
+      eye.y=reach===1?corridor:eye.y+lift*reach;
+      if(reach<1){blocked=true;break;}
+    }
+    const y=Math.max(corridor,Math.min(85,targetY));
     const best=options.stop?.(from.set(eye.x,eye.y,eye.z),movement.set(sx,y-eye.y,sz))??1;
-    eye.x+=sx*best;eye.z+=sz*best;eye.y+=(y-eye.y)*best;
+    eye.x+=sx*best;eye.z+=sz*best;eye.y=best===1?y:eye.y+(y-eye.y)*best;
     floor=height(eye.x,eye.z);
-    eye.y=Math.max(eye.y,floor+flightClearance);
+    // Do not teleport upwards after a collision. Both endpoints and every
+    // point on this second leg already clear the full crossed corridor.
     if(best<1){blocked=true;break;}
   }
   options.collision?.(blocked);
