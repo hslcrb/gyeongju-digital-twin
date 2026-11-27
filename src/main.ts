@@ -34,6 +34,7 @@ import {retainStaticGLBTransforms} from './static-glb-transforms';
 import {prepareLayeredProxyExclusion,type ProxyFaceSpec} from './proxy-triangles';
 import './free-flight.css';
 import {createFlightTerrain} from './flight-terrain';
+import {createFlightSolids} from './flight-solids';
 import {createFreeFlight} from './free-flight';
 import './gyeongju-forest-menu.css';
 import {AmbientLight,Color,DirectionalLight,Group,PerspectiveCamera,Scene,Sphere,Vector3,WebGLRenderer,Box3,SpotLight,PCFShadowMap,Mesh,FogExp2} from 'three';
@@ -168,9 +169,9 @@ controls.minDistance=.011;
 controls.maxDistance=132;
 controls.maxPolarAngle=Math.PI*.49;
 controls.listenToKeyEvents(canvas);
-const flightTerrain=createFlightTerrain();
+const flightTerrain=createFlightTerrain(),flightSolids=createFlightSolids();
 const flight=createFreeFlight({
-  camera,canvas,map,terrain:flightTerrain,draw,
+  camera,canvas,map,terrain:flightTerrain,solids:flightSolids,draw,
   button:document.querySelector<HTMLButtonElement>('#flight-toggle')!,
   hint:document.querySelector<HTMLElement>('#hint')!,
   orbit:enabled=>{
@@ -692,6 +693,8 @@ const world=createContinuousWorld(cityRoot,
         if(seaAssets.has(name))eastSea.install(layer);
         forest?.decorate(layer);
       }
+      // Walls and roofs use exact visible layer triangles, never building-height columns.
+      if(flightSolids.add(model))flight.sync();
       batchStaticWorldMeshRepeats(spec.asset,model);
       if(plantedRoadTiles.includes(spec.asset))syncRoadPlanting();
     }else{
@@ -897,6 +900,7 @@ async function openModel(){
     applyWorldComposition(mounted,__SHOP_CUTS__);
     eastSea.install(regionalModel);
     flightTerrain.add(regionalModel);
+    flightSolids.add(regionalModel);
     flight.sync();
     map.dataset.worldLayers='gyeongju.glb';
     sphere=new Box3().setFromObject(regionalModel).getBoundingSphere(new Sphere());

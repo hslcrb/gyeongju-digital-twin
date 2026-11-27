@@ -32,7 +32,7 @@ export function createFlightTerrain(){
   const buckets=new Map<string,Face[]>();
   const large:Face[]=[];
   const seen=new WeakSet<Object3D>();
-  let regional=false;
+  let regional=false,maximum=0;
   function add(layer:Object3D,source?:GroundSource){
     let added=false;
     layer.updateWorldMatrix(true,true);
@@ -53,7 +53,7 @@ export function createFlightTerrain(){
         c.fromBufferAttribute(pos,index?.getX(i+2)??i+2).applyMatrix4(mesh.matrixWorld);
         const det=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
         if(Math.abs(det)<1e-12)continue;
-        added=true;
+        added=true;maximum=Math.max(maximum,a.y,b.y,c.y);
         const face:Face=[a.x,a.z,a.y,b.x,b.z,b.y,c.x,c.z,c.y,1/det,priority,source?.active];
         const x0=idx(Math.min(a.x,b.x,c.x)),x1=idx(Math.max(a.x,b.x,c.x));
         const z0=idx(Math.min(a.z,b.z,c.z)),z1=idx(Math.max(a.z,b.z,c.z));
@@ -81,17 +81,64 @@ export function createFlightTerrain(){
     for(const tri of large)test(tri);
     return Number.isFinite(high)?Math.max(0,high):0;
   }
-  return {add,height,get ready(){return regional;}};
+  /** Sample exact horizontal triangle crossing parameters, not a fixed walking grid. */
+  function peak(x0:number,z0:number,x1:number,z1:number){
+    const dx=x1-x0,dz=z1-z0;
+    if(Math.abs(dx)+Math.abs(dz)<1e-12)return height(x0,z0);
+    const xMin=idx(Math.min(x0,x1)),xMax=idx(Math.max(x0,x1));
+    const zMin=idx(Math.min(z0,z1)),zMax=idx(Math.max(z0,z1));
+    let high=Math.max(height(x0,z0),height(x1,z1));
+    const used=new Set<Face>();
+    const test=(face:Face)=>{
+      if(used.has(face))return;
+      used.add(face);
+      const [ax,az,ay,bx,bz,by,cx,cz,cy,inv,_priority,active]=face;
+      if(active&&!active()||Math.max(ay,by,cy)<=high+1e-10)return;
+      const u0=((x0-ax)*(cz-az)-(z0-az)*(cx-ax))*inv;
+      const ud=(dx*(cz-az)-dz*(cx-ax))*inv;
+      const v0=((bx-ax)*(z0-az)-(bz-az)*(x0-ax))*inv;
+      const vd=((bx-ax)*dz-(bz-az)*dx)*inv;
+      let lo=0,hi=1;
+      const clip=(a:number,d:number)=>{
+        if(Math.abs(d)<1e-12)return a>=-up;
+        const t=(-up-a)/d;
+        if(d>0)lo=Math.max(lo,t);else hi=Math.min(hi,t);
+        return lo<=hi;
+      };
+      if(!clip(u0,ud)||!clip(v0,vd)||!clip(1-u0-v0,-ud-vd))return;
+      // Both planar endpoints and an interior point. Verify priority with the
+      // same sampler used by the rest of the viewer to avoid obsolete DSM.
+      for(const t of [lo,lo+(hi-lo)*.5,hi])
+        high=Math.max(high,height(x0+dx*t,z0+dz*t));
+    };
+    for(let z=zMin;z<=zMax;z++)for(let x=xMin;x<=xMax;x++)
+      for(const f of buckets.get(key(x,z))??[])test(f);
+    for(const f of large)test(f);
+    return high;
+  }
+  return {add,height,peak,maximum:()=>maximum,get ready(){return regional;}};
 }
 export const flightClearance=.0032;  // 3.2 display metres, including camera near-plane margin
-export function sweepFlight(eye:{x:number;y:number;z:number},dx:number,dy:number,dz:number,height:(x:number,z:number)=>number){
-  const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.004));
-  let y=eye.y;
-  let floor=height(eye.x,eye.z);
-  for(let i=1;i<=steps;i++){
-    floor=height(eye.x+dx*i/steps,eye.z+dz*i/steps);
-    y=Math.max(floor+flightClearance,Math.min(85,y+dy/steps));
+type SweepOptions={maximum?:()=>number;peak?:(x0:number,z0:number,x1:number,z1:number)=>number;
+  stop?:(start:Vector3,delta:Vector3)=>number;collision?:(blocked:boolean)=>void};
+const from=new Vector3(),movement=new Vector3();
+export function sweepFlight(eye:{x:number;y:number;z:number},dx:number,dy:number,dz:number,
+    height:(x:number,z:number)=>number,options:SweepOptions={}){
+  const limit=options.maximum?.()??Infinity;
+  const above=Math.min(eye.y,eye.y+dy)>limit+flightClearance;
+  const steps=above?1:Math.max(1,Math.ceil(Math.hypot(dx,dz)/.004));
+  let floor=height(eye.x,eye.z),blocked=false;
+  const sx=dx/steps,sy=dy/steps,sz=dz/steps;
+  for(let i=0;i<steps;i++){
+    let top=(!above?options.peak?.(eye.x,eye.z,eye.x+sx,eye.z+sz):undefined)??height(eye.x+sx,eye.z+sz);
+    if(!Number.isFinite(top))top=floor;
+    const y=Math.max(top+flightClearance,Math.min(85,eye.y+sy));
+    const best=options.stop?.(from.set(eye.x,eye.y,eye.z),movement.set(sx,y-eye.y,sz))??1;
+    eye.x+=sx*best;eye.z+=sz*best;eye.y+=(y-eye.y)*best;
+    floor=height(eye.x,eye.z);
+    eye.y=Math.max(eye.y,floor+flightClearance);
+    if(best<1){blocked=true;break;}
   }
-  eye.x+=dx;eye.z+=dz;eye.y=y;
+  options.collision?.(blocked);
   return floor;
 }
