@@ -1,3 +1,4 @@
+import {worldStreamOrder} from './world-stream-priority';
 import {DONG_TOLL_ASSET,type DongTollProof} from './dong-toll-approach';
 import {setNogokRailReplacement,type NogokProof} from './nogok-rail-ownership';
 import {createSpatialAA,requestedSpatialAA} from './spatial-aa';
@@ -307,9 +308,7 @@ let sphere:Sphere|undefined;
 const initialStatus='경주시 전역 · 한 장면';
 const mounted=new Map<string,Group>();
 const failures=new Map<string,unknown>();
-const queue=[...new Map([...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAYERS__].map(spec=>[spec.asset,spec])).values()]
-  .filter(spec=>!spec.focusOnly)
-  .sort((a,b)=>a.priority-b.priority);
+const streamLayers=[...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAYERS__];
 let selected:Place|undefined;
 let selectionVersion=0;
 type AdminLayer=ReturnType<typeof createAdminBoundary>;
@@ -525,11 +524,12 @@ const proxyDataset:Record<string,string>={
   'gyeongju-lifelong-family-exterior-city.glb':'lifelongProxy',
   'hwangnam-bread-main-exterior.glb':'hwangnamBreadProxy',
 };
+const worldModelLoader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 async function modelData(asset:string,revision:string,rigid=false):Promise<Group>{
   const {response,url}=await modelResponse(asset,revision);
   const data=await response.arrayBuffer();
   strictGlb(data);
-  const {scene,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,url.href);
+  const {scene,animations}=await worldModelLoader.parseAsync(data,url.href);
   const wantCity=asset==='city-detail.glb'&&cityProxyAssets.length;
   const wantGampo=asset==='gampo.glb'&&gampoProxyAssets.length;
   const wantPaintHost=asset==='road-network-central.glb'||asset==='city-detail.glb';
@@ -1030,6 +1030,7 @@ async function openModel(){
     }));
     // Start the whole city after the first visible frame, not only on place clicks.
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const queue=worldStreamOrder(streamLayers,__DETAIL_LAYERS__,places,selected);
       let i=0;
       async function stream(){
         for(let item=queue[i++];item;item=queue[i++])await world.ensure(item);
