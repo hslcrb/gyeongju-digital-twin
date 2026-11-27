@@ -1,0 +1,982 @@
+{
+  "commit": "71840825d32bc6441cb9d66c2fe86e755f869ff3",
+  "selection": "explicit tracked filename mentions only; source files checked against pinned Git blob; references are starting points, not lineage claims",
+  "paths": {
+    "data/angang-context.json": [
+      "docs/ANGANG-OFFICE.ko.md",
+      "scripts/build-angang-office.py",
+      "tests/angang-office.test.mjs"
+    ],
+    "data/angang-office.json": [
+      "docs/ANGANG-OFFICE.ko.md",
+      "scripts/build-angang-office.py",
+      "scripts/inspect-angang-context.mjs",
+      "scripts/prepare-angang-place.py",
+      "tests/angang-office.test.mjs"
+    ],
+    "data/birdpark-plan.json": [
+      "docs/BIRD-PARK-PUBLIC-FRONTAGE.ko.md",
+      "scripts/sample-birdpark-context.mjs"
+    ],
+    "data/bomun-donggungwon-exterior-metrics.json": [
+      "docs/BOMUN-DONGGUNGWON-EXTERIOR.ko.md"
+    ],
+    "data/bomun-donggungwon-exterior.json": [
+      "docs/BOMUN-DONGGUNGWON-EXTERIOR.ko.md"
+    ],
+    "data/bomun-mulneoul.odbl.json": [
+      "docs/BOMUN-MULNEOUL.ko.md",
+      "tests/bomun-mulneoul.test.mjs"
+    ],
+    "data/bomun-north-metrics.json": [
+      "scripts/build-bomun-north.py",
+      "tests/bomun-north.test.mjs"
+    ],
+    "data/bomun-north-shore-metrics.json": [
+      "scripts/build-bomun-shore.py"
+    ],
+    "data/bomun-north-shore-terrain.json": [
+      "docs/BOMUN-NORTH-SHORE.ko.md",
+      "scripts/analyze-bomun-shore.py",
+      "scripts/build-bomun-shore.py"
+    ],
+    "data/bomun-north-shore.odbl.json": [
+      "scripts/analyze-bomun-shore.py",
+      "scripts/build-bomun-shore.py",
+      "tests/bomun-north-shore.test.mjs"
+    ],
+    "data/bomun-north.odbl.json": [
+      "docs/BOMUN-NORTH-SHORE.ko.md",
+      "docs/BOMUN-NORTH-VERGE.ko.md",
+      "scripts/analyze-bomun-shore.py",
+      "tests/bomun-north.test.mjs"
+    ],
+    "data/bomun-pavilion-exterior.json": [
+      "scripts/build-bomun-pavilion.py",
+      "tests/bomun-pavilion-exterior.test.mjs"
+    ],
+    "data/bomun-stage-exterior.odbl.json": [
+      "docs/BOMUN-STAGE-EXTERIOR.ko.md",
+      "tests/bomun-stage-exterior.test.mjs"
+    ],
+    "data/bomun-two-tower-render-report.json": [
+      "docs/BOMUN-TWO-TOWER-EXTERIORS.ko.md",
+      "tests/bomun-two-tower-appearance.test.mjs"
+    ],
+    "data/bomun-woodland.odbl.json": [
+      "tests/bomun-woodland.test.mjs"
+    ],
+    "data/bonggil-landward.odbl.json": [
+      "docs/BONGGIL-LANDWARD-SANDSCAPE.ko.md",
+      "tests/bonggil-landward.test.mjs"
+    ],
+    "data/bonghwangdae-exterior.odbl.json": [
+      "docs/BONGHWANGDAE-EXTERIOR.ko.md",
+      "tests/bonghwangdae-exterior.test.mjs"
+    ],
+    "data/bukcheon-flower-verge.odbl.json": [
+      "docs/BUKCHEON-FLOWER-VERGE.ko.md",
+      "tests/bukcheon-flower-verge.test.mjs"
+    ],
+    "data/bulguk-kindergarten-exterior.json": [
+      "docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md",
+      "tests/bulguk-kindergarten-exterior.test.mjs"
+    ],
+    "data/bulguk-kindergarten-metrics.json": [
+      "docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md",
+      "scripts/build-bulguk-kindergarten-exterior.py",
+      "tests/bulguk-kindergarten-exterior.test.mjs"
+    ],
+    "data/bulguksa-footprints.odbl.json": [
+      "docs/BULGUKSA.ko.md",
+      "scripts/assemble-world.blender.py",
+      "scripts/build-bulguksa.py"
+    ],
+    "data/bulguksa-terrain-seam.json": [
+      "tests/bulguksa-terrain-seam.test.mjs"
+    ],
+    "data/bunhwangsa-exterior.json": [
+      "scripts/bunhwangsa.blender.py",
+      "scripts/extract-bunhwangsa-georef.py",
+      "tests/bunhwangsa.test.mjs"
+    ],
+    "data/bus-terminal-proxy-source.json": [
+      "scripts/derive-gyochon-proxy-triangles.mjs"
+    ],
+    "data/cafe-neung-plan.json": [
+      "docs/CAFE-NEUNG-FRONTAGE.ko.md",
+      "tests/cafe-neung-frontage.test.mjs"
+    ],
+    "data/cheoksa-north-rock.odbl.json": [
+      "docs/CHEOKSA-NORTH-ROCK.ko.md",
+      "tests/cheoksa-north-rock.test.mjs",
+      "tests/flight-authored-coast-and-mound.test.mjs"
+    ],
+    "data/cheonbuk-plan.json": [
+      "tests/cheonbuk-community.test.mjs"
+    ],
+    "data/cheongun-context.json": [
+      "docs/CHEONGUN-PAGODAS.ko.md",
+      "scripts/build-cheongun-pagodas.py",
+      "tests/cheongun-pagodas.test.mjs"
+    ],
+    "data/cheongun-pagodas.json": [
+      "docs/CHEONGUN-PAGODAS.ko.md",
+      "scripts/build-cheongun-pagodas.py",
+      "scripts/inspect-cheongun-context.mjs",
+      "scripts/prepare-cheongun-places.py",
+      "tests/cheongun-pagodas.test.mjs"
+    ],
+    "data/cheonmachong-portal-metrics.json": [
+      "scripts/build-cheonmachong-portal.py",
+      "tests/cheonmachong-portal.test.mjs"
+    ],
+    "data/cheonmachong-portal.json": [
+      "docs/CHEONMACHONG-PORTAL.ko.md",
+      "tests/cheonmachong-portal.test.mjs"
+    ],
+    "data/city-detail.json.gz": [
+      "docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md",
+      "docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md",
+      "docs/GYOCHON-CHOI-EXTERIOR.ko.md",
+      "docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md",
+      "docs/MUNHWA-STATIONERY-FRONTAGE.ko.md",
+      "scripts/derive-skunkworks-source.py"
+    ],
+    "data/daereungwon-exterior-metrics.json": [
+      "docs/DAEREUNGWON-EXTERIOR.ko.md",
+      "scripts/build-daereungwon-exterior.py",
+      "tests/daereungwon-exterior.test.mjs"
+    ],
+    "data/daereungwon-exterior.json": [
+      "docs/BONGHWANGDAE-EXTERIOR.ko.md",
+      "docs/DAEREUNGWON-EXTERIOR.ko.md",
+      "docs/EAST-HISTORIC-GARDEN.ko.md",
+      "tests/daereungwon-exterior.test.mjs"
+    ],
+    "data/daereungwon-stonewall-metrics.json": [
+      "scripts/build-daereungwon-stonewall.py"
+    ],
+    "data/daereungwon-stonewall-plan.json": [
+      "docs/DAEREUNGWON-STONEWALL.ko.md",
+      "scripts/verify-daereungwon-stonewall.mjs"
+    ],
+    "data/daldongnae-ground.json": [
+      "docs/DALDONGNAE-EXTERIOR.ko.md",
+      "scripts/build-daldongnae-exterior.py"
+    ],
+    "data/daldongnae-placement.json": [
+      "scripts/build-daldongnae-exterior.py",
+      "tests/daldongnae-exterior.test.mjs"
+    ],
+    "data/danseok-hill.odbl.json": [
+      "docs/DANSEOK-HILL-WOOD.ko.md",
+      "tests/danseok-hill-wood.test.mjs"
+    ],
+    "data/dong-toll-approach-proof.json": [
+      "tests/dong-toll-approach.test.mjs"
+    ],
+    "data/donggung-wolji-layout.odbl.json": [
+      "docs/DONGGUNG-WOLJI.ko.md",
+      "tests/donggung-wolji.test.mjs"
+    ],
+    "data/east-historic-garden.odbl.json": [
+      "docs/EAST-HISTORIC-GARDEN.ko.md",
+      "tests/east-historic-garden.test.mjs"
+    ],
+    "data/eupseong-proxy-source.json": [
+      "scripts/derive-gyochon-proxy-triangles.mjs"
+    ],
+    "data/eupseong-proxy-triangles.json": [
+      "docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md",
+      "tests/gyeongju-eupseong-exterior.test.mjs"
+    ],
+    "data/expressway-sample-views.json": [
+      "docs/EXPRESSWAY-FURNITURE.ko.md"
+    ],
+    "data/facility-gallery-report.json": [
+      "docs/FACILITY-DAY-NIGHT-GALLERY.ko.md",
+      "scripts/compose-facility-gallery.py",
+      "tests/facility-gallery.test.mjs"
+    ],
+    "data/facility-gallery.json": [
+      "docs/FACILITY-DAY-NIGHT-GALLERY.ko.md",
+      "scripts/compose-facility-gallery.py",
+      "scripts/render-facility-gallery.cjs",
+      "tests/facility-gallery.test.mjs"
+    ],
+    "data/gameunsa-pagodas.odbl.json": [
+      "docs/GAMEUNSA-PAGODAS.ko.md",
+      "tests/gameunsa-pagodas.test.mjs"
+    ],
+    "data/gampo-corridor-dsm.json.gz": [
+      "scripts/build-gampo-corridor.py",
+      "scripts/review-birdpark-road-crossfall.py"
+    ],
+    "data/gampo-corridor-osm.odbl.json.gz": [
+      "scripts/audit-birdpark-road-ownership.mjs",
+      "scripts/birdpark-road-ownership.mjs",
+      "scripts/build-gampo-corridor.py",
+      "scripts/review-birdpark-road-crossfall.py",
+      "tests/birdpark-road-transition.test.mjs",
+      "tests/gampo-corridor.test.mjs"
+    ],
+    "data/gampo-dsm.json.gz": [
+      "scripts/geometry-gampo.py",
+      "tests/gampo-asset.test.mjs"
+    ],
+    "data/gampo-nature-shore.json.gz": [
+      "docs/GAMPO-NATURE.ko.md",
+      "tests/gampo-nature.test.mjs"
+    ],
+    "data/gampo-office-context.json": [
+      "scripts/build-gampo-office.py",
+      "scripts/inspect-gampo-office.mjs"
+    ],
+    "data/gampo-office-footing.json": [
+      "scripts/build-gampo-office.py",
+      "scripts/inspect-gampo-office.mjs",
+      "tests/gampo-office.test.mjs"
+    ],
+    "data/gampo-osm.odbl.json.gz": [
+      "scripts/geometry-gampo.py",
+      "scripts/inspect-gampo-office.mjs",
+      "tests/gampo-asset.test.mjs"
+    ],
+    "data/gampo-public-market-placement.json": [
+      "docs/GAMPO-MARKET-MESH-PRECISION.ko.md",
+      "scripts/build-gampo-public-market.py",
+      "tests/gampo-market-world-precision.test.mjs",
+      "tests/gampo-public-market.test.mjs"
+    ],
+    "data/gampo-south-breakwater-lighthouse-placement.json": [
+      "scripts/build-gampo-south-breakwater.py",
+      "scripts/verify-gampo-lighthouse.py"
+    ],
+    "data/gampo-yonggul-exterior-placement.json": [
+      "docs/GAMPO-YONGGUL.ko.md",
+      "scripts/build-yonggul.py",
+      "scripts/verify-yonggul.py",
+      "tests/gampo-yonggul.test.mjs"
+    ],
+    "data/gampo-yongoreum-plaza.odbl.json": [
+      "docs/GAMPO-YONGOREUM-PLAZA.ko.md",
+      "tests/gampo-yongoreum-plaza.test.mjs"
+    ],
+    "data/geumjangdae-pavilion-placement.json": [
+      "scripts/build-geumjangdae-pavilion.py",
+      "tests/geumjangdae-pavilion.test.mjs"
+    ],
+    "data/geunhwa-earth-field-fit.json": [
+      "scripts/build-geunhwa-earth-field.py",
+      "scripts/geunhwa-earth-field-readiness.mjs",
+      "tests/geunhwa-earth-field.test.mjs"
+    ],
+    "data/geunhwa-earth-field.json": [
+      "docs/GEUNHWA-EARTH-FIELD.ko.md"
+    ],
+    "data/geunhwa-grade-context.odbl.json": [
+      "docs/GEUNHWA-GRADE.ko.md",
+      "tests/geunhwa-road-grade.test.mjs"
+    ],
+    "data/geunhwa-original-geometry-seal.json": [
+      "tests/geunhwa-exterior.test.mjs"
+    ],
+    "data/gwanseong-canopy.odbl.json": [
+      "docs/GWANSEONG-PINE-EDGE.ko.md",
+      "tests/gwanseong-pine-edge.test.mjs"
+    ],
+    "data/gyeongju-admin-20260701.geojson.gz": [
+      "scripts/prepare-gyeongju-admin.py",
+      "scripts/report-building-review.mts"
+    ],
+    "data/gyeongju-arts-center-exterior-metrics.json": [
+      "docs/GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md"
+    ],
+    "data/gyeongju-arts-center-exterior.json": [
+      "docs/GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md",
+      "docs/HWANGSEONG-PARK-WOODLAND.ko.md"
+    ],
+    "data/gyeongju-birdpark-placement.json": [
+      "docs/BIRD-PARK-PUBLIC-FRONTAGE.ko.md",
+      "scripts/build-birdpark.py",
+      "tests/birdpark-exterior.test.mjs",
+      "tests/birdpark-public-frontage.test.mjs"
+    ],
+    "data/gyeongju-building-coverage-audit.odbl.json.gz": [
+      "docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md",
+      "scripts/report-building-review.mts"
+    ],
+    "data/gyeongju-building-coverage-summary.json": [
+      "docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md"
+    ],
+    "data/gyeongju-buildings-20261124.odbl.json.gz": [
+      "docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md",
+      "docs/OEDONG-SEONGU-ENVELOPE.ko.md",
+      "tests/oedong-seongu-envelope.test.mjs"
+    ],
+    "data/gyeongju-bus-terminal-context.json": [
+      "docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md",
+      "scripts/build-gyeongju-bus-terminals.py",
+      "scripts/derive-terminal-proxy-candidates.py",
+      "tests/gyeongju-bus-terminals-exterior.test.mjs"
+    ],
+    "data/gyeongju-bus-terminal-proxy-triangles.json": [
+      "docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md",
+      "tests/browser-gyeongju-bus-terminals-exterior.mjs",
+      "tests/gyeongju-bus-terminals-exterior.test.mjs"
+    ],
+    "data/gyeongju-bus-terminals-exterior.json": [
+      "scripts/build-gyeongju-bus-terminals.py",
+      "scripts/derive-terminal-proxy-triangles.mjs",
+      "scripts/inspect-terminal-context.mjs",
+      "tests/browser-gyeongju-bus-terminals-exterior.mjs",
+      "tests/gyeongju-bus-terminals-exterior.test.mjs"
+    ],
+    "data/gyeongju-central-market-placement.json": [
+      "scripts/build-central-market.py",
+      "tests/central-market-arcade.test.mjs"
+    ],
+    "data/gyeongju-city-library-exterior.json": [
+      "docs/GYEONGJU-CITY-LIBRARY-EXTERIOR.ko.md",
+      "scripts/build-gyeongju-city-library.py",
+      "scripts/inspect-city-library-context.mjs",
+      "tests/gyeongju-city-library-exterior.test.mjs"
+    ],
+    "data/gyeongju-city-library-ground.json": [
+      "docs/GYEONGJU-CITY-LIBRARY-EXTERIOR.ko.md",
+      "scripts/build-gyeongju-city-library.py",
+      "tests/gyeongju-city-library-exterior.test.mjs"
+    ],
+    "data/gyeongju-cityhall-exterior.json": [
+      "scripts/build-cityhall-public-surroundings.py",
+      "scripts/extract-cityhall-exterior.py",
+      "scripts/gyeongju-cityhall-exterior.blender.py",
+      "tests/gyeongju-cityhall-exterior.test.mjs",
+      "tests/gyeongju-cityhall-public-surroundings.test.mjs"
+    ],
+    "data/gyeongju-cityhall-public-ground.json": [
+      "docs/GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md",
+      "scripts/build-cityhall-public-surroundings.py"
+    ],
+    "data/gyeongju-cityhall-public-roads.json": [
+      "docs/GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md",
+      "scripts/build-cityhall-public-surroundings.py"
+    ],
+    "data/gyeongju-cityhall-public-surroundings.json": [
+      "scripts/build-cityhall-public-surroundings.py",
+      "tests/gyeongju-cityhall-public-surroundings.test.mjs"
+    ],
+    "data/gyeongju-civic-stadium-exterior.json": [
+      "docs/HWANGSEONG-PARK-WOODLAND.ko.md",
+      "scripts/extract-gyeongju-civic-stadium.py",
+      "scripts/gyeongju-civic-stadium-exterior.blender.py",
+      "tests/gyeongju-civic-stadium-exterior.test.mjs"
+    ],
+    "data/gyeongju-expressway-furniture-proof.json": [
+      "docs/EXPRESSWAY-FURNITURE.ko.md",
+      "scripts/build-expressway-furniture.py",
+      "tests/expressway-furniture.test.mjs"
+    ],
+    "data/gyeongju-expressways.odbl.json.gz": [
+      "docs/EXPRESSWAY-FURNITURE.ko.md",
+      "docs/GYEONGJU-EXPRESSWAYS.ko.md",
+      "tests/gyeongju-expressways.test.mjs"
+    ],
+    "data/gyeongju-forest-coverage.json": [
+      "docs/GYEONGJU-FORESTS.ko.md",
+      "tests/gyeongju-forest.test.mjs"
+    ],
+    "data/gyeongju-hico-context.json": [
+      "docs/GYEONGJU-HICO-EXTERIOR.ko.md",
+      "scripts/build-gyeongju-hico-exterior.py",
+      "tests/gyeongju-hico-exterior.test.mjs"
+    ],
+    "data/gyeongju-hico-exterior.json": [
+      "scripts/build-gyeongju-hico-exterior.py",
+      "scripts/inspect-hico-context.mjs",
+      "tests/gyeongju-hico-exterior.test.mjs"
+    ],
+    "data/gyeongju-jungdo-tower-context.json": [
+      "docs/GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md",
+      "scripts/build-jungdo-tower.py",
+      "scripts/prepare-jungdo-tower-place.py",
+      "tests/gyeongju-jungdo-tower-exterior.test.mjs"
+    ],
+    "data/gyeongju-jungdo-tower-exterior.json": [
+      "docs/GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md",
+      "scripts/build-jungdo-tower.py",
+      "scripts/inspect-jungdo-tower-context.mjs",
+      "scripts/prepare-jungdo-tower-place.py",
+      "tests/bomun-two-tower-appearance.test.mjs",
+      "tests/gyeongju-jungdo-tower-exterior.test.mjs"
+    ],
+    "data/gyeongju-lifelong-family-placement.json": [
+      "scripts/build-lifelong-exterior.py",
+      "tests/lifelong-model.test.mjs"
+    ],
+    "data/gyeongju-museum-footprints.odbl.json": [
+      "docs/GYEONGJU-MUSEUM-EXTERIOR.ko.md",
+      "scripts/build-gyeongju-museum.py",
+      "tests/gyeongju-museum-exterior.test.mjs"
+    ],
+    "data/gyeongju-oksan-seowon-context.json": [
+      "docs/GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md",
+      "scripts/build-oksan-seowon.py",
+      "scripts/prepare-oksan-seowon-places.py",
+      "tests/gyeongju-oksan-seowon-exterior.test.mjs"
+    ],
+    "data/gyeongju-oksan-seowon-exterior.json": [
+      "docs/GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md",
+      "scripts/build-oksan-seowon.py",
+      "scripts/inspect-oksan-seowon-context.mjs",
+      "scripts/prepare-oksan-seowon-places.py",
+      "tests/gyeongju-oksan-seowon-exterior.test.mjs"
+    ],
+    "data/gyeongju-post-office-context.json": [
+      "docs/GYEONGJU-POST-OFFICE-EXTERIOR.ko.md",
+      "scripts/build-gyeongju-post-office.py",
+      "scripts/prepare-post-office-place.py",
+      "tests/gyeongju-post-office-exterior.test.mjs"
+    ],
+    "data/gyeongju-post-office-exterior.json": [
+      "docs/GYEONGJU-POST-OFFICE-EXTERIOR.ko.md",
+      "scripts/build-gyeongju-post-office.py",
+      "scripts/inspect-post-office-context.mjs",
+      "scripts/prepare-post-office-place.py",
+      "tests/gyeongju-post-office-exterior.test.mjs"
+    ],
+    "data/gyeongju-scene.json.gz": [
+      "docs/BOMUN-MULNEOUL.ko.md",
+      "docs/DONGGUNG-WOLJI.ko.md",
+      "docs/GAMEUNSA-PAGODAS.ko.md",
+      "docs/GAMPO-NATURE.ko.md",
+      "docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md",
+      "docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md"
+    ],
+    "data/gyeongju-sipwonppang-frontage-audit.json": [
+      "tests/gyeongju-sipwonppang-frontage-audit.test.mjs"
+    ],
+    "data/gyeongju-sipwonppang-frontage.json": [
+      "scripts/build-gyeongju-sipwonppang-frontage.py",
+      "tests/gyeongju-sipwonppang-frontage.test.mjs"
+    ],
+    "data/gyeongju-sports-center-placement.json": [
+      "scripts/build-sports-exterior.py",
+      "tests/sports-center-exterior.test.mjs"
+    ],
+    "data/gyeongju-station-exterior-metrics.json": [
+      "docs/GYEONGJU-STATION-EXTERIOR.ko.md",
+      "scripts/build-gyeongju-station-exterior.py",
+      "tests/gyeongju-station-exterior.test.mjs",
+      "tests/gyeongju-transport-public-frontage.test.mjs"
+    ],
+    "data/gyeongju-station-exterior.json": [
+      "docs/GYEONGJU-STATION-EXTERIOR.ko.md",
+      "tests/gyeongju-station-exterior.test.mjs"
+    ],
+    "data/gyeongju-sungdeokjeon-context.json": [
+      "docs/GYEONGJU-SUNGDEOKJEON-EXTERIOR.ko.md",
+      "scripts/build-sungdeokjeon.py",
+      "scripts/prepare-sungdeokjeon-place.py",
+      "tests/gyeongju-sungdeokjeon-exterior.test.mjs"
+    ],
+    "data/gyeongju-sungdeokjeon-exterior.json": [
+      "docs/GYEONGJU-SUNGDEOKJEON-EXTERIOR.ko.md",
+      "scripts/build-sungdeokjeon.py",
+      "scripts/inspect-sungdeokjeon-context.mjs",
+      "scripts/prepare-sungdeokjeon-place.py",
+      "tests/gyeongju-sungdeokjeon-exterior.test.mjs"
+    ],
+    "data/gyeongju-toll-footprints.json": [
+      "docs/GYEONGJU-TOLLS.ko.md",
+      "scripts/build-dong-toll-approach.py",
+      "tests/gyeongju-tolls.test.mjs"
+    ],
+    "data/gyeongju-toll-metrics.json": [
+      "docs/GYEONGJU-TOLLS.ko.md",
+      "scripts/audit-toll-road-overlap.mts",
+      "scripts/build-gyeongju-tolls.py",
+      "tests/gyeongju-tolls.test.mjs"
+    ],
+    "data/gyeongju-tower-placement.json": [
+      "docs/GYEONGJU-TOWER.ko.md",
+      "scripts/build-gyeongju-tower.py",
+      "scripts/verify-tower.py",
+      "tests/bomun-two-tower-appearance.test.mjs",
+      "tests/gyeongju-tower.test.mjs"
+    ],
+    "data/gyeongju-tower-reference-dsm.json": [
+      "docs/BOMUN-TWO-TOWER-EXTERIORS.ko.md"
+    ],
+    "data/gyeongju-tree-stock.json": [
+      "docs/GYEONGJU-FORESTS.ko.md",
+      "tests/gyeongju-forest.test.mjs"
+    ],
+    "data/gyeongju-world-park-layout.json": [
+      "scripts/inspect-cheongun-context.mjs",
+      "scripts/inspect-hico-context.mjs",
+      "scripts/inspect-jungdo-tower-context.mjs",
+      "tests/gyeongju-hico-exterior.test.mjs",
+      "tests/gyeongju-jungdo-tower-exterior.test.mjs"
+    ],
+    "data/gyerim-woodland.odbl.json": [
+      "docs/EAST-HISTORIC-GARDEN.ko.md",
+      "docs/GYERIM-WOODLAND.ko.md",
+      "src/gyeongju-forest.ts",
+      "tests/gyerim-woodland.test.mjs"
+    ],
+    "data/gyochon-choi-context.json": [
+      "scripts/build-gyochon-choi-exterior.py",
+      "scripts/derive-gyochon-proxy-candidates.py",
+      "tests/gyochon-choi-exterior.test.mjs"
+    ],
+    "data/gyochon-choi-exterior.json": [
+      "scripts/build-gyochon-choi-exterior.py",
+      "scripts/derive-gyochon-proxy-triangles.mjs",
+      "scripts/inspect-gyochon-choi-context.mjs",
+      "tests/browser-gyochon-choi-exterior.mjs",
+      "tests/gyochon-choi-exterior.test.mjs"
+    ],
+    "data/gyochon-choi-proxy-triangles.json": [
+      "docs/GYOCHON-CHOI-EXTERIOR.ko.md",
+      "tests/browser-gyochon-choi-exterior.mjs"
+    ],
+    "data/gyochon-proxy-source.json": [
+      "docs/GYOCHON-CHOI-EXTERIOR.ko.md",
+      "scripts/derive-gyochon-proxy-triangles.mjs"
+    ],
+    "data/haseo-jinri-shingle.odbl.json": [
+      "tests/haseo-jinri-shingle.test.mjs"
+    ],
+    "data/hwangnam-bread-main-exterior-metrics.json": [
+      "docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md"
+    ],
+    "data/hwangnam-bread-main-exterior.json": [
+      "scripts/derive-hwangnam-bread-proxy-source.py"
+    ],
+    "data/hwangnam-bread-proxy-source.json": [
+      "docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md",
+      "scripts/build-hwangnam-bread-main-exterior.py",
+      "scripts/derive-hwangnam-bread-current-proxy.mjs"
+    ],
+    "data/hwangnam-civic-placement.json": [
+      "scripts/build-hwangnam-civic.py",
+      "tests/hwangnam-civic.test.mjs"
+    ],
+    "data/hwangnam-jjondeugi-sign.json": [
+      "scripts/assemble-world.blender.py"
+    ],
+    "data/hwangnam-sand-storefront-metrics.json": [
+      "docs/HWANGNAM-SAND-STOREFRONT.ko.md"
+    ],
+    "data/hwangnyong-history-center.json": [
+      "scripts/build-hwangnyong-history-center.py",
+      "tests/hwangnyong-history-center.test.mjs"
+    ],
+    "data/hwangridan-pocket-plan.json": [
+      "docs/HWANGRIDAN-POCKET-STREETSCAPE.ko.md",
+      "tests/hwangridan-pocket.test.mjs"
+    ],
+    "data/hwangseong-exterior.json": [
+      "scripts/extract-hwangseong-georef.py",
+      "scripts/hwangseong-elementary-exterior.py",
+      "tests/hwangseong-exterior.test.mjs"
+    ],
+    "data/hwangseong-hyundai1-host-proof.json": [
+      "scripts/verify-hwangseong-hyundai-housing.mjs"
+    ],
+    "data/hwangseong-hyundai1-metrics.json": [
+      "scripts/build-hwangseong-hyundai-housing.py",
+      "scripts/verify-hwangseong-hyundai-housing.mjs"
+    ],
+    "data/hwangseong-hyundai1-plan.json": [
+      "docs/HWANGSEONG-HYUNDAI1-HOUSING.ko.md",
+      "scripts/verify-hwangseong-hyundai-housing.mjs"
+    ],
+    "data/hwangseong-park-woodland.odbl.json": [
+      "docs/HWANGSEONG-PARK-WOODLAND.ko.md",
+      "tests/hwangseong-park-woodland.test.mjs"
+    ],
+    "data/hwarang-grade-context.odbl.json": [
+      "docs/HWARANG-ROAD-GRADE.ko.md"
+    ],
+    "data/hwarang-grade-summary.json": [
+      "docs/HWARANG-ROAD-GRADE.ko.md",
+      "scripts/regrade-hwarang-village.py",
+      "tests/hwarang-road-grade.test.mjs"
+    ],
+    "data/hwarang-village-layout.odbl.json": [
+      "docs/HWARANG-ROAD-GRADE.ko.md",
+      "docs/HWARANG-VILLAGE-HALL.ko.md",
+      "tests/hwarang-village.test.mjs"
+    ],
+    "data/hyangdan-context.json": [
+      "docs/HYANGDAN-GATE.ko.md",
+      "scripts/build-hyangdan-gate.py",
+      "tests/hyangdan-gate.test.mjs"
+    ],
+    "data/hyangdan-gate.json": [
+      "docs/HYANGDAN-GATE.ko.md",
+      "scripts/build-hyangdan-gate.py",
+      "scripts/inspect-hyangdan-context.mjs",
+      "scripts/prepare-hyangdan-place.py",
+      "tests/hyangdan-gate.test.mjs"
+    ],
+    "data/hyanggyo-proxy-source.json": [
+      "scripts/derive-hyanggyo-current-proxy.mjs"
+    ],
+    "data/igyeondae-pavilion-placement.json": [
+      "scripts/build-igyeondae-pavilion.py",
+      "tests/igyeondae-pavilion.test.mjs"
+    ],
+    "data/igyeondae-pavilion-plan.json": [
+      "scripts/sample-igyeondae-ground.mjs"
+    ],
+    "data/janghang-west-context.json": [
+      "docs/JANGHANG-WEST-PAGODA.ko.md",
+      "scripts/build-janghang-west-pagoda.py",
+      "scripts/prepare-janghang-west-place.py",
+      "tests/janghang-west-pagoda.test.mjs"
+    ],
+    "data/janghang-west-pagoda.json": [
+      "docs/JANGHANG-WEST-PAGODA.ko.md",
+      "scripts/build-janghang-west-pagoda.py",
+      "scripts/inspect-janghang-west-context.mjs",
+      "scripts/prepare-janghang-west-place.py",
+      "tests/janghang-west-pagoda.test.mjs"
+    ],
+    "data/jeonchon-forest-probes.json": [
+      "tests/jeonchon-pine-grove.test.mjs"
+    ],
+    "data/jeonchon-outer-rock.odbl.json": [
+      "docs/JEONCHON-OUTER-ROCK.ko.md",
+      "tests/jeonchon-outer-rock.test.mjs"
+    ],
+    "data/jeonchon-pine-grove-placement.json": [
+      "scripts/build-jeonchon-pine-grove.py",
+      "tests/jeonchon-pine-grove.test.mjs"
+    ],
+    "data/jeonchon-pine-stand.json": [
+      "scripts/sample-jeonchon-pine-ground.mjs"
+    ],
+    "data/kim-yusin-tomb-exterior-metrics.json": [
+      "docs/KIM-YUSIN-TOMB-EXTERIOR.ko.md",
+      "scripts/assemble-world.blender.py",
+      "src/continuous-world.ts"
+    ],
+    "data/lifelong-plan.json": [
+      "scripts/sample-lifelong-context.mjs"
+    ],
+    "data/lifelong-proxy-source.json": [
+      "scripts/derive-lifelong-current-proxy.mjs"
+    ],
+    "data/misil-cafe-frontage-metrics.json": [
+      "docs/MISIL-CAFE-FRONTAGE.ko.md"
+    ],
+    "data/munhwa-stationery-frontage-metrics.json": [
+      "docs/MUNHWA-STATIONERY-FRONTAGE.ko.md"
+    ],
+    "data/munmu-daewangam-layout.json": [
+      "docs/MUNMU-DAEWANGAM.ko.md",
+      "tests/munmu-daewangam.test.mjs"
+    ],
+    "data/najeong-camp-info-placement.json": [
+      "docs/NAJEONG-CAMP-INFO.ko.md",
+      "scripts/build-najeong-camp-info.py",
+      "scripts/unpack-world-glbs.mjs",
+      "scripts/verify-najeong-kiosk-registration.mjs",
+      "tests/verify-najeong-info-forest.mjs",
+      "tests/verify-najeong-info.mjs"
+    ],
+    "data/najeong-camp-info-preview-places.json": [
+      "tests/verify-najeong-info.mjs"
+    ],
+    "data/najeong-camp-kiosk-road-control.json": [
+      "docs/NAJEONG-CAMP-INFO.ko.md",
+      "scripts/verify-najeong-kiosk-registration.mjs"
+    ],
+    "data/najeong-camp-public-osm-context.json": [
+      "tests/verify-najeong-info.mjs"
+    ],
+    "data/najeong-camp-publication.json": [
+      "tests/verify-najeong-info.mjs"
+    ],
+    "data/najeong-campgrounds-metrics.json": [
+      "docs/NAJEONG-CAMPGROUNDS.ko.md",
+      "scripts/build-najeong-campgrounds.py",
+      "tests/najeong-campgrounds.test.mjs"
+    ],
+    "data/najeong-sand-fringe-layout.json": [
+      "docs/NAJEONG-SAND-FRINGE.ko.md",
+      "scripts/sample-najeong-sand-fringe.mjs"
+    ],
+    "data/najeong-sand-fringe-placement.json": [
+      "scripts/build-najeong-sand-fringe.py",
+      "tests/najeong-sand-fringe.test.mjs"
+    ],
+    "data/nawon-five-story-pagoda-metrics.json": [
+      "scripts/assemble-world.blender.py"
+    ],
+    "data/night-verified-city-layers.txt": [
+      "docs/NIGHT-BLENDER-MASTER.ko.md",
+      "scripts/rebuild-verified-blender.mjs"
+    ],
+    "data/nogok-rail-bridge-metrics.json": [
+      "docs/NOGOK-RAIL-BRIDGE.ko.md",
+      "scripts/build-nogok-rail-bridge.py",
+      "tests/nogok-rail-bridge.test.mjs"
+    ],
+    "data/nogok-rail-bridge.odbl.json": [
+      "docs/NOGOK-RAIL-BRIDGE.ko.md"
+    ],
+    "data/oedong-market-placement.json": [
+      "scripts/build-oedong-market.py",
+      "tests/verify-oedong-forest.mjs",
+      "tests/verify-oedong.mjs"
+    ],
+    "data/oedong-public-osm-context.json": [
+      "tests/verify-oedong.mjs"
+    ],
+    "data/oedong-seongu-envelope-fit.json": [
+      "scripts/build-oedong-envelope.py",
+      "tests/oedong-seongu-envelope.test.mjs"
+    ],
+    "data/oedong-seongu-envelope.odbl.json": [
+      "docs/OEDONG-SEONGU-ENVELOPE.ko.md",
+      "tests/oedong-seongu-envelope.test.mjs"
+    ],
+    "data/old-gyeongju-station-exterior-metrics.json": [
+      "docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md"
+    ],
+    "data/old-gyeongju-station-exterior.json": [
+      "docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md"
+    ],
+    "data/oreung-exterior.odbl.json": [
+      "docs/OREUNG-EXTERIOR.ko.md",
+      "tests/oreung-exterior.test.mjs"
+    ],
+    "data/oryu-pine-stand.json": [
+      "docs/ORYU-PINE-STRIPS.ko.md",
+      "scripts/sample-oryu-pine-ground.mjs"
+    ],
+    "data/oryu-pine-strips-placement.json": [
+      "scripts/build-oryu-pines.py",
+      "tests/oryu-pine-strips.test.mjs"
+    ],
+    "data/poseok-lane-markings.json": [
+      "docs/POSEOK-LANE-MARKINGS.ko.md",
+      "tests/poseok-lane-markings.test.mjs"
+    ],
+    "data/premium-dance-building.odbl.json": [
+      "scripts/build-premium-dance-building.py",
+      "tests/premium-dance-building.test.mjs"
+    ],
+    "data/road-detail-metrics.json": [
+      "docs/POSEOK-LANE-MARKINGS.ko.md"
+    ],
+    "data/road-detail.osm.odbl.json.gz": [
+      "scripts/birdpark-road-ownership.mjs",
+      "scripts/road-planting-asset.mjs",
+      "tests/birdpark-road-transition.test.mjs",
+      "tests/road-catalogue.test.mjs",
+      "tests/road-planting-mask.test.mjs"
+    ],
+    "data/road-mesh-coverage.json": [
+      "scripts/birdpark-road-ownership.mjs",
+      "scripts/road-planting-asset.mjs",
+      "tests/birdpark-road-transition.test.mjs"
+    ],
+    "data/road-streetscape-metrics.json": [
+      "docs/ROAD-STREETSCAPE.ko.md",
+      "tests/road-streetscape.test.mjs"
+    ],
+    "data/road-streetscape.osm.odbl.json.gz": [
+      "docs/POSEOK-LANE-MARKINGS.ko.md",
+      "docs/ROAD-STREETSCAPE.ko.md",
+      "tests/poseok-lane-markings.test.mjs",
+      "tests/road-streetscape.test.mjs"
+    ],
+    "data/ryomi-hanok-front-metrics.json": [
+      "docs/RYOMI-HANOK-FRONT.ko.md"
+    ],
+    "data/samneung-exterior.odbl.json": [
+      "docs/SAMNEUNG-EXTERIOR.ko.md",
+      "tests/samneung-exterior.test.mjs"
+    ],
+    "data/sannae-context.json": [
+      "docs/SANNAE-OFFICE.ko.md",
+      "scripts/build-sannae-office.py",
+      "tests/sannae-office.test.mjs"
+    ],
+    "data/sannae-office.json": [
+      "docs/SANNAE-OFFICE.ko.md",
+      "scripts/build-sannae-office.py",
+      "scripts/inspect-sannae-context.mjs",
+      "scripts/prepare-sannae-place.py",
+      "tests/sannae-office.test.mjs"
+    ],
+    "data/seocheon-corridor.odbl.json": [
+      "docs/SEOCHEON-SOUTH-CORRIDOR.ko.md",
+      "tests/seocheon-corridor.test.mjs",
+      "tests/seocheon-left-bank.test.mjs"
+    ],
+    "data/seocheon-left-bank.odbl.json": [
+      "docs/SEOCHEON-LEFT-BANK.ko.md",
+      "docs/SEOCHEON-SOUTH-CORRIDOR.ko.md",
+      "tests/seocheon-left-bank.test.mjs"
+    ],
+    "data/seokguram-exterior.json": [
+      "scripts/extract-seokguram-exterior.py",
+      "scripts/seokguram-exterior.blender.py",
+      "tests/browser-seokguram-exterior.mjs",
+      "tests/seokguram-exterior.test.mjs"
+    ],
+    "data/seongdong-market-entrance-metrics.json": [
+      "docs/SEONGDONG-MARKET-ENTRANCE.ko.md"
+    ],
+    "data/silla-great-bell-placement.json": [
+      "scripts/place-silla-bell-in-city.py",
+      "scripts/verify-silla-bell.py",
+      "tests/silla-great-bell.test.mjs"
+    ],
+    "data/silla-science-museum-placement.json": [
+      "scripts/build-silla-science-museum.py",
+      "tests/silla-science-museum.test.mjs"
+    ],
+    "data/skunkworks-facade-source.json": [
+      "docs/SKUNKWORKS-HANOK-CAFE.ko.md",
+      "scripts/derive-skunkworks-current-proxy.mjs"
+    ],
+    "data/solgeo-museum-exterior-metrics.json": [
+      "docs/SOLGEO-MUSEUM-EXTERIOR.ko.md"
+    ],
+    "data/solgeo-museum-exterior.json": [
+      "docs/SOLGEO-MUSEUM-EXTERIOR.ko.md"
+    ],
+    "data/songdaemal-lighthouse-exterior-metrics.json": [
+      "docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md"
+    ],
+    "data/songdaemal-lighthouse-exterior.json": [
+      "docs/SONGDAEMAL-INTERTIDAL.ko.md",
+      "docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md"
+    ],
+    "data/songdaemal-rock-shore-metrics.json": [
+      "scripts/build-songdaemal-rock-shore.blender.py"
+    ],
+    "data/songhwa-library-placement.json": [
+      "scripts/build-songhwa.py",
+      "tests/verify-songhwa-forest.mjs",
+      "tests/verify-songhwa.mjs"
+    ],
+    "data/sorabol-cultural-hall-exterior-metrics.json": [
+      "tests/sorabol-cultural-hall-exterior.test.mjs"
+    ],
+    "data/sorabol-proxy-source.json": [
+      "docs/SORABOL-CULTURAL-HALL-EXTERIOR.ko.md",
+      "scripts/derive-sorabol-current-proxy.mjs"
+    ],
+    "data/sports-center-forest-footprint.json": [
+      "tests/sports-center-forest.test.mjs"
+    ],
+    "data/sports-plan.json": [
+      "scripts/sample-sports-context.mjs"
+    ],
+    "data/tagged-road-features.fit.json": [
+      "tests/tagged-road-features.test.mjs"
+    ],
+    "data/tagged-road-features.osm.odbl.json": [
+      "tests/tagged-road-features.test.mjs"
+    ],
+    "data/terminal-crossing-paint.odbl.json": [
+      "docs/TERMINAL-GANGBYEON-CROSSING.ko.md",
+      "tests/terminal-crossing-paint.test.mjs"
+    ],
+    "data/toham-woody-slope.odbl.json": [
+      "docs/TOHAM-WOODY-SLOPE.ko.md",
+      "tests/toham-woody-slope.test.mjs"
+    ],
+    "data/tongiljeon-exterior-metrics.json": [
+      "scripts/assemble-world.blender.py"
+    ],
+    "data/wise-centennial-placement.json": [
+      "scripts/build-wise-centennial.py",
+      "tests/wise-centennial.test.mjs"
+    ],
+    "data/wise-plan.json": [
+      "scripts/sample-wise-context.mjs"
+    ],
+    "data/wolseong-seokbinggo-placement.json": [
+      "docs/WOLSEONG-SEOKBINGGO.ko.md",
+      "scripts/build-wolseong-seokbinggo.py",
+      "tests/wolseong-seokbinggo.test.mjs"
+    ],
+    "data/wonseong-context.json": [
+      "docs/WONSEONG-TOMB.ko.md",
+      "scripts/build-wonseong-tomb.py",
+      "tests/wonseong-tomb.test.mjs"
+    ],
+    "data/wonseong-forest-footprint.json": [
+      "tests/wonseong-forest.test.mjs"
+    ],
+    "data/wonseong-tomb.json": [
+      "docs/WONSEONG-TOMB.ko.md",
+      "scripts/build-wonseong-tomb.py",
+      "scripts/inspect-wonseong-context.mjs",
+      "scripts/prepare-wonseong-place.py",
+      "tests/flight-authored-coast-and-mound.test.mjs",
+      "tests/wonseong-forest.test.mjs"
+    ],
+    "data/wooyang-museum-exterior.odbl.json": [
+      "scripts/build-wooyang-museum-exterior.py",
+      "scripts/extract-wooyang-museum-ground.mjs",
+      "scripts/render-wooyang-museum-exterior.py"
+    ],
+    "data/wooyang-museum-ground.json": [
+      "docs/WOOYANG-MUSEUM-EXTERIOR.ko.md",
+      "scripts/build-wooyang-museum-exterior.py",
+      "scripts/extract-wooyang-museum-ground.mjs",
+      "scripts/render-wooyang-museum-exterior.py",
+      "tests/wooyang-museum-exterior.test.mjs"
+    ],
+    "data/yangdong-gwangajeong.odbl.json": [
+      "docs/YANGDONG-GWANGAJEONG.ko.md",
+      "tests/yangdong-gwangajeong.test.mjs"
+    ],
+    "data/yangnam-columnar-fan-axes.json.gz": [
+      "docs/YANGNAM-COLUMNAR-FAN.ko.md"
+    ],
+    "data/yangnam-columnar-fan-placement.json": [
+      "docs/YANGNAM-COLUMNAR-FAN.ko.md",
+      "scripts/build-yangnam-fan.py",
+      "scripts/verify-yangnam.py",
+      "tests/yangnam-columnar-fan.test.mjs"
+    ],
+    "data/yangnam-hall-public-osm-context.json": [
+      "tests/verify-yangnam-hall.mjs"
+    ],
+    "data/yangnam-outcrop.odbl.json": [
+      "docs/YANGNAM-COLUMNAR-FAN.ko.md"
+    ],
+    "data/yangnam-reference-dsm.json": [
+      "docs/YANGNAM-COLUMNAR-FAN.ko.md"
+    ],
+    "data/yangnam-residents-hall-placement.json": [
+      "scripts/build-yangnam-hall.py",
+      "tests/verify-yangnam-hall-forest.mjs",
+      "tests/verify-yangnam-hall.mjs"
+    ],
+    "data/yongjang-context.json": [
+      "docs/YONGJANG-PAGODA.ko.md",
+      "scripts/build-yongjang-pagoda.py",
+      "tests/yongjang-pagoda.test.mjs"
+    ],
+    "data/yongjang-pagoda.json": [
+      "docs/YONGJANG-PAGODA.ko.md",
+      "scripts/build-yongjang-pagoda.py",
+      "scripts/inspect-yongjang-context.mjs",
+      "scripts/prepare-yongjang-place.py",
+      "tests/yongjang-pagoda.test.mjs"
+    ]
+  }
+}
