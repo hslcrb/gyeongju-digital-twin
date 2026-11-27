@@ -30,6 +30,9 @@ rect(72,41,87,1.1,0xd9d8cb,-.32,2);
 rect(81,33,80,.8,0xd9d8cb,-.32,2);
 rect(-100,65,54,24,0xc6ab79,0,1);
 for(let j=0;j<8;j++) rect(-119+j*5.6,65,1.4,15,0xf4f1d5,0,2);
+// Equal Rec.601 luminance at display precision, but a clear red-green boundary.
+rect(85,-49,98,61,0x368627,0,1);
+rect(86,-49,61,29,0xc5414d,.44,2);
 const moving=rect(90,-42,30,24,0xf4e6b1,.49,2);
 const setup=(ratio)=>{renderer.setPixelRatio(ratio);renderer.setSize(w,h);};
 function pixels(){
@@ -83,6 +86,8 @@ window.runSpatialProof=async()=>{
  const detail=(x,y)=>x>=17*ratio&&x<=68*ratio&&y>159*ratio&&y<166*ratio;
  const flat=(x,y)=>x>=1&&x<14*ratio&&y>=18*ratio&&y<32*ratio;
  const quality={native:area(baseline,gt,W,H),edge:area(filtered,gt,W,H)};
+ const chromaROI=(x,y)=>x>192*ratio&&x<262*ratio&&y>31*ratio&&y<64*ratio;
+ const chromaQuality={native:area(baseline,gt,W,H,chromaROI),edge:area(filtered,gt,W,H,chromaROI),changed:area(baseline,filtered,W,H,chromaROI)};
  const unchanged={detail:area(baseline,filtered,W,H,detail),flat:area(baseline,filtered,W,H,flat)};
  // Render identical current state first with one AA service, and after two
  // radically different earlier frames with the same AA service.
@@ -124,12 +129,19 @@ window.runSpatialProof=async()=>{
    context.restoreContext();await ready;
    restored=run('edge');
  }
+ // The resize gate is measured using the real drawing buffer, not just a
+ // mocked device; a viewport shrink should retry without a page reload.
+ setup(1);renderer.setSize(1500,1300);
+ const largePixels=gl.drawingBufferWidth*gl.drawingBufferHeight;
+ const largeMode=run('edge');
+ setup(ratio);
+ const resizedMode=run('edge');
  // Parent can consume modes without exposing renderer internals.
  return {
    requestedDevicePixelRatio:devicePixelRatio, ratio,W,H,mode,
    nativeMSAASamples:gl.getParameter(gl.SAMPLES),nativeCalls,extraCalls,
-   quality,unchanged,motion,fallback,fallbackDiff,remains,restored,
-   ui:uiEdge,uiNative,projectionNative,projectionEdge,
+   quality,chromaQuality,unchanged,motion,fallback,fallbackDiff,remains,restored,
+   ui:uiEdge,uiNative,projectionNative,projectionEdge,largePixels,largeMode,resizedMode,
    durations,median:{native:timeMedian(durations.native),edge:timeMedian(durations.edge)},
    captures:{nativePNG,edgePNG,motionNativePNG,motionEdgePNG},
  };

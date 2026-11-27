@@ -28,35 +28,51 @@ out vec4 outputColor;
 const vec3 lumaWeights=vec3(0.299,0.587,0.114);
 float luma(vec3 c){return dot(c,lumaWeights);}
 vec3 pixel(ivec2 p){return texelFetch(frame,clamp(p,ivec2(0),bounds),0).rgb;}
-float diagonal(ivec2 p, int x, int y){return luma(pixel(p+ivec2(x,y)));}
+float diagonal(ivec2 p, int x, int y, vec3 signal){return dot(pixel(p+ivec2(x,y)),signal);}
 void main(){
   ivec2 p=ivec2(gl_FragCoord.xy);
   vec4 base=texelFetch(frame,p,0);
   outputColor=base;
   if(any(equal(p,ivec2(0)))||any(equal(p,bounds)))return;
+  vec3 north=pixel(p+ivec2(0,1)),south=pixel(p+ivec2(0,-1));
+  vec3 east=pixel(p+ivec2(1,0)),west=pixel(p+ivec2(-1,0));
+  vec3 signal=lumaWeights;
   float c=luma(base.rgb);
-  float n=luma(pixel(p+ivec2(0,1))),s=luma(pixel(p+ivec2(0,-1)));
-  float e=luma(pixel(p+ivec2(1,0))),w=luma(pixel(p+ivec2(-1,0)));
+  float n=luma(north),s=luma(south),e=luma(east),w=luma(west);
   float lo=min(c,min(min(n,s),min(e,w))),hi=max(c,max(max(n,s),max(e,w)));
   float span=hi-lo;
-  if(span<max(0.075,0.155*hi))return;
+  float chromaStrength=1.0;
+  if(span<max(0.075,0.155*hi)){
+    // A red roof and its green surroundings can have almost identical luma.
+    // Only consider large channel differences on such edges; the same
+    // direction, coherence, and thin-feature checks below still apply.
+    vec3 rgbLo=min(base.rgb,min(min(north,south),min(east,west)));
+    vec3 rgbHi=max(base.rgb,max(max(north,south),max(east,west)));
+    vec3 rgbSpan=rgbHi-rgbLo;
+    if(max(rgbSpan.r,max(rgbSpan.g,rgbSpan.b))<0.19)return;
+    signal=rgbSpan.r>=max(rgbSpan.g,rgbSpan.b)?vec3(1.,0.,0.):
+      (rgbSpan.g>=rgbSpan.b?vec3(0.,1.,0.):vec3(0.,0.,1.));
+    c=dot(base.rgb,signal);n=dot(north,signal);s=dot(south,signal);
+    e=dot(east,signal);w=dot(west,signal);span=dot(rgbSpan,signal);
+    chromaStrength=0.84;
+  }
   vec2 gradient=vec2(e-w,n-s);
   float g=length(gradient);
   if(g<0.32*span)return; // isolated peaks, fine stripes and symmetric thin features
   float ax=abs(gradient.x),ay=abs(gradient.y);
   float skew=min(ax,ay)/max(ax,ay);
   if(skew<0.16)return; // native resolve already keeps axis-aligned signage sharp
-  float coherence=abs(diagonal(p,1,1)-diagonal(p,-1,-1))+
-      abs(diagonal(p,-1,1)-diagonal(p,1,-1));
+  float coherence=abs(diagonal(p,1,1,signal)-diagonal(p,-1,-1,signal))+
+      abs(diagonal(p,-1,1,signal)-diagonal(p,1,-1,signal));
   if(coherence<0.48*span)return;
   vec2 tangent=vec2(-gradient.y,gradient.x)/g;
   vec2 uv=gl_FragCoord.xy*inverseSize;
   vec2 stepUV=tangent*(0.69*inverseSize);
   vec3 a=texture(frame,uv-stepUV).rgb,b=texture(frame,uv+stepUV).rgb;
-  float la=luma(a),lb=luma(b);
+  float la=dot(a,signal),lb=dot(b,signal);
   // Curved corners and thin subpixel lines are not an invitation to blur.
   if(min(la,lb)>c+0.24*span||max(la,lb)<c-0.24*span)return;
-  float weight=0.48*smoothstep(0.15,0.52,skew)*smoothstep(0.075,0.29,span);
+  float weight=0.48*chromaStrength*smoothstep(0.15,0.52,skew)*smoothstep(0.075,0.29,span);
   outputColor.rgb=mix(base.rgb,(a+b)*0.5,weight);
 }
 `;
