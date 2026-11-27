@@ -1,3 +1,4 @@
+import {isMesh,type Point3} from './build-geometry-types.ts';
 /** Read source terrain and roadway triangles from the actual working renderer. */
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -6,18 +7,18 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const [regional,out,northeast]=process.argv.slice(2);
 if(!out)throw Error('regional.glb output.json');
-const hash=b=>createHash('sha256').update(b).digest('hex');
+const hash=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const rect=[1310,4265,1530,4450],V=new Vector3();
-async function read(file,pattern,colour){
+async function read(file:string,pattern:RegExp,colour:boolean){
  const bin=await readFile(file);
  const {scene}=await loader.parseAsync(Uint8Array.from(bin).buffer,'');
  scene.updateMatrixWorld(true);
- const triangles=[];
+ const triangles:number[][][]=[];
  scene.traverse(o=>{
-  if(!o.isMesh||!pattern.test(o.name))return;
+  if(!isMesh(o)||!pattern.test(o.name))return;
   const normalToWorld=new Matrix3().getNormalMatrix(o.matrixWorld),normal=o.geometry.getAttribute("normal"),nrm=new Vector3(); const g=o.geometry,p=g.getAttribute('position'),ix=g.index,col=g.getAttribute('color');
-  const read=(i)=>{i=ix?.getX(i)??i;V.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);
+  const read=(i:number)=>{i=ix?.getX(i)??i;V.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);
    if(normal)nrm.fromBufferAttribute(normal,i).applyNormalMatrix(normalToWorld);
    return [V.x*1000,-V.z*1000,V.y*1000,...(colour&&col?[col.getX(i),col.getY(i),col.getZ(i),nrm.x,-nrm.z,nrm.y]:[])].map(x=>+x.toFixed(6));};
   for(let i=0,n=ix?.count??p.count;i<n;i+=3){

@@ -16,7 +16,7 @@
 - [편집 원본의 월성 석빙고 장면](../models/gyeongju-night-facilities-07.blend), 월드 좌표 [GLB](../assets/wolseong-seokbinggo-exterior-city.glb), 정면 및 봉토의 실제 Blender Cycles 렌더. 로컬 미터 원본에는 별도 렌더 수관·조명·주변 배경이 있고 배포에는 없다.
 - 월드 좌표 1단위=1km; GLTF x=동, y=높이, −z=북. 정확한 모델 앵커는 [좌표 JSON](../data/wolseong-seokbinggo-placement.json). 모델의 지면 높이는 앱의 지역 DSM 렌더 값으로, 물리적인 현장 표고가 아니다.
 - 지역 `gyeongju.glb`의 배포된 DSM을 추출해 잔디 봉토 기슭의 작은 접점과 짧은 전면 흙마당을 기존 표면에 맞췄다. **기존 월성 지형, 조경, 길 또는 프록시에 적용할 절개 창이나 마스크가 없다.** 이 위치는 도시 상세 지형의 기존 동쪽 범위 밖에 있다.
-- 재현: `node scripts/extract-wolseong-dsm.mjs assets/gyeongju.glb packed-terrain.json`, `blender -b --python-exit-code 1 --python scripts/build-wolseong-seokbinggo.py -- packed-terrain.json out`, `npx --no-install gltfpack -i out/wolseong-seokbinggo-exterior-city-raw.glb -o out/wolseong-seokbinggo-exterior-city.glb -cc -kn -ke -noq`. `SEOK_FONT`로 같은 CJK 글꼴의 로컬 경로를 지정할 수 있다. 로컬 Noto CJK 글꼴을 사용해 바깥 제목 글자 윤곽을 메시로 변환한다.
+- 재현: `node scripts/extract-wolseong-dsm.ts assets/gyeongju.glb packed-terrain.json`, `blender -b --python-exit-code 1 --python scripts/build-wolseong-seokbinggo.py -- packed-terrain.json out`, `npx --no-install gltfpack -i out/wolseong-seokbinggo-exterior-city-raw.glb -o out/wolseong-seokbinggo-exterior-city.glb -cc -kn -ke -noq`. `SEOK_FONT`로 같은 CJK 글꼴의 로컬 경로를 지정할 수 있다. 로컬 Noto CJK 글꼴을 사용해 바깥 제목 글자 윤곽을 메시로 변환한다.
 - 검증: 묘사한 봉토 표면, 기존 DSM 위의 흙마당 덮개 단차와 전면 차폐 단면을 Blender 및 배포 GLB 재로딩으로 검사한다. 레이 검사는 화면 모델이 막혀 있는지 확인하는 테스트이고 현장 출입 기준이 아니다.
 
 ![뒤쪽 잔디 봉토와 낮은 석축의 Cycles 렌더](renders/wolseong-seokbinggo-mound.jpg)

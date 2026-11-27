@@ -15,7 +15,7 @@
 - 기존 지형 `gampo-nature-coast.glb`에 함께 사용한다. 새 정밀 레이어가 실제 렌더 준비됐고 기반 레이어가 있을 때만 옛 소형 쉘 `RockGrotto_Saryong`, `RockGrotto_Danyong`을 숨긴다. 기존 자연 해안의 `Terrain_GampoNature_암벽`에만 국소 영역 `[25.8447476630, 4.4035227984, 25.9527476630, 4.4825227984]`를 적용한다. 원래 높이장은 동굴 입구를 매끈한 사면으로 덮고 있었으므로 해당 창만 나누어 접합한다. 기존 도로·해변·바다·송대말 바위는 숨기거나 대체하지 않는다.
 - 삽입창은 약 108×79m이며, 실제 배포돼 있던 기반 바이너리의 바깥 경계 삼각형과 교차점을 읽어 접합 높이를 맞췄다. 내부 암벽은 재구성한 경관이라 새 높이를 쓰며, 기존 자료와 같지 않다. 로컬 물 재질은 기존 바다가 덮지 않던 절개 영역에 쓰는 시각용 수면이다. 주변 기존 물 레이어는 그대로 남긴다.
 - 보기 지점은 `gampo-yonggul-exterior-placement.json`을 참고한다. `동해_수평면_전촌용굴_입구경관`은 기존 East Sea 렌더러 대상 명명 규칙을 따르는 선택적 표면이다.
-- 재현: `node extract-baseline-terrain.mjs assets/gampo-nature-coast.glb packed-rim.json` 후 `blender -b --python-exit-code 1 --python build-yonggul.py -- models/gampo-nature-coast.blend out packed-rim.json`. `gltfpack -i out/gampo-yonggul-exterior-city-raw.glb -o out/gampo-yonggul-exterior-city.glb -cc -kn -ke -noq`로 좌표를 유지한다. JS 스크립트의 Three는 기존 프로젝트 설치를 참조한다. Blender와 같은 GLTFLoader/Meshopt 조합으로 기존·신규를 로드해 접합부를 검사한다.
+- 재현: `node extract-baseline-terrain.ts assets/gampo-nature-coast.glb packed-rim.json` 후 `blender -b --python-exit-code 1 --python build-yonggul.py -- models/gampo-nature-coast.blend out packed-rim.json`. `gltfpack -i out/gampo-yonggul-exterior-city-raw.glb -o out/gampo-yonggul-exterior-city.glb -cc -kn -ke -noq`로 좌표를 유지한다. JS 스크립트의 Three는 기존 프로젝트 설치를 참조한다. Blender와 같은 GLTFLoader/Meshopt 조합으로 기존·신규를 로드해 접합부를 검사한다.
 
 검증 기준은 현장 측량 오차가 아닌 **두 디지털 메시의 이음 오차**다. 배포용 GLB를 각각 Three.js로 열어 63개 육지 경계의 대응 레이에서 모두 높이가 이어졌고 최대 차이는 약 0.41mm였다. Blender에서 공통 경계점 258개를 다시 확인하고, 두 입구 중심의 레이는 뚫리고 위쪽 레이는 암석에 부딪히는지 확인했다. 배포 에셋은 배경과 외부 사진 없이 10개 메시로 구성된다.
 

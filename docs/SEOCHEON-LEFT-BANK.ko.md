@@ -19,7 +19,7 @@
 
 ## 재현·검증
 
-`extract-seocheon.py`(OSM·검증 범위) → `extract-seocheon-terrain.mjs`(실제 지역 GLB) → `build-seocheon-left-bank.py`(Blender 장면·원시 GLB·Cycles) → `pack-seocheon.mjs`(웹 GLB·Meshopt 및 인스턴스 LOD). 원본 Blender와 웹 GLB는 따로 보관한다.
+`extract-seocheon.py`(OSM·검증 범위) → `extract-seocheon-terrain.ts`(실제 지역 GLB) → `build-seocheon-left-bank.py`(Blender 장면·원시 GLB·Cycles) → `pack-seocheon.mjs`(웹 GLB·Meshopt 및 인스턴스 LOD). 원본 Blender와 웹 GLB는 따로 보관한다.
 
 `node --test tests/seocheon-left-bank.test.mjs`는 실제 지역 GLB 및 새 GLB에서 수직으로 raycast해 경계에 새 겹침이 없는지 확인하며, 내부 수면과 모래톱의 투영 중복 및 63 짝의 일치도 확인한다. Chromium에서 실 사이트 코드에 모형을 통합해 데스크톱, 390px 화면, 근거리/원거리와 전역 복귀를 검증한다. 이 테스트 중 요청을 차단하는 경우를 제외하고 물과 식생은 실제 GLB에서 로드된다.
 

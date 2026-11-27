@@ -1,18 +1,20 @@
+import {isMesh,type Point3} from './build-geometry-types.ts';
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const threeRoot=resolve(process.env.YONGGUL_REPO??process.cwd(),'node_modules/three');
-const threeURL=(file)=>pathToFileURL(resolve(threeRoot,file)).href;
-const {Vector3}=await import(threeURL('build/three.module.js'));
-const {GLTFLoader}=await import(threeURL('examples/jsm/loaders/GLTFLoader.js'));
-const {MeshoptDecoder}=await import(threeURL('examples/jsm/libs/meshopt_decoder.module.js'));
+const threeURL=(file:string)=>pathToFileURL(resolve(threeRoot,file)).href;
+const {Vector3}=await import(threeURL('build/three.module.js')) as typeof import('three');
+const {GLTFLoader}=await import(threeURL('examples/jsm/loaders/GLTFLoader.js')) as typeof import('three/addons/loaders/GLTFLoader.js');
+const {MeshoptDecoder}=await import(threeURL('examples/jsm/libs/meshopt_decoder.module.js')) as typeof import('three/addons/libs/meshopt_decoder.module.js');
 const [src,dest='packed-rim.json']=process.argv.slice(2);
 const raw=await readFile(src),{scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
- .parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'');
+ .parseAsync(Uint8Array.from(raw).buffer,'');
 scene.updateMatrixWorld(true);
 const terrain=scene.getObjectByName('Terrain_GampoNature_암벽');
+if(!terrain||!isMesh(terrain))throw Error("Expected source mesh");
 const {geometry:g}=terrain, p=g.getAttribute('position'), C=g.getAttribute('color'), ix=g.index?.array;
-const v=[],f=[],c=[];
+const v:Point3[]=[],f:number[][]=[],c:Point3[]=[];
 const E=25872.74766300386, N=-4436.522798400221;
 const temp=new Vector3();
 for(let i=0;i<p.count;i++){

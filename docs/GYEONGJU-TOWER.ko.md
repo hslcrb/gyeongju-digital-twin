@@ -13,7 +13,7 @@
 - `gyeongju-tower.blend`는 미터 단위 Blender 편집 원본으로 렌더용 별도 공원 배경을 포함한다. `gyeongju-tower-city.blend`와 `gyeongju-tower-city.glb`는 배포용 좌표, 외피·바깥 기단·포장·터 접합만 포함한다. 1월드 단위=1km, x=동·y=높이·−z=북.
 - 이 위치는 기존 지역 거친 DSM 중앙에서 약 238m **프로젝트 시각 고도**다. 공식 건물 지표 고도와 혼동하지 않는다. DSM이 중심부에서 수m 기울어 있는 관계로 기단에 닿는 부분만 평평하게 하고 기존 경계 팩의 면과 매끄럽게 접합했다.
 - 배포 에셋을 렌더 준비한 경우에만 `gyeongju.glb`의 `경주시_전역_·_Copernicus_DSM`에 `[7.0321307242, .0300675980, 7.1001307242, .0980675980]` 절개 창을 적용한다. 기단 근처 ±34m. 도로, 바다, 다른 시설 또는 임의 프록시는 마스킹하지 않는다. 원래 자산에서 별도의 경주타워 프록시는 확인되지 않았다. 상세 초점과 카메라 예제는 `gyeongju-tower-placement.json`.
-- 재현: 프로젝트 Three.js를 이용해 `node extract-tower-dsm.mjs assets/gyeongju.glb packed-terrain.json`, 이후 `blender -b --python-exit-code 1 --python build-gyeongju-tower.py -- packed-terrain.json out`과 `gltfpack -i out/gyeongju-tower-city-raw.glb -o out/gyeongju-tower-city.glb -cc -kn -ke -noq`. `TOWER_REPO`로 Three.js가 설치된 프로젝트 디렉토리 지정 가능. Blender의 Cycles 프레임은 증빙용 실제 모델 렌더다.
+- 재현: 프로젝트 Three.js를 이용해 `node extract-tower-dsm.ts assets/gyeongju.glb packed-terrain.json`, 이후 `blender -b --python-exit-code 1 --python build-gyeongju-tower.py -- packed-terrain.json out`과 `gltfpack -i out/gyeongju-tower-city-raw.glb -o out/gyeongju-tower-city.glb -cc -kn -ke -noq`. `TOWER_REPO`로 Three.js가 설치된 프로젝트 디렉토리 지정 가능. Blender의 Cycles 프레임은 증빙용 실제 모델 렌더다.
 - 검증: 양방향으로 개구부 높이마다 레이를 쏴 투과하는지 확인하고, 각 처마의 바깥쪽 투과와 그 아래 불투과를 확인한다. 공중에 스킨만 그린 것이 아니라 반대편까지 연결한 실제 절개 모델인지 확인한다. 배포 GLB 두 자산을 Three.js로 다시 열어 지형 이음도 비교한다. 이음 오차는 현장 측량 오차가 아니다.
 
 [편집 원본의 경주타워 장면](../models/gyeongju-night-facilities-06.blend)

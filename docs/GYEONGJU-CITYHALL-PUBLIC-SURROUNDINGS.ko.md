@@ -29,7 +29,7 @@
 
 ## 다시 만들기
 
-    node scripts/extract-cityhall-public-ground.mjs assets/gyeongju.glb data/gyeongju-cityhall-public-ground.json
+    node scripts/extract-cityhall-public-ground.ts assets/gyeongju.glb data/gyeongju-cityhall-public-ground.json
     node scripts/extract-cityhall-public-roads.mjs data/gyeongju-cityhall-public-roads.json assets/road-network-central.glb assets/road-network-northeast.glb
     blender -b --python-exit-code 1 --python scripts/build-cityhall-public-surroundings.py -- models/gyeongju-cityhall-campus.blend build-cityhall --brush-font /path/to/NanumBrushScript-Regular.ttf --render
     gltfpack -i build-cityhall/gyeongju-cityhall-public-surroundings-raw.glb -o assets/gyeongju-cityhall-exterior.glb -cc -noq -kn -km

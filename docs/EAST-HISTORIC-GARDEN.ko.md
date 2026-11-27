@@ -25,7 +25,7 @@
 ## 재현 명령
 
 ```sh
-node scripts/extract-east-historic-terrain.mjs /path/to/city-detail.glb raw/city-terrain-part.json
+node scripts/extract-east-historic-terrain.ts /path/to/city-detail.glb raw/city-terrain-part.json
 PYTHONPATH=/path/to/shapely python scripts/extract-east-historic-garden.py /path/to/site.osm data/gyerim-woodland.odbl.json data/daereungwon-exterior.json data/east-historic-garden.odbl.json
 BLENDER_VENDOR=/path/to/blender-compatible-shapely blender -b -t 14 --python-exit-code 1 --python scripts/build-east-historic-garden.py -- data/east-historic-garden.odbl.json raw/city-terrain-part.json models --render
 node scripts/pack-east-historic-keep-instances.mjs models/east-historic-garden.raw.glb assets/east-historic-garden.glb

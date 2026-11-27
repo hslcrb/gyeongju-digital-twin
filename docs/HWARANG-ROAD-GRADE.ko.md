@@ -33,7 +33,7 @@
 [Blender 수정 전](renders/hwarang-grade-blender-before.jpg) · [Blender 수정 후](renders/hwarang-grade-blender-after.jpg)
 
 ## 재현
-1. 기준 버전에서 지역 지형·중부 도로 GLB, 전시관 기존 GLB를 보존한다. 지역과 도로의 삼각형을 추출한다: `node scripts/extract-hwarang-published-terrain.mjs assets/gyeongju.glb assets/road-network-central.glb /tmp/hwarang-renderer.json`.
+1. 기준 버전에서 지역 지형·중부 도로 GLB, 전시관 기존 GLB를 보존한다. 지역과 도로의 삼각형을 추출한다: `node scripts/extract-hwarang-published-terrain.ts assets/gyeongju.glb assets/road-network-central.glb /tmp/hwarang-renderer.json`.
 2. [도로·DSM 입력 샘플](../data/hwarang-grade-context.odbl.json)을 사용한다. 데이터 추출을 반복할 때는 `scripts/prepare-hwarang-grade-context.py`에 원본 OSM XML, GLO-30 GeoTIFF, 기존 레이아웃 JSON, 출력 경로를 순서대로 넘긴다. OSM 데이터 © OpenStreetMap contributors, ODbL 1.0.
 3. 기존 전시관 Blender 원본에서 `blender -b <기존-전시관.blend> --python scripts/regrade-hwarang-village.py -- data/hwarang-village-layout.odbl.json data/hwarang-grade-context.odbl.json /tmp/hwarang-renderer.json /tmp/hwarang-grade-build`를 실행한다. Blender Python에서 Shapely 2.1 이상이 필요하다. 최종 GLB는 프로젝트 Meshopt 빌드 파이프라인을 사용한다.
 4. `HWARANG_FIXTURE_ASSETS=/path/to/baseline-assets node --test tests/hwarang-road-grade.test.mjs`. Blender 비교는 `blender -b <해당-전시관.blend> --python scripts/render-hwarang-grade-proof.py -- before /tmp/hwarang-renderer.json before.jpg`처럼 실행하고, 수정본은 `after`로 실행한다.

@@ -26,7 +26,7 @@
 * models/wooyang-museum-exterior.blend: 미터 단위 편집 원본. assets/wooyang-museum-exterior.glb: 월드 위치의 Meshopt 런타임 자산. 원본 사진과 원본 사진에서 가져온 텍스처는 저장소 자산에 없다.
 * GYEONGJU_PROJECT_ASSETS=/path/to/gyeongju/assets node --test tests/wooyang-museum-exterior.test.mjs: 실제 GLTFLoader/Meshopt, 지표 샘플, 기존 지역 도로·수역 삼각형 분리, OSM 서비스 도로와의 최소거리, 인접 공개 시설 및 수목·보문호 변 레이어의 충돌 여부, 진입부 카메라 광선을 비교한다. 지역 운용 자산이 달라지면 먼저 이 테스트를 다시 실행한다. 개발 사본에서 실제 소스 GLB를 테스트했으며 Cloudflare 운영 서버는 변경·검증하지 않았다.
 
-    node scripts/extract-wooyang-museum-ground.mjs assets/gyeongju.glb data/wooyang-museum-ground.json
+    node scripts/extract-wooyang-museum-ground.ts assets/gyeongju.glb data/wooyang-museum-ground.json
     blender -b --python-exit-code 1 -P scripts/build-wooyang-museum-exterior.py
     gltfpack -i out/wooyang-museum-exterior.raw.glb -o assets/wooyang-museum-exterior.glb -c -kn -km -ke -vpf -vp 20
     blender -b out/wooyang-museum-exterior.blend --python-exit-code 1 -P scripts/render-wooyang-museum-exterior.py

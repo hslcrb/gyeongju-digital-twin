@@ -16,7 +16,7 @@
 
 ## 재현과 검수
 
-`extract-gwanseong.py` → `extract-gwanseong-terrain.mjs` → `build-gwanseong.py` → `pack-gwanseong.mjs`. 공식 위치 메타와 최소 도형은 `data/gwanseong-canopy.odbl.json`; 장소 데이터와 LOD는 `src/gwanseong-*`. 산책로/공유 권한 및 다른 배포 설정에는 변경이 없다.
+`extract-gwanseong.py` → `extract-gwanseong-terrain.ts` → `build-gwanseong.py` → `pack-gwanseong.mjs`. 공식 위치 메타와 최소 도형은 `data/gwanseong-canopy.odbl.json`; 장소 데이터와 LOD는 `src/gwanseong-*`. 산책로/공유 권한 및 다른 배포 설정에는 변경이 없다.
 
 `GWANSEONG_REGIONAL_ASSETS=assets node --test tests/gwanseong-pine-edge.test.mjs`는 원 지역 지형·동해 두 실 GLB와 새 모래 메시의 레이 993쌍, 각 수관 뿌리 행렬과 차도/상가/가드 이격을 검증한다. 기존면 대비 모래 가장 높은 추가부 +0.05284m, 기존 물면과 수직 거리 최소 7.2183m, 샘플에서 지도 해안선과 수평 최소 11.904m, 최대 수관 반경을 대입해도 제외 경계의 모델 이격 최소 0.3487m. 모두 장면 정합성 검사로, 실제 안전거리·수위·사구의 측량값이 아니다. 실제 Cycles 두 컷과 Chromium 데스크톱·390px/근원경 및 강제 실패 검수를 별도로 남겼다.
 

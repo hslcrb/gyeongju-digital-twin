@@ -23,7 +23,7 @@
 
 ## 재현 및 검수
 
-`extract-samneung.py`(지리 원천), `extract-samneung-terrain.mjs`(실제 프로젝트 지역 GLB를 Meshopt까지 디코딩), `build-samneung-exterior.py`(원본 Blender·Cycles), `pack-samneung-keep-instances.mjs`(웹 GLB). 파일 배치 데이터는 `data/samneung-exterior.odbl.json`.
+`extract-samneung.py`(지리 원천), `extract-samneung-terrain.ts`(실제 프로젝트 지역 GLB를 Meshopt까지 디코딩), `build-samneung-exterior.py`(원본 Blender·Cycles), `pack-samneung-keep-instances.mjs`(웹 GLB). 파일 배치 데이터는 `data/samneung-exterior.odbl.json`.
 
 `SAMNEUNG_REGIONAL_GLB=assets/gyeongju.glb node --test tests/samneung-exterior.test.mjs`로 실제 GLB 3개 봉분 외곽 126개 지면 광선과 폐합한 바닥, 식생 54개의 뿌리 매칭·접지, ESA 범위를 검증한다. 네이티브 Cycles는 전체·봉분·수관 세 컷. 브라우저는 실제 local release build의 데스크톱, 390px, 가까운 솔숲과 원거리 그리고 전역 복귀를 확인한다. 이 결과는 퍼블릭 Web 서버나 현장 접근 운영을 검증한 것은 아니다.
 

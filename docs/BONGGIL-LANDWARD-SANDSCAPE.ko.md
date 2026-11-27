@@ -16,7 +16,7 @@
 
 ## 재현·검증
 
-`extract-bonggil.py`(OSM과 항공 독립 자료), `extract-bonggil-terrain.mjs`(기존 실제 GLB), `build-bonggil-landward.py`(편집 가능 Blender 및 두 Cycles 컷), `pack-bonggil-landward.mjs`(Meshopt GLB). 위치·자료 범위는 `data/bonggil-landward.odbl.json`. 참고용 원 DSM/해수면은 내보내지 않는다.
+`extract-bonggil.py`(OSM과 항공 독립 자료), `extract-bonggil-terrain.ts`(기존 실제 GLB), `build-bonggil-landward.py`(편집 가능 Blender 및 두 Cycles 컷), `pack-bonggil-landward.mjs`(Meshopt GLB). 위치·자료 범위는 `data/bonggil-landward.odbl.json`. 참고용 원 DSM/해수면은 내보내지 않는다.
 
 `BONGGIL_REGIONAL_ASSETS=assets node --test tests/bonggil-landward.test.mjs`는 실제 WebGL GLB를 연 뒤, 해안 원본의 DSM과 수면을 paired ray로 참조한다. 주변 시설 5개 GLB와 접촉하지 않는지 실제 삼차원 범위를 검사하고, 해변에 두 개의 새 물 모델이나 임의 접근로가 없는지도 확인한다. 실제 Chromium에서 해변과 잔풀 장소, 대왕암과 이견대 조망을 검수한다. 세부물은 사이트의 가상 장면이지 실시간 해변 상태가 아니다.
 
