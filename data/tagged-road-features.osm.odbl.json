@@ -1,0 +1,1248 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseURL": "https://www.openstreetmap.org/copyright",
+  "source": "https://api.openstreetmap.org/api/0.6/map?bbox=129.1980000,35.8270000,129.2260000,35.8450000",
+  "rawSha256": "265d6e5d4dd4e99d42014e8948a59e7e0148a1d9d8b134288b8a10111f33f370",
+  "projectionOrigin": [
+    129.211,
+    35.832
+  ],
+  "streetCrossingWays": [
+    {
+      "id": 539994236,
+      "public": true,
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        5224663685,
+        5224663686,
+        13735342839,
+        5224663687
+      ],
+      "xy": [
+        [
+          1304.861479,
+          206.327671
+        ],
+        [
+          1300.141339,
+          199.4486
+        ],
+        [
+          1297.496978,
+          195.62566
+        ],
+        [
+          1295.935631,
+          193.358567
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 153370138,
+          "node": 5224663686,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "원화로",
+            "oneway": "yes",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              1390.573083,
+              138.692736
+            ],
+            [
+              1034.342407,
+              386.850492
+            ]
+          ]
+        },
+        {
+          "id": 1499982988,
+          "node": 13735342839,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "원화로",
+            "oneway": "yes",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              1034.306306,
+              380.160346
+            ],
+            [
+              1387.739194,
+              136.581228
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 539994237,
+      "public": true,
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        3756931681,
+        5224663689,
+        5224663690
+      ],
+      "xy": [
+        [
+          994.325006,
+          420.556828
+        ],
+        [
+          990.191499,
+          414.27787
+        ],
+        [
+          985.561611,
+          407.076516
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 1499982987,
+          "node": 5224663689,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "원화로",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              1012.934812,
+              400.63086
+            ],
+            [
+              971.022135,
+              427.713728
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 539994238,
+      "public": true,
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        5224663691,
+        5224663692,
+        3759586196,
+        5224663693,
+        3756931682
+      ],
+      "xy": [
+        [
+          946.491848,
+          455.063314
+        ],
+        [
+          941.482904,
+          448.095337
+        ],
+        [
+          934.64186,
+          439.304796
+        ],
+        [
+          936.762764,
+          425.924503
+        ],
+        [
+          938.333136,
+          419.5233
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 1435311648,
+          "node": 5224663692,
+          "roadTags": {
+            "highway": "primary",
+            "lanes": "4",
+            "name": "원화로",
+            "oneway": "no",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              923.243128,
+              460.686593
+            ],
+            [
+              947.304109,
+              444.083472
+            ]
+          ]
+        },
+        {
+          "id": 1435311649,
+          "node": 5224663693,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "첨성로",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              913.044738,
+              424.679825
+            ],
+            [
+              971.022135,
+              427.713728
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 539994240,
+      "public": true,
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        5224663694,
+        5224663695,
+        5224663696
+      ],
+      "xy": [
+        [
+          762.090511,
+          594.889596
+        ],
+        [
+          754.897487,
+          588.68843
+        ],
+        [
+          748.832603,
+          581.175907
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 153506209,
+          "node": 5224663695,
+          "roadTags": {
+            "highway": "primary",
+            "lanes": "4",
+            "name": "원화로",
+            "oneway": "no",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              714.573232,
+              634.908229
+            ],
+            [
+              761.783657,
+              581.231473
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 539994241,
+      "public": true,
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        5224663698,
+        5224663699,
+        5224663700
+      ],
+      "xy": [
+        [
+          659.267271,
+          749.763151
+        ],
+        [
+          650.251172,
+          745.273418
+        ],
+        [
+          641.893907,
+          741.8061
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 153506209,
+          "node": 5224663699,
+          "roadTags": {
+            "highway": "primary",
+            "lanes": "4",
+            "name": "원화로",
+            "oneway": "no",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              638.87049,
+              769.355723
+            ],
+            [
+              681.532252,
+              681.316952
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 539994242,
+      "public": true,
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        5224663701,
+        5224663702,
+        10828183474,
+        5224663703
+      ],
+      "xy": [
+        [
+          554.575831,
+          978.839543
+        ],
+        [
+          564.196613,
+          978.017166
+        ],
+        [
+          573.40224,
+          979.550788
+        ],
+        [
+          583.095223,
+          981.173315
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 1308525816,
+          "node": 5224663702,
+          "roadTags": {
+            "highway": "primary",
+            "lanes": "4",
+            "name": "원화로",
+            "oneway": "yes",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              562.788694,
+              985.085161
+            ],
+            [
+              569.719989,
+              951.81224
+            ]
+          ]
+        },
+        {
+          "id": 1164294719,
+          "node": 10828183474,
+          "roadTags": {
+            "highway": "primary",
+            "name": "원화로",
+            "oneway": "yes"
+          },
+          "axisNeighbourXY": [
+            [
+              580.649414,
+              936.953892
+            ],
+            [
+              572.283124,
+              986.118689
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 539994243,
+      "public": true,
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        5224663701,
+        10828183475,
+        2122131965,
+        5224663705
+      ],
+      "xy": [
+        [
+          554.575831,
+          978.839543
+        ],
+        [
+          554.15165,
+          984.962916
+        ],
+        [
+          553.772594,
+          990.441724
+        ],
+        [
+          553.07766,
+          997.365247
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 1308525817,
+          "node": 10828183475,
+          "roadTags": {
+            "highway": "primary",
+            "lanes": "4",
+            "name": "태종로",
+            "oneway": "yes",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              536.426306,
+              987.630084
+            ],
+            [
+              555.045137,
+              984.829558
+            ]
+          ]
+        },
+        {
+          "id": 1435074284,
+          "node": 2122131965,
+          "roadTags": {
+            "highway": "primary",
+            "lanes": "4",
+            "name": "태종로",
+            "oneway": "yes",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              561.786905,
+              990.108328
+            ],
+            [
+              535.153763,
+              993.253363
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1164294722,
+      "public": true,
+      "tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "yes",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        10828183465,
+        10828183472,
+        10828183466
+      ],
+      "xy": [
+        [
+          580.649414,
+          1082.714623
+        ],
+        [
+          581.073595,
+          1090.349392
+        ],
+        [
+          581.362399,
+          1095.472577
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 1164294653,
+          "node": 10828183472,
+          "roadTags": {
+            "highway": "tertiary",
+            "lanes": "2",
+            "name": "원효로",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              579.331746,
+              1090.404958
+            ],
+            [
+              604.511843,
+              1089.627034
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1164614198,
+      "public": true,
+      "tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "yes",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        529792225,
+        10831436517,
+        10831436506
+      ],
+      "xy": [
+        [
+          -790.519652,
+          811.196921
+        ],
+        [
+          -800.997821,
+          807.829621
+        ],
+        [
+          -809.97782,
+          804.940189
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 1164294693,
+          "node": 529792225,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "강변로",
+            "oneway": "yes",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              -785.709261,
+              800.561588
+            ],
+            [
+              -817.197919,
+              887.055624
+            ]
+          ]
+        },
+        {
+          "id": 1164614200,
+          "node": 10831436517,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "강변로",
+            "oneway": "yes",
+            "surface": "asphalt"
+          },
+          "axisNeighbourXY": [
+            [
+              -829.59844,
+              887.155643
+            ],
+            [
+              -768.390047,
+              717.3904
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1167540443,
+      "public": true,
+      "tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "yes",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        10857999951,
+        10857999952
+      ],
+      "xy": [
+        [
+          -376.880161,
+          1409.976137
+        ],
+        [
+          -376.871135,
+          1416.266208
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 1164294688,
+          "node": 10857999951,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "화랑로",
+            "oneway": "yes"
+          },
+          "axisNeighbourXY": [
+            [
+              -399.930328,
+              1410.85408
+            ],
+            [
+              -364.551841,
+              1409.498269
+            ]
+          ]
+        },
+        {
+          "id": 1436584750,
+          "node": 10857999952,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "화랑로",
+            "oneway": "yes"
+          },
+          "axisNeighbourXY": [
+            [
+              -364.651117,
+              1415.932812
+            ],
+            [
+              -396.861785,
+              1416.821868
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1167540444,
+      "public": true,
+      "tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "yes",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        10857999953,
+        10857999954
+      ],
+      "xy": [
+        [
+          -364.786494,
+          1427.312729
+        ],
+        [
+          -358.523058,
+          1427.312729
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 1436584749,
+          "node": 10857999953,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "금성로",
+            "oneway": "yes"
+          },
+          "axisNeighbourXY": [
+            [
+              -365.039198,
+              1448.216658
+            ],
+            [
+              -364.651117,
+              1415.932812
+            ]
+          ]
+        },
+        {
+          "id": 1164294680,
+          "node": 10857999954,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "금성로",
+            "oneway": "yes"
+          },
+          "axisNeighbourXY": [
+            [
+              -358.441832,
+              1415.866133
+            ],
+            [
+              -358.66746,
+              1447.605432
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1167540445,
+      "public": true,
+      "tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "yes",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        10857999955,
+        10857999956
+      ],
+      "xy": [
+        [
+          -345.987161,
+          1415.077096
+        ],
+        [
+          -345.960085,
+          1408.964836
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 1164294684,
+          "node": 10857999955,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "화랑로",
+            "oneway": "yes"
+          },
+          "axisNeighbourXY": [
+            [
+              -316.384753,
+              1413.198965
+            ],
+            [
+              -358.441832,
+              1415.866133
+            ]
+          ]
+        },
+        {
+          "id": 1328483206,
+          "node": 10857999956,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "화랑로",
+            "oneway": "yes"
+          },
+          "axisNeighbourXY": [
+            [
+              -358.31548,
+              1409.39825
+            ],
+            [
+              -311.944392,
+              1407.786836
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1167540446,
+      "public": true,
+      "tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "yes",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "nodes": [
+        10857999957,
+        10857999958
+      ],
+      "xy": [
+        [
+          -364.181811,
+          1398.940729
+        ],
+        [
+          -358.27938,
+          1398.573994
+        ]
+      ],
+      "hostOSMWays": [
+        {
+          "id": 1164294682,
+          "node": 10857999957,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "금성로",
+            "oneway": "yes"
+          },
+          "axisNeighbourXY": [
+            [
+              -364.380364,
+              1404.530669
+            ],
+            [
+              -363.920082,
+              1391.417093
+            ]
+          ]
+        },
+        {
+          "id": 1328473921,
+          "node": 10857999958,
+          "roadTags": {
+            "highway": "tertiary",
+            "name": "금성로",
+            "oneway": "yes"
+          },
+          "axisNeighbourXY": [
+            [
+              -357.503219,
+              1386.505058
+            ],
+            [
+              -358.31548,
+              1409.39825
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "crossingNodes": [
+    {
+      "id": 436597955,
+      "xy": [
+        -109.772585,
+        -628.195856
+      ],
+      "tags": {
+        "crossing:markings": "yes",
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 3076736293,
+      "xy": [
+        -335.38264,
+        805.351378
+      ],
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 3076736295,
+      "xy": [
+        -367.250353,
+        800.139287
+      ],
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 3076736298,
+      "xy": [
+        -333.884469,
+        768.822289
+      ],
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 3076736299,
+      "xy": [
+        -366.68177,
+        760.998596
+      ],
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 8954116260,
+      "xy": [
+        435.850322,
+        -381.038288
+      ],
+      "tags": {
+        "crossing": "marked",
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 10828183471,
+      "xy": [
+        577.147666,
+        1016.068763
+      ],
+      "tags": {
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 10828183472,
+      "xy": [
+        581.073595,
+        1090.349392
+      ],
+      "tags": {
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 10828183473,
+      "xy": [
+        550.5055,
+        971.615963
+      ],
+      "tags": {
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 10828183474,
+      "xy": [
+        573.40224,
+        979.550788
+      ],
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 10828183475,
+      "xy": [
+        554.15165,
+        984.962916
+      ],
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 10831436517,
+      "xy": [
+        -800.997821,
+        807.829621
+      ],
+      "tags": {
+        "crossing": "uncontrolled",
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 12203240874,
+      "xy": [
+        -356.185551,
+        961.991932
+      ],
+      "tags": {
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 12203446585,
+      "xy": [
+        -360.634937,
+        1141.614583
+      ],
+      "tags": {
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 12290932614,
+      "xy": [
+        960.634218,
+        445.005868
+      ],
+      "tags": {
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 12311524252,
+      "xy": [
+        753.615919,
+        576.452797
+      ],
+      "tags": {
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 13192563308,
+      "xy": [
+        924.614947,
+        439.727098
+      ],
+      "tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "yes",
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 13192563310,
+      "xy": [
+        806.259468,
+        531.966658
+      ],
+      "tags": {
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 13325814190,
+      "xy": [
+        1625.695618,
+        -22.570909
+      ],
+      "tags": {
+        "highway": "crossing"
+      }
+    },
+    {
+      "id": 13462741408,
+      "xy": [
+        1031.309965,
+        427.647049
+      ],
+      "tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "yes",
+        "highway": "crossing"
+      }
+    }
+  ],
+  "bollards": [
+    {
+      "id": 529815672,
+      "xy": [
+        640.702591,
+        -90.472561
+      ],
+      "tags": {
+        "barrier": "bollard",
+        "bollard": "fixed"
+      },
+      "pedestrianHost": [
+        {
+          "id": 42437240,
+          "highway": "footway",
+          "public": true,
+          "nodeXY": [
+            640.702591,
+            -90.472561
+          ]
+        }
+      ],
+      "motorOrUnclearHost": [
+        277272507
+      ]
+    },
+    {
+      "id": 903876985,
+      "xy": [
+        504.648844,
+        319.26001
+      ],
+      "tags": {
+        "barrier": "bollard",
+        "bicycle": "yes",
+        "bollard": "fixed",
+        "foot": "yes"
+      },
+      "pedestrianHost": [
+        {
+          "id": 42437238,
+          "highway": "footway",
+          "public": true,
+          "nodeXY": [
+            504.648844,
+            319.26001
+          ]
+        }
+      ],
+      "motorOrUnclearHost": []
+    },
+    {
+      "id": 3756799330,
+      "xy": [
+        -285.735431,
+        920.806412
+      ],
+      "tags": {
+        "barrier": "bollard",
+        "bicycle": "yes",
+        "bollard": "fixed",
+        "foot": "yes"
+      },
+      "pedestrianHost": [
+        {
+          "id": 372148538,
+          "highway": "path",
+          "public": true,
+          "nodeXY": [
+            -285.735431,
+            920.806412
+          ]
+        }
+      ],
+      "motorOrUnclearHost": [
+        303318787
+      ]
+    },
+    {
+      "id": 5750035740,
+      "xy": [
+        -82.164731,
+        980.562089
+      ],
+      "tags": {
+        "barrier": "bollard",
+        "bicycle": "yes",
+        "foot": "yes"
+      },
+      "pedestrianHost": [],
+      "motorOrUnclearHost": []
+    },
+    {
+      "id": 5750035782,
+      "xy": [
+        -91.866739,
+        979.261844
+      ],
+      "tags": {
+        "barrier": "bollard",
+        "bicycle": "yes",
+        "foot": "yes"
+      },
+      "pedestrianHost": [],
+      "motorOrUnclearHost": []
+    },
+    {
+      "id": 5750035914,
+      "xy": [
+        -275.103835,
+        975.550036
+      ],
+      "tags": {
+        "barrier": "bollard",
+        "bicycle": "yes",
+        "foot": "yes"
+      },
+      "pedestrianHost": [],
+      "motorOrUnclearHost": []
+    },
+    {
+      "id": 13473114009,
+      "xy": [
+        -833.695846,
+        -393.99628
+      ],
+      "tags": {
+        "barrier": "bollard"
+      },
+      "pedestrianHost": [
+        {
+          "id": 1205921154,
+          "highway": "cycleway",
+          "public": true,
+          "nodeXY": [
+            -833.695846,
+            -393.99628
+          ]
+        }
+      ],
+      "motorOrUnclearHost": []
+    },
+    {
+      "id": 13473114010,
+      "xy": [
+        -811.710643,
+        -416.967264
+      ],
+      "tags": {
+        "barrier": "bollard"
+      },
+      "pedestrianHost": [],
+      "motorOrUnclearHost": [
+        277265762
+      ]
+    },
+    {
+      "id": 13473114024,
+      "xy": [
+        -822.685194,
+        -106.44223
+      ],
+      "tags": {
+        "barrier": "bollard"
+      },
+      "pedestrianHost": [],
+      "motorOrUnclearHost": [
+        277265762
+      ]
+    }
+  ]
+}

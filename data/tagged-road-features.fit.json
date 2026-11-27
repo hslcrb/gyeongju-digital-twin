@@ -1,0 +1,7214 @@
+{
+  "provenance": {
+    "publicSnapshotSHA256": "265d6e5d4dd4e99d42014e8948a59e7e0148a1d9d8b134288b8a10111f33f370",
+    "roadAsset": "road-network-central.glb",
+    "roadSHA256": "7f6e98440fdeb6695ec8efd99f39da890936935a577ddef39116c8ea410aec4c",
+    "coordinateUnit": "metres in evidence; kilometres +Z up in Blender"
+  },
+  "model": {
+    "visualOnly": true,
+    "offsetM": [
+      -0.004,
+      0.01
+    ],
+    "bollardStylesApproximate": true
+  },
+  "crossings": [
+    {
+      "id": 539994236,
+      "highwayNames": [
+        "원화로"
+      ],
+      "sourceTags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "sourceWays": [
+        153370138,
+        1499982988
+      ],
+      "walkAxis": [
+        -0.566942,
+        -0.823757
+      ],
+      "hostAxis": [
+        -0.820532,
+        0.5716
+      ],
+      "crossingLengthM": 15.744,
+      "pavementCentreRunM": [
+        5.14,
+        15.26
+      ],
+      "gridShape": [
+        3,
+        8
+      ],
+      "strips": [
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1302.887856,
+              200.756003,
+              111.783521
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1302.530338,
+              201.005057,
+              111.787589
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2401,
+            "xyz": [
+              1302.172821,
+              201.254111,
+              111.798798
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1301.815303,
+              201.503166,
+              111.80251
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1301.457785,
+              201.75222,
+              111.808166
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1301.100268,
+              202.001274,
+              111.813822
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.74275,
+              202.250329,
+              111.806586
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.385232,
+              202.499383,
+              111.810208
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1302.7747,
+              200.591091,
+              111.793949
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1302.417183,
+              200.840145,
+              111.798016
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2401,
+            "xyz": [
+              1302.059665,
+              201.0892,
+              111.808214
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1301.702147,
+              201.338254,
+              111.812129
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1301.34463,
+              201.587308,
+              111.817785
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.987112,
+              201.836363,
+              111.823441
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.629594,
+              202.085417,
+              111.817011
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.272077,
+              202.334471,
+              111.820632
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1302.661545,
+              200.42618,
+              111.804376
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1302.304027,
+              200.675234,
+              111.808444
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2401,
+            "xyz": [
+              1301.94651,
+              200.924288,
+              111.81763
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1301.588992,
+              201.173343,
+              111.821747
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1301.231474,
+              201.422397,
+              111.827404
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.873956,
+              201.671451,
+              111.83306
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.516439,
+              201.920505,
+              111.827436
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.158921,
+              202.16956,
+              111.831057
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1302.401287,
+              200.046883,
+              111.82836
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1302.043769,
+              200.295937,
+              111.832427
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2401,
+            "xyz": [
+              1301.686252,
+              200.544992,
+              111.839288
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1301.328734,
+              200.794046,
+              111.84387
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.971216,
+              201.0431,
+              111.849526
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.613699,
+              201.292155,
+              111.855182
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.256181,
+              201.541209,
+              111.851413
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.898663,
+              201.790263,
+              111.855034
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1302.288131,
+              199.881972,
+              111.838787
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.930614,
+              200.131026,
+              111.842855
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2401,
+            "xyz": [
+              1301.573096,
+              200.38008,
+              111.848705
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1301.215578,
+              200.629135,
+              111.853489
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.858061,
+              200.878189,
+              111.859145
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.500543,
+              201.127243,
+              111.864801
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.143025,
+              201.376297,
+              111.861838
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.785508,
+              201.625352,
+              111.865459
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1302.174976,
+              199.71706,
+              111.849215
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.817458,
+              199.966114,
+              111.853282
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2401,
+            "xyz": [
+              1301.45994,
+              200.215169,
+              111.858121
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1301.102423,
+              200.464223,
+              111.863107
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.744905,
+              200.713277,
+              111.868763
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.387387,
+              200.962332,
+              111.874419
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.02987,
+              201.211386,
+              111.872263
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.672352,
+              201.46044,
+              111.875884
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.914718,
+              199.337764,
+              111.873198
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.5572,
+              199.586818,
+              111.877265
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.199683,
+              199.835872,
+              111.881333
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.842165,
+              200.084927,
+              111.885376
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.484647,
+              200.333981,
+              111.890886
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.127129,
+              200.583035,
+              111.896542
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.769612,
+              200.832089,
+              111.89624
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.412094,
+              201.081144,
+              111.899861
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.801562,
+              199.172852,
+              111.883625
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.444045,
+              199.421906,
+              111.887693
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.086527,
+              199.670961,
+              111.89176
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.729009,
+              199.920015,
+              111.895801
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.371492,
+              200.169069,
+              111.900505
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.013974,
+              200.418124,
+              111.906161
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.656456,
+              200.667178,
+              111.906664
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.298939,
+              200.916232,
+              111.910285
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.688407,
+              199.007941,
+              111.894053
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.330889,
+              199.256995,
+              111.89812
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1300.973371,
+              199.506049,
+              111.902188
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.615854,
+              199.755103,
+              111.906226
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1300.258336,
+              200.004158,
+              111.910123
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2400,
+            "xyz": [
+              1299.900818,
+              200.253212,
+              111.915779
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.543301,
+              200.502266,
+              111.917089
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.185783,
+              200.751321,
+              111.92071
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8610,
+            "xyz": [
+              1301.428149,
+              198.628644,
+              111.918036
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1301.070631,
+              198.877698,
+              111.922104
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8611,
+            "xyz": [
+              1300.713113,
+              199.126753,
+              111.926171
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1300.355596,
+              199.375807,
+              111.930203
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.998078,
+              199.624861,
+              111.933824
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2402,
+            "xyz": [
+              1299.64056,
+              199.873916,
+              111.93787
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1299.283043,
+              200.12297,
+              111.941066
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8612,
+            "xyz": [
+              1298.925525,
+              200.372024,
+              111.944687
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1301.314568,
+              198.464026,
+              111.928254
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.95705,
+              198.71308,
+              111.932347
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.599532,
+              198.962134,
+              111.936441
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1300.242015,
+              199.211189,
+              111.940532
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8674,
+            "xyz": [
+              1299.884497,
+              199.460243,
+              111.94447
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8674,
+            "xyz": [
+              1299.526979,
+              199.709297,
+              111.948097
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8674,
+            "xyz": [
+              1299.169462,
+              199.958351,
+              111.951724
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8674,
+            "xyz": [
+              1298.811944,
+              200.207406,
+              111.955351
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1301.200792,
+              198.299541,
+              111.937905
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.843275,
+              198.548595,
+              111.941999
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.485757,
+              198.79765,
+              111.946092
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1300.128239,
+              199.046704,
+              111.950185
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1299.770722,
+              199.295758,
+              111.954248
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1299.413204,
+              199.544813,
+              111.958312
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1299.055686,
+              199.793867,
+              111.962375
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.698169,
+              200.042921,
+              111.966439
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.939109,
+              197.921227,
+              111.960103
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.581591,
+              198.170281,
+              111.964197
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.224074,
+              198.419335,
+              111.96829
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.866556,
+              198.66839,
+              111.972384
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1299.509038,
+              198.917444,
+              111.976448
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1299.151521,
+              199.166498,
+              111.980512
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.794003,
+              199.415552,
+              111.984575
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.436485,
+              199.664607,
+              111.988639
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.825334,
+              197.756742,
+              111.969754
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.467816,
+              198.005796,
+              111.973848
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.110298,
+              198.254851,
+              111.977942
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.752781,
+              198.503905,
+              111.982035
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1299.395263,
+              198.752959,
+              111.986101
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1299.037745,
+              199.002014,
+              111.990164
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.680228,
+              199.251068,
+              111.994228
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.32271,
+              199.500122,
+              111.998291
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.711558,
+              197.592258,
+              111.979406
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.354041,
+              197.841312,
+              111.983499
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.996523,
+              198.090366,
+              111.987593
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.639005,
+              198.339421,
+              111.991687
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1299.281488,
+              198.588475,
+              111.995753
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.92397,
+              198.837529,
+              111.999816
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.566452,
+              199.086583,
+              112.00388
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.208935,
+              199.335638,
+              112.007943
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.449875,
+              197.213943,
+              112.001604
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.092357,
+              197.462997,
+              112.005697
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.73484,
+              197.712052,
+              112.009791
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.377322,
+              197.961106,
+              112.013885
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1299.019804,
+              198.21016,
+              112.017953
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.662286,
+              198.459215,
+              112.022017
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.304769,
+              198.708269,
+              112.02608
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1297.947251,
+              198.957323,
+              112.030144
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.336099,
+              197.049459,
+              112.011255
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.978582,
+              197.298513,
+              112.015349
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.621064,
+              197.547567,
+              112.019442
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.263546,
+              197.796622,
+              112.023536
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.906029,
+              198.045676,
+              112.027606
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.548511,
+              198.29473,
+              112.031669
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.190993,
+              198.543784,
+              112.035733
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1297.833476,
+              198.792839,
+              112.039796
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1300.222324,
+              196.884974,
+              112.020906
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.864806,
+              197.134028,
+              112.025
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.507289,
+              197.383083,
+              112.029094
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.149771,
+              197.632137,
+              112.033187
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.792253,
+              197.881191,
+              112.037258
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.434736,
+              198.130246,
+              112.041321
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.077218,
+              198.3793,
+              112.045385
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1297.7197,
+              198.628354,
+              112.049448
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.960641,
+              196.50666,
+              112.043104
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.603123,
+              196.755714,
+              112.047198
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.245605,
+              197.004768,
+              112.051292
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1298.888088,
+              197.253823,
+              112.055385
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.53057,
+              197.502877,
+              112.059458
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.173052,
+              197.751931,
+              112.063522
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1297.815535,
+              198.000986,
+              112.067585
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1297.458017,
+              198.25004,
+              112.071649
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.846865,
+              196.342175,
+              112.052756
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.489348,
+              196.591229,
+              112.056849
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.13183,
+              196.840284,
+              112.060943
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1298.774312,
+              197.089338,
+              112.065037
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.416795,
+              197.338392,
+              112.06911
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.059277,
+              197.587447,
+              112.073174
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1297.701759,
+              197.836501,
+              112.077237
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1297.344242,
+              198.085555,
+              112.081301
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.73309,
+              196.177691,
+              112.062407
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.375572,
+              196.426745,
+              112.066501
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1299.018055,
+              196.675799,
+              112.070594
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8676,
+            "xyz": [
+              1298.660537,
+              196.924854,
+              112.074688
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1298.303019,
+              197.173908,
+              112.078763
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1297.945502,
+              197.422962,
+              112.082826
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1297.587984,
+              197.672016,
+              112.08689
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8675,
+            "xyz": [
+              1297.230466,
+              197.921071,
+              112.090953
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1299.471407,
+              195.799376,
+              112.073098
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1299.113889,
+              196.04843,
+              112.077165
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.756371,
+              196.297485,
+              112.081232
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.398853,
+              196.546539,
+              112.0853
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.041336,
+              196.795593,
+              112.089367
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2403,
+            "xyz": [
+              1297.683818,
+              197.044648,
+              112.093018
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1297.3263,
+              197.293702,
+              112.096602
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1296.968783,
+              197.542756,
+              112.100212
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1299.357631,
+              195.634892,
+              112.083532
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1299.000113,
+              195.883946,
+              112.0876
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.642596,
+              196.133,
+              112.091667
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.285078,
+              196.382055,
+              112.095734
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1297.92756,
+              196.631109,
+              112.099802
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1297.570043,
+              196.880163,
+              112.103422
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1297.212525,
+              197.129218,
+              112.107033
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1296.855007,
+              197.378272,
+              112.110644
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1299.243856,
+              195.470407,
+              112.093967
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.886338,
+              195.719461,
+              112.098034
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.52882,
+              195.968516,
+              112.102102
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.171303,
+              196.21757,
+              112.106169
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1297.813785,
+              196.466624,
+              112.110237
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1297.456267,
+              196.715679,
+              112.113853
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1297.09875,
+              196.964733,
+              112.117464
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1296.741232,
+              197.213787,
+              112.121075
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.982172,
+              195.092093,
+              112.117967
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.624655,
+              195.341147,
+              112.122034
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.267137,
+              195.590201,
+              112.126102
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1297.909619,
+              195.839256,
+              112.130169
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1297.552102,
+              196.08831,
+              112.134234
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1297.194584,
+              196.337364,
+              112.137845
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1296.837066,
+              196.586419,
+              112.141456
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1296.479549,
+              196.835473,
+              112.145066
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16528,
+            "xyz": [
+              1298.868397,
+              194.927608,
+              112.128402
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16528,
+            "xyz": [
+              1298.510879,
+              195.176662,
+              112.132469
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1298.153362,
+              195.425717,
+              112.136537
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16529,
+            "xyz": [
+              1297.795844,
+              195.674771,
+              112.140604
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1297.438326,
+              195.923825,
+              112.144665
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1297.080809,
+              196.17288,
+              112.148276
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1296.723291,
+              196.421934,
+              112.151887
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16530,
+            "xyz": [
+              1296.365773,
+              196.670988,
+              112.155498
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1298.754622,
+              194.763124,
+              112.138118
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1298.397104,
+              195.012178,
+              112.142243
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1298.039586,
+              195.261232,
+              112.146369
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.682069,
+              195.510287,
+              112.150495
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1297.324551,
+              195.759341,
+              112.154619
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.967033,
+              196.008395,
+              112.158694
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16476,
+            "xyz": [
+              1296.609516,
+              196.257449,
+              112.162318
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16476,
+            "xyz": [
+              1296.251998,
+              196.506504,
+              112.165929
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1298.493691,
+              194.38429,
+              112.158122
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1298.136173,
+              194.633344,
+              112.162248
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.778656,
+              194.882398,
+              112.166374
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.421138,
+              195.131453,
+              112.170499
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1297.06362,
+              195.380507,
+              112.174623
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.706103,
+              195.629561,
+              112.178697
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.348585,
+              195.878615,
+              112.182772
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1295.991067,
+              196.12767,
+              112.186846
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1298.380251,
+              194.219574,
+              112.16682
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1298.022733,
+              194.468628,
+              112.170945
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.665216,
+              194.717682,
+              112.175071
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.307698,
+              194.966736,
+              112.179197
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.95018,
+              195.215791,
+              112.18332
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.592663,
+              195.464845,
+              112.187395
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.235145,
+              195.713899,
+              112.191469
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1295.877627,
+              195.962954,
+              112.195543
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1298.266811,
+              194.054857,
+              112.175517
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.909293,
+              194.303912,
+              112.179643
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.551776,
+              194.552966,
+              112.183768
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.194258,
+              194.80202,
+              112.187894
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.83674,
+              195.051075,
+              112.192017
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.479223,
+              195.300129,
+              112.196092
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.121705,
+              195.549183,
+              112.200166
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1295.764187,
+              195.798238,
+              112.20424
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1298.005899,
+              193.676011,
+              112.195521
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.648382,
+              193.925065,
+              112.199647
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.290864,
+              194.174119,
+              112.203773
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1296.933346,
+              194.423174,
+              112.207898
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.575829,
+              194.672228,
+              112.212021
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.218311,
+              194.921282,
+              112.216095
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1295.860793,
+              195.170336,
+              112.220169
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1295.503276,
+              195.419391,
+              112.224244
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.892459,
+              193.511295,
+              112.204219
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.534942,
+              193.760349,
+              112.208344
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.177424,
+              194.009403,
+              112.21247
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1296.819906,
+              194.258457,
+              112.216596
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.462389,
+              194.507512,
+              112.220718
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.104871,
+              194.756566,
+              112.224792
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1295.747353,
+              195.00562,
+              112.228867
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1295.389836,
+              195.254675,
+              112.232941
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.779019,
+              193.346578,
+              112.212916
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.421502,
+              193.595633,
+              112.217042
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1297.063984,
+              193.844687,
+              112.221168
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16478,
+            "xyz": [
+              1296.706466,
+              194.093741,
+              112.225293
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1296.348949,
+              194.342796,
+              112.229415
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1295.991431,
+              194.59185,
+              112.233489
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1295.633913,
+              194.840904,
+              112.237564
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16477,
+            "xyz": [
+              1295.276396,
+              195.089959,
+              112.241638
+            ]
+          }
+        ]
+      ],
+      "paintWidthM": 0.4,
+      "approxRunSpacingM": 0.86,
+      "approxStripeLengthM": 3.05
+    },
+    {
+      "id": 539994237,
+      "highwayNames": [
+        "원화로"
+      ],
+      "sourceTags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "sourceWays": [
+        1499982987
+      ],
+      "walkAxis": [
+        -0.54504,
+        -0.83841
+      ],
+      "hostAxis": [
+        -0.839909,
+        0.542727
+      ],
+      "crossingLengthM": 16.079,
+      "pavementCentreRunM": [
+        4.26,
+        11.08
+      ],
+      "gridShape": [
+        3,
+        8
+      ],
+      "strips": [
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.917056,
+              415.64476,
+              96.18994
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.551096,
+              415.881234,
+              96.201838
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.185135,
+              416.117708,
+              96.213737
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.819175,
+              416.354182,
+              96.225635
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              991.453215,
+              416.590656,
+              96.23588
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              991.087254,
+              416.82713,
+              96.245922
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.721294,
+              417.063604,
+              96.255964
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.355334,
+              417.300078,
+              96.266006
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.807084,
+              415.477709,
+              96.182974
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.441124,
+              415.714183,
+              96.194872
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.075164,
+              415.950657,
+              96.206771
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.709203,
+              416.187131,
+              96.218669
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              991.343243,
+              416.423605,
+              96.228919
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.977282,
+              416.660079,
+              96.238961
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.611322,
+              416.896553,
+              96.249003
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.245362,
+              417.133027,
+              96.259045
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.697113,
+              415.310657,
+              96.176008
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.331152,
+              415.547131,
+              96.187906
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.965192,
+              415.783605,
+              96.199805
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.599231,
+              416.020079,
+              96.211703
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              991.233271,
+              416.256553,
+              96.221958
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.867311,
+              416.493027,
+              96.232
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.50135,
+              416.729501,
+              96.242042
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.13539,
+              416.965975,
+              96.252084
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.444177,
+              414.926439,
+              96.159986
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.078217,
+              415.162913,
+              96.171885
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.712257,
+              415.399387,
+              96.183783
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.346296,
+              415.635861,
+              96.195682
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.980336,
+              415.872335,
+              96.205947
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.614375,
+              416.108809,
+              96.21599
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.248415,
+              416.345283,
+              96.226032
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.882455,
+              416.581757,
+              96.236074
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.334206,
+              414.759388,
+              96.15302
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.968245,
+              414.995861,
+              96.164919
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.602285,
+              415.232335,
+              96.176817
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.236324,
+              415.468809,
+              96.188716
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.870364,
+              415.705283,
+              96.198986
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.504404,
+              415.941757,
+              96.209029
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.138443,
+              416.178231,
+              96.219071
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.772483,
+              416.414705,
+              96.229113
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              992.224234,
+              414.592336,
+              96.146054
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.858273,
+              414.82881,
+              96.157953
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.492313,
+              415.065284,
+              96.169851
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.126353,
+              415.301758,
+              96.18175
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.760392,
+              415.538232,
+              96.192025
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.394432,
+              415.774706,
+              96.202068
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.028471,
+              416.01118,
+              96.21211
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.662511,
+              416.247654,
+              96.222152
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.971299,
+              414.208118,
+              96.130033
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.605338,
+              414.444592,
+              96.141931
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.239378,
+              414.681066,
+              96.15383
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              990.873417,
+              414.91754,
+              96.165728
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.507457,
+              415.154013,
+              96.176015
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.141497,
+              415.390487,
+              96.186057
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.775536,
+              415.626961,
+              96.1961
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.409576,
+              415.863435,
+              96.206142
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.861327,
+              414.041066,
+              96.123067
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.495366,
+              414.27754,
+              96.134965
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.129406,
+              414.514014,
+              96.146864
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              990.763446,
+              414.750488,
+              96.158762
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.397485,
+              414.986962,
+              96.169054
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.031525,
+              415.223436,
+              96.179096
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.665564,
+              415.45991,
+              96.189139
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.299604,
+              415.696384,
+              96.199181
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.751355,
+              413.874015,
+              96.116101
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.385394,
+              414.110489,
+              96.127999
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.019434,
+              414.346963,
+              96.139898
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              990.653474,
+              414.583437,
+              96.151796
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.287513,
+              414.819911,
+              96.162093
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.921553,
+              415.056384,
+              96.172135
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.555593,
+              415.292858,
+              96.182178
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.189632,
+              415.529332,
+              96.19222
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16443,
+            "xyz": [
+              991.49842,
+              413.489796,
+              96.100293
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              991.132459,
+              413.72627,
+              96.111978
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              990.766499,
+              413.962744,
+              96.123876
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16442,
+            "xyz": [
+              990.400539,
+              414.199218,
+              96.135775
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              990.034578,
+              414.435692,
+              96.146083
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.668618,
+              414.672166,
+              96.156125
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              989.302657,
+              414.90864,
+              96.166167
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16441,
+            "xyz": [
+              988.936697,
+              415.145114,
+              96.17621
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              991.389831,
+              413.321845,
+              96.094197
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              991.023871,
+              413.558319,
+              96.105737
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.65791,
+              413.794793,
+              96.117277
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16443,
+            "xyz": [
+              990.29195,
+              414.031267,
+              96.128799
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16446,
+            "xyz": [
+              989.92599,
+              414.267741,
+              96.139084
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16446,
+            "xyz": [
+              989.560029,
+              414.504215,
+              96.149126
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16446,
+            "xyz": [
+              989.194069,
+              414.740689,
+              96.159168
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16446,
+            "xyz": [
+              988.828108,
+              414.977163,
+              96.16921
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              991.281672,
+              413.153614,
+              96.087175
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.915712,
+              413.390088,
+              96.098715
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.549752,
+              413.626562,
+              96.110255
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.183791,
+              413.863036,
+              96.121795
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              989.817831,
+              414.09951,
+              96.132073
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              989.45187,
+              414.335984,
+              96.142115
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              989.08591,
+              414.572458,
+              96.152157
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.71995,
+              414.808932,
+              96.162199
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              991.032907,
+              412.766683,
+              96.071023
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.666946,
+              413.003157,
+              96.082563
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.300986,
+              413.239631,
+              96.094103
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.935026,
+              413.476105,
+              96.105643
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              989.569065,
+              413.712579,
+              96.115947
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              989.203105,
+              413.949052,
+              96.125989
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.837145,
+              414.185526,
+              96.136032
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.471184,
+              414.422,
+              96.146074
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.924748,
+              412.598452,
+              96.064001
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.558788,
+              412.834926,
+              96.07554
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.192827,
+              413.0714,
+              96.08708
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.826867,
+              413.307874,
+              96.09862
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              989.460906,
+              413.544348,
+              96.108936
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              989.094946,
+              413.780822,
+              96.118978
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.728986,
+              414.017295,
+              96.129021
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.363025,
+              414.253769,
+              96.139063
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.816589,
+              412.430221,
+              96.056978
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.450629,
+              412.666695,
+              96.068518
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.084668,
+              412.903169,
+              96.080058
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.718708,
+              413.139643,
+              96.091598
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              989.352748,
+              413.376117,
+              96.101925
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.986787,
+              413.612591,
+              96.111967
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.620827,
+              413.849065,
+              96.122009
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.254866,
+              414.085538,
+              96.132052
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.567824,
+              412.04329,
+              96.040826
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.201863,
+              412.279764,
+              96.052366
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.835903,
+              412.516237,
+              96.063906
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.469942,
+              412.752711,
+              96.075446
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              989.103982,
+              412.989185,
+              96.0858
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.738022,
+              413.225659,
+              96.095842
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.372061,
+              413.462133,
+              96.105884
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.006101,
+              413.698607,
+              96.115926
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.459665,
+              411.875059,
+              96.033804
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.093704,
+              412.111533,
+              96.045344
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.727744,
+              412.348007,
+              96.056884
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.361784,
+              412.58448,
+              96.068424
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.995823,
+              412.820954,
+              96.078788
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.629863,
+              413.057428,
+              96.088831
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.263902,
+              413.293902,
+              96.098873
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              987.897942,
+              413.530376,
+              96.108915
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.351506,
+              411.706828,
+              96.026781
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.985545,
+              411.943302,
+              96.038321
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.619585,
+              412.179776,
+              96.049861
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.253625,
+              412.41625,
+              96.061401
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.887664,
+              412.652724,
+              96.071777
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.521704,
+              412.889197,
+              96.08182
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.155744,
+              413.125671,
+              96.091862
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              987.789783,
+              413.362145,
+              96.101904
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              990.10274,
+              411.319896,
+              96.01063
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.73678,
+              411.55637,
+              96.02217
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.37082,
+              411.792844,
+              96.033709
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.004859,
+              412.029318,
+              96.045249
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.638899,
+              412.265792,
+              96.055652
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.272938,
+              412.502266,
+              96.065694
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              987.906978,
+              412.73874,
+              96.075736
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              987.541018,
+              412.975214,
+              96.085779
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.994581,
+              411.151666,
+              96.003607
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.628621,
+              411.388139,
+              96.015147
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.262661,
+              411.624613,
+              96.026687
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              988.8967,
+              411.861087,
+              96.038227
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.53074,
+              412.097561,
+              96.048641
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.16478,
+              412.334035,
+              96.058683
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              987.798819,
+              412.570509,
+              96.068725
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              987.432859,
+              412.806983,
+              96.078768
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.886423,
+              410.983435,
+              95.996585
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.520462,
+              411.219909,
+              96.008125
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              989.154502,
+              411.456382,
+              96.019665
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16444,
+            "xyz": [
+              988.788541,
+              411.692856,
+              96.031204
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.422581,
+              411.92933,
+              96.04163
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              988.056621,
+              412.165804,
+              96.051672
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              987.69066,
+              412.402278,
+              96.061714
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 16445,
+            "xyz": [
+              987.3247,
+              412.638752,
+              96.071757
+            ]
+          }
+        ]
+      ],
+      "paintWidthM": 0.4,
+      "approxRunSpacingM": 0.86,
+      "approxStripeLengthM": 3.05
+    },
+    {
+      "id": 539994240,
+      "highwayNames": [
+        "원화로"
+      ],
+      "sourceTags": {
+        "crossing": "marked",
+        "crossing:markings": "zebra",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "sourceWays": [
+        153506209
+      ],
+      "walkAxis": [
+        -0.695058,
+        -0.718953
+      ],
+      "hostAxis": [
+        -0.66043,
+        0.750888
+      ],
+      "crossingLengthM": 19.152,
+      "pavementCentreRunM": [
+        3.16,
+        15.48
+      ],
+      "gridShape": [
+        3,
+        8
+      ],
+      "strips": [
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              760.424061,
+              591.439555,
+              93.892344
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              760.136303,
+              591.766727,
+              93.884008
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.848544,
+              592.0939,
+              93.875672
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.560785,
+              592.421072,
+              93.867336
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              759.273027,
+              592.748245,
+              93.859004
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.985268,
+              593.075418,
+              93.850675
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.697509,
+              593.40259,
+              93.842346
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.40975,
+              593.729763,
+              93.834017
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              760.272582,
+              591.308964,
+              93.888576
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.984824,
+              591.636136,
+              93.88024
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.697065,
+              591.963309,
+              93.871904
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.409306,
+              592.290481,
+              93.863568
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              759.121548,
+              592.617654,
+              93.855236
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.833789,
+              592.944826,
+              93.846907
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.54603,
+              593.271999,
+              93.838578
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.258271,
+              593.599171,
+              93.830249
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              760.121103,
+              591.178372,
+              93.884809
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.833345,
+              591.505545,
+              93.876472
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.545586,
+              591.832717,
+              93.868136
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.257827,
+              592.15989,
+              93.8598
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.970068,
+              592.487062,
+              93.851469
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.68231,
+              592.814235,
+              93.84314
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.394551,
+              593.141407,
+              93.834811
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.106792,
+              593.46858,
+              93.826482
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.772702,
+              590.878012,
+              93.876143
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.484943,
+              591.205185,
+              93.867807
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.197184,
+              591.532357,
+              93.859471
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.909425,
+              591.85953,
+              93.851134
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.621667,
+              592.186702,
+              93.842803
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.333908,
+              592.513875,
+              93.834474
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.046149,
+              592.841047,
+              93.826145
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.758391,
+              593.16822,
+              93.817816
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.621222,
+              590.747421,
+              93.872375
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.333464,
+              591.074593,
+              93.864039
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.045705,
+              591.401766,
+              93.855703
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.757946,
+              591.728938,
+              93.847367
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.470188,
+              592.056111,
+              93.839035
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.182429,
+              592.383283,
+              93.830706
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.89467,
+              592.710456,
+              93.822377
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.606911,
+              593.037628,
+              93.814048
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.469743,
+              590.616829,
+              93.868608
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.181985,
+              590.944002,
+              93.860271
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.894226,
+              591.271174,
+              93.851935
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.606467,
+              591.598347,
+              93.843599
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.318709,
+              591.92552,
+              93.835267
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              758.03095,
+              592.252692,
+              93.826938
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.743191,
+              592.579865,
+              93.818609
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.455432,
+              592.907037,
+              93.81028
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              759.121342,
+              590.316469,
+              93.859942
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.833583,
+              590.643642,
+              93.851606
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.545824,
+              590.970814,
+              93.84327
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.258065,
+              591.297987,
+              93.834933
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.970307,
+              591.625159,
+              93.826601
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.682548,
+              591.952332,
+              93.818272
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.394789,
+              592.279504,
+              93.809943
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.107031,
+              592.606677,
+              93.801614
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.969863,
+              590.185878,
+              93.856174
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.682104,
+              590.51305,
+              93.847838
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.394345,
+              590.840223,
+              93.839502
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.106586,
+              591.167396,
+              93.831166
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.818828,
+              591.494568,
+              93.822833
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.531069,
+              591.821741,
+              93.814504
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.24331,
+              592.148913,
+              93.806175
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.955552,
+              592.476086,
+              93.797846
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.818384,
+              590.055287,
+              93.852406
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.530625,
+              590.382459,
+              93.84407
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.242866,
+              590.709632,
+              93.835734
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.955107,
+              591.036804,
+              93.827398
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.667349,
+              591.363977,
+              93.819065
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.37959,
+              591.691149,
+              93.810736
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.091831,
+              592.018322,
+              93.802407
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.804073,
+              592.345494,
+              93.794078
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.469982,
+              589.754927,
+              93.843741
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.182223,
+              590.082099,
+              93.835405
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.894464,
+              590.409272,
+              93.827068
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.606706,
+              590.736444,
+              93.818732
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.318947,
+              591.063617,
+              93.810399
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.031188,
+              591.390789,
+              93.80207
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.743429,
+              591.717962,
+              93.793741
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.455671,
+              592.045134,
+              93.785412
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.318503,
+              589.624335,
+              93.839973
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.030744,
+              589.951508,
+              93.831637
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.742985,
+              590.27868,
+              93.823301
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.455227,
+              590.605853,
+              93.814965
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.167468,
+              590.933025,
+              93.806632
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.879709,
+              591.260198,
+              93.798303
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.59195,
+              591.58737,
+              93.789974
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.304192,
+              591.914543,
+              93.781645
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              758.167024,
+              589.493744,
+              93.836205
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.879265,
+              589.820916,
+              93.827869
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.591506,
+              590.148089,
+              93.819533
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.303748,
+              590.475261,
+              93.811197
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              757.015989,
+              590.802434,
+              93.802864
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.72823,
+              591.129606,
+              93.794535
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.440471,
+              591.456779,
+              93.786206
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.152713,
+              591.783952,
+              93.777877
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.818622,
+              589.193384,
+              93.82754
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.530863,
+              589.520556,
+              93.819203
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.243104,
+              589.847729,
+              93.810867
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.955346,
+              590.174901,
+              93.802531
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.667587,
+              590.502074,
+              93.794198
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.379828,
+              590.829246,
+              93.785869
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.09207,
+              591.156419,
+              93.77754
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.804311,
+              591.483591,
+              93.769211
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.667143,
+              589.062792,
+              93.823772
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.379384,
+              589.389965,
+              93.815436
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.091625,
+              589.717137,
+              93.8071
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.803867,
+              590.04431,
+              93.798763
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.516108,
+              590.371483,
+              93.79043
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.228349,
+              590.698655,
+              93.782101
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.940591,
+              591.025828,
+              93.773772
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.652832,
+              591.353,
+              93.765443
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.515664,
+              588.932201,
+              93.820004
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.227905,
+              589.259374,
+              93.811668
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.940146,
+              589.586546,
+              93.803332
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.652388,
+              589.913719,
+              93.794996
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.364629,
+              590.240891,
+              93.786662
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.07687,
+              590.568064,
+              93.778333
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.789112,
+              590.895236,
+              93.770004
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.501353,
+              591.222409,
+              93.761675
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.167262,
+              588.631841,
+              93.811339
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.879503,
+              588.959013,
+              93.803002
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.591745,
+              589.286186,
+              93.794666
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.303986,
+              589.613359,
+              93.78633
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              756.016227,
+              589.940531,
+              93.777996
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.728468,
+              590.267704,
+              93.769667
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.44071,
+              590.594876,
+              93.761338
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.152951,
+              590.922049,
+              93.753009
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              757.015783,
+              588.50125,
+              93.807571
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.728024,
+              588.828422,
+              93.799235
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.440266,
+              589.155595,
+              93.790899
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.152507,
+              589.482767,
+              93.782562
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.864748,
+              589.80994,
+              93.774228
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.576989,
+              590.137112,
+              93.765899
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.289231,
+              590.464285,
+              93.75757
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.001472,
+              590.791457,
+              93.749241
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.864304,
+              588.370658,
+              93.803803
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.576545,
+              588.697831,
+              93.795467
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.288786,
+              589.025003,
+              93.787131
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              756.001028,
+              589.352176,
+              93.778795
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.713269,
+              589.679348,
+              93.77046
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.42551,
+              590.006521,
+              93.762131
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.137752,
+              590.333693,
+              93.753802
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              754.849993,
+              590.660866,
+              93.745474
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8764,
+            "xyz": [
+              756.515902,
+              588.070298,
+              93.796091
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8764,
+            "xyz": [
+              756.228143,
+              588.397471,
+              93.787107
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              755.940385,
+              588.724643,
+              93.778465
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              755.652626,
+              589.051816,
+              93.770129
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.364867,
+              589.378988,
+              93.761794
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.077109,
+              589.706161,
+              93.753465
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              754.78935,
+              590.033333,
+              93.745137
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              754.501591,
+              590.360506,
+              93.736808
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8764,
+            "xyz": [
+              756.364423,
+              587.939707,
+              93.792761
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8764,
+            "xyz": [
+              756.076664,
+              588.266879,
+              93.783777
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8764,
+            "xyz": [
+              755.788906,
+              588.594052,
+              93.774792
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              755.501147,
+              588.921224,
+              93.766361
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.213388,
+              589.248397,
+              93.758027
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              754.925629,
+              589.575569,
+              93.749698
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              754.637871,
+              589.902742,
+              93.741369
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              754.350112,
+              590.229915,
+              93.73304
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8764,
+            "xyz": [
+              756.212944,
+              587.809115,
+              93.789431
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8764,
+            "xyz": [
+              755.925185,
+              588.136288,
+              93.780446
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8764,
+            "xyz": [
+              755.637427,
+              588.463461,
+              93.771462
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8765,
+            "xyz": [
+              755.349668,
+              588.790633,
+              93.762594
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              755.061909,
+              589.117806,
+              93.754259
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              754.77415,
+              589.444978,
+              93.74593
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              754.486392,
+              589.772151,
+              93.737601
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8766,
+            "xyz": [
+              754.198633,
+              590.099323,
+              93.729272
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.871385,
+              587.50213,
+              93.781274
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.583626,
+              587.829303,
+              93.772284
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.295867,
+              588.156475,
+              93.763295
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.008109,
+              588.483648,
+              93.754305
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              754.72035,
+              588.81082,
+              93.74561
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              754.432591,
+              589.137993,
+              93.738328
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8724,
+            "xyz": [
+              754.144833,
+              589.465165,
+              93.730723
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8724,
+            "xyz": [
+              753.857074,
+              589.792338,
+              93.722412
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.745754,
+              587.346512,
+              93.777833
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.457995,
+              587.673685,
+              93.768843
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.170237,
+              588.000857,
+              93.759854
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.882478,
+              588.32803,
+              93.750864
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              754.594719,
+              588.655203,
+              93.742085
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              754.306961,
+              588.982375,
+              93.734804
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              754.019202,
+              589.309548,
+              93.727522
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.731443,
+              589.63672,
+              93.720241
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.620123,
+              587.190895,
+              93.774392
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.332365,
+              587.518067,
+              93.765402
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.044606,
+              587.84524,
+              93.756412
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.756847,
+              588.172412,
+              93.747423
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              754.469089,
+              588.499585,
+              93.738561
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              754.18133,
+              588.826757,
+              93.731279
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.893571,
+              589.15393,
+              93.723998
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.605812,
+              589.481102,
+              93.716716
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.331173,
+              586.832974,
+              93.766477
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.043414,
+              587.160146,
+              93.757487
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.755655,
+              587.487319,
+              93.748498
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.467896,
+              587.814491,
+              93.739508
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.180138,
+              588.141664,
+              93.730518
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.892379,
+              588.468836,
+              93.723173
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.60462,
+              588.796009,
+              93.715892
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.316862,
+              589.123181,
+              93.70861
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.205542,
+              586.677356,
+              93.763036
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.917783,
+              587.004528,
+              93.754046
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.630024,
+              587.331701,
+              93.745057
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.342266,
+              587.658873,
+              93.736067
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.054507,
+              587.986046,
+              93.727077
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.766748,
+              588.313218,
+              93.719649
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.47899,
+              588.640391,
+              93.712367
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.191231,
+              588.967563,
+              93.705086
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              755.079911,
+              586.521738,
+              93.759595
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.792152,
+              586.84891,
+              93.750605
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.504394,
+              587.176083,
+              93.741615
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.216635,
+              587.503255,
+              93.732626
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.928876,
+              587.830428,
+              93.723636
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.641117,
+              588.157601,
+              93.716124
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.353359,
+              588.484773,
+              93.708843
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.0656,
+              588.811946,
+              93.701561
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.79096,
+              586.163817,
+              93.75168
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.503202,
+              586.490989,
+              93.74269
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.215443,
+              586.818162,
+              93.733701
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.927684,
+              587.145334,
+              93.724711
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.639925,
+              587.472507,
+              93.715721
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.352167,
+              587.79968,
+              93.708018
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.064408,
+              588.126852,
+              93.700737
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.776649,
+              588.454025,
+              93.693455
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.665329,
+              586.008199,
+              93.748239
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.377571,
+              586.335372,
+              93.739249
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.089812,
+              586.662544,
+              93.73026
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.802053,
+              586.989717,
+              93.72127
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.514295,
+              587.316889,
+              93.71228
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.226536,
+              587.644062,
+              93.704494
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.938777,
+              587.971234,
+              93.697212
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.651018,
+              588.298407,
+              93.689931
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.539699,
+              585.852581,
+              93.744798
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.25194,
+              586.179754,
+              93.735808
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.964181,
+              586.506926,
+              93.726818
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.676423,
+              586.834099,
+              93.717829
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.388664,
+              587.161271,
+              93.708839
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              753.100905,
+              587.488444,
+              93.700969
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.813146,
+              587.815616,
+              93.693688
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.525388,
+              588.142789,
+              93.686406
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.250748,
+              585.49466,
+              93.736883
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.962989,
+              585.821833,
+              93.727894
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.67523,
+              586.149005,
+              93.718904
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.387472,
+              586.476178,
+              93.709914
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.099713,
+              586.80335,
+              93.700924
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.811954,
+              587.130523,
+              93.692863
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.524196,
+              587.457695,
+              93.685581
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.236437,
+              587.784868,
+              93.6783
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              754.125117,
+              585.339042,
+              93.733442
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.837358,
+              585.666215,
+              93.724452
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              753.5496,
+              585.993387,
+              93.715969
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.261841,
+              586.32056,
+              93.706473
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              752.974082,
+              586.647733,
+              93.697483
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.686324,
+              586.974905,
+              93.689339
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.398565,
+              587.302078,
+              93.682057
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.110806,
+              587.62925,
+              93.674775
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.999486,
+              585.183425,
+              93.730001
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.711728,
+              585.510597,
+              93.721011
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              753.423969,
+              585.83777,
+              93.713142
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.13621,
+              586.164942,
+              93.703032
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              752.848452,
+              586.492115,
+              93.694042
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.560693,
+              586.819287,
+              93.685814
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.272934,
+              587.14646,
+              93.678532
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.985175,
+              587.473632,
+              93.671251
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.710536,
+              584.825504,
+              93.722086
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.422777,
+              585.152676,
+              93.713097
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              753.135018,
+              585.479849,
+              93.706638
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.847259,
+              585.807021,
+              93.695583
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              752.559501,
+              586.134194,
+              93.686127
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.271742,
+              586.461366,
+              93.677708
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.983983,
+              586.788539,
+              93.670426
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.696225,
+              587.115711,
+              93.663145
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.584905,
+              584.669886,
+              93.718645
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.297146,
+              584.997058,
+              93.709655
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              753.009387,
+              585.324231,
+              93.70381
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.721629,
+              585.651403,
+              93.692755
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              752.43387,
+              585.978576,
+              93.682686
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.146111,
+              586.305748,
+              93.674183
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.858353,
+              586.632921,
+              93.666902
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.570594,
+              586.960093,
+              93.65962
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.459274,
+              584.514268,
+              93.715204
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.171515,
+              584.84144,
+              93.706214
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.883757,
+              585.168613,
+              93.700982
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.595998,
+              585.495786,
+              93.689927
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              752.308239,
+              585.822958,
+              93.679245
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              752.02048,
+              586.150131,
+              93.670659
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.732722,
+              586.477303,
+              93.663377
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.444963,
+              586.804476,
+              93.656096
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.170323,
+              584.156347,
+              93.707289
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              752.882565,
+              584.483519,
+              93.6983
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.594806,
+              584.810692,
+              93.694478
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.307047,
+              585.137865,
+              93.683423
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2469,
+            "xyz": [
+              752.019288,
+              585.465037,
+              93.672368
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.73153,
+              585.79221,
+              93.662553
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.443771,
+              586.119382,
+              93.655271
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.156012,
+              586.446555,
+              93.64799
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              753.044692,
+              584.000729,
+              93.703848
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              752.756934,
+              584.327902,
+              93.694858
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.469175,
+              584.655074,
+              93.69165
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.181416,
+              584.982247,
+              93.680596
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2469,
+            "xyz": [
+              751.893658,
+              585.309419,
+              93.669541
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.605899,
+              585.636592,
+              93.659028
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.31814,
+              585.963764,
+              93.651747
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.030382,
+              586.290937,
+              93.644465
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              752.919062,
+              583.845111,
+              93.700407
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8726,
+            "xyz": [
+              752.631303,
+              584.172284,
+              93.691417
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.343544,
+              584.499456,
+              93.688823
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.055786,
+              584.826629,
+              93.677768
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2469,
+            "xyz": [
+              751.768027,
+              585.153801,
+              93.666713
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2469,
+            "xyz": [
+              751.480268,
+              585.480974,
+              93.655658
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              751.192509,
+              585.808146,
+              93.648222
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              750.904751,
+              586.135319,
+              93.640941
+            ]
+          }
+        ],
+        [
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8727,
+            "xyz": [
+              752.630111,
+              583.48719,
+              93.693458
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8727,
+            "xyz": [
+              752.342352,
+              583.814363,
+              93.683775
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              752.054594,
+              584.141535,
+              93.682319
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              751.766835,
+              584.468708,
+              93.671264
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2469,
+            "xyz": [
+              751.479076,
+              584.79588,
+              93.660209
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2469,
+            "xyz": [
+              751.191317,
+              585.123053,
+              93.649154
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              750.903559,
+              585.450225,
+              93.640116
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              750.6158,
+              585.777398,
+              93.632834
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8727,
+            "xyz": [
+              752.50448,
+              583.331572,
+              93.690578
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8727,
+            "xyz": [
+              752.216721,
+              583.658745,
+              93.680895
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              751.928963,
+              583.985917,
+              93.679491
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              751.641204,
+              584.31309,
+              93.668436
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2469,
+            "xyz": [
+              751.353445,
+              584.640263,
+              93.657381
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2469,
+            "xyz": [
+              751.065687,
+              584.967435,
+              93.646326
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              750.777928,
+              585.294608,
+              93.636592
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              750.490169,
+              585.62178,
+              93.62931
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8727,
+            "xyz": [
+              752.378849,
+              583.175955,
+              93.687698
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8727,
+            "xyz": [
+              752.091091,
+              583.503127,
+              93.678015
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              751.803332,
+              583.8303,
+              93.676663
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2468,
+            "xyz": [
+              751.515573,
+              584.157472,
+              93.665608
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2469,
+            "xyz": [
+              751.227815,
+              584.484645,
+              93.654553
+            ]
+          },
+          {
+            "host": "Surface_Public_Pavers_0_0",
+            "triangle": 2469,
+            "xyz": [
+              750.940056,
+              584.811817,
+              93.643498
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              750.652297,
+              585.13899,
+              93.633067
+            ]
+          },
+          {
+            "host": "Surface_Public_Asphalt_0_0",
+            "triangle": 8725,
+            "xyz": [
+              750.364538,
+              585.466162,
+              93.625785
+            ]
+          }
+        ]
+      ],
+      "paintWidthM": 0.4,
+      "approxRunSpacingM": 0.86,
+      "approxStripeLengthM": 3.05
+    }
+  ],
+  "bollards": [
+    {
+      "id": 903876985,
+      "xy": [
+        504.648844,
+        319.26001
+      ],
+      "sourceTags": {
+        "barrier": "bollard",
+        "bicycle": "yes",
+        "bollard": "fixed",
+        "foot": "yes"
+      },
+      "sourceWay": 42437238,
+      "host": "Surface_Public_Gravel_0_0",
+      "xyz": [
+        504.648844,
+        319.26001,
+        85.416996
+      ],
+      "triangle": 50
+    }
+  ],
+  "withheldCrossings": [
+    {
+      "id": 539994238,
+      "reason": "curved-or-long-divided-footway"
+    },
+    {
+      "id": 539994241,
+      "reason": "strip-corners-not-fitted-to-pavement",
+      "slots": 21,
+      "passed": 14
+    },
+    {
+      "id": 539994242,
+      "reason": "possible-existing-node-marking",
+      "nearbyMarkedNodes": [
+        10828183474,
+        10828183475
+      ]
+    },
+    {
+      "id": 539994243,
+      "reason": "possible-existing-node-marking",
+      "nearbyMarkedNodes": [
+        10828183475
+      ]
+    },
+    {
+      "id": 1164294722,
+      "reason": "not-explicit-public-zebra"
+    },
+    {
+      "id": 1164614198,
+      "reason": "not-explicit-public-zebra"
+    },
+    {
+      "id": 1167540443,
+      "reason": "not-explicit-public-zebra"
+    },
+    {
+      "id": 1167540444,
+      "reason": "not-explicit-public-zebra"
+    },
+    {
+      "id": 1167540445,
+      "reason": "not-explicit-public-zebra"
+    },
+    {
+      "id": 1167540446,
+      "reason": "not-explicit-public-zebra"
+    }
+  ],
+  "withheldBollards": [
+    {
+      "id": 529815672,
+      "reason": "no-unambiguous-fixed-public-pedestrian-host"
+    },
+    {
+      "id": 3756799330,
+      "reason": "no-unambiguous-fixed-public-pedestrian-host"
+    },
+    {
+      "id": 5750035740,
+      "reason": "no-unambiguous-fixed-public-pedestrian-host"
+    },
+    {
+      "id": 5750035782,
+      "reason": "no-unambiguous-fixed-public-pedestrian-host"
+    },
+    {
+      "id": 5750035914,
+      "reason": "no-unambiguous-fixed-public-pedestrian-host"
+    },
+    {
+      "id": 13473114009,
+      "reason": "no-unambiguous-fixed-public-pedestrian-host"
+    },
+    {
+      "id": 13473114010,
+      "reason": "no-unambiguous-fixed-public-pedestrian-host"
+    },
+    {
+      "id": 13473114024,
+      "reason": "no-unambiguous-fixed-public-pedestrian-host"
+    }
+  ]
+}
