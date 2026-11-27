@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="596" viewBox="0 0 1120 596" role="img" aria-labelledby="title desc">
+<title id="title">경주 트윈의 현재 프레임 AA와 시간축 업스케일 비교</title>
+<desc id="desc">기본 MSAA 도시 프레임, 현재 픽셀을 다루는 선택 필터, 그리고 깊이와 모션 벡터를 쓰는 미래의 시간축 재구성을 비교한다. DOM UI는 필터 밖에 있다.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="8" markerHeight="8"><path d="M0 0L10 5L0 10Z" fill="#7f9db4"/></marker><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101e2b"/><stop offset="1" stop-color="#182e3e"/></linearGradient></defs>
+<rect width="1120" height="596" rx="24" fill="url(#bg)"/>
+<g font-family="Pretendard, Noto Sans KR, sans-serif" fill="#eef6fc">
+<text x="42" y="53" font-size="27" font-weight="720">경주 디지털 트윈 · AA 설계</text>
+<text x="43" y="82" font-size="15" fill="#afc3d4">화면의 거친 대각선만 다듬는다. 카메라와 지난 프레임에 손대지 않는다.</text>
+<rect x="42" y="105" width="1036" height="156" rx="15" fill="#203746"/>
+<text x="60" y="133" font-size="14" fill="#99dfd1" font-weight="750">01  배포 경로 · WebGL 2 / 기본 Native MSAA, edge 선택 시 아래 경로</text>
+<g fill="#2e4c5e"><rect x="62" y="151" width="221" height="61" rx="10"/><rect x="320" y="151" width="192" height="61" rx="10"/><rect x="549" y="151" width="229" height="61" rx="10"/><rect x="815" y="151" width="241" height="61" rx="10"/></g>
+<g stroke="#7f9db4" stroke-width="2" marker-end="url(#arr)"><path d="M286 181H313"/><path d="M516 181H542"/><path d="M782 181H808"/></g>
+<g font-size="16" font-weight="680"><text x="77" y="176">기존 장면 1회 렌더</text><text x="337" y="176">현재 프레임 복사</text><text x="565" y="176">대각선 후보만 보정</text><text x="831" y="176">동일 해상도에 출력</text></g>
+<g fill="#b8cfdf" font-size="13"><text x="77" y="198">네이티브 MSAA · 색 관리</text><text x="337" y="198">RGBA8 / 기기 픽셀</text><text x="565" y="198">대비 · 방향 · 가는 선 보호</text><text x="831" y="198">한 개 풀스크린 드로</text></g>
+<text x="62" y="241" font-size="14" fill="#b8cfdf">오류·한도 초과는 기존 프레임 유지</text>
+<text x="694" y="241" font-size="14" fill="#b8cfdf">DOM UI는 브라우저 단계에서 별도 합성</text>
+
+<rect x="42" y="279" width="1036" height="115" rx="15" fill="#203746"/>
+<text x="60" y="307" font-size="14" fill="#99dfd1" font-weight="750">02  공간 방식 비교 · 일반 원리만 참조</text>
+<g fill="#2e4c5e"><rect x="62" y="323" width="250" height="50" rx="10"/><rect x="431" y="323" width="250" height="50" rx="10"/><rect x="799" y="323" width="257" height="50" rx="10"/></g>
+<g font-size="15"><text x="77" y="353">FXAA · 현재 색의 에지</text><text x="447" y="353">CMAA2 · 형태 후보 선택</text><text x="816" y="353">FSR 1 · 공간 확대 + 선명화</text></g>
+
+<rect x="42" y="413" width="1036" height="139" rx="15" fill="#293746"/>
+<text x="60" y="444" font-size="14" fill="#f4d0a0" font-weight="750">03  시간 방식 비교 · 이 브라우저 코드에 없음</text>
+<g fill="#3b4656"><rect x="62" y="462" width="280" height="58" rx="10"/><rect x="389" y="462" width="317" height="58" rx="10"/><rect x="753" y="462" width="303" height="58" rx="10"/></g>
+<g stroke="#7f9db4" stroke-width="2" marker-end="url(#arr)"><path d="M346 491H382"/><path d="M710 491H746"/></g>
+<g font-size="15"><text x="77" y="486">현재 색 · 깊이 · 움직임 · 지터</text><text x="407" y="486">이전 이력 재투영 및 거절</text><text x="771" y="486">TAA / FSR 2 / DLSS SR / XeSS SR</text></g>
+<g fill="#b8cfdf" font-size="12"><text x="77" y="506">물결과 투명 재질은 추가 정보 필요</text><text x="407" y="506">가려짐이 풀린 픽셀은 지난 색을 버림</text><text x="771" y="506">기술별 해상도·SDK 요구 조건은 다름</text></g>
+</g>
+</svg>
