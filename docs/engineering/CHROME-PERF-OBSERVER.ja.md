@@ -1,6 +1,6 @@
 # 慶州ツインのパフォーマンス観測ツール
 
-[デスクトップ版 Chrome 拡張 ZIP](../../tools/chrome-observer.zip) · [ソース](../../tools/chrome-observer/) · [パフォーマンス報告フォーム](https://github.com/hslcrb/gyeongju-digital-twin/issues/new?template=03-performance.yml)
+[デスクトップ版 Chrome 拡張 ZIP](https://github.com/hslcrb/gyeongju-digital-twin/releases/download/chrome-observer-v1.1.0/gyeongju-chrome-observer.zip) · [ソース](../../tools/chrome-observer/) · [パフォーマンス報告フォーム](https://github.com/hslcrb/gyeongju-digital-twin/issues/new?template=03-performance.yml)
 
 1. ZIP を展開し、`chrome://extensions` を開きます。**デベロッパー モード → パッケージ化されていない拡張機能を読み込む**で `chrome-observer` フォルダを選びます。
 2. [慶州ツイン](https://twin.gyeongju.rhee.life/)を開き、拡張機能で **측정 시작**（測定開始）を押します。2 秒後に 5 秒間記録します。カメラを動かすときはポップアップを閉じ、測定後に開き直してください。途中でタブを切り替えたり再読み込みしたりすると、結果は破棄されます。
@@ -19,3 +19,15 @@
 依存関係やバックグラウンド処理、恒常的なサイト権限、Cookie・トークンの取得、閲覧履歴の参照、計測サーバーはありません。フォームを開くまでは何も送信せず、送るのは数値・画面サイズ・DPR・ナビゲーション種別だけです。閲覧 URL や共有トークンは送りません。フォームを開く URL はブラウザの履歴に残る場合があります。
 
 Android/iOS の通常の Chrome では、端末内でこの拡張機能を実行できません。Android 実機は [USB リモート DevTools](https://developer.chrome.com/docs/devtools/remote-debugging/) の Performance で計測し、フレーム計測時はスクリーンキャストをオフにします。実機とデスクトップのエミュレーションは区別してください。
+
+## キャプチャーと更新
+
+**화면 캡처 (PNG)** を押すと、表示中の慶州ツインのタブを Chrome のダウンロード先へ保存します。画像は Issue の URL に追加されません。個人情報が写っていないか確認してから GitHub のフォームに任意で添付してください。途中でタブを切り替えると保存しません。
+
+1. 初回または 1.0.0 からの移行時は [拡張機能リリース](https://github.com/hslcrb/gyeongju-digital-twin/releases/tag/chrome-observer-v1.1.0) の ZIP を使います。Chrome で既に読み込んだフォルダーのパスは維持するか、`--install-dir "path/chrome-observer"` で指定します。
+2. Windows のターミナルで展開先を開き、`py -3 chrome-observer-updater.py --check` で確認し、`py -3 chrome-observer-updater.py --apply` で更新します。macOS/Linux では `python3` を使います。
+3. 自動確認・更新は OS のスケジューラーに同じ `--apply` コマンドを登録します。対象は新しい正式版のみです。起動中の Chrome に新しいコードを読み込ませるには **chrome://extensions → 再読み込み** または Chrome の再起動が必要です。
+
+更新前に SHA-256、バージョン、パス、権限を確認します。以前のフォルダーをバックアップし、Chrome のプロファイルは変更しません。ZIP 内のプログラムを実行したり、更新ツール自身を上書きしたりしません。
+
+バックアップはインストール先の隣の `.chrome-observer-previous-…/chrome-observer` に残ります。強制終了した場合は更新処理が停止したことを確認し、元のフォルダーがなければバックアップを同じ場所へ戻してから、残った `.chrome-observer-update.lock` を削除します。チェックサムは同じ HTTPS リリースの完全性を確認するもので、独立した署名ではありません。

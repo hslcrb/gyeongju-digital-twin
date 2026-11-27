@@ -1,6 +1,6 @@
 # Gyeongju Twin Performance Observer
 
-[Desktop Chrome extension ZIP](../../tools/chrome-observer.zip) · [Source](../../tools/chrome-observer/) · [Performance issue form](https://github.com/hslcrb/gyeongju-digital-twin/issues/new?template=03-performance.yml)
+[Desktop Chrome extension ZIP](https://github.com/hslcrb/gyeongju-digital-twin/releases/download/chrome-observer-v1.1.0/gyeongju-chrome-observer.zip) · [Source](../../tools/chrome-observer/) · [Performance issue form](https://github.com/hslcrb/gyeongju-digital-twin/issues/new?template=03-performance.yml)
 
 1. Extract the ZIP. Open `chrome://extensions`, enable **Developer mode**, select **Load unpacked**, and choose the `chrome-observer` folder.
 2. Open the [viewer](https://twin.gyeongju.rhee.life/). Open the extension and select **측정 시작** (Start). After two seconds it records five seconds. Close the popup to move the camera, then reopen it for results. Switching tabs or reloading during the run discards it.
@@ -19,3 +19,15 @@
 The extension has no dependencies, background process, permanent host access, cookies/tokens, browsing history access, or telemetry. Nothing is sent until opening the form. The link contains only metrics, viewport/DPR, and navigation type, not the viewer URL, query or share token. The form URL may be retained in browser history.
 
 Regular Chrome for Android or iOS does not run the extension on the phone. To inspect an actual Android device, record in Performance using [USB remote DevTools](https://developer.chrome.com/docs/devtools/remote-debugging/), with screencasting off for frame measurements. Distinguish device observations from desktop emulation.
+
+## Screenshots and updates
+
+Select **화면 캡처 (PNG)** to save the visible Gyeongju Twin tab to Chrome’s Downloads folder. Screenshots are not added to the issue URL. Review the image for personal details before optionally attaching it to the GitHub form. A tab switch during capture discards the result.
+
+1. For a first install or migration from 1.0.0, use the [extension release](https://github.com/hslcrb/gyeongju-digital-twin/releases/tag/chrome-observer-v1.1.0). Keep the original unpacked install path if already loaded in Chrome, or pass it using `--install-dir "path/chrome-observer"`.
+2. On Windows, open a terminal in the extracted folder and run `py -3 chrome-observer-updater.py --check`, then `py -3 chrome-observer-updater.py --apply`. Use `python3` on macOS or Linux.
+3. To check and apply automatically, put that `--apply` command in Task Scheduler or the OS scheduler of your choice. It selects only newer stable extension releases. Running Chrome still needs **chrome://extensions → Reload** or a browser restart to load the updated unpacked code.
+
+The helper verifies the ZIP’s SHA-256, version, paths, and permissions before replacing the unpacked folder. It keeps the old folder as a backup, does not write the Chrome profile, and never executes programs from the downloaded ZIP or replaces itself.
+
+Backups are kept next to the install under `.chrome-observer-previous-…/chrome-observer`. After a hard kill, first confirm the updater is stopped; if the original folder is missing, restore the backup to that path, then remove the stale `.chrome-observer-update.lock` directory. The checksum checks integrity over the same HTTPS release channel; it is not an independent signature.
