@@ -10,3 +10,6 @@ small{display:block;margin-top:7px}
 [hidden]{display:none}
 a{display:inline-block;margin-top:12px;color:inherit}
 #capture-status:empty{display:none}
+#issue-status:empty{display:none}
+#submit-panel label,#submit-panel select{display:block;margin-bottom:7px}
+#submit-panel select{font:inherit;max-width:100%}

@@ -1,10 +1,10 @@
 # 慶州ツインのパフォーマンス観測ツール
 
-[デスクトップ版 Chrome 拡張 ZIP](https://github.com/hslcrb/gyeongju-digital-twin/releases/download/chrome-observer-v1.1.0/gyeongju-chrome-observer.zip) · [ソース](../../tools/chrome-observer/) · [パフォーマンス報告フォーム](https://github.com/hslcrb/gyeongju-digital-twin/issues/new?template=03-performance.yml)
+[デスクトップ版 Chrome 拡張 ZIP](https://github.com/hslcrb/gyeongju-digital-twin/releases/download/chrome-observer-v1.2.0/gyeongju-chrome-observer.zip) · [ソース](../../tools/chrome-observer/) · [パフォーマンス報告フォーム](https://github.com/hslcrb/gyeongju-digital-twin/issues/new?template=03-performance.yml)
 
 1. ZIP を展開し、`chrome://extensions` を開きます。**デベロッパー モード → パッケージ化されていない拡張機能を読み込む**で `chrome-observer` フォルダを選びます。
 2. [慶州ツイン](https://twin.gyeongju.rhee.life/)を開き、拡張機能で **측정 시작**（測定開始）を押します。2 秒後に 5 秒間記録します。カメラを動かすときはポップアップを閉じ、測定後に開き直してください。途中でタブを切り替えたり再読み込みしたりすると、結果は破棄されます。
-3. **GitHub 이슈 양식 열기**（GitHub 報告フォームを開く）を押すと、リポジトリ指定のフォームに測定値が入ります。GitHub にログイン済みなら、再現手順を入力して **Create** を押します。拡張機能が公開 Issue を自動投稿することはありません。
+3. 測定後に操作を任意で選び、**GitHub에서 제보 계속하기**（GitHub で報告を続ける）を押します。ログイン済みなら指定フォームが開きます。未ログインなら GitHub 公式の認証を行い、同じタブで入力済みのフォームに戻ります。タブを閉じた場合は **제보 양식 다시 열기**（フォームを開き直す）を使えます。復元できるのは数値と選択した操作だけで、30分間有効で、すぐに削除できます。拡張機能はパスワード、認証コード、セッション情報、トークンを取得・保存しません。公開 Issue の送信は GitHub の **Create** で確認します。
 
 | 指標 | 測定内容 |
 | --- | --- |
@@ -24,7 +24,7 @@ Android/iOS の通常の Chrome では、端末内でこの拡張機能を実行
 
 **화면 캡처 (PNG)** を押すと、表示中の慶州ツインのタブを Chrome のダウンロード先へ保存します。画像は Issue の URL に追加されません。個人情報が写っていないか確認してから GitHub のフォームに任意で添付してください。途中でタブを切り替えると保存しません。
 
-1. 初回または 1.0.0 からの移行時は [拡張機能リリース](https://github.com/hslcrb/gyeongju-digital-twin/releases/tag/chrome-observer-v1.1.0) の ZIP を使います。Chrome で既に読み込んだフォルダーのパスは維持するか、`--install-dir "path/chrome-observer"` で指定します。
+1. 初回または 1.0.0 からの移行時は [拡張機能リリース](https://github.com/hslcrb/gyeongju-digital-twin/releases/tag/chrome-observer-v1.2.0) の ZIP を使います。Chrome で既に読み込んだフォルダーのパスは維持するか、`--install-dir "path/chrome-observer"` で指定します。
 2. Windows のターミナルで展開先を開き、`py -3 chrome-observer-updater.py --check` で確認し、`py -3 chrome-observer-updater.py --apply` で更新します。macOS/Linux では `python3` を使います。
 3. 自動確認・更新は OS のスケジューラーに同じ `--apply` コマンドを登録します。対象は新しい正式版のみです。起動中の Chrome に新しいコードを読み込ませるには **chrome://extensions → 再読み込み** または Chrome の再起動が必要です。
 

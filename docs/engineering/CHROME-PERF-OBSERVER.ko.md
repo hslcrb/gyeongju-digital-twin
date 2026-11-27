@@ -1,10 +1,10 @@
 # 경주 트윈 성능 관측기
 
-[데스크톱 Chrome 확장 ZIP](https://github.com/hslcrb/gyeongju-digital-twin/releases/download/chrome-observer-v1.1.0/gyeongju-chrome-observer.zip) · [소스](../../tools/chrome-observer/) · [성능 이슈 양식](https://github.com/hslcrb/gyeongju-digital-twin/issues/new?template=03-performance.yml)
+[데스크톱 Chrome 확장 ZIP](https://github.com/hslcrb/gyeongju-digital-twin/releases/download/chrome-observer-v1.2.0/gyeongju-chrome-observer.zip) · [소스](../../tools/chrome-observer/) · [성능 이슈 양식](https://github.com/hslcrb/gyeongju-digital-twin/issues/new?template=03-performance.yml)
 
 1. ZIP을 풀고 Chrome에서 `chrome://extensions`를 엽니다. **개발자 모드 → 압축해제된 확장 프로그램을 로드합니다**에서 `chrome-observer` 폴더를 선택합니다.
 2. [경주 트윈](https://twin.gyeongju.rhee.life/)을 평소대로 열고 확장 아이콘에서 **측정 시작**을 누릅니다. 2초 준비 후 5초간 측정합니다. 카메라를 움직일 때는 팝업을 닫고 측정 후 다시 여세요. 측정 중 탭을 바꾸거나 페이지를 새로고침하면 결과를 버립니다.
-3. **GitHub 이슈 양식 열기**로 저장소의 지정 양식을 엽니다. GitHub에 이미 로그인한 브라우저라면 측정값이 채워진 양식에서 재현 방법을 적고 **Create**를 누르면 됩니다. 이슈는 공개이며 확장 프로그램이 자동으로 제출하지 않습니다.
+3. 확장에서 측정을 끝낸 뒤 필요하면 조작을 고르고 **GitHub에서 제보 계속하기**를 누르세요. GitHub에 로그인되어 있으면 지정 양식, 아니면 GitHub 공식 로그인으로 이동합니다. GitHub가 로그인 후 같은 탭을 양식으로 돌려보내며, 측정값과 선택한 동작이 채워집니다. 로그인 중 탭을 닫았다면 확장 메뉴의 **제보 양식 다시 열기**를 사용할 수 있습니다. 숫자와 동작 선택만 이 브라우저의 확장 저장소에 최대 30분 동안 다시 열 수 있게 남고 즉시 지울 수 있습니다. 비밀번호, 인증 코드, 세션과 토큰은 확장이 읽거나 저장하지 않습니다. 공개 이슈의 최종 제출은 GitHub에서 **Create**로 확인합니다.
 
 | 지표 | 무엇을 재나요? |
 | --- | --- |
@@ -24,7 +24,7 @@ Android/iOS용 일반 Chrome은 이 확장을 앱 안에서 실행하지 못합�
 
 **화면 캡처 (PNG)**를 누르면 현재 보이는 경주 트윈 탭만 Chrome의 다운로드 위치에 저장합니다. 저장 주소나 이슈 양식에는 이미지가 들어가지 않습니다. 화면에 계정·개인정보가 없는지 확인한 뒤 GitHub 양식의 참고 파일 영역에 직접 첨부하세요. 캡처하는 동안 탭이 바뀌면 저장하지 않습니다.
 
-1. 처음 설치할 때는 [확장 릴리즈](https://github.com/hslcrb/gyeongju-digital-twin/releases/tag/chrome-observer-v1.1.0) ZIP을 풀어 불러옵니다. 기존 1.0.0을 업데이트할 때는 새 ZIP을 별도 폴더에 풀고 도구에 Chrome이 이미 불러온 경로를 `--install-dir`로 지정합니다.
+1. 처음 설치할 때는 [확장 릴리즈](https://github.com/hslcrb/gyeongju-digital-twin/releases/tag/chrome-observer-v1.2.0) ZIP을 풀어 불러옵니다. 기존 1.0.0을 업데이트할 때는 새 ZIP을 별도 폴더에 풀고 도구에 Chrome이 이미 불러온 경로를 `--install-dir`로 지정합니다.
 2. Windows에서 ZIP을 푼 폴더의 터미널로 `py -3 chrome-observer-updater.py --check`, 이어서 확인 후 `py -3 chrome-observer-updater.py --apply`를 실행합니다. macOS/Linux는 `py -3` 대신 `python3`를 사용합니다. 다른 설치 폴더는 `--install-dir "경로/chrome-observer"`로 지정합니다.
 3. 자동으로 확인·적용하려면 Windows 작업 스케줄러 또는 사용하는 OS 스케줄러에 같은 `--apply` 명령을 등록하세요. 한 번 등록하면 새 정식 확장 릴리즈만 찾아 적용합니다. Chrome에서 이미 켜진 압축 해제 확장 코드를 바꾸려면 **chrome://extensions → 새로고침** 또는 Chrome 재시작이 필요합니다.
 
