@@ -1,18 +1,20 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="경주 시 경계 전체와 황리단길을 한 좌표계에서 탐색하는 비공식 3D 디지털 트윈.">
 <title>경주 디지털 트윈</title>
+<link rel="stylesheet" href="/src/mobile-dock.css">
 </head>
 <body>
 <main id="layout">
   <aside id="panel">
+    <button id="mobile-tools-toggle" type="button" aria-expanded="false" aria-controls="panel-tools">도구</button>
+    <div id="panel-tools">
     <header><p>GYEONGJU · 01</p><h1>경주 디지털 트윈</h1></header>
     <button id="reset" type="button" class="primary">경주시 전역 보기</button>
     <button id="boundary-toggle" type="button" aria-pressed="false" aria-controls="scene boundary-legend" disabled><span>행정 경계 보기</span><span aria-hidden="true" class="boundary-switch"></span></button>
     <p id="boundary-legend" role="status" hidden></p>
-    <nav id="places" aria-label="주요 장소"></nav>
     <details id="sources"><summary>자료와 모델 범위</summary><p>비공식 초기판. 건물 외곽과 지형은 지도 자료, 자세한 지붕과 외관은 표시된 범위에서 추정. 현장 안내용이 아닙니다.</p>
     <p><a href="https://github.com/KnellBalm/kr-admin-geojson">국가공간정보포털 시계 / 변환본</a> · <a href="https://sgis.mods.go.kr/view/pss/openDataIntrcn">국가데이터처 SGIS</a> (읍·면·동 · <a href="https://github.com/vuski/admdongkor">가공 vuski/admdongkor</a>) · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
     <details class="natural-preview"><summary>하늘 미리보기</summary>
@@ -25,6 +27,8 @@
     </details>
     <p>경주 예보 <a href="https://open-meteo.com/">Open-Meteo</a> · 촬영 하늘: <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky">Poly Haven (CC0)</a> · 밤하늘: <a href="./licenses/d3-celestial-stars.txt">d3-celestial 별 목록 (BSD 3-Clause)</a> · 경주 기준 주요 별의 방향을 계산하고, 해당 시간대 예보에 맞는 하늘을 표시합니다.</p>
     <p><a href="https://esa-worldcover.org/en/data-access">© ESA WorldCover project 2021</a> / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. 24m로 재표본화한 수관 피복과 대표 수종 배치. 무료 수목 모델은 Tevy 및 3DAssets (CC0).</p><p>produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p></details>
+    </div>
+    <nav id="places" aria-label="주요 장소"></nav>
   </aside>
   <section id="map" aria-label="경주 3D 모델">
     <canvas id="scene" tabindex="0" aria-label="드래그로 회전하고, 마우스 휠이나 두 손가락으로 확대합니다. 방향키로 이동할 수 있습니다."></canvas>
@@ -60,6 +64,7 @@
     <p id="hint">드래그 회전 · 휠 확대 · 우클릭 드래그 이동</p>
   </section>
 </main>
+<script type="module" src="/src/mobile-dock.ts"></script>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

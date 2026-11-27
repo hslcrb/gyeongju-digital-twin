@@ -1,0 +1,92 @@
+/* Keep the place list in the existing desktop sidebar, without changing its data or render code. */
+#mobile-tools-toggle{display:none}
+#panel{display:flex;flex-direction:column}
+#panel>*,#panel-tools>*{flex:none}
+#panel-tools{display:contents}
+#panel>#sources{order:2}
+#panel #places{order:1}
+
+/* A narrow display or a short, touch-oriented landscape display uses the dock. */
+@media(max-width:690px),(orientation:landscape) and (max-width:950px) and (max-height:540px),(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+  :root{
+    --dock-safe-left:env(safe-area-inset-left,0px);--dock-safe-right:env(safe-area-inset-right,0px);
+    --dock-safe-top:env(safe-area-inset-top,0px);--dock-safe-bottom:env(safe-area-inset-bottom,0px)
+  }
+  #layout{--dock-map-bottom:0px}
+  #layout[data-quiet-view]{--dock-map-bottom:var(--dock-safe-bottom)}
+  #layout:not([data-quiet-view]){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  #layout #map{order:-1}
+  #layout #panel{
+    position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:.45rem;
+    z-index:2;overflow:visible;border-right:0;border-top:1px solid #ffffff26;
+    padding:.38rem calc(.38rem + var(--dock-safe-right)) calc(.38rem + var(--dock-safe-bottom)) calc(.38rem + var(--dock-safe-left))
+  }
+  #layout[data-quiet-view] #panel{display:none}
+  #layout #mobile-tools-toggle{
+    display:block;width:auto;min-height:44px;padding:.45rem .63rem;text-align:center;white-space:nowrap;
+    font-weight:700;background:#344239
+  }
+  #layout #mobile-tools-toggle[aria-expanded=true]{border-color:#d5b97c;color:#f8dc9c}
+  #layout #places{
+    order:initial;display:flex;align-items:center;min-width:0;gap:.35rem;
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;
+    scrollbar-width:thin;scrollbar-color:#87907d #27342c;padding:0 .22rem .12rem;
+  }
+  #layout .place-set{display:flex;flex:0 0 auto;gap:.30rem;margin-right:.30rem}
+  #layout .place-set button{width:auto;min-height:44px;white-space:nowrap;padding:.37rem .64rem}
+  #layout .place-group{
+    flex:0 0 auto;margin:0;padding:.15rem .45rem .15rem .25rem;color:#e3ca93;
+    border-right:1px solid #cbbd8760;white-space:nowrap;font-size:.66rem;
+  }
+  #layout .forest-summit-menu{flex:0 0 auto;display:flex;align-items:center;min-height:44px;margin:0 .45rem 0 0}
+  #layout .forest-summit-menu[open]{gap:.35rem}
+  #layout .forest-summit-menu select{width:auto;margin-top:0;max-width:15rem}
+  #layout #panel-tools{
+    display:none;position:absolute;bottom:calc(100% + .36rem);left:calc(.38rem + var(--dock-safe-left));
+    right:calc(.38rem + var(--dock-safe-right));max-width:26rem;
+    max-height:calc(100dvh - 5rem - var(--dock-safe-top) - var(--dock-safe-bottom));
+    padding:.76rem;overflow:auto;overscroll-behavior:contain;
+    background:#202a25;border:1px solid #b3bfa25e;border-radius:.65rem;box-shadow:0 .45rem 1.4rem #07100cb3
+  }
+  #layout #panel-tools[data-open]{display:block}
+  #layout:has(#map:is([data-flight=active],[data-walk=active])) #panel-tools{
+    max-width:min(26rem,calc(100% - 13.2rem - var(--dock-safe-left) - var(--dock-safe-right)));
+  }
+  #layout:has(#panel-tools[data-open]) #map #hint{visibility:hidden}
+
+  #layout #panel-tools h1{font-size:1.15rem;margin-bottom:.6rem}
+  #layout #panel-tools #reset{min-height:44px}
+  #layout #panel-tools #sources{margin-top:.66rem}
+  #layout #map #badges{
+    top:calc(.42rem + var(--dock-safe-top));left:calc(.52rem + var(--dock-safe-left));right:calc(11.2rem + var(--dock-safe-right));
+    padding-right:0;gap:.25rem
+  }
+  #layout #map #badges span{max-width:100%;padding:.37rem .46rem;font-size:.68rem;overflow-wrap:anywhere}
+  #layout #map :is(#quiet-view,#flight-toggle,#walk-toggle){
+    top:calc(.38rem + var(--dock-safe-top));min-height:44px;height:44px;text-align:center;
+  }
+  #layout #map #walk-toggle{right:calc(.42rem + var(--dock-safe-right));width:46px;padding:0 .3rem}
+  #layout #map #flight-toggle{display:block;right:calc(3.5rem + var(--dock-safe-right));width:72px;padding:0 .3rem}
+  #layout #map #quiet-view{right:calc(8.2rem + var(--dock-safe-right));width:44px}
+  #layout #map #hint{display:none}
+  #layout #map:is([data-flight=active],[data-walk=active],[data-walk=unavailable]) #hint{
+    display:block;inset:auto auto calc(.42rem + var(--dock-map-bottom)) calc(.55rem + var(--dock-safe-left));
+    width:max-content;max-width:calc(100% - 1.1rem - var(--dock-safe-left) - var(--dock-safe-right));
+    max-height:2.6rem;overflow:hidden;padding:.30rem .44rem;font-size:.68rem;line-height:1.22
+  }
+  #layout #map #draken-ride{
+    left:calc(.52rem + var(--dock-safe-left));bottom:calc(.42rem + var(--dock-map-bottom));
+    max-width:calc(100% - 1.04rem - var(--dock-safe-left) - var(--dock-safe-right));
+    max-height:calc(100% - 4rem - var(--dock-safe-top));overflow:auto;overscroll-behavior:contain;
+  }
+  #layout #map #draken-ride:not([hidden])~#hint{display:none}
+}
+@media(pointer:coarse) and (max-width:690px),(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+  #layout #map:is([data-flight=active],[data-walk=active]) #motion-pad{
+    right:calc(.58rem + var(--dock-safe-right));bottom:calc(3.32rem + var(--dock-map-bottom));
+  }
+  #layout #map:has(#draken-ride:not([hidden])) #motion-pad{bottom:auto;top:calc(3.38rem + var(--dock-safe-top))}
+}
+@media(orientation:landscape) and (max-height:440px) and (max-width:950px){
+  #layout #map #draken-ride{max-width:min(24rem,calc(100% - 13.5rem - var(--dock-safe-left) - var(--dock-safe-right)))}
+}
