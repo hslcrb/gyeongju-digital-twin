@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cafe-neung-frontage",
+    "name": "카페 능 · 황남탕 공개 정면",
+    "group": "황리단길 · 상가 외관",
+    "xy": [
+      -96.25244140625,
+      492.3095703125
+    ],
+    "lat": 35.83646027015017,
+    "lon": 129.2099507469923,
+    "elevation": 40.614999999999995,
+    "zoom": 20,
+    "detail": "포석로1068번길 3 · 흰 현관과 보존된 황남탕 현판, 붉은 벽돌·목조 처마 · 기존 도로와 본체 유지",
+    "modelNode": "cafe-neung-frontage-anchor",
+    "eyeOffsetMetres": [
+      -1.4527291784436347,
+      0.43,
+      7.408918810062537
+    ],
+    "frameDirection": [
+      -0.19241446072101123,
+      0.16,
+      0.9813137496771572
+    ],
+    "frameFovDegrees": 67,
+    "minHorizontalFovDegrees": 107,
+    "frameNearMetres": 0.08
+  }
+]
