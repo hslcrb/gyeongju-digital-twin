@@ -5,7 +5,7 @@ import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
-import {deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.mjs';
+import {deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.ts';
 const buildMask=await deriveGyochonCurrentProxy(readFileSync(new URL('../assets/city-detail.glb',import.meta.url)));
 const root=resolve('.'),requestPaths=[],errors=[];
 const page=`<!doctype html><html lang="ko"><meta charset="utf-8"><title>경주 최부자댁 · 외관 검증</title>

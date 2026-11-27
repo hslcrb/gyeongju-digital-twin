@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Group,BufferGeometry,Float32BufferAttribute,Mesh} from 'three';
 import {loadSource} from './load-source.mjs';
-import {fullyCovered,proveBirdparkRoadOwnership} from '../scripts/birdpark-road-ownership.mjs';
+import {fullyCovered,proveBirdparkRoadOwnership} from '../scripts/birdpark-road-ownership.ts';
 const {syncBirdparkRoadOwnership}=await loadSource('../src/birdpark-road-transition.ts');
 const tri=(vs)=>({vs,bb:[Math.min(...vs.map(p=>p[0])),Math.min(...vs.map(p=>p[1])),Math.max(...vs.map(p=>p[0])),Math.max(...vs.map(p=>p[1]))]});
 test('polygon proof requires union coverage and rejects duplicated partial owner area',()=>{

@@ -1,9 +1,9 @@
 /** Do not enable the new terrain cut without the original road-layer evidence. */
 import {createHash} from 'node:crypto';
-import {Vector3,Raycaster} from 'three';
+import {Vector3,Raycaster,type Mesh,type Object3D} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-const hash=(b,mode)=>createHash(mode).update(b).digest('hex');
+const hash=(b:Buffer,mode:string)=>createHash(mode).update(b).digest('hex');
 const NE_GIT_BLOB='af62a8815646c45190eaf9b4d9ba340e48c6d905';
 export const GEUNHWA_RECT=[1.31025,-4.44975,1.52975,-4.26525]; // 0.25 m inward overlap avoids subpixel gaps
 const EXPECTED_HASHES={
@@ -11,22 +11,23 @@ const EXPECTED_HASHES={
  school:'98ad6512bd706f925306086591b9c3d350e2ec1d7eff5c3202ddcca2c2291c27',
  grade:'cdc25dff07da4a6bc43ecd788dd8f15063f57f662d317264f34565e07dfe856f'
 };
-const SHA1=(b)=>hash(Buffer.concat([Buffer.from('blob '+b.length+'\x00'),b]),'sha1');
-export async function inspectGeunhwaGrade({regional,school,grade,northeast}){
- for(const [name,input] of Object.entries({regional,school,grade}))if(!input||hash(input,'sha256')!==EXPECTED_HASHES[name])return {ready:false,reason:'unverified-'+name};
+const SHA1=(b:Buffer)=>hash(Buffer.concat([Buffer.from('blob '+b.length+'\x00'),b]),'sha1');
+export async function inspectGeunhwaGrade({regional,school,grade,northeast}:{regional:Buffer;school?:Buffer;grade?:Buffer;northeast?:Buffer}){
+ for(const [name,input] of Object.entries({regional,school,grade}))if(!input||hash(input,'sha256')!==EXPECTED_HASHES[name as keyof typeof EXPECTED_HASHES])return {ready:false,reason:'unverified-'+name};
  if(!northeast||SHA1(northeast)!==NE_GIT_BLOB)return {ready:false,reason:'missing-exact-northeast-road',expectedGitBlob:NE_GIT_BLOB};
  const load=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- const parse=async b=>{const {scene}=await load.parseAsync(Uint8Array.from(b).buffer,'');scene.updateMatrixWorld(true);return scene;};
- const [region,dense,road]=await Promise.all([regional,grade,northeast].map(parse));
+ const parse=async (b:Buffer)=>{const {scene}=await load.parseAsync(Uint8Array.from(b).buffer,'');scene.updateMatrixWorld(true);return scene;};
+ const [region,dense,road]=await Promise.all([regional,grade!,northeast].map(parse));
  const terrain=region.getObjectByName('경주시_전역_·_Copernicus_DSM');
  const gradeMesh=dense.getObjectByName('Geunhwa_DSM_ContinuousApproach');
  if(!terrain||!gradeMesh)return {ready:false,reason:'missing-terrain-mesh'};
  const [x0,z0,x1,z1]=GEUNHWA_RECT;
  const ray=new Raycaster(),down=new Vector3(0,-1,0);
- function ground(x,z,mesh){ray.set(new Vector3(x,1,z),down);return ray.intersectObject(mesh,true,[])[0]?.point.y;}
+ function ground(x:number,z:number,mesh:Object3D){ray.set(new Vector3(x,1,z),down);return ray.intersectObject(mesh,true,[])[0]?.point.y;}
  let count=0,maxOutsideTip=0,inc=0,tooClose=0,miss=0,tapered=0,buried=0,minClearance=Infinity,maxTipCut=0;
  const v=new Vector3();
- road.traverse(m=>{
+ road.traverse(node=>{
+  const m=node as Mesh;
   if(!m.isMesh||!/(?:Surface_(?:Public|Private)|Surface_Asphalt)/i.test(m.name))return;
   const p=m.geometry.getAttribute('position'),idx=m.geometry.getIndex();
   if(!p)return;

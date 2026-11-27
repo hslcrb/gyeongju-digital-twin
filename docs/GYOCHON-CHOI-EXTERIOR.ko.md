@@ -31,7 +31,7 @@
 ```sh
 node scripts/inspect-gyochon-choi-context.mjs assets /tmp/gyochon-context.json
 python scripts/derive-gyochon-proxy-candidates.py data/city-detail.json.gz data/gyeongju-scene.json.gz /tmp/gyochon-owners.json
-node scripts/derive-gyochon-proxy-triangles.mjs assets/city-detail.glb /tmp/gyochon-owners.json /tmp/gyochon-mask.json
+node scripts/derive-gyochon-proxy-triangles.ts assets/city-detail.glb /tmp/gyochon-owners.json /tmp/gyochon-mask.json
 blender -b --python-exit-code 1 --python scripts/build-gyochon-choi-exterior.py -- /tmp/gyochon --render
 npx --no-install gltfpack -i /tmp/gyochon/gyochon-choi-exterior.glb -o assets/gyochon-choi-exterior.glb -cc -vp 16 -vn 10 -kn -km
 node --test tests/gyochon-choi-exterior.test.mjs

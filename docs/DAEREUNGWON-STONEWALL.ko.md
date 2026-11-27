@@ -36,7 +36,7 @@
 
 ```sh
 node scripts/unpack-world-glbs.mjs /tmp/daereungwon-wall-input city-detail.glb daereungwon-exterior.glb road-network-central.glb
-node scripts/derive-daereungwon-wall-spans.mjs "$PWD/assets" data/daereungwon-stonewall-plan.json /tmp/daereungwon-wall-plan.json
+node scripts/derive-daereungwon-wall-spans.ts "$PWD/assets" data/daereungwon-stonewall-plan.json /tmp/daereungwon-wall-plan.json
 blender -b --python-exit-code 1 -P scripts/build-daereungwon-stonewall.py -- --plan /tmp/daereungwon-wall-plan.json --terrain /tmp/daereungwon-wall-input/city-detail.glb --repo "$PWD" --out /tmp/daereungwon-wall-output
 npx --no-install gltfpack -i /tmp/daereungwon-wall-output/daereungwon-stonewall-raw.glb -o /tmp/daereungwon-wall-output/daereungwon-stonewall-city.glb -cc -kn -ke -vpf -vn 12
 blender -b /tmp/daereungwon-wall-output/daereungwon-stonewall.blend --python-exit-code 1 -P scripts/render-daereungwon-stonewall.py -- /tmp/daereungwon-wall-input /tmp/daereungwon-wall-output

@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {verifiedDongToll} from '../scripts/dong-toll-approach-readiness.mjs'
+import {verifiedDongToll} from '../scripts/dong-toll-approach-readiness.ts'
 import {dongTollReady, dongObsoleteTollFace, dongRoadFeature, dongExpressRamp, DONG_TOLL_ASSET} from '../src/dong-toll-approach.ts'
 const file=p=>readFileSync(new URL('../'+p,import.meta.url))
 const proof=JSON.parse(file('data/dong-toll-approach-proof.json'))

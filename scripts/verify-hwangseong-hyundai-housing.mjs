@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {Raycaster,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {inspectExistingHousing,project} from './check-hwangseong-hyundai-host.mjs';
+import {inspectExistingHousing,project} from './check-hwangseong-hyundai-host.ts';
 const base=new URL('../',import.meta.url);
 const rd=async path=>JSON.parse(await readFile(new URL(path,base),'utf8'));
 const P=await rd('data/hwangseong-hyundai1-plan.json'),M=await rd('data/hwangseong-hyundai1-metrics.json');

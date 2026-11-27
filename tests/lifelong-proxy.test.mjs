@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {deriveLifelongCurrentProxy} from '../scripts/derive-lifelong-current-proxy.mjs';
+import {deriveLifelongCurrentProxy} from '../scripts/derive-lifelong-current-proxy.ts';
 
 const cityFile=process.env.CITY_DETAIL_GLB??new URL('../assets/city-detail.glb',import.meta.url);
 test('derives exact sole owner, rejects conflicts and malformed city', async()=>{

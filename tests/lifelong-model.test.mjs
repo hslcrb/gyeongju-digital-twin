@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {Vector3,Raycaster,Box3} from 'three';
-import {deriveLifelongCurrentProxy} from '../scripts/derive-lifelong-current-proxy.mjs';
+import {deriveLifelongCurrentProxy} from '../scripts/derive-lifelong-current-proxy.ts';
 const root=process.env.WORLD_ASSETS??fileURLToPath(new URL('../assets/',import.meta.url));
 const [asset=new URL('../assets/gyeongju-lifelong-family-exterior-city.glb',import.meta.url),meta=new URL('../data/gyeongju-lifelong-family-placement.json',import.meta.url)]=process.argv.slice(2);
 async function open(p){const b=await readFile(p),{scene,parser}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');scene.updateMatrixWorld(true);return {scene,parser,bytes:b.length}}

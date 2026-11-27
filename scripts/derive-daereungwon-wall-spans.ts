@@ -1,3 +1,4 @@
+import {isMesh,type Point2,type Point3,type Bounds4} from './build-geometry-types.ts';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -6,7 +7,9 @@ import {fileURLToPath} from 'node:url';
 import {Vector3,Box3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-export async function deriveDaereungwonWall(assetDir,p){
+type WallPlan={shapes:Point2[];baselineStationMetres:number;wallHalfWidthMaxM:number;baselineSafetyM:number;uncertainTrimEndsM:number;geomSetbackM:number};
+type WallSpan={sourceEdge:number;start:Point2;end:Point2;lengthM:number;connector?:true};
+export async function deriveDaereungwonWall(assetDir:string,p:WallPlan){
 const targets={
   'daereungwon-exterior.glb':/solid.mound|north.and.south.mound|open-trail|Mapped.pond/i,
   'city-detail.glb':/street|building|roof|^footprints|^structures|^blocks/i,
@@ -15,17 +18,17 @@ const targets={
 };
 const X=p.shapes.flatMap(v=>v.slice(0,1)),Y=p.shapes.map(v=>v[1]);
 const B=new Box3(new Vector3((Math.min(...X)-9)/1000,-1,-(Math.max(...Y)+9)/1000),new Vector3((Math.max(...X)+9)/1000,1,-(Math.min(...Y)-9)/1000));
-const tri=[],revisions={},v=new Vector3();
+const tri:[number,number,number,number,Point2[],string,string][]=[],revisions:Record<string,string>={},v=new Vector3();
 for(const [n,r] of Object.entries(targets)){
  const b=await readFile(join(assetDir,n));revisions[n]=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
- const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
+ const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(Uint8Array.from(b).buffer,'');
  scene.updateMatrixWorld(true);
  let meshes=0;
  scene.traverse(o=>{
-   if(!o.isMesh||!r.test(o.name)||!new Box3().setFromObject(o).intersectsBox(B))return;
+   if(!isMesh(o)||!r.test(o.name)||!new Box3().setFromObject(o).intersectsBox(B))return;
    meshes++;
    const a=o.geometry.attributes.position,ix=o.geometry.index;
-   const w=k=>{v.fromBufferAttribute(a,ix?.getX(k)??k).applyMatrix4(o.matrixWorld);return [v.x*1e3,-v.z*1e3];};
+   const w=(k:number):Point2=>{v.fromBufferAttribute(a,ix?.getX(k)??k).applyMatrix4(o.matrixWorld);return [v.x*1e3,-v.z*1e3];};
    for(let j=0;j<(ix?.count??a.count);j+=3){
      const t=[w(j),w(j+1),w(j+2)];if(Math.abs((t[0][0]-t[1][0])*(t[0][1]-t[2][1])-(t[0][1]-t[1][1])*(t[0][0]-t[2][0]))<1e-10)continue;
      tri.push([Math.min(...t.map(p=>p[0])),Math.max(...t.map(p=>p[0])),Math.min(...t.map(p=>p[1])),Math.max(...t.map(p=>p[1])),t,n,o.name]);
@@ -34,20 +37,20 @@ for(const [n,r] of Object.entries(targets)){
 
  assert(meshes>0||n==='road-streetscape.glb','required local client geometry '+n);
 }
-const cross=([a,b],[x,y],[u,v])=>(x-a)*(v-b)-(y-b)*(u-a);
-const edges=p=>p.map((v,i)=>[v,p[(i+1)%p.length]]);
-const pointInside=(q,p)=>{const k=edges(p).map(([a,b])=>cross(a,b,q));return k.every(x=>x>=-1e-10)||k.every(x=>x<=1e-10);};
-const overlap=(p,q)=>p.some(x=>pointInside(x,q))||q.some(x=>pointInside(x,p))||edges(p).some(([a,b])=>edges(q).some(([c,d])=>cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0));
-const floorpoints=p.shapes.map(x=>x.slice());
-const len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
-const L=p.baselineStationMetres,used=[],sample4=([x,y],[n,m],D)=>[x+n*D,y+m*D];
-const blocked={},w=p.wallHalfWidthMaxM+p.baselineSafetyM;let omitted=0;
+const cross=([a,b]:Point2,[x,y]:Point2,[u,v]:Point2)=>(x-a)*(v-b)-(y-b)*(u-a);
+const edges=(p:Point2[])=>p.map((v,i)=>[v,p[(i+1)%p.length]] as const);
+const pointInside=(q:Point2,p:Point2[])=>{const k=edges(p).map(([a,b])=>cross(a,b,q));return k.every(x=>x>=-1e-10)||k.every(x=>x<=1e-10);};
+const overlap=(p:Point2[],q:Point2[])=>p.some(x=>pointInside(x,q))||q.some(x=>pointInside(x,p))||edges(p).some(([a,b])=>edges(q).some(([c,d])=>cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0));
+const floorpoints=p.shapes;
+const len=(a:Point2,b:Point2)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const L=p.baselineStationMetres,used:WallSpan[]=[],sample4=([x,y]:Point2,[n,m]:Point2,D:number):Point2=>[x+n*D,y+m*D];
+const blocked:Record<string,number>={},w=p.wallHalfWidthMaxM+p.baselineSafetyM;let omitted=0;
 for(let j=1;j<floorpoints.length;j++){
- const a=floorpoints[j-1],b=floorpoints[j],d=len(a,b),[u,v]=b.map((x,k)=>(x-a[k])/d),n=[-v,u];
+ const a=floorpoints[j-1],b=floorpoints[j],d=len(a,b),[u,v]=b.map((x,k)=>(x-a[k])/d),n:Point2=[-v,u];
  const lo=j===1?p.uncertainTrimEndsM:.8, hi=d-(j===floorpoints.length-1?p.uncertainTrimEndsM:.8);
- const point=t=>sample4([a[0]+u*t,a[1]+v*t],n,p.geomSetbackM);
- let start=null;
- const save=t=>{if(start!==null&&t-start>=2.1)used.push({sourceEdge:j-1,start:point(start),end:point(t),lengthM:t-start});start=null;};
+ const point=(t:number)=>sample4([a[0]+u*t,a[1]+v*t],n,p.geomSetbackM);
+ let start:number|null=null;
+ const save=(t:number)=>{if(start!==null&&t-start>=2.1)used.push({sourceEdge:j-1,start:point(start),end:point(t),lengthM:t-start});start=null;};
  for(let t=lo;t<hi-1e-9;t+=L){
    const e=Math.min(t+L,hi),A=point(t),Z=point(e);
    let q=[sample4(A,n,w),sample4(Z,n,w),sample4(Z,n,-w),sample4(A,n,-w)];
@@ -58,7 +61,7 @@ for(let j=1;j<floorpoints.length;j++){
  }
  if(start!==null)save(hi);
 }
-const bridged=[];
+const bridged:WallSpan[]=[];
 for(const span of used){
  const prior=bridged.at(-1);
  if(prior&&span.sourceEdge===prior.sourceEdge+1&&len(prior.end,span.start)<2.4){
@@ -81,5 +84,5 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  await writeFile(outFile,JSON.stringify(result,null,2)+'\n');
  console.log({checkedTriangles:result.checkedTriangles,total:result.totalLengthM,blocked:result.geometryBlockers});
 }
-export const sameVerifiedWall=(actual,planned)=>actual.roadOrTrailBoxesRejected===0&&
+export const sameVerifiedWall=(actual:{roadOrTrailBoxesRejected:number;resolvedSpans:WallSpan[]},planned:{resolvedSpans:WallSpan[]})=>actual.roadOrTrailBoxesRejected===0&&
  JSON.stringify(actual.resolvedSpans)===JSON.stringify(planned.resolvedSpans);

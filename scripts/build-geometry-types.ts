@@ -1,0 +1,10 @@
+import type {Mesh, Object3D} from 'three';
+export const isMesh=(object:Object3D):object is Mesh=>'isMesh' in object&&object.isMesh===true;
+export type Point2=readonly [number,number];
+export type Point3=readonly [number,number,number];
+export type Bounds4=readonly [number,number,number,number];
+export type Owner={cityDetailSha256:string;trianglesByMesh:Record<string,number[]>};
+export type MeshCounts={triangleCount:number;vertexCount:number;originalIndexSha256LE:string;retainedIndexSha256LE:string};
+export type Logger=(message:string)=>void;
+export type OwnerSet=readonly (Owner|null|undefined)[];
+export const message=(error:unknown)=>error instanceof Error?error.message:String(error);

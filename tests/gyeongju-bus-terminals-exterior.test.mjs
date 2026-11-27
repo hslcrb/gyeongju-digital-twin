@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {Raycaster,Vector3} from 'three';
-import {deriveBusCurrentProxy,deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.mjs';
+import {deriveBusCurrentProxy,deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.ts';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const read=(x)=>readFileSync(new URL('../'+x,import.meta.url));

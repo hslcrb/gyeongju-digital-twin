@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {cheonbukRoadGate,roadTriangleTouchesEnvelope} from '../scripts/cheonbuk-road-coverage.mjs';
+import {cheonbukRoadGate,roadTriangleTouchesEnvelope} from '../scripts/cheonbuk-road-coverage.ts';
 import {Raycaster,Vector3,Box3} from 'three';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';

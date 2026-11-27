@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {loadSource} from './load-source.mjs';
-import {createRoadPlantingAsset,encodeRoadPlantingMask,plantingRoadWidth} from '../scripts/road-planting-asset.mjs';
+import {createRoadPlantingAsset,encodeRoadPlantingMask,plantingRoadWidth} from '../scripts/road-planting-asset.ts';
 const {readRoadPlantingMask,decodeRoadPlantingMask}=await loadSource('../src/road-planting-mask.ts');
 const raw=rows=>readRoadPlantingMask(Uint8Array.from(encodeRoadPlantingMask(rows).data).buffer);
 const route=(id,t,...path)=>[id,t,[path]];

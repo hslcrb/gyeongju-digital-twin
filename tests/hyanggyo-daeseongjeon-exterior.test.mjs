@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {Box3,Vector3,Raycaster} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {deriveHyanggyoCurrentProxy} from '../scripts/derive-hyanggyo-current-proxy.mjs';
+import {deriveHyanggyoCurrentProxy} from '../scripts/derive-hyanggyo-current-proxy.ts';
 const A='hyanggyo-daeseongjeon-exterior',get=p=>readFile(new URL('../'+p,import.meta.url));
 const d=JSON.parse(await get('data/'+A+'.json')),m=JSON.parse(await get('data/'+A+'-metrics.json'));
 const b=await get('assets/'+A+'.glb'),g=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));

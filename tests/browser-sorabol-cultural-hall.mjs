@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {deriveSorabolCurrentProxy} from '../scripts/derive-sorabol-current-proxy.mjs';
+import {deriveSorabolCurrentProxy} from '../scripts/derive-sorabol-current-proxy.ts';
 const name=process.env.PLAYWRIGHT_MODULE;
 const {chromium}=await import(name?pathToFileURL(name).href:'playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN??'/usr/bin/chromium',headless:true,

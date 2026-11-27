@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {inspectCampRoads,pavilionEnvelopes} from './najeong-camp-road-projection.mjs';
+import {inspectCampRoads,pavilionEnvelopes} from './najeong-camp-road-projection.ts';
 
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
 const P=await read(process.argv[2]??new URL('../data/najeong-camp-info-placement.json',import.meta.url));
