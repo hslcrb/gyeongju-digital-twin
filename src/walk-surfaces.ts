@@ -32,15 +32,15 @@ function materialAt(mat:Material,x:number,z:number){
 }
 
 export function createWalkSurfaces(ground:(x:number,z:number)=>number|undefined){
-  const all:View[]=[];
   const seen=new WeakSet<Object3D>();
-  let dirty=false;
   const pending:Object3D[]=[];
+  const byNear=new Map<number,View[]>(),wide:View[]=[];
+  const coarseCell=(n:number)=>Math.floor(n/.25);
   // Most objects never become support candidates. Triangle indexing remains
   // lazy until walking, to preserve overview load time and memory.
   function add(layer:Object3D){
     if(seen.has(layer))return;
-    seen.add(layer);pending.push(layer);dirty=true;
+    seen.add(layer);pending.push(layer);
   }
   function collect(layer:Object3D){
     layer.updateWorldMatrix(true,true);
@@ -52,22 +52,15 @@ export function createWalkSurfaces(ground:(x:number,z:number)=>number|undefined)
       if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
       const bounds=mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld);
       if(bounds.isEmpty())return;
-      all.push({mesh,kind,bounds});
-    });
-  }
-  const byNear=new Map<number,View[]>(),wide:View[]=[];
-  function rebuild(){
-    if(!dirty)return;dirty=false;
-    for(const layer of pending)collect(layer);pending.length=0;
-    byNear.clear();wide.length=0;
-    const big=.25,N=(n:number)=>Math.floor(n/big);
-    for(const v of all){
-      const {min,max}=v.bounds,l=N(min.x),r=N(max.x),s=N(min.z),n=N(max.z);
-      if((r-l+1)*(n-s+1)>110){wide.push(v);continue;}
+      // Existing views already store fixed world bounds. Append new views in
+      // the original layer/traversal order and keep their lazy face caches.
+      const view={mesh,kind,bounds};
+      const {min,max}=bounds,l=coarseCell(min.x),r=coarseCell(max.x),s=coarseCell(min.z),n=coarseCell(max.z);
+      if((r-l+1)*(n-s+1)>110){wide.push(view);return;}
       for(let z=s;z<=n;z++)for(let x=l;x<=r;x++){
-        const k=cellKey(x,z),bin=byNear.get(k);if(bin)bin.push(v);else byNear.set(k,[v]);
+        const k=cellKey(x,z),bin=byNear.get(k);if(bin)bin.push(view);else byNear.set(k,[view]);
       }
-    }
+    });
   }
   function bake(v:View){
     const m=v.mesh,g=m.geometry,p=g.attributes.position,id=g.index;
@@ -90,7 +83,8 @@ export function createWalkSurfaces(ground:(x:number,z:number)=>number|undefined)
   }
   function sample(x:number,z:number,maxGround=Infinity):WalkSample|undefined{
     if(!Number.isFinite(x+z)||Math.abs(x)>250||Math.abs(z)>250)return;
-    rebuild();
+    for(const layer of pending)collect(layer);
+    pending.length=0;
     let water=-Infinity,road=-Infinity,grass=-Infinity,protectedArea=-Infinity;
     const key=cellKey(ix(x),ix(z));
     function measure(v:View){
@@ -112,7 +106,7 @@ export function createWalkSurfaces(ground:(x:number,z:number)=>number|undefined)
       for(const f of v.cells!.get(key)??[])record(f);
       for(const f of v.wide!)record(f);
     }
-    for(const v of byNear.get(cellKey(Math.floor(x/.25),Math.floor(z/.25)))??[])measure(v);
+    for(const v of byNear.get(cellKey(coarseCell(x),coarseCell(z)))??[])measure(v);
     for(const v of wide)measure(v);
     const base=ground(x,z);
     const height=Math.max(base??-Infinity,road);
