@@ -39,3 +39,8 @@ npm run build
 - 최적화의 비교는 [식생 LOD](PAIRED-LOD-DISTANCES.ko.md)와 [장소 메뉴](PLACE-MENU-PERFORMANCE.ko.md)에 분리했다. 화면이 같은지, 어느 연산이 줄었는지, 측정으로 주장할 수 없는 범위를 각 문서에서 확인할 수 있다.
 
 [개발기](../devlog/DEVLOG.ko.md) · [브라우저 검수 코드를 옮긴 방법](BROWSER-TYPESCRIPT.ko.md) · [오프라인 도구](STANDALONE-TOOLS-TYPESCRIPT.ko.md) · [스틸컷 사진첩](../photo-gallery/STILL-PHOTO-GALLERY.ko.md)
+
+## 2026-11-27★ · 후속 전환 40개
+위 표는 v0.2.0 공개 당시의 기준이다. 그 뒤 [Blender 재조립 7개](https://github.com/hslcrb/gyeongju-digital-twin/pull/133), [계측·증빙 9개](https://github.com/hslcrb/gyeongju-digital-twin/pull/134), [지형·시설·열차 검증 24개](https://github.com/hslcrb/gyeongju-digital-twin/pull/135)를 현재 프로젝트의 엄격 타입 검사에 추가했다. 같은 비교 기준에서 누적 **321/411개**를 전환했다. 남은 자체 JavaScript는 **90개**(스크립트 6개와 테스트·도우미 84개)다. 외부 Basis 트랜스코더는 이 수치와 별도로 원본을 유지한다. [남은 파일 목록](measurements/remaining-javascript.tsv).
+
+Node 통합 테스트 **561/561**과 기존 설정으로 Vite 생산 번들을 검증했다. 형상이 같은지 확인한 5개 성능 PR의 수치와 실험 범위는 [개발기](../devlog/DEVLOG.ko.md)에 기록했다. 전체 사이트 속도나 실기기 FPS 수치로 환산하지 않는다.

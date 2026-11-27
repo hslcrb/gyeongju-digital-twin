@@ -953,3 +953,23 @@ Some paths are tool defaults rather than page links. The day-and-night gallery g
 After [PR #125](https://github.com/hslcrb/gyeongju-digital-twin/pull/125) [merged](https://github.com/hslcrb/gyeongju-digital-twin/commit/5c4926ee2b2b7cac35878e98c060ea43dd937241) into `main`, we read back the documentation entry point and the devlog directory from the remote repository. The number of files directly under `docs/` went from 676 to one: the navigator. We moved 654 Markdown files and 22 supporting files. Across the repository, we accounted for all 723 existing Markdown files and checked that 8,718 relative links still led to the same targets with the same query strings and fragments.
 
 If your bookmark still points to `docs/DEVLOG.en.md`, the new path is `docs/devlog/DEVLOG.en.md`. If an old link does not open, choose “Full devlog” near the top of the [documentation navigator](../README.md). For other pages, use the [old-to-new path table](../community/document-paths.tsv).
+
+## 2026-11-27★ · Keep the scene, reduce the work that prepares it
+
+### Five small performance changes
+Changing forest refresh, streaming, boundaries, coastal geometry and composition together would make visible differences hard to isolate. Each change removes work repeated on the same inputs. It does not edit the models or change the controls.
+
+| Stage | Work removed | Equivalence checked |
+| --- | --- | --- |
+| [Forest refresh #127](https://github.com/hslcrb/gyeongju-digital-twin/pull/127) | Reuse the same 2×2 stand anchor within a refresh. Terrain-height reads 507,522 → 22,696 | Identical selected objects and order for 18,468 shipped forest samples. Five fixed Chromium poses matched PNG pixels, draw calls and triangle counts |
+| [Asset request order #129](https://github.com/hslcrb/gyeongju-digital-twin/pull/129) | Rank assets once rather than recomputing rank during comparisons. Distance calculations 42,845 → 1,100 | Identical requests and object order for 212 inputs. Local median for 3,500 queue builds: 387.35 → 155.98 ms |
+| [Administrative boundaries #130](https://github.com/hslcrb/gyeongju-digital-twin/pull/130) | Reuse fixed horizontal interpolation. Horizontal segment-distance calls per redraw 2,120 → 0 | The 10,732 default-spacing vertices and terrain-read sequence matched. Heights still update each time. Local median for 400 redraws: 1,506.34 → 251.21 ms |
+| [Gampo shore #131](https://github.com/hslcrb/gyeongju-digital-twin/pull/131) | Reuse shoreline segment constants and candidate ranges, keeping the direct scan for unusually wide input | Identical attribute and index bytes for 15,888 vertices and 31,277 triangles generated from the real GLB. Local refinement median: 28.92 → 14.30 ms |
+| [World composition #132](https://github.com/hslcrb/gyeongju-digital-twin/pull/132) | Look up mounted layer state once per synchronous pass. Lookups across 45 changes 427,699 → 1,603 | Identical visibility, clipping and material updates for 1,180 meshes. Local median for 45 passes: 62.61 → 32.94 ms |
+
+Cached data is limited to the lifetime of its inputs. Forest anchors are not retained beyond one refresh; composition reads mounted state on each new pass; the boundary overlay never caches heights. Oversize shoreline inputs fall back to the direct search. These are local measurements of the named stages, not end-to-end load times, physical-phone FPS, or proof of identical pixels for every camera path.
+
+### TypeScript and regression checks
+The conversion covered 40 files: seven Blender reconstruction and mesh tools, nine benchmark and proof tools, and 24 terrain, exterior and rolling-stock checks. ESM stays ESM with `.mts`; CommonJS stays CommonJS with `.cts`. GLB, coordinates, Node HTTP and browser result types are checked instead of suppressing errors. All **561/561** tests and strict type checks passed, and the production Vite configuration built **107 modules and seven outputs** in memory. Night-optics JSON and a representative repacked Meshopt proof GLB matched the old tools byte for byte.
+
+The full suite also found that some tests and the still-gallery generator still opened old paths after the docs migration. [#128](https://github.com/hslcrb/gyeongju-digital-twin/pull/128) corrected the consumers and added checks that relative image paths are actually exercised. Existing stills, inventories and viewer data were left unchanged.

@@ -39,3 +39,8 @@ npm run build
 - 最適化の比較は[植生 LOD](PAIRED-LOD-DISTANCES.ja.md)と[場所メニューの性能](PLACE-MENU-PERFORMANCE.ko.md)に分けている。画面が同じだったか、どの処理が減ったか、計測から何を主張できないかを各文書で確認できる。
 
 [韓国語の開発記録](../devlog/DEVLOG.ko.md) · [ブラウザ検証コードの移行方法](BROWSER-TYPESCRIPT.ko.md) · [オフラインツール](STANDALONE-TOOLS-TYPESCRIPT.ko.md) · [静止画ギャラリー](../photo-gallery/STILL-PHOTO-GALLERY.ko.md)
+
+## 2026-11-27★ · 追加で40ファイルを移行
+上の表はv0.2.0公開時点の記録である。その後、[Blender再組み立て7件](https://github.com/hslcrb/gyeongju-digital-twin/pull/133)、[計測・検証9件](https://github.com/hslcrb/gyeongju-digital-twin/pull/134)、[地形・施設・車両の検証24件](https://github.com/hslcrb/gyeongju-digital-twin/pull/135)を厳格な型検査に加えた。同じ集計基準で移行済みは **411件中321件**。残る自前JavaScriptは**90件**（ツール6件、テストと補助コード84件）。外部のBasisトランスコーダーは原本のまま別扱いとする。[残りのファイル一覧](measurements/remaining-javascript.tsv)。
+
+Nodeの統合テスト **561/561** と、既存設定によるVite本番用バンドルの生成を確認した。結果の同一性を確認した5件の性能改善と計測の範囲は[開発記録](../devlog/DEVLOG.ja.md)に記載した。ページ全体の速度や実機FPSに換算しない。
