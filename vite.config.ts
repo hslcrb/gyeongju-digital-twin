@@ -1,4 +1,6 @@
 import {createHash} from 'node:crypto';
+import {verifiedHwarangGrade} from './scripts/hwarang-grade-readiness.mjs';
+import {inspectGeunhwaGrade} from './scripts/geunhwa-grade-road-readiness.mjs';
 import {fileURLToPath} from 'node:url';
 import {proveBirdparkRoadOwnership} from './scripts/birdpark-road-ownership.mjs';
 import {createRoadPlantingAsset} from './scripts/road-planting-asset.mjs';
@@ -24,6 +26,10 @@ function revision(data: Buffer) {
 const model = bytes('./assets/gyeongju.glb');
 if (!model) throw new Error('Missing regional model assets/gyeongju.glb');
 const schoolFacade='./assets/geunhwa-middle-exterior.glb';
+const geunhwaGrade=await inspectGeunhwaGrade({regional:model,school:bytes(schoolFacade),
+  grade:bytes('./assets/geunhwa-continuous-grade.glb'),northeast:bytes('./assets/road-network-northeast.glb')})
+  .catch((error:unknown)=>({ready:false,reason:error instanceof Error?error.message:'grade-proof-failed'}));
+console.info('Geunhwa grade:',geunhwaGrade);
 const hwangseongFacade=bytes('./assets/hwangseong-elementary-exterior.glb');
 const bulgukKindFacade=bytes('./assets/bulguk-kindergarten-exterior.glb');
 const education = bytes('./src/education-exteriors.json');
@@ -126,6 +132,7 @@ function detail(ids: string[], asset: string, priority: number, note: string, fr
 detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', 0,
   '도심 확대 · 공개 지도 윤곽 · 건물 높이와 재질은 근사');
 detail(['gampo'], 'gampo.glb', 1, '감포항 확대 · 공개 지도 해안·방파제 · 시설은 근사');
+if(geunhwaGrade.ready)detail([],'geunhwa-continuous-grade.glb',6,'근화여중 연속 지형 · 동북 도로 원본 검증');
 for(const place of expressPlaces)detail([place.id],place.asset,6,place.detail,place.id.endsWith('toll'),place.frameDirection);
 detail(['silla-great-bell'],'silla-great-bell-city.glb',5,
   '경주시 사진·OSM 기반 신라대종 종각과 공원 지면 · 단청과 부조는 근사',true,[.46,.40,1]);
@@ -184,9 +191,14 @@ const bonghwangPlaces=bonghwangData&&bytes('./assets/bonghwangdae-exterior.glb')
   ?JSON.parse(bonghwangData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
 for(const place of bonghwangPlaces)detail([place.id],'bonghwangdae-exterior.glb',5,place.detail,false,place.frameDirection);
 const hwarangData=bytes('./src/hwarang-village-place.json');
-const hwarangPlaces=hwarangData&&bytes('./assets/hwarang-village-hall.glb')
-  ? JSON.parse(hwarangData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
-for(const place of hwarangPlaces)detail([place.id],'hwarang-village-hall.glb',5,place.detail,false,place.frameDirection);
+const hwarangProof=bytes('./data/hwarang-grade-summary.json');
+const hwarangGrade=hwarangProof&&verifiedHwarangGrade(JSON.parse(hwarangProof.toString('utf8')),
+  bytes('./assets/hwarang-village-hall-grade.glb'),model,bytes('./assets/road-network-central.glb'));
+const hwarangAsset=hwarangGrade?'hwarang-village-hall-grade.glb':'hwarang-village-hall.glb';
+const hwarangPlaces=hwarangData&&bytes('./assets/'+hwarangAsset)
+  ? (JSON.parse(hwarangData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[])
+    .map(p=>hwarangGrade?{...p,...hwarangGrade,detail:'화랑전시관 외관 · 지형을 넓게 접합하고 실제 중부 노면과 진입부 높이를 대조'}:p):[];
+for(const place of hwarangPlaces)detail([place.id],hwarangAsset,5,place.detail,false,place.frameDirection);
 const yonggulBytes=bytes('./data/gampo-yonggul-exterior-placement.json');
 type CaveView={wgs84:[number,number];focusWorld:[number,number,number];cameraExampleWorld:[number,number,number];};
 const caves=yonggulBytes&&bytes('./assets/gampo-yonggul-exterior-city.glb')&&bytes('./assets/gampo-nature-coast.glb')

@@ -57,6 +57,8 @@ const sila:Rect=[.0712116449,-.9446195560,.0952116449,-.9186195560];
 const wolji:Rect=[1.225,-.455,1.556,-.162];
 const gwangajeong:Rect=[3.657,-18.655,3.740,-18.575];
 const hwarang:Rect=[-2.981,-3.248,-2.863,-3.143];
+const hwarangGrade:Rect=[-3.11,-3.405,-2.715,-3];
+const schoolGrade:Rect=[1.31025,-4.44975,1.52975,-4.26525];
 const yangnamFan:Rect=[23.6812403429,16.0665603792,24.0452403429,16.3585603792];
 const seocheonLocalCut:Rect=[seocheonVisualInset[0],seocheonVisualInset[1],seocheonVisualInset[2],seocheonVisualInset[3]];
 const bomunNorthShoreCut:Rect=[bomunNorthShoreCutData[0],bomunNorthShoreCutData[1],bomunNorthShoreCutData[2],bomunNorthShoreCutData[3]];
@@ -131,6 +133,11 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     }finally{reads=undefined;}
   };
   const roadVariant=haveRoadNetwork?'all-road-tiles':'fallback-roads';
+  const continuousSchool=layers.get('geunhwa-continuous-grade.glb');
+  if(continuousSchool)continuousSchool.visible=haveRoadNetwork&&layers.has('geunhwa-middle-exterior.glb');
+  // The complete network is the sole road renderer at this modeled approach.
+  const hwarangFallback=layers.get('hwarang-village-hall-grade.glb')?.getObjectByName('Hwarang_Mapped_VisitorApproach_971088526');
+  if(hwarangFallback)hwarangFallback.visible=!haveRoadNetwork;
   // Use the exact host mesh at the authored location. Never float a painted band
   // above the regional proxy when neither validated host is available.
   const terminalPaint=layers.get('terminal-crossing-paint.glb');
@@ -169,14 +176,17 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('gampo')&&(terrain||cityRoad.test(name)||/^동해_수평면/.test(name)))cuts.push(gampo);
     // Nature replaces only ground and water where that slice actually loaded.
     if(has('gampo-nature-coast')&&(terrain||/^동해[ _]수평면/.test(name)))cuts.push(...gampoNature);
-    if(has('geunhwa-middle-exterior')&&terrain)cuts.push(school);
+    if(has('geunhwa-middle-exterior')&&terrain)cuts.push(haveRoadNetwork&&has('geunhwa-continuous-grade')?schoolGrade:school);
     if(has('bulguk-kindergarten-exterior')&&terrain)cuts.push(kindergarten);
     if(has('woljeonggyo')&&terrain)cuts.push(bridgeJoin);
     if(has('bulguksa')&&terrain)cuts.push(bulguksa);
     if(has('gyeongju-museum-exterior')&&terrain)cuts.push(museum);
     const proxyToll=has('gyeongju-toll')&&/^(?:요금소|경주[ _]요금소)[ _]/.test(name);
     if(has('yangdong-gwangajeong')&&terrain)cuts.push(gwangajeong);
-    if(has('hwarang-village-hall')&&terrain)cuts.push(hwarang);
+    if(terrain){
+      if(has('hwarang-village-hall-grade'))cuts.push(hwarangGrade);
+      else if(has('hwarang-village-hall'))cuts.push(hwarang);
+    }
     if(has('yangnam-columnar-fan-city')&&terrain)cuts.push(yangnamFan);
     if(has('gyeongju-tower-city')&&terrain)cuts.push(expoTowerPad);
     if(has('tongiljeon-exterior')&&terrain)cuts.push(tongiljeonInset);

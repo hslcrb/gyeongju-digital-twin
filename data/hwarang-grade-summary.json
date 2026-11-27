@@ -1,0 +1,41 @@
+{
+  "rect": [
+    -3110,
+    3000,
+    -2715,
+    3405
+  ],
+  "oldDatum": 162.246,
+  "newDatum": 183.86473897884647,
+  "displayShift": 21.618738978846466,
+  "witness": [
+    [
+      -2873.1,
+      3181.95
+    ],
+    [
+      -2869.6,
+      3185.63
+    ],
+    [
+      -2866.6,
+      3188.8
+    ]
+  ],
+  "meshCounts": [
+    12624,
+    364,
+    221
+  ],
+  "centralRoadUntouched": true,
+  "regionalSHA256": "b2e79981c04bf62e4ec4c8206dc733eb985987b83d953fd7ea3ad4bec4c8b880",
+  "centralRoadSHA256": "7f6e98440fdeb6695ec8efd99f39da890936935a577ddef39116c8ea410aec4c",
+  "hallGradeSHA256": "18078794e7063350035c9f690d59479ba202dedfb16fc4c95df53b4cd910715f",
+  "worldRect": [
+    -3.11,
+    -3.4050000000000002,
+    -2.715,
+    -3
+  ],
+  "approach": "971088526"
+}
