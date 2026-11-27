@@ -51,3 +51,9 @@ test('snapshot contains all current Eup/Myeon/Dong identifiers, multipart city b
  for(const r of src.city)assert.deepEqual(r[0],r.at(-1));
  assert.ok(makeBoundaryPositions(src,()=>0).divisions.length>400);
 });
+
+test('administrative boundaries are linked with the entry, never fetched on click',()=>{
+ const app=readFileSync(new URL('../src/main.ts',import.meta.url),'utf8');
+ assert.match(app,/import\s*\{[^}]*createAdminBoundary[^}]*\}\s*from\s*['"]\.\/admin-boundary['"]/);
+ assert.doesNotMatch(app,/await\s+import\(['"]\.\/admin-boundary['"]\)/);
+});

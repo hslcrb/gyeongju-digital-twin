@@ -1,12 +1,21 @@
 import {Vector3,type PerspectiveCamera} from 'three';
 import {sweepFlight,type createFlightTerrain} from './flight-terrain';
+import type {createFlightSolids} from './flight-solids';
 const motion=new Set(['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','KeyC','Space','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
 const editable=(event:KeyboardEvent)=>event.target instanceof HTMLElement&&(/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)||event.target.isContentEditable);
 const left=(e:PointerEvent)=>e.pointerType==='touch'||e.button===0;
 
 type Input={camera:PerspectiveCamera;canvas:HTMLCanvasElement;map:HTMLElement;button:HTMLButtonElement;hint:HTMLElement;
-terrain:ReturnType<typeof createFlightTerrain>;draw:()=>void;orbit:(enabled:boolean)=>void};
-export function createFreeFlight({camera,canvas,map,button,hint,terrain,draw,orbit}:Input){
+terrain:ReturnType<typeof createFlightTerrain>;solids?:ReturnType<typeof createFlightSolids>;draw:()=>void;orbit:(enabled:boolean)=>void};
+export function createFreeFlight({camera,canvas,map,button,hint,terrain,solids,draw,orbit}:Input){
+  const options={peak:terrain.peak,maximum:terrain.maximum,stop:solids?.stop,collision(blocked:boolean){
+    if(blocked){
+      map.dataset.flightObstacle='solid';
+      map.dataset.flightObstacleMesh=solids?.trace.obstacle??'';
+    }else{
+      delete map.dataset.flightObstacle;delete map.dataset.flightObstacleMesh;
+    }
+  }};
   const defaultHint=hint.textContent??'';
   const down=new Set<string>();
   const heading=new Vector3();
@@ -21,7 +30,7 @@ export function createFreeFlight({camera,canvas,map,button,hint,terrain,draw,orb
     map.dataset.flightAgl=((camera.position.y-floor)*1000).toFixed(2);
     map.dataset.flightFloor=(floor*1000).toFixed(2);
     map.dataset.flightPosition=camera.position.toArray().map(n=>(n*1000).toFixed(2)).join(',');
-    hint.textContent='WASD 이동 · Q/E 하강/상승 · Shift 가속 · 드래그 시야 · Esc 종료 · 지면 +'+Math.round((camera.position.y-floor)*1000)+'m';
+    hint.textContent='WASD 이동 · Q/E 하강/상승 · Shift 가속 · 드래그 시야 · Esc 종료 · 지면 +'+Math.round((camera.position.y-floor)*1000)+'m'+(map.dataset.flightObstacle?' · 구조물에 막힘':'');
   }
   function wake(){if(enabled&&!frame)frame=requestAnimationFrame(tick);}
   function resetInput(){
@@ -45,7 +54,7 @@ export function createFreeFlight({camera,canvas,map,button,hint,terrain,draw,orb
     const factor=speed/Math.max(1,Math.hypot(f,r,up));
     const vertical=(.024+Math.min(4,altitude*.83))*fast*dt/Math.max(1,Math.hypot(f,r,up));
     const floor=sweepFlight(p,(f*Math.sin(yaw)-r*Math.cos(yaw))*factor,up*vertical,
-      (f*Math.cos(yaw)+r*Math.sin(yaw))*factor,terrain.height);
+      (f*Math.cos(yaw)+r*Math.sin(yaw))*factor,terrain.height,options);
     look();display(floor);draw();
     if(down.size)wake();else previous=0;
   }
@@ -63,11 +72,11 @@ export function createFreeFlight({camera,canvas,map,button,hint,terrain,draw,orb
       orbit(false);
       camera.near=.00035;
       camera.updateProjectionMatrix();
-      const floor=sweepFlight(camera.position,0,0,0,terrain.height);
+      const floor=sweepFlight(camera.position,0,0,0,terrain.height,options);
       look();display(floor);canvas.focus({preventScroll:true});
     }else{
       hint.textContent=defaultHint;
-      delete map.dataset.flightAgl;delete map.dataset.flightFloor;delete map.dataset.flightPosition;
+      delete map.dataset.flightAgl;delete map.dataset.flightFloor;delete map.dataset.flightPosition;delete map.dataset.flightObstacle;delete map.dataset.flightObstacleMesh;
       orbit(true);
     }
     draw();

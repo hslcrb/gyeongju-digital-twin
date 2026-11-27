@@ -8,6 +8,10 @@
   "osmComplexBoundary": 477075259,
   "osmFootprintProxy": 1414187048,
   "osmPublicPerimeterPath": 1167540438,
+  "authoredPublicKioskModules": 8,
+  "countsAreRepresentative": true,
+  "publicForecourtBenches": 4,
+  "nightEngagement": "generic public arcade, no opening schedule reproduced",
   "staticGlbWorldOriginXYZ": [
     -0.42965,
     0.07705628871917725,

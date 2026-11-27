@@ -6,7 +6,7 @@ import sys, math, random, json
 from mathutils import Vector, Matrix
 from math import sin,cos,pi
 import bpy
-TERRAIN,OUT=map(Path,sys.argv[sys.argv.index('--')+1:])
+args=sys.argv[sys.argv.index('--')+1:]; TERRAIN,OUT=map(Path,args[:2]); PREVIEW='--mesh-only' not in args
 OUT=OUT.resolve(); OUT.mkdir(parents=True,exist_ok=True)
 rng=random.Random(37)
 # Current city native coordinate: x=east, y=north, 1 unit=1 kilometre.
@@ -72,6 +72,16 @@ mat('road-paint','E1E0D0')
 mat('badge-purple','66569E')
 mat('badge-aqua','63A4AB')
 mat('badge-lime','90B862')
+mat('shallow-arcade-deck','9AA7A7',.36,.71)
+mat('arcade-painted-box','608978',.17,.64)
+mat('stall-oiled-frame','7C5131',.03,.71)
+mat('stall-neutral-opening','4E4438',.08,.81)
+mat('stall-metal-sill','8B9291',.55,.46)
+mat('bench-wood','84694C',.05,.78)
+mat('public-lamp-casing','586B6C',.47,.36)
+mat('warm-fitted-diffuser','FFDC9F',.02,.49,1.1)
+mat('zigzag-diffuser','EDF6F2',.02,.53,.85)
+mat('stall-sill-lamp','F7D6A5',.02,.48,1.18)
 for i,c in enumerate(['859589','B99277','A3AD98','7D9CB0','B8A6A0','D9C096','999686','9D9FC0']):mat('panel-'+str(i),c)
 batch={}
 def geom(name,material,vs,fs,category='market'):
@@ -163,21 +173,54 @@ for x in [-29,-20.5,-11,9,18.6,29.2]:
 for x in [-30.5,30.5]:
     box('side-return cladding','concrete',(x,2.45,1.86),(.3,6.7,3.99))
     for y in [1.1,2.2,3.3,4.4,5.5]:box('cement board siding seams','edge-brown',(x+.16,y,2.18),(.03,.019,3.85))
-# Two generic public canopy demonstration kiosks only, not actual tenant inventory.
-for x in [14.2,21.6,27.8]:
-    y=3.15; z=zbase(x,y)
-    for a in [-1,1]:
-        for b in [-1,1]: box('illustrative kiosk posts','wood',(x+a*1.33,y+b*.65,z+1.19),(.10,.10,2.38))
-    box('illustrative kiosk base','wood-dark',(x,y,z+.43),(2.75,1.42,.86))
-    box('illustrative kiosk counter','wood',(x,y+.27,z+.91),(2.82,1.29,.13))
-    for sign in [-1,1]:
-        pts=[(x-1.51,y,z+2.91),(x+1.51,y,z+2.91),(x+1.51,y+sign*.92,z+2.47),(x-1.51,y+sign*.92,z+2.47)]
-        poly('illustrative kiosk gabled canopies','roof-tile',pts)
-        for i in range(22):
-            X0=x-1.50+3*i/21
-            beam('illustrative kiosk tile ribs','roof-rib',(X0,y,z+2.93),(X0,y+sign*.94,z+2.48),.05)
-    box('illustrative kiosk warm transom','warm-white',(x,y+.72,z+1.99),(2.46,.04,.59))
-    for j in range(6):box('illustrative kiosk lathe details','wood',(x-1.20+j*.48,y+.76,z+1.99),(.055,.11,.61))
+# City's public imagery shows stalls beneath a continuous canopy. Counts,
+# arrangement and furniture dimensions are representative, not merchant data.
+KIOSKS=(-26.6,-22.3,-17.9,5.7,11.25,17.25,23.15,28.1)
+for k,x in enumerate(KIOSKS):
+    y=2.73+.09*sin(k*1.7); z=zbase(x,y); hw=1.63 if k%3==1 else 1.48; hd=.68
+    for i in [-1,1]:
+        for j in [-1,1]:
+            u,v=x+i*hw,y+j*hd
+            beam('public kiosk solid wood frame','stall-oiled-frame',(u,v,zbase(u,v)-.025),(u,v,z+2.18),.09)
+    box('public kiosk lower service counter','wood-dark',(x,y+.24,z+.48),(2*hw,.96,.84))
+    box('public kiosk stainless reveals','stall-metal-sill',(x,y+.33,z+.935),(2*hw+.145,.89,.08))
+    box('public kiosk recess · opaque no tenant','stall-neutral-opening',(x,y-.63,z+1.37),(2*hw,.10,1.48))
+    for sign in (-1,1):
+        e=y+sign*.87
+        p=[(x-hw-.17,y,z+2.75),(x+hw+.17,y,z+2.75),
+           (x+hw+.17,e,z+2.34),(x-hw-.17,e,z+2.34)]
+        if sign<0:p.reverse()
+        poly('public kiosk shallow roof skins','roof-tile',p)
+        beam('public kiosk fascia','stall-oiled-frame',(x-hw-.18,e,z+2.34),(x+hw+.18,e,z+2.34),.078)
+        for i in range(11):
+            u=x-hw+(2*hw*i/10);beam('public kiosk roof rolls','roof-rib',(u,y,z+2.755),(u,e,z+2.356),.042)
+    box('public kiosk task light housing','public-lamp-casing',(x,y+.62,z+2.24),(2*hw-.44,.09,.07))
+    box('public kiosk task diffuser','stall-sill-lamp',(x,y+.657,z+2.205),(2*hw-.48,.042,.025))
+    if k in (0,2,4,6):
+        bx,by=x+.04,4.76; gz=zbase(bx,by); span=1.58+(k%3)*.16
+        for i in (-1,1):
+            for j in (-1,1):
+                u,v=bx+i*(span*.5-.12),by+j*.225
+                beam('public low platform grounded legs','stall-oiled-frame',(u,v,zbase(u,v)-.012),(u,v,gz+.36),.059)
+        for i in range(5):
+            box('public low platform bench slats','bench-wood',(bx,by+.10*(i-2),gz+.38),(span,.096,.07))
+# Short visible arcade ceiling only. A repeated folded strip (not a photograph)
+# suggests the zig-zag lights visible in the City's public night market images.
+for i in range(13):
+    x=-30.85+4.72*i; q=x+4.72
+    poly('folded covered arcade soffit','shallow-arcade-deck',[(x,6.46,4.32),(q,6.46,4.32),(q,1.45,4.31),(x,1.45,4.31)])
+    beam('arcade ceiling cross channel','arcade-painted-box',(x,1.59,4.29),(x,6.49,4.29),.11,.16)
+    a=(x+.22,4.24,4.22); mid=((x+q)*.5,3.73,4.22); b=(q-.22,4.24,4.22)
+    for A,B in [(a,mid),(mid,b)]:
+        beam('zigzag public light housing','public-lamp-casing',A,B,.058,.047)
+        beam('zigzag public light line','zigzag-diffuser',(A[0],A[1],A[2]-.025),(B[0],B[1],B[2]-.025),.030,.024)
+for x in [-25.9,-18.8,-10.5,-3.8,3.5,10.4,18.2,25.2]:
+    for y in (3.64,5.65):
+        beam('ceiling drop bracket','metal-grey',(x,y,4.31),(x,y,4.01),.057)
+    beam('arcade suspended warm housing','public-lamp-casing',(x,3.64,4.00),(x,5.65,4.00),.075)
+    beam('arcade suspended warm diffuser','warm-fitted-diffuser',(x,3.67,3.952),(x,5.62,3.952),.048,.032)
+# The last few metres remain a plain opaque boundary; no unseen interiors
+# or authentic vendor signage are inferred.
 # Public setback ground follows exact local ray samples; does not mask terrain or alter roads.
 for j in range(16):
     for i in range(71):
@@ -188,20 +231,27 @@ for j in range(16):
 font=bpy.data.fonts.load('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc')
 def label(s,n,p,m,size,spread=1.0,extr=.036):
     f=bpy.data.curves.new(n,'FONT');f.body=s;f.font=font;f.size=size
-    f.space_character=spread;f.extrude=extr;f.bevel_depth=.010;f.resolution_u=6;f.bevel_resolution=1
+    f.space_character=spread;f.extrude=extr
+    primary='front lettering' in n or 'Public entry' in n
+    f.bevel_depth=.008 if primary else 0
+    f.resolution_u=5 if primary else 3;f.bevel_resolution=1 if primary else 0
     f.align_x='CENTER';f.align_y='CENTER';ob=bpy.data.objects.new(n,f);market.objects.link(ob);ob.location=p;ob.rotation_euler=(pi/2,0,pi);f.materials.append(mats[m])
     bpy.ops.object.select_all(action='DESELECT');ob.select_set(True);bpy.context.view_layer.objects.active=ob;bpy.ops.object.convert(target='MESH')
     ob['representation']='Original mesh letterforms, not a third-party sign texture.'
-label('경 주 중 앙 시 장','경주중앙시장 | Raised red front lettering',(-3.15,front_y(-3.15)+.48,6.69),'letter-red',2.48,1.0,.09)
+label('경 주 중 앙 시 장','경주중앙시장 | Raised red front lettering',(-1.95,front_y(-1.95)+.48,6.69),'letter-red',2.48,1.0,.09)
 bpy.context.view_layer.objects.active.scale=(2.40,1.45,1.0)
 # The night-market name follows City magazine reference. Board dimensions and position are approximate.
-sx=-7; y=front_y(sx)-.58
-box('public night market visible threshold sign','board-black',(sx,y,3.18),(13.1,.14,1.19))
-box('night sign gold trim','gold',(sx,y+.083,2.60),(13.1,.032,.08))
-label('중앙야시장','중앙야시장 | Public entry', (sx,y+.097,3.36),'warm-white',.92,.94,.027)
+sx=-4.5; y=front_y(sx)-.34
+box('public night market visible threshold sign','board-black',(sx,y,3.10),(13.1,.14,1.46))
+box('night sign gold trim','gold',(sx,y+.092,2.375),(13.1,.031,.059))
+box('night masthead plaque','badge-purple',(sx+5.51,y+.09,3.47),(1.11,.055,.54))
+label('夜','Night orientation monogram', (sx+5.51,y+.127,3.47),'warm-white',.35,1,.008)
+label('중앙야시장','중앙야시장 | Public entry', (sx,y+.105,3.48),'warm-white',.86,.94,.027)
 bpy.context.view_layer.objects.active.scale=(2.75,1.12,1)
-label('GYEONGJU JUNGANG NIGHT MARKET','English explanatory sign', (sx,y+.097,2.87),'gold',.51,.93,.016)
-bpy.context.view_layer.objects.active.scale=(1.30,1,1)
+label('Welcome to','Visible warm header', (sx,y+.106,2.92),'gold',.43,1,.016)
+bpy.context.view_layer.objects.active.scale=(1.36,1,1)
+label('Gyeongju Jungang Night Market','English explanatory sign', (sx,y+.103,2.60),'gold',.36,.95,.012)
+bpy.context.view_layer.objects.active.scale=(1.20,1,1)
 # Small hand-authored roof-symbol badge, no third-party photograph.
 midx=13.5; yy=front_y(midx)+.34
 poly('public facade badge silhouette','ivory-sign-band',[(midx-1.5,yy,5.88),(midx+1.5,yy,5.88),(midx+1.55,yy,6.99),(midx,yy,7.59),(midx-1.55,yy,6.99)])
@@ -238,7 +288,7 @@ camd=bpy.data.cameras.new('North side public street')
 cam=bpy.data.objects.new('North side public street',camd);studio.objects.link(cam);scene.camera=cam
 def setup(loc,look,lens):
     cam.location=loc;cam.rotation_euler=(Vector(look)-cam.location).to_track_quat('-Z','Y').to_euler();camd.lens=lens
-scene.render.engine='CYCLES';scene.cycles.samples=56;scene.cycles.use_denoising=False
+scene.render.engine='CYCLES';scene.cycles.samples=28;scene.cycles.use_denoising=False
 scene.render.resolution_x=1560;scene.render.resolution_y=880;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='JPEG';scene.render.image_settings.quality=92
 scene.view_settings.view_transform='AgX'
@@ -252,9 +302,17 @@ def export(filename):
     for o in market.objects:o.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(OUT/filename),export_format='GLB',use_selection=True,export_extras=True)
 export('gyeongju-central-market.glb')
-render('gyeongju-central-market-exterior.jpg')
+if PREVIEW:render('gyeongju-central-market-exterior.jpg')
 setup((-7,23,2.48),(-6,3.8,3.43),29.2)
-render('gyeongju-central-market-gate.jpg')
+if PREVIEW:render('gyeongju-central-market-gate.jpg')
+if PREVIEW:
+    for o in studio.objects:
+        if o.type=='LIGHT':o.data.energy*=.067
+    for j,x in enumerate((-22,-13,-6,8,19,27)):
+        light('Studio night practical '+str(j),'AREA',(x,4.85,3.94),112,(1,.73,.47),(x,4.64,1),1.3)
+    scene.world.node_tree.nodes['Background'].inputs[1].default_value=.11
+    setup((13,5.94,3.17),(-5.85,4.75,2.26),25.4)
+    render('gyeongju-central-market-arcade-night.jpg')
 for o in list(studio.objects):bpy.data.objects.remove(o,do_unlink=True)
 bpy.data.collections.remove(studio);scene.camera=None
 bpy.context.view_layer.update()
@@ -270,6 +328,8 @@ doc={
     'officialAddress':'경상북도 경주시 금성로 295', 'publicRoofLengthHistoricalCityM':75,
     'modelNorthFrontWidthM':62.4, 'approxRoofMaxAboveModelDatumM':11.47,
     'osmComplexBoundary':477075259, 'osmFootprintProxy':1414187048, 'osmPublicPerimeterPath':1167540438,
+    'authoredPublicKioskModules':len(KIOSKS), 'countsAreRepresentative':True,
+    'publicForecourtBenches':4,'nightEngagement':'generic public arcade, no opening schedule reproduced',
     'staticGlbWorldOriginXYZ':world, 'northEntranceFocusWorldXYZ':[(X-7)*scale,(grade+1.65)*scale,-(Y+6.7)*scale],
     'optionalProxyCutWorldXZ':cut, 'cutLayers':'Only generic facade, flat roof, pitched roof; exclude terrain/road.',
     'groundApronOffsetM':.034, 'approximation':'Geometry from public exterior visual references; color follows City archive; independent abstract picture band. Heights, structural depths, lettering and kiosk count are interpretive. No tenant or non-public plan.'

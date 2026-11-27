@@ -1,3 +1,4 @@
+import {CENTRAL_MARKET_ASSET,createCentralMarketLighting} from './central-market-lighting';
 import {syncBirdparkRoadOwnership} from './birdpark-road-transition';
 import {decodeRoadPlantingMask} from './road-planting-mask';
 import {batchStaticWorldMeshRepeats} from './static-world-batches';
@@ -25,6 +26,8 @@ import hwangseongParkWoodland from './hwangseong-park-forest-footprints.json';
 import {createOreungPineLod} from './oreung-pine-lod';
 import oreungForestFootprints from './oreung-forest-footprints.json';
 import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-data';
+// Keep the boundary source in the application's current version, not a later CDN request.
+import {createAdminBoundary} from './admin-boundary';
 import {createEastSea} from './east-sea';
 import {exactCivicRoadsReady} from './civic-road-readiness';
 import {updateJjondeugiSignOwnership} from './jjondeugi-sign-ownership';
@@ -33,6 +36,7 @@ import {retainStaticGLBTransforms} from './static-glb-transforms';
 import {prepareLayeredProxyExclusion,type ProxyFaceSpec} from './proxy-triangles';
 import './free-flight.css';
 import {createFlightTerrain} from './flight-terrain';
+import {createFlightSolids} from './flight-solids';
 import {createFreeFlight} from './free-flight';
 import './gyeongju-forest-menu.css';
 import {AmbientLight,Color,DirectionalLight,Group,PerspectiveCamera,Scene,Sphere,Vector3,WebGLRenderer,Box3,SpotLight,PCFShadowMap,Mesh,FogExp2} from 'three';
@@ -128,6 +132,7 @@ scene.fog=skyFog;
 const cityRoot=new Group();
 cityRoot.name='Gyeongju continuous coordinate scene';
 scene.add(cityRoot);
+const updateCentralMarketLighting=createCentralMarketLighting(cityRoot);
 const ambient=new AmbientLight(0xecf3ff,1.55);
 scene.add(ambient);
 const sun=new DirectionalLight(0xfff4d5,2.0);
@@ -166,9 +171,9 @@ controls.minDistance=.011;
 controls.maxDistance=132;
 controls.maxPolarAngle=Math.PI*.49;
 controls.listenToKeyEvents(canvas);
-const flightTerrain=createFlightTerrain();
+const flightTerrain=createFlightTerrain(),flightSolids=createFlightSolids();
 const flight=createFreeFlight({
-  camera,canvas,map,terrain:flightTerrain,draw,
+  camera,canvas,map,terrain:flightTerrain,solids:flightSolids,draw,
   button:document.querySelector<HTMLButtonElement>('#flight-toggle')!,
   hint:document.querySelector<HTMLElement>('#hint')!,
   orbit:enabled=>{
@@ -293,7 +298,7 @@ const queue=[...new Map([...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAY
   .sort((a,b)=>a.priority-b.priority);
 let selected:Place|undefined;
 let selectionVersion=0;
-type AdminLayer=ReturnType<typeof import('./admin-boundary').createAdminBoundary>;
+type AdminLayer=ReturnType<typeof createAdminBoundary>;
 let adminLayer:AdminLayer|undefined,adminReframe=0;
 function reportAdministrative(state:BoundaryStatus){
   const on=state==='loading'||state==='ready';
@@ -306,7 +311,6 @@ function reportAdministrative(state:BoundaryStatus){
     : state==='error'?'경계를 불러오지 못했습니다. 다시 눌러 시도하세요.':'';
 }
 const administrative=createBoundaryVisibility(async()=>{
-  const {createAdminBoundary}=await import('./admin-boundary');
   const admin=createAdminBoundary(flightTerrain.height);
   adminLayer=admin;cityRoot.add(admin.root);
   map.dataset.administrativeUnits=String(admin.unitCount);
@@ -351,6 +355,7 @@ function setIllumination(){
   night=astro.altitude < -4.5;
   const warm=astro.warmth;
   const degree=astro.altitude;
+  updateCentralMarketLighting(selected?.id,mounted.has(CENTRAL_MARKET_ASSET),degree);
   const magicHour=degree >= -7 && degree <= 11 ? (astro.direction[0]>0?'해뜰녘':'매직아워') : '';
   const weather=sampleForecast(forecast,naturalTime);
   const preset=chooseWeatherPreset(naturalTime,astro.altitude,weather);
@@ -689,6 +694,8 @@ const world=createContinuousWorld(cityRoot,
         if(seaAssets.has(name))eastSea.install(layer);
         forest?.decorate(layer);
       }
+      // Walls and roofs use exact visible layer triangles, never building-height columns.
+      if(flightSolids.add(model))flight.sync();
       batchStaticWorldMeshRepeats(spec.asset,model);
       if(plantedRoadTiles.includes(spec.asset))syncRoadPlanting();
     }else{
@@ -735,6 +742,7 @@ const world=createContinuousWorld(cityRoot,
         status.textContent=mode==='waiting'?'일치하는 원 노면을 불러오지 못해 도색은 숨겼어요. 기존 도로는 그대로예요.':chosen.note;
       }
     }
+    if(spec.asset===CENTRAL_MARKET_ASSET)setIllumination();
     if(mounted.has('najeong-camp-info-exterior-city.glb'))map.dataset.najeongInfoGround=mounted.get('najeong-camp-info-exterior-city.glb')?.visible?'ready':'ground-missing';
     if(mounted.has('gyeongju-sipwonppang-frontage.glb'))
       map.dataset.sipwonFrontage=mounted.get('gyeongju-sipwonppang-frontage.glb')?.visible?'ready':'waiting';
@@ -893,6 +901,7 @@ async function openModel(){
     applyWorldComposition(mounted,__SHOP_CUTS__);
     eastSea.install(regionalModel);
     flightTerrain.add(regionalModel);
+    flightSolids.add(regionalModel);
     flight.sync();
     map.dataset.worldLayers='gyeongju.glb';
     sphere=new Box3().setFromObject(regionalModel).getBoundingSphere(new Sphere());
