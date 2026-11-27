@@ -1,6 +1,6 @@
 # Gyeongju Digital Twin development log: how far did GPU instancing expand?
 
-November 27, 2026 KST. The comparison uses [baseline commit `7ffe3913`](https://github.com/hslcrb/gyeongju-digital-twin/commit/7ffe39132eff3176be2b6512c3a65c0fce721d4b). Central Market, Bird Park, Daereungwon, and the Hwarang Exhibition Hall grounding and road changes are separate. This iteration did not change building placement, road coordinates, Blender originals, GLBs, species, or root positions. The goal was to find meshes submitted repeatedly and reduce draw calls while preserving the visible result as closely as possible.
+November 27★, 2026 KST. The comparison uses [baseline commit `7ffe3913`](https://github.com/hslcrb/gyeongju-digital-twin/commit/7ffe39132eff3176be2b6512c3a65c0fce721d4b). Central Market, Bird Park, Daereungwon, and the Hwarang Exhibition Hall grounding and road changes are separate. This iteration did not change building placement, road coordinates, Blender originals, GLBs, species, or root positions. The goal was to find meshes submitted repeatedly and reduce draw calls while preserving the visible result as closely as possible.
 
 ## 1. Why we did not batch every mesh just to improve the count
 

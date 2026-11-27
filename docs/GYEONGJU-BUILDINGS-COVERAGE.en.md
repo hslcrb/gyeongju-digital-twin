@@ -1,6 +1,6 @@
 # Gyeongju building and apartment footprints: comparing existing data, candidates for gaps, and modeling criteria
 
-November 27, 2026. A city scene containing building meshes is not the same as having independent observations for every building in the city. This first stage obtains citywide building candidates. It does not claim that new models of all buildings are complete or deployed.
+November 27★, 2026. A city scene containing building meshes is not the same as having independent observations for every building in the city. This first stage obtains citywide building candidates. It does not claim that new models of all buildings are complete or deployed.
 
 ## Sources and criteria
 

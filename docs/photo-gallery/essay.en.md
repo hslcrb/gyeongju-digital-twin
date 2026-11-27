@@ -2,7 +2,7 @@
 
 [한국어](essay.ko.md) · English · [日本語](essay.ja.md) · [All stills](../STILL-PHOTO-GALLERY.en.md)
 
-From a temple courtyard in the morning to a market after dark. These are five quiet-view stills from the digital twin with its display date set to November 27, 2026. They are not on-site photographs or generated images. The time, light and blossoms describe the scene settings.
+From a temple courtyard in the morning to a market after dark. These are five quiet-view stills from the digital twin with its display date set to November 27★, 2026. They are not on-site photographs or generated images. The time, light and blossoms describe the scene settings.
 
 ## 08:30 · Bulguksa, Daeungjeon courtyard
 

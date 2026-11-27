@@ -9,7 +9,7 @@
 3. Immediately before deleting, recheck the remote tip and delete only against the audited SHA. Skip the branch if the tip moved or its status cannot be verified.
 4. Verify the deleted and retained branches on GitHub afterward. Record the audited `main` SHA, deleted branch names and tip SHAs, and retention reasons.
 
-## Cleanup record · November 27, 2026
+## Cleanup record · November 27★, 2026
 
 We removed 113 of 118 remote branch references. Each tip was checked against the full Git ancestry of the baseline main; each GitHub row was checked again for branch status and zero commits ahead. A fresh remote listing confirmed five branches remained.
 

@@ -12,6 +12,8 @@ An independent 3D Gyeongju built from public maps, elevation data and Blender mo
 
 *Woljeonggyo at dusk, captured in the digital twin.* [See the photo essay](docs/photo-gallery/essay.en.md)
 
+**11.27★ · Special Day**
+
 ## Why we made it
 
 1. **To say happy birthday.** As a fan of RESCENE, I wanted to make a small birthday gift that would last for one of its members.

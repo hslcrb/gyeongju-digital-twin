@@ -2,7 +2,7 @@
 
 [Source](ADMIN-BOUNDARY-RESILIENCE.ko.md) · English · [日本語](ADMIN-BOUNDARY-RESILIENCE.ja.md)
 
-November 27, 2026. Symptom: selecting **Show administrative boundaries** produced “Could not load the boundaries. Select the button again to retry.”
+November 27★, 2026. Symptom: selecting **Show administrative boundaries** produced “Could not load the boundaries. Select the button again to retry.”
 
 ## Reproduction and likely failure path
 

@@ -2,9 +2,9 @@
 
 [한국어](LANGUAGE-COVERAGE.ko.md) · [English](LANGUAGE-COVERAGE.en.md) · 日本語
 
-基準の233件のうち232件に英語版と日本語版があります。開発記録には概要版があり、全編は別に照合しています。
+基準の233件すべてに英語版と日本語版があります。韓国語の開発記録も序文を含む全77区間を照合しました。
 
-基準ブランチのMarkdown原文を漏れなく追跡しています。「未翻訳」は原文のみです。英語・日本語の開発記録は韓国語の全履歴の完訳ではなく、短い概要版です。静止画一覧では地図を検索しやすいよう、個別の地名を韓国語で残している箇所があります。
+基準ブランチのMarkdown文書をすべて追跡し、原文と各翻訳版をリンクしています。静止画一覧の一部地名は地図検索のためハングル表記も残しています。
 
 `2333e8376558f46a7569b86ce5be0a4da04e6691` · 韓国語の原文および従来の名前のMarkdown文書
 
@@ -69,7 +69,7 @@
 | [`docs/DALDONGNAE-EXTERIOR.ko.md`](DALDONGNAE-EXTERIOR.ko.md) | [読む](DALDONGNAE-EXTERIOR.en.md) | [読む](DALDONGNAE-EXTERIOR.ja.md) |
 | [`docs/DANSEOK-HILL-WOOD.ko.md`](DANSEOK-HILL-WOOD.ko.md) | [読む](DANSEOK-HILL-WOOD.en.md) | [読む](DANSEOK-HILL-WOOD.ja.md) |
 | [`docs/DATA-PROVENANCE.ko.md`](DATA-PROVENANCE.ko.md) | [読む](DATA-PROVENANCE.en.md) | [読む](DATA-PROVENANCE.ja.md) |
-| [`docs/DEVLOG.ko.md`](DEVLOG.ko.md) | [概要版](DEVLOG.en.md) | [概要版](DEVLOG.ja.md) |
+| [`docs/DEVLOG.ko.md`](DEVLOG.ko.md) | [全編](DEVLOG.en.md) | [全編](DEVLOG.ja.md) |
 | [`docs/DONGGUNG-WOLJI.ko.md`](DONGGUNG-WOLJI.ko.md) | [読む](DONGGUNG-WOLJI.en.md) | [読む](DONGGUNG-WOLJI.ja.md) |
 | [`docs/DONGGYEONGJU-TOLL-APPROACH.ko.md`](DONGGYEONGJU-TOLL-APPROACH.ko.md) | [読む](DONGGYEONGJU-TOLL-APPROACH.en.md) | [読む](DONGGYEONGJU-TOLL-APPROACH.ja.md) |
 | [`docs/DRAKEN-EXTERIOR.ko.md`](DRAKEN-EXTERIOR.ko.md) | [読む](DRAKEN-EXTERIOR.en.md) | [読む](DRAKEN-EXTERIOR.ja.md) |
