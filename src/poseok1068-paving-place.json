@@ -1,0 +1,29 @@
+[
+  {
+    "id": "poseok1068-road-paving",
+    "name": "포석로1068번길 · 노면 포장",
+    "group": "황리단길 · 거리 설비",
+    "xy": [
+      -62.65573309834626,
+      477.97789962251187
+    ],
+    "lat": 35.83630099251001,
+    "lon": 129.21030576320217,
+    "elevation": 39.92,
+    "zoom": 11,
+    "detail": "경주시 현장 사진에서 확인한 불규칙 석재 무늬와 황색 가장자리 선 · 입체 메시, 치수·재료 근사",
+    "frameDirection": [
+      -8.7,
+      1.69,
+      -1.95
+    ],
+    "eyeOffsetMetres": [
+      -8.7,
+      1.69,
+      -1.95
+    ],
+    "frameFovDegrees": 58,
+    "minHorizontalFovDegrees": 66,
+    "frameNearMetres": 0.11
+  }
+]

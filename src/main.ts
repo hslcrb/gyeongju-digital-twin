@@ -76,6 +76,8 @@ declare const __ROAD_GROUND_EDGE_HASHES__:Record<string,string>|null;
 declare const __EXPRESSWAY_FURNITURE__:Record<string,string>|null;
 declare const __DONG_TOLL_PROOF__:DongTollProof|null;
 declare const __NOGOK_PROOF__:NogokProof|null;
+import {POSEOK1068_PAVING, syncPoseok1068Paving, type Poseok1068Proof} from './poseok1068-paving';
+declare const __POSEOK1068_PROOF__:Poseok1068Proof|null;
 declare const __GAMPO_CENTRAL_EDGE_PROOF__:GampoCentralEdgeProof|null;
 declare const __BIRDPARK_ROAD_PROOF__:Parameters<typeof syncBirdparkRoadOwnership>[0];
 declare const __ROAD_PLANTING_MASK_REV__:string;
@@ -584,7 +586,8 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
   const wantFurniture=!!__EXPRESSWAY_FURNITURE__&&Object.hasOwn(__EXPRESSWAY_FURNITURE__,asset);
   const wantRoadGroundEdges=!!__ROAD_GROUND_EDGE_HASHES__&&Object.hasOwn(__ROAD_GROUND_EDGE_HASHES__,asset);
   const wantGampoCentralEdge=asset===__GAMPO_CENTRAL_EDGE_PROOF__?.owner||asset===__GAMPO_CENTRAL_EDGE_PROOF__?.regional;
-  if((wantGampoCentralEdge||wantRoadGroundEdges||wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark||wantDongToll||wantFurniture)&&globalThis.crypto?.subtle){
+  const wantPoseok1068=!!__POSEOK1068_PROOF__&&asset===POSEOK1068_PAVING;
+  if((wantPoseok1068||wantGampoCentralEdge||wantRoadGroundEdges||wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark||wantDongToll||wantFurniture)&&globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
     const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
     if(wantPaintHost&&sha)scene.userData.terminalPaintHostSha256=sha;
@@ -592,6 +595,7 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
     if(wantRoadGroundEdges&&sha)scene.userData.verifiedRoadGroundEdgeSHA=sha;
     if(wantFurniture&&sha)scene.userData.expresswayFurnitureSha=sha;
     if(wantDongToll&&sha)scene.userData.dongTollSha=sha;
+    if(wantPoseok1068&&sha)scene.userData.poseok1068SHA=sha;
     if(wantGampoCentralEdge&&sha)scene.userData.gampoCentralEdgeSHA=sha;
     if(wantBirdpark&&sha)scene.userData.birdparkRoadSHA256=sha;
     if(wantCity)cityMasks.set(scene,prepareLayeredProxyExclusion(scene,__CITY_PROXY_OWNERS__,sha));
@@ -643,7 +647,7 @@ const world=createContinuousWorld(cityRoot,
         node.receiveShadow=!/roof|eaves|ridge|hips/i.test(node.name);
         node.castShadow=!/^Terrain_Bulguksa/.test(node.name);
       }});
-      if(spec.asset===roadGroundEdgeAsset||spec.asset==='city-detail.glb'||spec.asset.startsWith('road-network-')||spec.asset==='road-detail.glb'||spec.asset==='road-streetscape.glb'){
+      if(spec.asset===POSEOK1068_PAVING||spec.asset===roadGroundEdgeAsset||spec.asset==='city-detail.glb'||spec.asset.startsWith('road-network-')||spec.asset==='road-detail.glb'||spec.asset==='road-streetscape.glb'){
         model.traverse(node=>{if(node instanceof Mesh){
           node.receiveShadow=true;
           if(spec.asset==='road-streetscape.glb'&&/Kit|glyph|signal|plaque/i.test(node.name))node.castShadow=true;
@@ -793,8 +797,10 @@ const world=createContinuousWorld(cityRoot,
         forest?.decorate(layer);
       }
       // Walls and roofs use exact visible layer triangles, never building-height columns.
-      walkSurfaces.add(model);
-      if(flightSolids.add(model))flight.sync();
+      if(spec.asset!==POSEOK1068_PAVING){
+        walkSurfaces.add(model);
+        if(flightSolids.add(model))flight.sync();
+      }
       const railBridge=mounted.get('nogok-rail-bridge.glb'),railRegional=mounted.get('gyeongju.glb');
       if(railBridge){
         const ready=!!railRegional&&!!__NOGOK_PROOF__&&plantedRoadTiles.every(tile=>mounted.get(tile)?.visible);
@@ -859,6 +865,10 @@ const world=createContinuousWorld(cityRoot,
     if(__GAMPO_CENTRAL_EDGE_PROOF__&&(spec.asset===__GAMPO_CENTRAL_EDGE_PROOF__.owner||plantedRoadTiles.includes(spec.asset))){
       map.dataset.gampoCentralEdges=syncGampoCentralEdge(__GAMPO_CENTRAL_EDGE_PROOF__,mounted,
         plantedRoadTiles.every(name=>mounted.get(name)?.visible))?'verified':'fallback';
+    }
+    if(__POSEOK1068_PROOF__&&(spec.asset===POSEOK1068_PAVING||plantedRoadTiles.includes(spec.asset))){
+      map.dataset.poseok1068Paving=syncPoseok1068Paving(__POSEOK1068_PROOF__,mounted,
+        plantedRoadTiles.every(name=>mounted.get(name)?.visible));
     }
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');

@@ -1,0 +1,17 @@
+{
+  "modelSHA256": "2ce17c7967ed6b9450309b6edc4b9341aff962e2d5c2b3c72d9dc9373992f6a9",
+  "ownerSHA256": "7f6e98440fdeb6695ec8efd99f39da890936935a577ddef39116c8ea410aec4c",
+  "footprintModelMetres": [
+    18.0,
+    3.9899999999999998
+  ],
+  "pieces": 890,
+  "drawGroups": 4,
+  "triangles": 40240,
+  "glbBytes": 516244,
+  "fitProbes": 7421,
+  "reliefOverHostModelMetres": [
+    0.008,
+    0.034
+  ]
+}
