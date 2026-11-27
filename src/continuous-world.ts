@@ -231,6 +231,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   if(munhwa)munhwa.visible=has('city-detail');
   const misil=layers.get('misil-cafe-frontage.glb');
   if(misil)misil.visible=has('city-detail');
+  const cafeNeung=layers.get('cafe-neung-frontage.glb');
+  if(cafeNeung)cafeNeung.visible=has('city-detail');
   const ryomi=layers.get('ryomi-hanok-front.glb');
   if(ryomi)ryomi.visible=has('city-detail');
   const hwangnamSand=layers.get('hwangnam-sand-storefront.glb');

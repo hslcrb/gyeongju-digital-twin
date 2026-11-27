@@ -1,0 +1,41 @@
+{
+  "name": "카페 능",
+  "address": "경상북도 경주시 포석로1068번길 3 (황남동)",
+  "id": "cafe-neung-frontage",
+  "hostOsmWay": 1480931707,
+  "streetOsmWay": 912631944,
+  "gpsOfficialLatLon": [
+    35.83646027015017,
+    129.2099507469923
+  ],
+  "launchedAsVeneer": true,
+  "cityHostPreserved": true,
+  "frontHostCornersWestEastENH": [
+    [
+      -105.5908203125,
+      494.140625,
+      79.0252685546875
+    ],
+    [
+      -86.9140625,
+      490.478515625,
+      79.04815673828125
+    ]
+  ],
+  "originENZMetres": [
+    -96.25244140625,
+    492.3095703125,
+    79.63
+  ],
+  "localYawRadians": -0.1936219928559454,
+  "widthM": 18.64,
+  "hostPublicSignHasPhotographicSide": true,
+  "sources": {
+    "gyeongjuCity": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=26&mnu_uid=4812",
+    "ktoPublicPhoto": "https://tong.visitkorea.or.kr/cms/resource/40/2903540_image2_1.jpg",
+    "oldNameDetail": "https://www.gyeongju.go.kr/upload/ckuploads/2020/20200124/739AF0B1B77F42FFB5B03CA4D90E1F98.jpg",
+    "publicStreet2023": "https://www.bizno.net/article/1041767771",
+    "osmBuilding": "https://www.openstreetmap.org/way/1480931707",
+    "osmFrontStreet": "https://www.openstreetmap.org/way/912631944"
+  }
+}

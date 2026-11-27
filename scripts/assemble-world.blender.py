@@ -43,6 +43,7 @@ have_roads=road_tiles <= names
 # collections if a user assembles a focused subset without the host GLB.
 host_dependency={
     'ryomi-hanok-front':'city-detail',
+    'cafe-neung-frontage':'city-detail',
     'misil-cafe-frontage':'city-detail',
     'munhwa-stationery-frontage':'city-detail',
     'hwangnam-sand-storefront':'city-detail',
@@ -153,6 +154,15 @@ for path in paths:
         collection.hide_viewport=True
         collection.hide_render=True
         collection['Missing host layer']=missing_host
+    if path.stem=='cafe-neung-frontage':
+        reference={'city-detail':'73be9a6e635b','road-network-central':'7f6e98440fde'}
+        def exact(name,prefix):
+            f=root/'assets'/(name+'.glb')
+            return name in names and f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest().startswith(prefix)
+        if not all(exact(k,v) for k,v in reference.items()):
+            collection.hide_viewport=True
+            collection.hide_render=True
+            collection['Note']='Missing or changed Cafe Neung frontage host'
     if path.stem=='toham-woody-slope':
         collection['Visible foliage tier']='Near, far remains editable but hidden'
     if path.stem=='cheonbuk-community-exterior-city':
