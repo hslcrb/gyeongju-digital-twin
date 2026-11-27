@@ -1,0 +1,36 @@
+{
+  "dry-cliff-shelf": {
+    "vertices": 4106,
+    "faces": 7862,
+    "area": 754.863329991547,
+    "minimum": -0.5,
+    "maximum": 8.73764291300754
+  },
+  "near-low-reactive-rock": {
+    "vertices": 1385,
+    "faces": 2583,
+    "area": 224.65707497139383,
+    "minimum": -0.5,
+    "maximum": 1.3976320794111223
+  },
+  "rocky-tip-lower-steps": {
+    "vertices": 3044,
+    "faces": 5815,
+    "area": 553.4692157229739,
+    "minimum": -0.5,
+    "maximum": 1.1358106515757083
+  },
+  "shoreward-jointed-rock": {
+    "vertices": 1216,
+    "faces": 2275,
+    "area": 201.39883109570243,
+    "minimum": -0.5,
+    "maximum": 0.9241681127948408
+  },
+  "wash": {
+    "vertices": 1400,
+    "faces": 2569,
+    "position": "Gampo owner ocean polygon only",
+    "displayPlaneM": 0.18
+  }
+}
