@@ -1,0 +1,646 @@
+{
+  "fullyAudited": true,
+  "missing": [],
+  "method": "upward triangle plane % pitch; not direction-specific and excludes near-vertical walls",
+  "birdparkCandidateBoundsWorldKm": [
+    4.15,
+    -2.42,
+    5.1,
+    -1.6
+  ],
+  "roads": [
+    {
+      "asset": "gyeongju",
+      "family": "regional-fallback",
+      "bytes": 1551732,
+      "meshes": 12,
+      "instances": 12,
+      "triangles": 73168,
+      "upwardTriangles": 73146,
+      "grade10": 24812,
+      "grade30": 7231,
+      "centroidBoundsWorldKm": [
+        -21.10352,
+        -26.93685,
+        27.71224,
+        20.82552
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 73,
+        "trial10": 58,
+        "trial30": 11,
+        "names": [
+          "primary"
+        ],
+        "representativeHighGrades": [
+          {
+            "eastNorthMetres": [
+              5049.48,
+              1609.38
+            ],
+            "gradePercent": 36.5,
+            "mesh": "primary"
+          },
+          {
+            "eastNorthMetres": [
+              5039.06,
+              1604.82
+            ],
+            "gradePercent": 35.1,
+            "mesh": "primary"
+          },
+          {
+            "eastNorthMetres": [
+              5046.88,
+              1602.21
+            ],
+            "gradePercent": 35.1,
+            "mesh": "primary"
+          },
+          {
+            "eastNorthMetres": [
+              5056.64,
+              1607.42
+            ],
+            "gradePercent": 34.3,
+            "mesh": "primary"
+          },
+          {
+            "eastNorthMetres": [
+              5026.04,
+              1621.74
+            ],
+            "gradePercent": 33.1,
+            "mesh": "primary"
+          }
+        ]
+      }
+    },
+    {
+      "asset": "city-detail",
+      "family": "city-fallback",
+      "bytes": 1087088,
+      "meshes": 8,
+      "instances": 8,
+      "triangles": 44408,
+      "upwardTriangles": 44407,
+      "grade10": 2572,
+      "grade30": 0,
+      "centroidBoundsWorldKm": [
+        -0.85055,
+        -2.3903,
+        1.12004,
+        0.32975
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "gampo",
+      "family": "coast-ground",
+      "bytes": 583040,
+      "meshes": 1,
+      "instances": 1,
+      "triangles": 58824,
+      "upwardTriangles": 12419,
+      "grade10": 10846,
+      "grade30": 6379,
+      "centroidBoundsWorldKm": [
+        25.00065,
+        1.75016,
+        27.26302,
+        3.99984
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "gampo-corridor",
+      "family": "named-route-overlay",
+      "bytes": 186304,
+      "meshes": 3,
+      "instances": 3,
+      "triangles": 25864,
+      "upwardTriangles": 6273,
+      "grade10": 4223,
+      "grade30": 2080,
+      "centroidBoundsWorldKm": [
+        -0.125,
+        -1.68587,
+        26.33984,
+        6.98551
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 63,
+        "trial10": 63,
+        "trial30": 63,
+        "names": [
+          "국도4호선_포장_메시"
+        ],
+        "representativeHighGrades": [
+          {
+            "eastNorthMetres": [
+              4751.3,
+              1602.7
+            ],
+            "gradePercent": 48.3,
+            "mesh": "국도4호선_포장_메시"
+          },
+          {
+            "eastNorthMetres": [
+              4747.4,
+              1602.86
+            ],
+            "gradePercent": 45.9,
+            "mesh": "국도4호선_포장_메시"
+          },
+          {
+            "eastNorthMetres": [
+              4996.09,
+              1661.46
+            ],
+            "gradePercent": 45.6,
+            "mesh": "국도4호선_포장_메시"
+          },
+          {
+            "eastNorthMetres": [
+              4998.05,
+              1660.32
+            ],
+            "gradePercent": 44.2,
+            "mesh": "국도4호선_포장_메시"
+          },
+          {
+            "eastNorthMetres": [
+              5000,
+              1662.43
+            ],
+            "gradePercent": 42.8,
+            "mesh": "국도4호선_포장_메시"
+          }
+        ]
+      }
+    },
+    {
+      "asset": "road-network-central",
+      "family": "citywide-detailed",
+      "bytes": 643420,
+      "meshes": 35,
+      "instances": 35,
+      "triangles": 105814,
+      "upwardTriangles": 104196,
+      "grade10": 45910,
+      "grade30": 24246,
+      "centroidBoundsWorldKm": [
+        -4.01563,
+        -4.01351,
+        4.00993,
+        4.01335
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "road-network-northwest",
+      "family": "citywide-detailed",
+      "bytes": 1051828,
+      "meshes": 106,
+      "instances": 106,
+      "triangles": 176366,
+      "upwardTriangles": 168040,
+      "grade10": 119455,
+      "grade30": 70894,
+      "centroidBoundsWorldKm": [
+        -17.75781,
+        -24.79297,
+        0.01286,
+        0.01693
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "road-network-northeast",
+      "family": "citywide-detailed",
+      "bytes": 1184032,
+      "meshes": 115,
+      "instances": 115,
+      "triangles": 199570,
+      "upwardTriangles": 190898,
+      "grade10": 108773,
+      "grade30": 52312,
+      "centroidBoundsWorldKm": [
+        -0.01628,
+        -27.47005,
+        27.89518,
+        0.01579
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 1574,
+        "trial10": 885,
+        "trial30": 591,
+        "names": [
+          "Surface_Public_Asphalt_1_0",
+          "Surface_Public_Gravel_1_0",
+          "Surface_Public_Pavers_1_0"
+        ],
+        "representativeHighGrades": [
+          {
+            "eastNorthMetres": [
+              4485.68,
+              2001.3
+            ],
+            "gradePercent": 215.3,
+            "mesh": "Surface_Public_Asphalt_1_0"
+          },
+          {
+            "eastNorthMetres": [
+              4491.54,
+              1998.86
+            ],
+            "gradePercent": 213.2,
+            "mesh": "Surface_Public_Asphalt_1_0"
+          },
+          {
+            "eastNorthMetres": [
+              4494.47,
+              2001.79
+            ],
+            "gradePercent": 212.5,
+            "mesh": "Surface_Public_Asphalt_1_0"
+          },
+          {
+            "eastNorthMetres": [
+              4250.98,
+              1764
+            ],
+            "gradePercent": 210.5,
+            "mesh": "Surface_Public_Asphalt_1_0"
+          },
+          {
+            "eastNorthMetres": [
+              4490.56,
+              1997.4
+            ],
+            "gradePercent": 208.2,
+            "mesh": "Surface_Public_Asphalt_1_0"
+          }
+        ]
+      }
+    },
+    {
+      "asset": "road-network-southwest",
+      "family": "citywide-detailed",
+      "bytes": 846196,
+      "meshes": 105,
+      "instances": 105,
+      "triangles": 140423,
+      "upwardTriangles": 130546,
+      "grade10": 96590,
+      "grade30": 64329,
+      "centroidBoundsWorldKm": [
+        -21.66016,
+        -0.01579,
+        0.00806,
+        21.23893
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "road-network-southeast",
+      "family": "citywide-detailed",
+      "bytes": 2039680,
+      "meshes": 168,
+      "instances": 168,
+      "triangles": 357295,
+      "upwardTriangles": 336515,
+      "grade10": 252215,
+      "grade30": 134865,
+      "centroidBoundsWorldKm": [
+        -0.00277,
+        -0.00879,
+        27.3138,
+        20.94271
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "road-detail",
+      "family": "markings-and-poles",
+      "bytes": 1070640,
+      "meshes": 108,
+      "instances": 108,
+      "triangles": 142902,
+      "upwardTriangles": 47549,
+      "grade10": 20171,
+      "grade30": 6725,
+      "centroidBoundsWorldKm": [
+        -16.67513,
+        -25.20833,
+        25.67122,
+        20.12174
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 437,
+        "trial10": 245,
+        "trial30": 46,
+        "names": [
+          "Marking_LaneTagged_White_1_0",
+          "Marking_LaneTagged_Yellow_1_0"
+        ],
+        "representativeHighGrades": [
+          {
+            "eastNorthMetres": [
+              4482.91,
+              1992.27
+            ],
+            "gradePercent": 94.3,
+            "mesh": "Marking_LaneTagged_Yellow_1_0"
+          },
+          {
+            "eastNorthMetres": [
+              4480.96,
+              1989.99
+            ],
+            "gradePercent": 90.8,
+            "mesh": "Marking_LaneTagged_Yellow_1_0"
+          },
+          {
+            "eastNorthMetres": [
+              4987.63,
+              1666.59
+            ],
+            "gradePercent": 84.2,
+            "mesh": "Marking_LaneTagged_White_1_0"
+          },
+          {
+            "eastNorthMetres": [
+              4471.19,
+              1978.76
+            ],
+            "gradePercent": 81.4,
+            "mesh": "Marking_LaneTagged_Yellow_1_0"
+          },
+          {
+            "eastNorthMetres": [
+              5016.76,
+              1649.98
+            ],
+            "gradePercent": 75.3,
+            "mesh": "Marking_LaneTagged_White_1_0"
+          }
+        ]
+      }
+    },
+    {
+      "asset": "road-below-grade",
+      "family": "editorial-underground",
+      "bytes": 93436,
+      "meshes": 104,
+      "instances": 104,
+      "triangles": 5290,
+      "upwardTriangles": 5290,
+      "grade10": 3762,
+      "grade30": 1990,
+      "centroidBoundsWorldKm": [
+        -18.01628,
+        -25.51888,
+        26.74544,
+        20.82552
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "gyeongju-expressways",
+      "family": "named-expressway",
+      "bytes": 1790376,
+      "meshes": 30,
+      "instances": 30,
+      "triangles": 285490,
+      "upwardTriangles": 118252,
+      "grade10": 74260,
+      "grade30": 29140,
+      "centroidBoundsWorldKm": [
+        -16.69124,
+        -25.0887,
+        21.09635,
+        20.15007
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "gyeongju-toll",
+      "family": "named-toll-yard",
+      "bytes": 396040,
+      "meshes": 2,
+      "instances": 2,
+      "triangles": 5124,
+      "upwardTriangles": 1254,
+      "grade10": 0,
+      "grade30": 0,
+      "centroidBoundsWorldKm": [
+        -1.90286,
+        2.38828,
+        -1.80766,
+        2.47594
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "gyeongju-dong-toll",
+      "family": "named-toll-yard",
+      "bytes": 58992,
+      "meshes": 2,
+      "instances": 2,
+      "triangles": 2244,
+      "upwardTriangles": 550,
+      "grade10": 538,
+      "grade30": 394,
+      "centroidBoundsWorldKm": [
+        20.21587,
+        5.94027,
+        20.28799,
+        6.00475
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "gyeongju-nam-toll",
+      "family": "named-toll-yard",
+      "bytes": 56136,
+      "meshes": 2,
+      "instances": 2,
+      "triangles": 2244,
+      "upwardTriangles": 550,
+      "grade10": 550,
+      "grade30": 0,
+      "centroidBoundsWorldKm": [
+        9.28932,
+        10.31975,
+        9.31486,
+        10.40124
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "gyeongju-seo-toll",
+      "family": "named-toll-yard",
+      "bytes": 54244,
+      "meshes": 2,
+      "instances": 2,
+      "triangles": 2244,
+      "upwardTriangles": 550,
+      "grade10": 0,
+      "grade30": 0,
+      "centroidBoundsWorldKm": [
+        -11.54056,
+        -1.00192,
+        -11.5124,
+        -0.92118
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "road-streetscape",
+      "family": "street-furniture-and-paving",
+      "bytes": 2088748,
+      "meshes": 10,
+      "instances": 10,
+      "triangles": 158800,
+      "upwardTriangles": 60723,
+      "grade10": 44494,
+      "grade30": 36016,
+      "centroidBoundsWorldKm": [
+        -0.82378,
+        -1.40442,
+        1.31093,
+        0.34151
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "poseok-lane-markings",
+      "family": "poseok-painted-detail",
+      "bytes": 456860,
+      "meshes": 11,
+      "instances": 11,
+      "triangles": 9796,
+      "upwardTriangles": 2434,
+      "grade10": 0,
+      "grade30": 0,
+      "centroidBoundsWorldKm": [
+        -0.19518,
+        -0.1728,
+        -0.0754,
+        -0.05284
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    },
+    {
+      "asset": "terminal-crossing-paint",
+      "family": "terminal-painted-detail",
+      "bytes": 53824,
+      "meshes": 32,
+      "instances": 32,
+      "triangles": 113,
+      "upwardTriangles": 113,
+      "grade10": 0,
+      "grade30": 0,
+      "centroidBoundsWorldKm": [
+        -0.80377,
+        -0.81585,
+        -0.78693,
+        -0.80315
+      ],
+      "birdparkCandidateWindow": {
+        "trial": 0,
+        "trial10": 0,
+        "trial30": 0,
+        "names": [],
+        "representativeHighGrades": []
+      }
+    }
+  ],
+  "gitCommit": "75938120d0971bf2f8abb30f76019b58d6e84f1e",
+  "note": "The 19 catalogue assets and audit script were verified against Git blob IDs. Counts include overlapping layers; they are not a count of real-world roads."
+}
