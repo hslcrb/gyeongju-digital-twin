@@ -103,12 +103,18 @@ function updateBatches(batches:Batch[],frustum:Frustum){
     }
     if(matrices)mesh.instanceMatrix.needsUpdate=true;
     if(values)params.needsUpdate=true;
-    mesh.count=size>=2?size:0;
-    mesh.visible=size>=2;
-    if(mesh.visible)for(const {part} of members)part.mesh.visible=false;
+    const batched=size>=2,count=batched?size:0;
+    if(mesh.count!==count)mesh.count=count;
+    if(mesh.visible!==batched)mesh.visible=batched;
+    // A frustum-only update can move a group back to one visible fallback.
+    for(const {part} of members){
+      const visible=!batched&&part.active;
+      if(part.mesh.visible!==visible)part.mesh.visible=visible;
+    }
   }
 }
-type Tile={near?:Part;far?:Part;at:Vector3;distance:number;band:number;farMax:number};
+type Range={a:number;b:number;low2:number;high2:number};
+type Tile={near?:Part;far?:Part;at:Vector3;transition:Range;fadeRange:Range};
 
 function part(mesh:Mesh,mode:'near'|'far'):Part{
   const uniform={value:0},fade={value:1};
@@ -126,6 +132,20 @@ const smooth=(a:number,b:number,x:number)=>{
   return t*t*(3-2*t);
 };
 
+function makeRange(a:number,b:number):Range{
+  const upper=a+Math.max(.0001,b-a);
+  return {a,b,
+    low2:Number.isFinite(a)&&a>=0?a*a:-Infinity,
+    high2:Number.isFinite(upper)&&upper>=0?upper*upper:Infinity};
+}
+
+function rangeNeedsDistance(d2:number,r:Range){
+  return !(d2<=r.low2||d2>=r.high2);
+}
+function sampleRange(d2:number,d:number,r:Range){
+  return d2<=r.low2?0:d2>=r.high2?1:smooth(r.a,r.b,d);
+}
+
 /** Preserve authored root transforms; transition only coverage, with complementary masks. */
 export function createPairedModelLod(
   pattern:RegExp|((s:string)=>['Near'|'Far',string]|undefined),
@@ -135,6 +155,7 @@ export function createPairedModelLod(
   let tiles:Tile[]=[], root:Group|undefined, batches:Batch[]|undefined;
   const last=new Vector3(Infinity,Infinity,Infinity);
   const lastView=new Matrix4(), view=new Matrix4(), frustum=new Frustum();
+  let nearCount=0,farCount=0;
   return {
     install(model:Group){
       for(const {mesh} of batches??[]){
@@ -153,8 +174,9 @@ export function createPairedModelLod(
           let h=11;
           for(let i=0;i<key.length;i++)h=Math.imul(31,h)+key.charCodeAt(i)|0;
           const p=profile(key);
-          tile={at:mesh.getWorldPosition(new Vector3()),distance:p.near+((h>>>0)%Math.max(1,p.variation))*.001,
-            band:p.band,farMax:p.far};
+          const distance=p.near+((h>>>0)%Math.max(1,p.variation))*.001;
+          tile={at:mesh.getWorldPosition(new Vector3()),
+            transition:makeRange(distance-p.band,distance+p.band),fadeRange:makeRange(p.far*.82,p.far)};
           keyed.set(key,tile);
         }
         if(level==='Near')tile.near=part(mesh,'near');
@@ -171,27 +193,34 @@ export function createPairedModelLod(
         camera.updateWorldMatrix(true,false);
         view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
       }
-      if(last.equals(camera.position)&&(!batches?.length||lastView.equals(view)))return;
-      last.copy(camera.position);lastView.copy(view);
-      let near=0,far=0;
-      for(const t of tiles){
-        const d=t.at.distanceTo(camera.position);
-        const amount=t.near&&t.far?1-smooth(t.distance-t.band,t.distance+t.band,d):t.near?1:0;
-        const fade=1-smooth(t.farMax*.82,t.farMax,d);
-        if(t.near){
-          t.near.uniform.value=amount;t.near.fade.value=fade;
-          t.near.active=amount>0&&fade>0;t.near.mesh.visible=t.near.active;near+=Number(t.near.active);
-        }
-        if(t.far){
-          t.far.uniform.value=amount;t.far.fade.value=fade;
-          t.far.active=amount<1&&fade>0;t.far.mesh.visible=t.far.active;far+=Number(t.far.active);
+      const moved=!last.equals(camera.position);
+      const viewChanged=!!batches?.length&&!lastView.equals(view);
+      if(!moved&&!viewChanged)return;
+      if(moved){
+        last.copy(camera.position);
+        nearCount=farCount=0;
+        for(const t of tiles){
+          const d2=t.at.distanceToSquared(camera.position);
+          const paired=!!(t.near&&t.far);
+          const d=(paired&&rangeNeedsDistance(d2,t.transition))||rangeNeedsDistance(d2,t.fadeRange)?Math.sqrt(d2):0;
+          const amount=paired?1-sampleRange(d2,d,t.transition):t.near?1:0;
+          const fade=1-sampleRange(d2,d,t.fadeRange);
+          if(t.near){
+            t.near.uniform.value=amount;t.near.fade.value=fade;
+            t.near.active=amount>0&&fade>0;t.near.mesh.visible=t.near.active;nearCount+=Number(t.near.active);
+          }
+          if(t.far){
+            t.far.uniform.value=amount;t.far.fade.value=fade;
+            t.far.active=amount<1&&fade>0;t.far.mesh.visible=t.far.active;farCount+=Number(t.far.active);
+          }
         }
       }
+      lastView.copy(view);
       if(batches?.length){
         frustum.setFromProjectionMatrix(view,camera.coordinateSystem,camera.reversedDepth);
         updateBatches(batches,frustum);
       }
-      return [near,far] as const;
+      return [nearCount,farCount] as const;
     },
   };
 }

@@ -1,0 +1,69 @@
+{
+  "baselineSrcSHA256": "b60a9ac0e3b3030a189c84a2d2cf8a03a9c7000d247c55b99cbb88b1cc5c101c",
+  "summary": {
+    "bomun-woodland.glb": {
+      "cases": 6,
+      "pixelsChanged": 0,
+      "yawTileQueries": [
+        96,
+        0
+      ],
+      "translationSquareRoots": [
+        186,
+        96
+      ],
+      "firstPoseDrawCalls": [
+        8,
+        8
+      ]
+    },
+    "oreung-exterior.glb": {
+      "cases": 6,
+      "pixelsChanged": 0,
+      "yawTileQueries": [
+        480,
+        0
+      ],
+      "translationSquareRoots": [
+        540,
+        66
+      ],
+      "firstPoseDrawCalls": [
+        76,
+        76
+      ]
+    },
+    "hwangseong-park-woodland.glb": {
+      "cases": 6,
+      "pixelsChanged": 0,
+      "yawTileQueries": [
+        444,
+        0
+      ],
+      "translationSquareRoots": [
+        504,
+        84
+      ],
+      "firstPoseDrawCalls": [
+        32,
+        32
+      ]
+    },
+    "bukcheon-flower-verge.glb": {
+      "cases": 6,
+      "pixelsChanged": 0,
+      "yawTileQueries": [
+        0,
+        0
+      ],
+      "translationSquareRoots": [
+        642,
+        60
+      ],
+      "firstPoseDrawCalls": [
+        84,
+        84
+      ]
+    }
+  }
+}
