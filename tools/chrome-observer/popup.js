@@ -1,4 +1,5 @@
-import {formatReport, issueURL, isViewer} from './report.js';
+import {formatReport, isViewer} from './report.js';
+import {rememberIssue,restoreIssue,forgetIssue} from './issue-draft.js';
 import {viewerProbe} from './probe.js';
 import {captureViewer, screenshotName} from './capture.js';
 
@@ -8,8 +9,26 @@ const captureStatus = document.querySelector('#capture-status');
 const submit = document.querySelector('#submit');
 const status = document.querySelector('#status');
 const result = document.querySelector('#result');
-const notice = document.querySelector('#notice');
-let url;
+const submitPanel = document.querySelector('#submit-panel');
+const issueStatus = document.querySelector('#issue-status');
+const activity = document.querySelector('#activity');
+const draft = document.querySelector('#draft-panel');
+let metrics;
+const storage = {
+  getItem: key => localStorage.getItem(key),
+  setItem: (key,value) => localStorage.setItem(key,value),
+  removeItem: key => localStorage.removeItem(key)
+};
+
+function showDraft() { draft.hidden = !restoreIssue(storage); }
+async function openGitHub(url) {
+  try {
+    await chrome.tabs.create({url,active:true});
+  } catch {
+    issueStatus.textContent = 'GitHub 탭을 열지 못했습니다. 제보 양식 다시 열기를 눌러 주세요.';
+  }
+}
+showDraft();
 let tabId;
 let windowId;
 let poll;
@@ -17,8 +36,8 @@ let poll;
 async function apply(action) {
   clearTimeout(poll);
   start.disabled = true;
-  submit.hidden = notice.hidden = result.hidden = true;
-  url = undefined;
+  submitPanel.hidden = result.hidden = true;
+  metrics = undefined;
   try {
     const [{result: state}] = await chrome.scripting.executeScript({
       target:{tabId}, func:viewerProbe, args:[action]
@@ -31,8 +50,8 @@ async function apply(action) {
     if (state?.status === 'done' && state.metrics) {
       status.textContent = state.metrics.scene ? '측정 완료' : '측정 완료. 현재 배포에서는 3D 프레임을 제공하지 않았습니다.';
       result.textContent = formatReport(state.metrics);
-      url = issueURL(state.metrics);
-      submit.hidden = notice.hidden = result.hidden = false;
+      metrics = state.metrics;
+      submitPanel.hidden = result.hidden = false;
     } else if (state?.status === 'interrupted') {
       status.textContent = '측정을 완료하지 못했습니다. 뷰어가 로드됐고 탭이 활성 상태인지 확인하세요.';
     } else {
@@ -44,7 +63,25 @@ async function apply(action) {
   start.disabled = false;
 }
 start.addEventListener('click', () => void apply('start'));
-submit.addEventListener('click', () => { if (url) void chrome.tabs.create({url}); });
+submit.addEventListener('click', () => {
+  if (!metrics) return;
+  const url = rememberIssue(storage,metrics,activity.value);
+  showDraft();
+  void openGitHub(url);
+});
+document.querySelector('#resume').addEventListener('click', () => {
+  const url = restoreIssue(storage);
+  if (url) void openGitHub(url);
+  else {
+    showDraft();
+    issueStatus.textContent = '보관 시간이 지났습니다. 다시 측정해 주세요.';
+  }
+});
+document.querySelector('#forget').addEventListener('click', () => {
+  forgetIssue(storage);
+  showDraft();
+  issueStatus.textContent = '이 브라우저의 제보 기록을 지웠습니다.';
+});
 capture.addEventListener('click', async () => {
   capture.disabled = true;
   try {

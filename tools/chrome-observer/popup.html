@@ -12,8 +12,24 @@
   <p id="capture-status" role="status"></p>
   <p id="status" role="status">탭 확인 중…</p>
   <pre id="result" hidden></pre>
-  <button id="submit" type="button" hidden>GitHub 이슈 양식 열기 ↗</button>
-  <small id="notice" hidden>이슈는 공개됩니다. GitHub에서 내용을 검토한 뒤 직접 제출하세요.</small>
+  <section id="submit-panel" hidden>
+    <label for="activity">측정 중 동작 (선택)</label>
+    <select id="activity">
+      <option value="">GitHub에서 직접 작성</option>
+      <option value="open">첫 화면 열기</option>
+      <option value="rotate">카메라 회전</option>
+      <option value="walk">보행</option>
+      <option value="fly">비행</option>
+    </select>
+    <button id="submit" type="button">GitHub에서 제보 계속하기 ↗</button>
+    <small>로그인된 브라우저는 양식으로 바로 이동합니다. 미로그인 시 GitHub에서 로그인한 뒤 같은 탭에서 양식으로 돌아옵니다. 이슈는 공개되며 마지막 등록은 GitHub에서 확인하세요.</small>
+  </section>
+  <section id="draft-panel" aria-label="최근 성능 제보" hidden>
+    <p>방금 연 제보 양식을 다시 열 수 있습니다. 측정값과 선택한 동작만 이 브라우저에서 30분간 사용할 수 있습니다.</p>
+    <button id="resume" type="button">제보 양식 다시 열기 ↗</button>
+    <button id="forget" type="button">제보 기록 지우기</button>
+  </section>
+  <p id="issue-status" role="status"></p>
   <a id="updates" href="https://github.com/hslcrb/gyeongju-digital-twin/blob/main/docs/engineering/CHROME-PERF-OBSERVER.ko.md" target="_blank" rel="noopener noreferrer">업데이트·설치 안내 ↗</a>
 </main>
 <script type="module" src="popup.js"></script>

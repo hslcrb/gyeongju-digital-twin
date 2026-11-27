@@ -44,11 +44,20 @@ export function formatReport(metrics) {
   return rows.join('\n');
 }
 
-/** @param {Metrics} metrics */
-export function issueURL(metrics) {
+/** @param {Metrics} metrics @param {''|'open'|'rotate'|'walk'|'fly'} [context] */
+export function issueURL(metrics, context = '') {
   const url = new URL(issue);
   url.searchParams.set('template', '03-performance.yml');
   url.searchParams.set('title', '[성능] 관측기로 측정한 시작·프레임 시간');
   url.searchParams.set('measurement', formatReport(metrics));
+  const steps = {
+    '': '',
+    open: '경주 트윈의 기본 화면을 열었습니다.',
+    rotate: '경주 트윈에서 카메라를 회전하며 측정했습니다.',
+    walk: '경주 트윈에서 보행하며 측정했습니다.',
+    fly: '경주 트윈에서 비행하며 측정했습니다.'
+  };
+  const reproduction = steps[context];
+  if (reproduction) url.searchParams.set('reproduce',reproduction);
   return url.href;
 }

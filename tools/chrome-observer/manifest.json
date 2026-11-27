@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "경주 트윈 성능 관측기",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "경주 디지털 트윈의 접속 시간과 3D 프레임을 측정하고 현재 화면을 PNG로 저장합니다.",
   "minimum_chrome_version": "95",
   "permissions": ["activeTab", "scripting"],
