@@ -188,8 +188,12 @@ catch{
 
 const spatialAA=createSpatialAA(renderer,requestedSpatialAA(location.search));
 const coarsePointer=matchMedia('(pointer: coarse)');
+const streamHints=navigator as Navigator&{deviceMemory?:number;connection?:{saveData?:boolean}};
+const useLocalWorld=localWorldMode({memory:streamHints.deviceMemory,cores:navigator.hardwareConcurrency,
+  coarse:coarsePointer.matches,saveData:streamHints.connection?.saveData,override:entry.get('stream')});
+map.dataset.streamMode=useLocalWorld?'local':'full';
 const renderResolution=createMobileMotionResolution(renderer,{coarse:()=>coarsePointer.matches,
-  deviceRatio:()=>window.devicePixelRatio,draw});
+  deviceRatio:()=>window.devicePixelRatio,draw,constrained:useLocalWorld});
 coarsePointer.addEventListener('change',draw);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=PCFShadowMap;
@@ -359,10 +363,6 @@ const verifiedRoadFurniture=()=>!!__EXPRESSWAY_FURNITURE__&&Object.entries(__EXP
 
 const failures=new Map<string,unknown>();
 const streamLayers=[...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAYERS__];
-const streamHints=navigator as Navigator&{deviceMemory?:number;connection?:{saveData?:boolean}};
-const useLocalWorld=localWorldMode({memory:streamHints.deviceMemory,cores:navigator.hardwareConcurrency,
-  coarse:coarsePointer.matches,saveData:streamHints.connection?.saveData,override:entry.get('stream')});
-map.dataset.streamMode=useLocalWorld?'local':'full';
 let localStream:ReturnType<typeof createLocalWorldQueue<WorldLayer>>|undefined;
 let localWindow='';
 function checkLocalWorld(){
