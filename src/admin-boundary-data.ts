@@ -5,33 +5,46 @@ export type BoundarySnapshot={
   units:ReadonlyArray<{id:string;name:string}>;
 };
 
-export function makeBoundaryPositions(data:Pick<BoundarySnapshot,'city'|'divisions'>,
-  ground:(x:number,z:number)=>number,step=120) {
-  const points=new Map<string,readonly [number,number,number]>();
-  const point=(a:number,b:number,lift:number)=>{
-    const key=Math.round(a*1000)+','+Math.round(b*1000)+','+lift;
-    let p=points.get(key);
-    if(!p){
-      const x=a/1000,z=b===0?0:-b/1000;
-      p=[x,ground(x,z)+lift,z];points.set(key,p);
-    }
-    return p;
-  };
+export function prepareBoundaryPositions(data:Pick<BoundarySnapshot,'city'|'divisions'>,step=120) {
+  const spacing=Math.max(1,step);
   const project=(lines:BoundarySnapshot['city'],lift:number)=>{
-    const positions:number[]=[];
+    const points:PlanarPoint[]=[],indices:number[]=[];
+    const offsets=new Map<string,number>();
+    const point=(a:number,b:number)=>{
+      const key=Math.round(a*1000)+','+Math.round(b*1000);
+      const prior=offsets.get(key);
+      if(prior!==undefined)return prior;
+      const next=points.length;
+      points.push([a/1000,b===0?0:-b/1000]);
+      offsets.set(key,next);
+      return next;
+    };
     for(const line of lines)for(let i=1;i<line.length;i++){
       const [x,y]=line[i-1],[X,Y]=line[i],length=Math.hypot(X-x,Y-y);
       if(!length)continue;
-      const parts=Math.ceil(length/Math.max(1,step));
-      let prior=point(x,y,lift);
+      const parts=Math.ceil(length/spacing);
+      let prior=point(x,y);
       for(let j=1;j<=parts;j++){
-        const v=j/parts, next=point(x+(X-x)*v,y+(Y-y)*v,lift);
-        positions.push(...prior,...next);prior=next;
+        const v=j/parts, next=point(x+(X-x)*v,y+(Y-y)*v);
+        indices.push(prior,next);prior=next;
       }
     }
-    return positions;
+    return (ground:(x:number,z:number)=>number)=>{
+      const heights=points.map(([x,z])=>ground(x,z)+lift);
+      const positions:number[]=[];
+      for(const i of indices){
+        const [x,z]=points[i];positions.push(x,heights[i],z);
+      }
+      return positions;
+    };
   };
-  return {city:project(data.city,.010),divisions:project(data.divisions,.008)};
+  const city=project(data.city,.010),divisions=project(data.divisions,.008);
+  return (ground:(x:number,z:number)=>number)=>({city:city(ground),divisions:divisions(ground)});
+}
+
+export function makeBoundaryPositions(data:Pick<BoundarySnapshot,'city'|'divisions'>,
+  ground:(x:number,z:number)=>number,step=120) {
+  return prepareBoundaryPositions(data,step)(ground);
 }
 
 export type BoundaryStatus='off'|'loading'|'ready'|'error';
