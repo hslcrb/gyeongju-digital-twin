@@ -71,6 +71,7 @@ type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
+declare const __ROAD_GROUND_EDGE_HASHES__:Record<string,string>|null;
 declare const __EXPRESSWAY_FURNITURE__:Record<string,string>|null;
 declare const __DONG_TOLL_PROOF__:DongTollProof|null;
 declare const __NOGOK_PROOF__:NogokProof|null;
@@ -337,6 +338,15 @@ controls.addEventListener('change',draw);
 let sphere:Sphere|undefined;
 const initialStatus='경주시 전역 · 한 장면';
 const mounted=new Map<string,Group>();
+const roadGroundEdgeAsset='road-ground-edges.glb';
+function syncRoadGroundEdges(){
+  const layer=mounted.get(roadGroundEdgeAsset);
+  if(!layer)return;
+  layer.visible=!!__ROAD_GROUND_EDGE_HASHES__&&Object.entries(__ROAD_GROUND_EDGE_HASHES__).every(
+    ([name,sha])=>mounted.get(name)?.userData.verifiedRoadGroundEdgeSHA===sha&&
+      (name===roadGroundEdgeAsset||mounted.get(name)?.visible===true));
+  map.dataset.roadGroundEdges=layer.visible?"verified":"waiting";
+}
 const verifiedRoadFurniture=()=>!!__EXPRESSWAY_FURNITURE__&&Object.entries(__EXPRESSWAY_FURNITURE__).every(
   ([asset,sha])=>mounted.get(asset)?.userData.expresswayFurnitureSha===sha);
 
@@ -570,11 +580,13 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
   const wantBirdpark=asset===__BIRDPARK_ROAD_PROOF__?.route||asset===__BIRDPARK_ROAD_PROOF__?.owner;
   const wantDongToll=!!__DONG_TOLL_PROOF__&&Object.hasOwn(__DONG_TOLL_PROOF__.assets,asset);
   const wantFurniture=!!__EXPRESSWAY_FURNITURE__&&Object.hasOwn(__EXPRESSWAY_FURNITURE__,asset);
-  if((wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark||wantDongToll||wantFurniture)&&globalThis.crypto?.subtle){
+  const wantRoadGroundEdges=!!__ROAD_GROUND_EDGE_HASHES__&&Object.hasOwn(__ROAD_GROUND_EDGE_HASHES__,asset);
+  if((wantRoadGroundEdges||wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark||wantDongToll||wantFurniture)&&globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
     const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
     if(wantPaintHost&&sha)scene.userData.terminalPaintHostSha256=sha;
     if(wantCivicHost&&sha)scene.userData.verifiedCivicRoadSha256=sha;
+    if(wantRoadGroundEdges&&sha)scene.userData.verifiedRoadGroundEdgeSHA=sha;
     if(wantFurniture&&sha)scene.userData.expresswayFurnitureSha=sha;
     if(wantDongToll&&sha)scene.userData.dongTollSha=sha;
     if(wantBirdpark&&sha)scene.userData.birdparkRoadSHA256=sha;
@@ -627,7 +639,7 @@ const world=createContinuousWorld(cityRoot,
         node.receiveShadow=!/roof|eaves|ridge|hips/i.test(node.name);
         node.castShadow=!/^Terrain_Bulguksa/.test(node.name);
       }});
-      if(spec.asset==='city-detail.glb'||spec.asset.startsWith('road-network-')||spec.asset==='road-detail.glb'||spec.asset==='road-streetscape.glb'){
+      if(spec.asset===roadGroundEdgeAsset||spec.asset==='city-detail.glb'||spec.asset.startsWith('road-network-')||spec.asset==='road-detail.glb'||spec.asset==='road-streetscape.glb'){
         model.traverse(node=>{if(node instanceof Mesh){
           node.receiveShadow=true;
           if(spec.asset==='road-streetscape.glb'&&/Kit|glyph|signal|plaque/i.test(node.name))node.castShadow=true;
@@ -839,6 +851,7 @@ const world=createContinuousWorld(cityRoot,
       map.dataset.taggedRoads=syncTaggedRoadFeatures(mounted);
     if(spec.asset===BOMUN_WATER_ASSET)
       map.dataset.bomunWater=bomunWater.mount(mounted.get('gyeongju.glb'),model)?'verified':'fallback';
+    if(__ROAD_GROUND_EDGE_HASHES__&&Object.hasOwn(__ROAD_GROUND_EDGE_HASHES__,spec.asset))syncRoadGroundEdges();
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
     const terminalPaint=mounted.get('terminal-crossing-paint.glb');

@@ -748,6 +748,21 @@ if(roadTiles.every(tile=>bytes('./assets/'+tile))){
   detail([],'road-detail.glb',12,'공개 태그 기반 차선 · 가로등 위치는 추정');
 }
 
+const edgeProofData=bytes('./data/road-ground-edges-proof.json');
+const edgeModel=bytes('./assets/road-ground-edges.glb');
+const edgeProof=edgeProofData?JSON.parse(edgeProofData.toString('utf8')) as {
+  modelSHA256:string;roadSha256:Record<string,string>;
+}:null;
+const edgeRuntimeHosts=[...roadTiles,'gyeongju.glb','road-detail.glb'];
+const edgeHashes=edgeProof&&edgeModel&&edgeProof.modelSHA256===createHash('sha256').update(edgeModel).digest('hex')
+  &&Object.keys(edgeProof.roadSha256).length===12&&edgeRuntimeHosts.every(name=>Object.hasOwn(edgeProof.roadSha256,name))
+  &&Object.entries(edgeProof.roadSha256).every(([name,sha])=>{
+    if(!/^[a-z0-9-]+\.glb$/.test(name)||!/^([a-f0-9]{64})$/.test(sha))return false;
+    const asset=bytes('./assets/'+name);
+    return !!asset&&createHash('sha256').update(asset).digest('hex')===sha;
+  })?Object.fromEntries([...edgeRuntimeHosts.map(name=>[name,edgeProof.roadSha256[name]]),['road-ground-edges.glb',edgeProof.modelSHA256]]):null;
+if(edgeHashes)detail([],'road-ground-edges.glb',13,'동남 산지도로 · 지면과 연결한 노면 가장자리');
+
 const nogokData=bytes('./data/nogok-rail-bridge-metrics.json');
 const nogokPlaceData=bytes('./src/nogok-rail-bridge-place.json');
 const nogokProof=nogokData&&nogokPlaceData&&roadTiles.every(tile=>bytes('./assets/'+tile))
@@ -833,6 +848,7 @@ export default defineConfig({
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
     __CITY_PROXY_OWNERS__:JSON.stringify(proxyOwners),
     __GAMPO_PROXY_OWNERS__:JSON.stringify(gampoProxyOwners),
+    __ROAD_GROUND_EDGE_HASHES__:JSON.stringify(edgeHashes),
     __EXPRESSWAY_FURNITURE__:JSON.stringify(expresswayFurnitureFiles),
     __DONG_TOLL_PROOF__:JSON.stringify(dongTollProof),
     __NOGOK_PROOF__:JSON.stringify(nogokProof),
