@@ -6,6 +6,7 @@ import {DONG_TOLL_ASSET,type DongTollProof} from './dong-toll-approach';
 import {setNogokRailReplacement,type NogokProof} from './nogok-rail-ownership';
 import {createMobileMotionResolution} from './mobile-motion-resolution';
 import {createSpatialAA,requestedSpatialAA} from './spatial-aa';
+import {createViewerPerfObserver} from './viewer-perf-observer';
 import {syncTaggedRoadFeatures,TAGGED_ROAD_FEATURE_ASSET,TAGGED_ROAD_CONTEXT} from './tagged-road-features';
 import {CENTRAL_MARKET_ASSET,createCentralMarketLighting} from './central-market-lighting';
 import {syncBirdparkRoadOwnership} from './birdpark-road-transition';
@@ -234,6 +235,8 @@ const reducedSeaMotion=matchMedia('(prefers-reduced-motion: reduce)');
 reducedSeaMotion.addEventListener('change',draw);
 document.addEventListener('visibilitychange',draw);
 let pending=0;
+let regionalMounted=false;
+const reportViewerDraw=createViewerPerfObserver();
 const eastGarden=createPairedModelLod(name=>{
   if(name.startsWith('GardenFar_'))return ['Far',name.slice('GardenFar_'.length)];
   if(name.startsWith('초화묶음_'))return ['Near',name.slice('초화묶음_'.length)];
@@ -314,6 +317,7 @@ function draw(){
         if(map.dataset.bomunWoodlandPines!==key)map.dataset.bomunWoodlandPines=key;
       }
       const aaMode=spatialAA.render(scene,camera);
+      reportViewerDraw(regionalMounted);
       if(map.dataset.antialias!==aaMode)map.dataset.antialias=aaMode;
       if(seaMoving||lakeMoving||grassMoving)draw();});
 }
@@ -1013,6 +1017,7 @@ async function openModel(){
     const regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__,true);
     cityRoot.add(regionalModel);
     mounted.set('gyeongju.glb',regionalModel);
+    regionalMounted=true;
     applyWorldComposition(mounted,__SHOP_CUTS__,__DONG_TOLL_PROOF__,verifiedRoadFurniture());
     eastSea.install(regionalModel);
     exteriorNight.install('gyeongju.glb',regionalModel);

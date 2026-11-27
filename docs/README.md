@@ -102,7 +102,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 <a name="section-engineering"></a>
 
 <details>
-<summary>설계·렌더링·성능 · Engineering, rendering & performance · 設計・描画・性能 (31)</summary>
+<summary>설계·렌더링·성능 · Engineering, rendering & performance · 設計・描画・性能 (32)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
@@ -123,6 +123,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 | [모바일에서 카메라를 움직일 때만 줄이는 3D 픽셀](engineering/MOBILE-MOTION-RESOLUTION.ko.md) | [Reducing mobile 3D pixel count only while the camera moves](engineering/MOBILE-MOTION-RESOLUTION.en.md) | [モバイルでカメラが動く間だけ3D描画のピクセル数を減らす](engineering/MOBILE-MOTION-RESOLUTION.ja.md) |
 | [밤사이 편집 원본을 Blender 한 파일로 열기](engineering/NIGHT-BLENDER-MASTER.ko.md) | [Open the overnight editing sources in one Blender file](engineering/NIGHT-BLENDER-MASTER.en.md) | [夜間作業の編集原本を一つのBlenderファイルで開く](engineering/NIGHT-BLENDER-MASTER.ja.md) |
 | [식생 LOD: 제자리에서 고개를 돌릴 때 거리 계산 생략](engineering/PAIRED-LOD-DISTANCES.ko.md) | [Vegetation LOD: skip distance calculations when looking around in place](engineering/PAIRED-LOD-DISTANCES.en.md) | [植生 LOD：その場で見回す際の距離計算を省く](engineering/PAIRED-LOD-DISTANCES.ja.md) |
+| [경주 트윈 성능 관측기](engineering/CHROME-PERF-OBSERVER.ko.md) | [Gyeongju Twin Performance Observer](engineering/CHROME-PERF-OBSERVER.en.md) | [慶州ツインのパフォーマンス観測ツール](engineering/CHROME-PERF-OBSERVER.ja.md) |
 | [장소 메뉴: 버튼 209개의 클릭 처리기를 한 곳으로](engineering/PLACE-MENU-PERFORMANCE.ko.md) | [Place menu: one delegation point for 209 buttons](engineering/PLACE-MENU-PERFORMANCE.en.md) | [場所メニュー：209個のボタンのクリック処理を一か所に](engineering/PLACE-MENU-PERFORMANCE.ja.md) |
 | [우선 시설 6곳 편집용 Blender 한 파일](engineering/PRIORITY-LANDMARKS-BLENDER.ko.md) | [One editable Blender file for six priority sites](engineering/PRIORITY-LANDMARKS-BLENDER.en.md) | [優先施設6か所を一つのBlenderファイルで編集](engineering/PRIORITY-LANDMARKS-BLENDER.ja.md) |
 | [경주 디지털 트윈 개발기 · 대각선 에지 보강과 모션 고스트](engineering/SPATIAL-AA.ko.md) | [Gyeongju Digital Twin development · Diagonal edge enhancement and motion ghosts](engineering/SPATIAL-AA.en.md) | [慶州デジタルツイン開発：斜めエッジ補整と動きの残像](engineering/SPATIAL-AA.ja.md) |

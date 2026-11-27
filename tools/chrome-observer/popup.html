@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경주 트윈 성능 관측기</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+  <h1>경주 트윈 성능 관측기</h1>
+  <p>시작 후 2초가 지나면 5초간 기록합니다. 팝업을 닫고 카메라를 움직인 뒤 다시 열어도 됩니다.</p>
+  <button id="start" type="button" disabled>측정 시작</button>
+  <p id="status" role="status">탭 확인 중…</p>
+  <pre id="result" hidden></pre>
+  <button id="submit" type="button" hidden>GitHub 이슈 양식 열기 ↗</button>
+  <small id="notice" hidden>이슈는 공개됩니다. GitHub에서 내용을 검토한 뒤 직접 제출하세요.</small>
+</main>
+<script type="module" src="popup.js"></script>
+</html>
