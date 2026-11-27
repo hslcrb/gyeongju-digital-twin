@@ -27,3 +27,9 @@ The main-road curbs and sidewalk blocks need their own model. Gutter alignment, 
 ## Follow-up: the main-road sidewalk
 
 We kept the main asphalt and added an 11 m bay of 744 rectangular pavers and 18 curb units on the western sidewalk near number 1089. The photo, address, and public alignment were checked separately from the two original asphalt triangles and 4,551 contact probes. A decoded GLB test exposed the unnamed child under the support node, so we registered only the named substrate for walking and kept the lane height unchanged. [Evidence, section diagram and matched renders](../../transport/POSEOK-MAIN-SIDEWALK.en.md)
+
+## Production and verification boundaries
+
+Cloudflare Pages deployed alley commit `c4207b3` at 20:06:48 KST and main sidewalk commit `76ac5bd` at 20:14:13 KST. Both public URLs opened without login, their same-origin JavaScript included the correct feature, and the served GLBs matched the exact SHA-256 values: 516,244 bytes (`2ce17c7967ed…`) and 214,824 bytes (`848ca7f54731…`). Production verification covers asset delivery; local Chromium and decoded tests independently covered rendering and the walking regression. The combined default suite passed 589 tests with no failures; two historical checks requiring optional files were skipped.
+
+[Live alley](https://twin.gyeongju.rhee.life/?place=poseok1068-road-paving) · [Live sidewalk](https://twin.gyeongju.rhee.life/?place=poseok-main-sidewalk) · [Alley PR #158](https://github.com/hslcrb/gyeongju-digital-twin/pull/158) · [Sidewalk PR #159](https://github.com/hslcrb/gyeongju-digital-twin/pull/159)

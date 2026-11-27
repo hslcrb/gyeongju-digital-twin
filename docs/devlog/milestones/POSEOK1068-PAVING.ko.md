@@ -31,3 +31,9 @@ flowchart LR
 ## 후속: 포석로 본선의 별도 보도 블록
 
 본선의 아스팔트를 유지한 채 포석로 1089 일대 서쪽 보도 11m에 직사각형 블록 744개와 연석 18개를 추가했다. 오른쪽 연석이 찍힌 사진의 방향을 주소·지도와 대조하고, 두 노면 삼각형에서 4,551점을 검사했다. 첫 압축 GLB에 이름 있는 부모와 이름 없는 자식이 생겨 보행 면이 누락된 점을 실제 디코딩 테스트로 찾았다. 받침 한 장만 보행에 등록하여 블록은 시각 요소로 두고 차도의 높이는 바뀌지 않게 했다. [본선 근거·도식·전후 렌더](../../transport/POSEOK-MAIN-SIDEWALK.ko.md)
+
+## 운영 배포와 검증 경계
+
+골목 편 `c4207b3`은 20:06:48, 본선 보도 편 `76ac5bd`는 20:14:13에 Cloudflare Pages 운영 배포가 끝났다(KST). 두 장면 모두 공개 주소에서 로그인 없이 열림을 확인했고, 동일 출처 스크립트에 각 기능이 들어 있으며 GLB 응답의 정확한 SHA-256도 대조했다. 골목 516,244바이트(`2ce17c7967ed…`), 본선 214,824바이트(`848ca7f54731…`). 이 검증은 운영 파일 전송까지이며, 두 장소의 실제 렌더와 보행 회귀는 로컬 Chromium과 디코딩 테스트로 별도 확인했다. 전체 기본 검사 589개 성공, 실패 없음, 과거 파일을 요구하는 선택 검사 2개는 제외됐다.
+
+[골목 운영 장면](https://twin.gyeongju.rhee.life/?place=poseok1068-road-paving) · [본선 보도 운영 장면](https://twin.gyeongju.rhee.life/?place=poseok-main-sidewalk) · [골목 PR #158](https://github.com/hslcrb/gyeongju-digital-twin/pull/158) · [본선 PR #159](https://github.com/hslcrb/gyeongju-digital-twin/pull/159)
