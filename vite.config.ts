@@ -763,6 +763,20 @@ const edgeHashes=edgeProof&&edgeModel&&edgeProof.modelSHA256===createHash('sha25
   })?Object.fromEntries([...edgeRuntimeHosts.map(name=>[name,edgeProof.roadSha256[name]]),['road-ground-edges.glb',edgeProof.modelSHA256]]):null;
 if(edgeHashes)detail([],'road-ground-edges.glb',13,'동남 산지도로 · 지면과 연결한 노면 가장자리');
 
+const gampoEdgeData=bytes('./data/gampo-central-edge-proof.json');
+const gampoEdgeCandidate=gampoEdgeData?JSON.parse(gampoEdgeData.toString('utf8')) as import('./src/gampo-central-edge').GampoCentralEdgeProof:null;
+const gampoCentralEdgeProof=gampoEdgeCandidate&&gampoEdgeCandidate.regional==='road-network-southeast.glb'&&gampoEdgeCandidate.owner==='gampo.glb'&&
+  ([[gampoEdgeCandidate.regional,gampoEdgeCandidate.regionalSHA256],[gampoEdgeCandidate.owner,gampoEdgeCandidate.ownerSHA256]] as const)
+    .every(([name,sha])=>{
+      const source=bytes('./assets/'+name);
+      return !!source&&createHash('sha256').update(source).digest('hex')===sha;
+    })?{
+    regional:gampoEdgeCandidate.regional,owner:gampoEdgeCandidate.owner,
+    regionalSHA256:gampoEdgeCandidate.regionalSHA256,ownerSHA256:gampoEdgeCandidate.ownerSHA256,
+    meshName:gampoEdgeCandidate.meshName,positionCount:gampoEdgeCandidate.positionCount,
+    indexCount:gampoEdgeCandidate.indexCount,remove:gampoEdgeCandidate.remove,sourceIndices:gampoEdgeCandidate.sourceIndices,
+  }:null;
+
 const nogokData=bytes('./data/nogok-rail-bridge-metrics.json');
 const nogokPlaceData=bytes('./src/nogok-rail-bridge-place.json');
 const nogokProof=nogokData&&nogokPlaceData&&roadTiles.every(tile=>bytes('./assets/'+tile))
@@ -852,6 +866,7 @@ export default defineConfig({
     __EXPRESSWAY_FURNITURE__:JSON.stringify(expresswayFurnitureFiles),
     __DONG_TOLL_PROOF__:JSON.stringify(dongTollProof),
     __NOGOK_PROOF__:JSON.stringify(nogokProof),
+    __GAMPO_CENTRAL_EDGE_PROOF__:JSON.stringify(gampoCentralEdgeProof),
     __BIRDPARK_ROAD_PROOF__:JSON.stringify(birdparkRoadProof),
     __CHEONBUK_ROAD_HOSTS__:JSON.stringify(cheonbukPlaces.length?cheonbukHostShas:{}),
     __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...visibleStorefronts,...hwangnamCivicPlaces,...hwangnamBreadPlaces,...skunkworksPlaces,...hwangnamSandPlaces,...ryomiPlaces,...cafeNeungPlaces,...misilPlaces,...munhwaPlaces,...templePlaces,...bunhwangPlaces,...marketPlaces,...daldongnaePlaces,...stonewallPlaces,...portalPlaces,...housingPlaces,...pocketPlaces,...seongdongPlaces,...seokguramPlaces,...yangdongPlaces,...hyangdanGatePlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...sportsPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...birdparkPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...verifiedCampPlaces,...najeongInfoPlaces,...gampoBaradaPlaces,...yongoreumPlazaPlaces,...cheoksaPlaces,...rockShorePlaces,...jeonchonOutcropPlaces,...haseoJinriPlaces,...gyochonPlaces,...hyanggyoPlaces,...oreungPlaces,...bomunNorthShorePlaces,...bomunNorthPlaces,...gwanseongPlaces,...bukcheonFlowersPlaces,...danseokHillPlaces,...tohamWoodyPlaces,...sungdeokjeonPlaces,...oksanPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...songhwaPlaces,...sorabolPlaces,...lifelongPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...sillaSciencePlaces,...hicoPlaces,...wooyangPlaces,...gampoMarketPlaces,...gampoOfficePlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...cheongunPlaces,...janghangPlaces,...yongjangPlaces,...muyeolPlaces,...wonseongPlaces,...sannaeOfficePlaces,...cheonbukPlaces,...angangOfficePlaces,...yangnamHallPlaces,...oedongMarketPlaces,...kimYusinPlaces,...wiseCentennialPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...terminalPaintPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...taggedRoadPlaces,...nogokPlaces,...oedongEnvelopePlaces,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),

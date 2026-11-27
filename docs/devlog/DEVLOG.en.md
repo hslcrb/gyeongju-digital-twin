@@ -1017,3 +1017,15 @@ We verified the 19 road catalogue GLBs against Git, checked official photographs
 At Ryomi, city photography, an OSM footprint and aerial imagery support the north roof and both hips. The new faces extend the detailed roof without changing the front, city proxy walls or anchor. The existing 64 front samples stayed identical; 35 rear samples showed 0.082–0.380 m clearance and eight side samples hit. Detailed rear windows and other unverified areas remain in the [exterior coverage ledger](../engineering/EXISTING-EXTERIOR-COVERAGE.en.md).
 
 [Observer 1.3.0](https://github.com/hslcrb/gyeongju-digital-twin/releases/tag/chrome-observer-v1.3.0) uses an hourly Chrome alarm for an anonymous metadata check, not an OS scheduler. It does not automatically download ZIPs or install code. Live GitHub CORS and official asset selection were verified; a one-time ZIP migration is needed from earlier releases.
+
+## November 27★ evening: Gampo opening evidence, orphaned road faces, and the Misil courtyard
+
+[Source timeline](../transport/GAMPO-CENTRAL-ROAD-EVIDENCE.en.md) · [Gampo diagrams and comparison](../transport/GAMPO-CENTRAL-EDGE.en.md) · [Misil courtyard comparison](../places/downtown/MISIL-NORTH-WING.en.md)
+
+We reopened the originals and checked their posted dates and photographic contents: the 2020 agreement, January 2023 progress update, and December 2025 completion cover different construction scopes. The ceremony photo contains a stage and an aerial backdrop of uncertain date, not a surveyed section. The 15 m project width and the older 38.245 km approach corridor were not used as the current carriageway.
+
+We used 380 ray samples across five road layers. The local closed pavement and previously clipped regional top were correctly separate, but 12 regional side triangles remained 1.723–2.183 model metres above the active surface. The runtime removes precisely 12 of 586 when the two source hashes and 36 original indices match and the required layers are visible. Otherwise it restores the original. Paint, asphalt and terrain remain unchanged; the Blender proof, prior/after views, two original diagrams, and raw samples expose the decision. This is not a reconstructed survey bridge.
+
+The city courtyard photo and independently mapped L footprint supported Misil's photographed second wing. Five Blender meshes add the visible roof, eaves, opaque facade and threshold. Sixty old front samples were unchanged; 35 new roof samples and zero asphalt overlap were checked. The 388,468-byte GLB remains below its 390,000-byte cap. Unseen rear walls and interiors remain outside scope.
+
+Cloudflare’s previous builds had two stale assertions, not a deployment policy change: acceptance now pins exactly the new alarm worker and the road test verifies checked-in assets by default. Combined default suite: 585 passed, 2 optional historical comparisons skipped, 0 failed; both historical proofs were also run separately.
