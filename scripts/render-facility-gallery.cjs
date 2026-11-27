@@ -1,10 +1,12 @@
 /** Render repository meshes only; no browser sign-in, network source or live service. */
 const {createServer}=require('node:http');
+const {stripTypeScriptTypes}=require('node:module');
 const {statSync,readFileSync,writeFileSync,mkdirSync,createReadStream}=require('node:fs');
 const {resolve,dirname,extname,join,sep,basename}=require('node:path');
 const {createHash}=require('node:crypto');
 const {chromium}=require(process.env.PLAYWRIGHT_REQUIRE||'playwright');
 const directory=dirname(__filename);
+const browserSource=stripTypeScriptTypes(readFileSync(join(directory,'facility-gallery-renderer.ts'),'utf8'),{mode:'strip'});
 const args=process.argv.slice(2);
 const repo=resolve(args[0]||join(directory,'..'));
 const source=join(repo,'assets'), out=resolve(args[1]||join(repo,'docs/renders/facility-gallery'));
@@ -23,7 +25,10 @@ const server=createServer((req,res)=>{
   const u=new URL(req.url,'http://127.0.0.1');
   const p=decodeURIComponent(u.pathname);let file;
   if(p==='/')file=join(directory,'facility-gallery.html');
-  else if(p==='/facility-gallery-renderer.mjs')file=join(directory,p);
+  else if(p==='/facility-gallery-renderer.ts'){
+    res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8','Content-Length':Buffer.byteLength(browserSource)});
+    return res.end(browserSource);
+  }
   else if(p.startsWith('/asset/')&&names.has(p.slice(7)))file=pathOverrides[p.slice(7)]??join(source,p.slice(7));
   else if(p.startsWith('/three/')){
    file=resolve(three,p.slice(7));

@@ -1,1 +1,2 @@
-{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","strict":true,"noEmit":true,"skipLibCheck":true,"resolveJsonModule":true},"include":["src/**/*.ts"]}
+{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","strict":true,"noEmit":true,"skipLibCheck":true,"resolveJsonModule":true},"include":["src/**/*.ts","functions/**/*.ts","scripts/facility-gallery-renderer.ts","scripts/building-review-queue.ts","scripts/hwarang-web-proof/scene.ts"]}
+
