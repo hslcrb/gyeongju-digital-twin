@@ -38,9 +38,9 @@
     "title": "프리미엄댄스학원",
     "family": "education",
     "direction": [
-      0.95,
-      0.5,
-      1.32
+      1.42,
+      0.21,
+      0.22
     ]
   },
   {
@@ -107,7 +107,12 @@
     "id": "gyeongju-tower-city",
     "asset": "gyeongju-tower-city.glb",
     "title": "경주타워",
-    "family": "civic"
+    "family": "civic",
+    "direction": [
+      0.56,
+      0.15,
+      -1.37
+    ]
   },
   {
     "id": "solgeo-museum-exterior",
@@ -154,7 +159,12 @@
     "id": "gyeongju-jungdo-tower-exterior",
     "asset": "gyeongju-jungdo-tower-exterior.glb",
     "title": "황룡원 중도타워",
-    "family": "civic"
+    "family": "civic",
+    "direction": [
+      1.0,
+      0.19,
+      1.37
+    ]
   },
   {
     "id": "silla-science-museum-exterior-city",
@@ -268,12 +278,6 @@
     "id": "cheomseongdae",
     "asset": "cheomseongdae.glb",
     "title": "첨성대",
-    "family": "heritage"
-  },
-  {
-    "id": "woljeonggyo",
-    "asset": "woljeonggyo.glb",
-    "title": "월정교",
     "family": "heritage"
   },
   {
@@ -530,18 +534,6 @@
     "id": "hwangnam-jjondeugi-sign",
     "asset": "hwangnam-jjondeugi-sign.glb",
     "title": "황남쫀드기 외부 간판",
-    "family": "street"
-  },
-  {
-    "id": "hwangnamgwan",
-    "asset": "hwangnamgwan.glb",
-    "title": "황남관",
-    "family": "street"
-  },
-  {
-    "id": "hwangridan-center",
-    "asset": "hwangridan-center.glb",
-    "title": "황리단길 생활문화센터",
     "family": "street"
   },
   {
@@ -853,12 +845,6 @@
     ]
   },
   {
-    "id": "gyeongju-world-park",
-    "asset": "gyeongju-world-park.glb",
-    "title": "경주월드",
-    "family": "rides"
-  },
-  {
     "id": "draken-mugunghwaho",
     "asset": "draken-mugunghwaho.glb",
     "title": "드라켄용 무궁화호",
@@ -994,5 +980,56 @@
       0.42,
       1.28
     ]
+  },
+  {
+    "id": "woljeonggyo",
+    "asset": "woljeonggyo.glb",
+    "title": "월정교",
+    "family": "heritage",
+    "atlasNumber": 123,
+    "direction": [
+      1.05,
+      0.4,
+      1.37
+    ]
+  },
+  {
+    "id": "hwangnamgwan",
+    "asset": "hwangnamgwan.glb",
+    "title": "황남관",
+    "family": "street",
+    "atlasNumber": 124
+  },
+  {
+    "id": "hwangridan-center",
+    "asset": "hwangridan-center.glb",
+    "title": "황리단길 생활문화센터",
+    "family": "street",
+    "atlasNumber": 125
+  },
+  {
+    "id": "gyeongju-world-park",
+    "asset": "gyeongju-world-park.glb",
+    "title": "경주월드 · 공원 배치 모델",
+    "family": "rides",
+    "atlasNumber": 126,
+    "direction": [
+      1.05,
+      1.15,
+      1.47
+    ],
+    "distance": 0.88
+  },
+  {
+    "id": "hwangseong-hyundai1-exterior",
+    "asset": "hwangseong-hyundai1-exterior.glb",
+    "title": "황성현대1차 · 아파트 외관",
+    "family": "civic",
+    "direction": [
+      1.04,
+      0.88,
+      1.32
+    ],
+    "atlasNumber": 127
   }
 ]
