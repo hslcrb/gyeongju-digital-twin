@@ -15,8 +15,8 @@ function classify(node:Mesh):Kind|undefined{
   if(/수역|수평면|LakeWaterSurface|^EastSea|(?:^|[_ ])(?:Water|RiverWater)(?:$|[_. ])|[Rr]iver[_ ]water/.test(id)||
       mats.length===1&&/^(?:water|water surface)$/i.test(names))return 'water';
   if(/(?:Royal_Mound|GrassMound_Exterior|대릉원_고분_개념|mapped-tomb-relief|tumulus-\d+.*mound|석빙고.*봉토)/i.test(id))return 'protected';
-  if(/(?:^mapped-greenlawn|(?:^|[_ ])(?:Ground_Grass|Walkable_Grass|Terrain_Grass)(?:$|[_. ])|LowPlantingEdges_Grass)/i.test(id))return 'grass';
-  if(/^(?:Surface_Public_|DongToll_Closed_Pavement|terrainCityHall_PublicForecourt_Paving|streets|Wolji_Walkway|Gyerim_walkway|CityHall_Public_(?:Parking|Paving)|CityHallParking)|(?:^| )Expressway_(?:Ramp|Main|Bridge)_/.test(id)){
+  if(/(?:^mapped-greenlawn|(?:^|[_ ])(?:Ground_Grass|Walkable_Grass|Terrain_Grass)(?:$|[_. ])|LowPlantingEdges_Grass|PublicSurrounding_SouthPlantedBand_Lawn)/i.test(id))return 'grass';
+  if(/^(?:Surface_Public_|DongToll_Closed_Pavement|terrainCityHall_PublicForecourt_Paving|streets|Wolji_Walkway|Gyerim_walkway|CityHall_Public_(?:Parking|Paving)|CityHallParking|PublicSurrounding_AsphaltExactGrade)|(?:^| )Expressway_(?:Ramp|Main|Bridge)_/.test(id)){
     if(/^(?:Underground|Marking|Guard|DeckEdge)/.test(node.name)||/pavement section|parapet|paint/.test(names))return;
     return 'paved';
   }

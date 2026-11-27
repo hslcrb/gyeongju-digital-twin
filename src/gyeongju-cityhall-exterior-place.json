@@ -12,7 +12,7 @@
     "elevation": 48.121675,
     "zoom": 86,
     "source": "https://www.openstreetmap.org/way/1138401440",
-    "detail": "공개 본관·신관·증축관·별관 외장 · 공식 공중사진·OSM 외곽 기반 근사",
+    "detail": "경주시청 본관·신관·증축관·별관 및 앞 공영주차장 외부 · 공개 공중사진 기준 근사",
     "eyeOffsetMetres": [
       81,
       86,
@@ -34,7 +34,7 @@
     "elevation": 48.121675,
     "zoom": 86,
     "source": "https://www.openstreetmap.org/way/1138401440",
-    "detail": "기존 본관 정면 · 세로 돌기둥과 격자 유리 · 옥상 태양광",
+    "detail": "공개 본관 정면 · 상부 시정 슬로건 붓글씨와 세로 돌기둥 · 바깥 사진 기준",
     "eyeOffsetMetres": [
       9,
       13,
@@ -42,5 +42,27 @@
     ],
     "frameFovDegrees": 51,
     "minHorizontalFovDegrees": 56
+  },
+  {
+    "id": "cityhall-public-parking",
+    "name": "경주시청 · 공영주차장 쪽",
+    "group": "교통·생활",
+    "lon": 129.22483934868737,
+    "lat": 35.85591902942217,
+    "xy": [
+      1249.0184045120623,
+      2658.169577743926
+    ],
+    "elevation": 48.121675,
+    "zoom": 68,
+    "source": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=1584",
+    "detail": "양정로 260 · 공개 항공사진에 보이는 앞마당의 노면·주차선·횡단 띠 근사 · 실제 운영·수량 아님",
+    "eyeOffsetMetres": [
+      43,
+      70,
+      91
+    ],
+    "frameFovDegrees": 51,
+    "minHorizontalFovDegrees": 55
   }
 ]

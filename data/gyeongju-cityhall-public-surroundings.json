@@ -1,0 +1,16 @@
+{
+  "slogan": "역사를 품은 도시, 미래를 담는 경주",
+  "placementSource": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=1584",
+  "sloganSource": "https://gyeongju.go.kr/mayor/page.do?mnu_uid=1393&parm_bod_uid=135759&parm_mnu_uid=1334&step=258",
+  "publicParkingSource": "https://search.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=3863",
+  "parkingEnvelopeLocalMetres": [-39.2, -64.2, 31.0, -30.54],
+  "visibleBands": [
+    {"x":[-30,-4], "y":[-39.0,-33.9]},
+    {"x":[4.6,28.0], "y":[-39.0,-33.9]},
+    {"x":[-30,-4], "y":[-46.4,-41.3]},
+    {"x":[4.6,28.0], "y":[-46.4,-41.3]},
+    {"x":[-30,-4], "y":[-57.9,-52.8]},
+    {"x":[4.6,28.0], "y":[-57.9,-52.8]}
+  ],
+  "scope": "Approximate visible public foreground parking pattern from official campus aerial image and mapped area. Neither present-day spaces nor surveyed parking layout. No parking operations, facilities, cars or footage."
+}

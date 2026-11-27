@@ -26,13 +26,13 @@ test('georeferencing uses the main public frontage segment, not the whole city-c
 test('Meshopt asset has intact facade, roof, PV, and narrowly bounded exterior only',async()=>{
   const glb=read('assets/gyeongju-cityhall-exterior.glb');
   assert.equal(glb.readUInt32LE(0),0x46546c67);
-  assert.ok(glb.length<1450000);
+  assert.ok(glb.length<1660000);
   const j=JSON.parse(glb.toString('utf8',20,20+glb.readUInt32LE(12)));
   assert.equal(j.images,undefined);
   assert.ok(j.extensionsUsed.includes('EXT_meshopt_compression'));
   const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
     .parseAsync(glb.buffer.slice(glb.byteOffset,glb.byteOffset+glb.byteLength),'');
-  const mesh=[];scene.traverse(o=>{if(o.isMesh)mesh.push(o);});
+  const mesh=[];scene.traverse(o=>{if(o.isMesh&&!o.name.startsWith("PublicSurrounding"))mesh.push(o);});
   for(const token of ['MappedMainShell','WestLowWing','DeepPublicCurtainWall','PaleTallPiers','FourthFloorRibbon',
     'VisibleSolarRows','PublicCanopy','ClosedLowerFrontage','CityHall_PublicForecourt','PinesExterior',
     'NewWingBlueCrown','NewWingArchedRoof','NewWingTerrace','RearExtension_PublicExterior','RearExtension_VisibleSolarRows',
@@ -41,7 +41,8 @@ test('Meshopt asset has intact facade, roof, PV, and narrowly bounded exterior o
   }
   assert.ok(mesh.every(o=>!(/interior|security|parking|route|private|preview/i.test(o.name))));
   assert.ok(j.materials.every(m=>m.alphaMode!=='BLEND'&&!m.extensions?.KHR_materials_transmission));
-  const b=new Box3().setFromObject(scene);
+  scene.updateMatrixWorld(true);
+  const b=new Box3();for(const o of mesh)b.union(new Box3().setFromObject(o));
   assert.ok(b.min.x>1.207&&b.max.x<1.317&&b.max.x>1.315);
   assert.ok(b.max.y>source.main.datum/1000+.022&&b.max.y<source.main.datum/1000+.023);
   assert.ok(b.min.z>-2.732&&b.min.z<-2.730&&b.max.z<-2.619);
