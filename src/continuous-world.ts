@@ -160,6 +160,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   }),roadVariant);
   const continuousSchool=layers.get('geunhwa-continuous-grade.glb');
   if(continuousSchool)continuousSchool.visible=haveRoadNetwork&&layers.has('geunhwa-middle-exterior.glb');
+  const schoolEarthField=layers.get('geunhwa-earth-field.glb');
+  if(schoolEarthField)schoolEarthField.visible=!!continuousSchool?.visible;
   // The complete network is the sole road renderer at this modeled approach.
   const hwarangFallback=layers.get('hwarang-village-hall-grade.glb')?.getObjectByName('Hwarang_Mapped_VisitorApproach_971088526');
   if(hwarangFallback)hwarangFallback.visible=!haveRoadNetwork;

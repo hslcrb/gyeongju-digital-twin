@@ -10,6 +10,7 @@ import {inspectExistingHousing} from './scripts/check-hwangseong-hyundai-host.mj
 import {proveHwangridanPocket} from './scripts/hwangridan-pocket-readiness.mjs';
 import {verifiedHwarangGrade} from './scripts/hwarang-grade-readiness.mjs';
 import {inspectGeunhwaGrade} from './scripts/geunhwa-grade-road-readiness.mjs';
+import {geunhwaEarthFieldReady} from './scripts/geunhwa-earth-field-readiness.mjs';
 import {fileURLToPath} from 'node:url';
 import {proveBirdparkRoadOwnership} from './scripts/birdpark-road-ownership.mjs';
 import {createRoadPlantingAsset} from './scripts/road-planting-asset.mjs';
@@ -143,6 +144,8 @@ detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', 0,
 detail(['gampo'], 'gampo.glb', 1, '감포항 확대 · 공개 지도 해안·방파제 · 시설은 근사');
 detail(['bomun'],'bomun-water.glb',2,'보문호 · 공개 지도 호안 안에 재삼각화한 담수 수면 · 수심은 시각적 근사');
 if(geunhwaGrade.ready)detail([],'geunhwa-continuous-grade.glb',6,'근화여중 연속 지형 · 동북 도로 원본 검증');
+if(geunhwaGrade.ready&&await geunhwaEarthFieldReady(new URL('./',import.meta.url)))
+  detail([],'geunhwa-earth-field.glb',7,'근화여중 공개 항공영상의 운동장 흙바닥 일부');
 const furnitureData=bytes('./data/gyeongju-expressway-furniture-proof.json');
 const furnitureProof=furnitureData?JSON.parse(furnitureData.toString('utf8')):null;
 const furnitureReady=verifiedExpresswayFurniture(furnitureProof,bytes('./assets/gyeongju-expressways.glb'),
