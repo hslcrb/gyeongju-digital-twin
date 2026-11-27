@@ -8,3 +8,5 @@ button:disabled{cursor:default}
 pre{border-inline-start:2px solid currentColor;margin:12px 0;padding-inline-start:9px;white-space:pre-wrap;font-size:12px}
 small{display:block;margin-top:7px}
 [hidden]{display:none}
+a{display:inline-block;margin-top:12px;color:inherit}
+#capture-status:empty{display:none}

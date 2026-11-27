@@ -1,13 +1,17 @@
 import {formatReport, issueURL, isViewer} from './report.js';
 import {viewerProbe} from './probe.js';
+import {captureViewer, screenshotName} from './capture.js';
 
 const start = document.querySelector('#start');
+const capture = document.querySelector('#capture');
+const captureStatus = document.querySelector('#capture-status');
 const submit = document.querySelector('#submit');
 const status = document.querySelector('#status');
 const result = document.querySelector('#result');
 const notice = document.querySelector('#notice');
 let url;
 let tabId;
+let windowId;
 let poll;
 
 async function apply(action) {
@@ -41,9 +45,26 @@ async function apply(action) {
 }
 start.addEventListener('click', () => void apply('start'));
 submit.addEventListener('click', () => { if (url) void chrome.tabs.create({url}); });
+capture.addEventListener('click', async () => {
+  capture.disabled = true;
+  try {
+    const png = await captureViewer(chrome.tabs,windowId,tabId);
+    const link = document.createElement('a');
+    link.href = png;
+    link.download = screenshotName();
+    link.click();
+    captureStatus.textContent = 'PNG 저장을 요청했습니다. 공개 이슈에 첨부하기 전에 화면을 확인하세요.';
+  } catch {
+    captureStatus.textContent = '캡처하지 못했습니다. 경주 트윈 탭을 앞에 둔 채 다시 시도하세요.';
+  } finally {
+    capture.disabled = false;
+  }
+});
 const [tab] = await chrome.tabs.query({active:true, currentWindow:true});
-if (tab?.id !== undefined && isViewer(tab.url)) {
+if (tab?.id !== undefined && tab.windowId !== undefined && isViewer(tab.url)) {
   tabId = tab.id;
+  windowId = tab.windowId;
+  capture.disabled = false;
   await apply('read');
 } else {
   status.textContent = '경주 트윈(twin.gyeongju.rhee.life) 탭에서만 동작합니다.';

@@ -1,6 +1,6 @@
 # 경주 트윈 성능 관측기
 
-[데스크톱 Chrome 확장 ZIP](../../tools/chrome-observer.zip) · [소스](../../tools/chrome-observer/) · [성능 이슈 양식](https://github.com/hslcrb/gyeongju-digital-twin/issues/new?template=03-performance.yml)
+[데스크톱 Chrome 확장 ZIP](https://github.com/hslcrb/gyeongju-digital-twin/releases/download/chrome-observer-v1.1.0/gyeongju-chrome-observer.zip) · [소스](../../tools/chrome-observer/) · [성능 이슈 양식](https://github.com/hslcrb/gyeongju-digital-twin/issues/new?template=03-performance.yml)
 
 1. ZIP을 풀고 Chrome에서 `chrome://extensions`를 엽니다. **개발자 모드 → 압축해제된 확장 프로그램을 로드합니다**에서 `chrome-observer` 폴더를 선택합니다.
 2. [경주 트윈](https://twin.gyeongju.rhee.life/)을 평소대로 열고 확장 아이콘에서 **측정 시작**을 누릅니다. 2초 준비 후 5초간 측정합니다. 카메라를 움직일 때는 팝업을 닫고 측정 후 다시 여세요. 측정 중 탭을 바꾸거나 페이지를 새로고침하면 결과를 버립니다.
@@ -19,3 +19,15 @@
 수집은 직접 시작한 경주 트윈 탭으로 한정됩니다. 의존성, 백그라운드 서비스, 상시 사이트 권한, 쿠키·토큰, 브라우저 기록, 분석 서버가 없습니다. 이슈 링크를 누르기 전에는 전송하지 않습니다. 전송되는 값은 지표 숫자, 뷰포트·DPR 및 탐색 유형뿐이며 현재 링크나 쿼리를 포함하지 않습니다. 브라우저 주소 기록에 이슈 작성 링크가 남을 수 있습니다.
 
 Android/iOS용 일반 Chrome은 이 확장을 앱 안에서 실행하지 못합니다. 실제 Android의 동작을 보려면 [USB 원격 DevTools](https://developer.chrome.com/docs/devtools/remote-debugging/)로 접속해 Performance를 녹화하세요. 스크린캐스트는 프레임 측정 시 끄는 게 좋습니다. 실기기 결과와 데스크톱 에뮬레이션을 구분해서 보고해 주세요.
+
+## 화면 캡처와 업데이트
+
+**화면 캡처 (PNG)**를 누르면 현재 보이는 경주 트윈 탭만 Chrome의 다운로드 위치에 저장합니다. 저장 주소나 이슈 양식에는 이미지가 들어가지 않습니다. 화면에 계정·개인정보가 없는지 확인한 뒤 GitHub 양식의 참고 파일 영역에 직접 첨부하세요. 캡처하는 동안 탭이 바뀌면 저장하지 않습니다.
+
+1. 처음 설치할 때는 [확장 릴리즈](https://github.com/hslcrb/gyeongju-digital-twin/releases/tag/chrome-observer-v1.1.0) ZIP을 풀어 불러옵니다. 기존 1.0.0을 업데이트할 때는 새 ZIP을 별도 폴더에 풀고 도구에 Chrome이 이미 불러온 경로를 `--install-dir`로 지정합니다.
+2. Windows에서 ZIP을 푼 폴더의 터미널로 `py -3 chrome-observer-updater.py --check`, 이어서 확인 후 `py -3 chrome-observer-updater.py --apply`를 실행합니다. macOS/Linux는 `py -3` 대신 `python3`를 사용합니다. 다른 설치 폴더는 `--install-dir "경로/chrome-observer"`로 지정합니다.
+3. 자동으로 확인·적용하려면 Windows 작업 스케줄러 또는 사용하는 OS 스케줄러에 같은 `--apply` 명령을 등록하세요. 한 번 등록하면 새 정식 확장 릴리즈만 찾아 적용합니다. Chrome에서 이미 켜진 압축 해제 확장 코드를 바꾸려면 **chrome://extensions → 새로고침** 또는 Chrome 재시작이 필요합니다.
+
+도구는 실제 설치에 앞서 SHA-256, 버전, 압축 경로, 확장 권한을 검사합니다. 브라우저 프로필은 건드리지 않고 기존 확장 폴더를 백업하므로 실패 시 직전 상태를 유지합니다. 내려받은 패키지 안의 프로그램을 실행하거나 업데이트 도구 자체를 덮어쓰지 않습니다.
+
+업데이트 전 버전은 설치 폴더 옆 `.chrome-observer-previous-…/chrome-observer`에 보관됩니다. 강제 종료로 원래 폴더가 비었다면, 업데이터가 멈췄는지 확인하고 백업을 원래 경로로 되돌린 뒤 남은 `.chrome-observer-update.lock` 폴더를 제거합니다. SHA-256은 동일한 HTTPS 릴리즈에서 내려받은 파일의 무결성 확인이며 독립 서명은 아닙니다.
