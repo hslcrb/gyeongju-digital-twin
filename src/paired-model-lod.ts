@@ -1,31 +1,125 @@
-import {Mesh,Vector3,type Group,type Camera,type Material} from 'three';
+import {DynamicDrawUsage,Frustum,InstancedBufferAttribute,InstancedMesh,Material,Matrix4,Mesh,MeshStandardMaterial,Vector3,type Group,type Camera} from 'three';
 type Profile={near:number;variation:number;band:number;far:number};
-type Part={mesh:Mesh;uniform:{value:number};fade:{value:number}};
+type Part={mesh:Mesh;uniform:{value:number};fade:{value:number};source:Material|Material[];mode:'near'|'far';active:boolean};
+type Member={part:Part;pose:Matrix4};
+type Batch={mesh:InstancedMesh;members:Member[];params:InstancedBufferAttribute;slots:Member[]};
+const cell=.08; // 80 m; retain locality and avoid city-scale aggregate bounds.
+
+function attachMask(material:Material,source:Material,mode:Part['mode'],parameters?:{near:Part['uniform'];fade:Part['fade']}){
+  const compile=source.onBeforeCompile,key=source.customProgramCacheKey();
+  material.onBeforeCompile=(shader,renderer)=>{
+    compile.call(material,shader,renderer);
+    if(parameters){
+      shader.uniforms.pairedNear=parameters.near;
+      shader.uniforms.pairedRetained=parameters.fade;
+      shader.fragmentShader=shader.fragmentShader.replace('#include <common>',
+        '#include <common>\nuniform float pairedNear;\nuniform float pairedRetained;');
+    }else{
+      shader.vertexShader=shader.vertexShader
+        .replace('#include <common>','#include <common>\nattribute vec2 pairedParameters;\nvarying vec2 pairedCoverage;')
+        .replace('#include <begin_vertex>','#include <begin_vertex>\npairedCoverage=pairedParameters;');
+      shader.fragmentShader=shader.fragmentShader.replace('#include <common>',
+        '#include <common>\nvarying vec2 pairedCoverage;');
+    }
+    const near=parameters?'pairedNear':'pairedCoverage.x',retained=parameters?'pairedRetained':'pairedCoverage.y';
+    shader.fragmentShader=shader.fragmentShader.replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
+      float pixelRank=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+      if (${mode==='near'?'pixelRank>=':'pixelRank<'}${near}) discard;
+      float farRank=fract(pixelRank+.382);
+      if (farRank>=${retained}) discard;`);
+  };
+  material.customProgramCacheKey=()=>key+'|paired-screen-door:'+mode+(parameters?'':'|instance');
+}
+
+function collectBatches(root:Group,parts:Part[]):Batch[]{
+  root.updateWorldMatrix(true,true);
+  if(!root.matrixWorld.determinant())return [];
+  const inverse=root.matrixWorld.clone().invert();
+  const groups=new Map<string,Member[]>();
+  const x=new Vector3(),y=new Vector3(),z=new Vector3();
+  for(const part of parts){
+    const {mesh,source,mode}=part;
+    // Authored single-tree fallbacks, not whole tiles, existing instances or prototypes.
+    if(!mesh.name.includes('_single_')||Object.getPrototypeOf(mesh)!==Mesh.prototype||mesh.children.length||
+       mesh.castShadow||mesh.customDepthMaterial||mesh.customDistanceMaterial||mesh.morphTargetInfluences?.length||mesh.geometry.groups.length||
+       mesh.raycast!==Mesh.prototype.raycast||mesh.onBeforeRender!==Mesh.prototype.onBeforeRender||
+       mesh.onAfterRender!==Mesh.prototype.onAfterRender||mesh.onBeforeShadow!==Mesh.prototype.onBeforeShadow||
+       mesh.onAfterShadow!==Mesh.prototype.onAfterShadow||!mesh.frustumCulled||
+       !(source instanceof MeshStandardMaterial)||source.transparent||source.opacity!==1||source.alphaHash||
+       source.alphaToCoverage||!source.depthWrite||!source.depthTest||source.stencilWrite||source.polygonOffset||
+       source.clippingPlanes?.length||source.onBeforeCompile!==Material.prototype.onBeforeCompile||
+       source.customProgramCacheKey!==Material.prototype.customProgramCacheKey)continue;
+    let activeParent=true;
+    for(let p=mesh.parent;p&&p!==root;p=p.parent)if(!p.visible||p.renderOrder!==0)activeParent=false;
+    if(!activeParent)continue;
+    const pose=new Matrix4().multiplyMatrices(inverse,mesh.matrixWorld);
+    if(!pose.elements.every(Number.isFinite)||pose.determinant()<=0)continue;
+    x.setFromMatrixColumn(pose,0).normalize();y.setFromMatrixColumn(pose,1).normalize();z.setFromMatrixColumn(pose,2).normalize();
+    if(Math.max(Math.abs(x.dot(y)),Math.abs(x.dot(z)),Math.abs(y.dot(z)))>1e-6)continue;
+    const key=[mode,mesh.geometry.uuid,source.uuid,mesh.layers.mask,mesh.renderOrder,
+      +mesh.castShadow,+mesh.receiveShadow,Math.floor(pose.elements[12]/cell),Math.floor(pose.elements[14]/cell)].join(':');
+    const list=groups.get(key)??[];
+    list.push({part,pose});groups.set(key,list);
+  }
+  const out:Batch[]=[];
+  for(const members of groups.values()){
+    if(members.length<2)continue;
+    const first=members[0], original=first.part.mesh, source=first.part.source as Material;
+    const geo=original.geometry.clone(),material=source.clone();
+    const params=new InstancedBufferAttribute(new Float32Array(members.length*2),2).setUsage(DynamicDrawUsage);
+    geo.setAttribute('pairedParameters',params);
+    attachMask(material,source,first.part.mode);
+    const mesh=new InstancedMesh(geo,material,members.length);
+    mesh.instanceMatrix.setUsage(DynamicDrawUsage);
+    mesh.name='PairedDrawBatch:'+(first.part.mode==='near'?'Near':'Far')+':'+out.length;
+    mesh.position.setFromMatrixPosition(first.pose);
+    mesh.updateMatrix();mesh.matrixAutoUpdate=false;
+    mesh.castShadow=original.castShadow;mesh.receiveShadow=original.receiveShadow;
+    mesh.renderOrder=original.renderOrder;mesh.layers.mask=original.layers.mask;
+    mesh.raycast=()=>{};
+    for(const {pose} of members){
+      pose.elements[12]-=mesh.position.x;pose.elements[13]-=mesh.position.y;pose.elements[14]-=mesh.position.z;
+    }
+    // Compute once for the full cell, avoiding repeated bounds scans as coverage changes.
+    members.forEach(({pose},i)=>mesh.setMatrixAt(i,pose));
+    mesh.computeBoundingSphere();
+    mesh.count=0;mesh.visible=false;
+    root.add(mesh);mesh.updateWorldMatrix(true,false);
+    out.push({mesh,members,params,slots:[]});
+  }
+  return out;
+}
+
+function updateBatches(batches:Batch[],frustum:Frustum){
+  for(const {mesh,members,params,slots} of batches){
+    let size=0,matrices=false,values=false;
+    for(const member of members){
+      const {part,pose}=member;
+      if(!part.active||!frustum.intersectsObject(part.mesh))continue;
+      if(slots[size]!==member){mesh.setMatrixAt(size,pose);slots[size]=member;matrices=true;}
+      const a=Math.fround(part.uniform.value),f=Math.fround(part.fade.value);
+      if(params.getX(size)!==a||params.getY(size)!==f){params.setXY(size,a,f);values=true;}
+      size++;
+    }
+    if(matrices)mesh.instanceMatrix.needsUpdate=true;
+    if(values)params.needsUpdate=true;
+    mesh.count=size>=2?size:0;
+    mesh.visible=size>=2;
+    if(mesh.visible)for(const {part} of members)part.mesh.visible=false;
+  }
+}
 type Tile={near?:Part;far?:Part;at:Vector3;distance:number;band:number;farMax:number};
 
 function part(mesh:Mesh,mode:'near'|'far'):Part{
   const uniform={value:0},fade={value:1};
+  const original=mesh.material;
   function prepare(source:Material){
     const material=source.clone();
-    const compile=source.onBeforeCompile;
-    const key=source.customProgramCacheKey();
-    material.onBeforeCompile=(shader,renderer)=>{
-      compile.call(material,shader,renderer);
-      shader.uniforms.pairedNear=uniform;
-      shader.uniforms.pairedRetained=fade;
-      shader.fragmentShader=shader.fragmentShader
-        .replace('#include <common>','#include <common>\nuniform float pairedNear;\nuniform float pairedRetained;')
-        .replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
-          float pixelRank=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
-          if (${mode==='near'?'pixelRank>=pairedNear':'pixelRank<pairedNear'}) discard;
-          float farRank=fract(pixelRank+.382);
-          if (farRank>=pairedRetained) discard;`);
-    };
-    material.customProgramCacheKey=()=>key+'|paired-screen-door:'+mode;
+    attachMask(material,source,mode,{near:uniform,fade});
     return material;
   }
-  mesh.material=Array.isArray(mesh.material)?mesh.material.map(prepare):prepare(mesh.material);
-  return {mesh,uniform,fade};
+  mesh.material=Array.isArray(original)?original.map(prepare):prepare(original);
+  return {mesh,uniform,fade,source:original,mode,active:false};
 }
 const smooth=(a:number,b:number,x:number)=>{
   const t=Math.min(1,Math.max(0,(x-a)/Math.max(.0001,b-a)));
@@ -36,14 +130,20 @@ const smooth=(a:number,b:number,x:number)=>{
 export function createPairedModelLod(
   pattern:RegExp|((s:string)=>['Near'|'Far',string]|undefined),
   profile:(key:string)=>Profile,
+  {instances=true}={},
 ){
-  let tiles:Tile[]=[];
+  let tiles:Tile[]=[], root:Group|undefined, batches:Batch[]|undefined;
   const last=new Vector3(Infinity,Infinity,Infinity);
+  const lastView=new Matrix4(), view=new Matrix4(), frustum=new Frustum();
   return {
-    install(root:Group){
+    install(model:Group){
+      for(const {mesh} of batches??[]){
+        mesh.removeFromParent();mesh.dispose();mesh.geometry.dispose();(mesh.material as Material).dispose();
+      }
+      batches=undefined;root=model;
       const keyed=new Map<string,Tile>();
-      root.updateMatrixWorld(true);
-      root.traverse(mesh=>{
+      model.updateMatrixWorld(true);
+      model.traverse(mesh=>{
         if(!(mesh instanceof Mesh))return;
         const match=typeof pattern==='function'?pattern(mesh.name):mesh.name.match(pattern)?.slice(1);
         if(!match)return;
@@ -65,8 +165,14 @@ export function createPairedModelLod(
       last.set(Infinity,Infinity,Infinity);
     },
     update(camera:Camera){
-      if(!tiles.length||last.equals(camera.position))return;
-      last.copy(camera.position);
+      if(!tiles.length)return;
+      if(!batches&&root)batches=instances?collectBatches(root,tiles.flatMap(({near,far})=>[near,far].filter((p):p is Part=>!!p))):[];
+      if(batches?.length){
+        camera.updateWorldMatrix(true,false);
+        view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+      }
+      if(last.equals(camera.position)&&(!batches?.length||lastView.equals(view)))return;
+      last.copy(camera.position);lastView.copy(view);
       let near=0,far=0;
       for(const t of tiles){
         const d=t.at.distanceTo(camera.position);
@@ -74,12 +180,16 @@ export function createPairedModelLod(
         const fade=1-smooth(t.farMax*.82,t.farMax,d);
         if(t.near){
           t.near.uniform.value=amount;t.near.fade.value=fade;
-          t.near.mesh.visible=amount>0&&fade>0;near+=Number(t.near.mesh.visible);
+          t.near.active=amount>0&&fade>0;t.near.mesh.visible=t.near.active;near+=Number(t.near.active);
         }
         if(t.far){
           t.far.uniform.value=amount;t.far.fade.value=fade;
-          t.far.mesh.visible=amount<1&&fade>0;far+=Number(t.far.mesh.visible);
+          t.far.active=amount<1&&fade>0;t.far.mesh.visible=t.far.active;far+=Number(t.far.active);
         }
+      }
+      if(batches?.length){
+        frustum.setFromProjectionMatrix(view,camera.coordinateSystem,camera.reversedDepth);
+        updateBatches(batches,frustum);
       }
       return [near,far] as const;
     },
