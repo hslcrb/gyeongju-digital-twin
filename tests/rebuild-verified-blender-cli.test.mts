@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
 
-const script=fileURLToPath(new URL('../scripts/rebuild-verified-blender.mjs',import.meta.url));
+const script=fileURLToPath(new URL('../scripts/rebuild-verified-blender.mts',import.meta.url));
 const run=(arg:string)=>spawnSync(process.execPath,[script,arg],{encoding:'utf8'});
 test('the one-command exporter never overwrites an existing Blender file',()=>{
  const dir=mkdtempSync(join(tmpdir(),'gyeongju-rebuild-'));

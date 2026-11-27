@@ -13,7 +13,7 @@
 
 ```sh
 python scripts/prepare-bomun-mulneoul.py out/bomun.osm data/gyeongju-scene.json.gz data/bomun-mulneoul.odbl.json
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-bomun-mulneoul.py -- data/bomun-mulneoul.odbl.json out/mulneoul out/world-editable/gyeongju.glb
 npx --no-install gltfpack -i out/mulneoul/bomun-mulneoul.raw.glb -o assets/bomun-mulneoul.glb -cc -kn -km -ke -noq
 node --test tests/bomun-mulneoul.test.mts

@@ -27,7 +27,7 @@ Blenderでは市街地の3D地形に合わせて配置をレンダリングし�
 OSMの座標・タグ © OpenStreetMap contributors、[ODbL 1.0](https://www.openstreetmap.org/copyright)。スナップショットの境界範囲、原本のハッシュ、地名別のway、参照標高は `data/daereungwon-exterior.json` に収録しています。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-daereungwon-exterior.py -- \
   --repo . --source data/daereungwon-exterior.json --terrain out/world-editable/city-detail.glb --out out
 npx --no-install gltfpack -i out/daereungwon-exterior.glb -o assets/daereungwon-exterior.glb -c -kn -km -ke -vpf -vp 20

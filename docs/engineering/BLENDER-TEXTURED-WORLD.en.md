@@ -5,7 +5,7 @@
 When a model embeds images in its leaf materials, as the Gyerim GLB does, the old tool stopped before decoding the file. The new tool decompresses just the buffer views following the [Khronos Meshopt buffer rules](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md), rather than importing and re-exporting the web GLB in a Three.js scene. Original PNG bytes, materials, nodes, transforms and instancing data stay intact. It neither modifies the deployed GLB nor downloads external textures.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/assemble-world.blender.py -- \
   out/world-editable out/gyeongju-editable.blend
 ```

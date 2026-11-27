@@ -44,7 +44,7 @@ test('the full province is never inferred from a missing road tile or an absent 
 });
 
 test('the Blender handoff filters the same raw GLB indices and refuses missing assembly roads',async()=>{
- const {nativeBirdparkNetworkComplete,applyEditableBirdparkRoadOwnership}=await import('../scripts/birdpark-road-blender-bridge.mjs');
+ const {nativeBirdparkNetworkComplete,applyEditableBirdparkRoadOwnership}=await import('../scripts/birdpark-road-blender-bridge.mts');
  const {readFile}=await import('node:fs/promises');
  const {createHash}=await import('node:crypto');
  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');

@@ -42,7 +42,7 @@
 ## 再現手順
 
 ```sh
-node scripts/unpack-world-glbs.mjs /tmp/hs-housing-stage gyeongju.glb road-network-central.glb
+node scripts/unpack-world-glbs.mts /tmp/hs-housing-stage gyeongju.glb road-network-central.glb
 blender -b --python-exit-code 1 -P scripts/build-hwangseong-hyundai-housing.py -- --plan data/hwangseong-hyundai1-plan.json --terrain /tmp/hs-housing-stage/gyeongju.glb --repo "$PWD" --out /tmp/hs-housing-pilot
 npx --no-install gltfpack -i /tmp/hs-housing-pilot/hwangseong-hyundai1-raw.glb -o /tmp/hs-housing-pilot/hwangseong-hyundai1-exterior.glb -cc -kn -ke -vpf -vn 12
 blender -b /tmp/hs-housing-pilot/hwangseong-hyundai1-pilot.blend --python-exit-code 1 -P scripts/render-hwangseong-hyundai-housing.py -- /tmp/hs-housing-stage /tmp/hs-housing-pilot

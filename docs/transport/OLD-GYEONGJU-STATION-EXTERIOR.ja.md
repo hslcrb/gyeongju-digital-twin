@@ -21,7 +21,7 @@
 公開地図の座標とタグは © OpenStreetMap contributors、[ODbL 1.0](https://www.openstreetmap.org/copyright)。スナップショットハッシュと参照リンクは `data/old-gyeongju-station-exterior.json` に記録する。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-old-gyeongju-station-exterior.py -- \
   --repo . --source data/old-gyeongju-station-exterior.json --terrain out/world-editable/city-detail.glb \
   --out out --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc

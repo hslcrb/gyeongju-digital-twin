@@ -21,7 +21,7 @@ scripts/intertidal-rock-kit.py의 rock()과 wash()는 감포 지명 없이 투�
 ## 재현
 
 ```bash
-node scripts/unpack-world-glbs.mjs out/songdaemal-reference gampo.glb songdaemal-lighthouse-exterior.glb
+node scripts/unpack-world-glbs.mts out/songdaemal-reference gampo.glb songdaemal-lighthouse-exterior.glb
 BLENDER_VENDOR=/path/to/Blender-Python-compatible-Shapely blender -b -t 4 --python-exit-code 1 \
   --python scripts/build-songdaemal-rock-shore.blender.py -- \
   data/songdaemal-lighthouse-exterior.json out/songdaemal-reference/gampo.glb out/songdaemal

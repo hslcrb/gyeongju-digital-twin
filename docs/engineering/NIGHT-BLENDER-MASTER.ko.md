@@ -16,7 +16,7 @@ blender -b --python-exit-code 1 -P scripts/assemble-night-packages.blender.py --
 
 ```sh
 npm ci
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/assemble-world.blender.py -- out/world-editable out/gyeongju-editable.blend
 blender -b --python-exit-code 1 -P scripts/assemble-night-packages.blender.py -- out/gyeongju-everything.blend --world out/gyeongju-editable.blend
 ```
@@ -81,7 +81,7 @@ Blender 4.3.2와 저장소의 Node.js 의존성이 설치되어 있어야 한다
 
 ```sh
 npm ci
-node scripts/rebuild-verified-blender.mjs out/gyeongju-everything.blend
+node scripts/rebuild-verified-blender.mts out/gyeongju-everything.blend
 ```
 
 시스템 PATH에 Blender가 없으면 환경 변수 `BLENDER`에 실행 파일 경로를 지정한다. 이 명령은 선택한 도시 레이어를 미터 단위로 읽고, 1~25회차 Blender의 큰 분할 원본까지 검증해서 한 파일에 합친다. 실제로 재개봉해 구조를 점검한 뒤에야 요청한 출력 이름으로 저장한다. 같은 이름의 기존 파일은 덮어쓰지 않는다. 원 도로가 다 있을 때만 상세 도로 묶음을 함께 쓰며, 알맞은 도로 SHA가 없으면 강변로 도색은 숨긴 편집 컬렉션으로 남긴다. 천북의 편집용 장면도 웹의 전량 도로 검증을 했다는 의미로 자동 활성화하지 않는다.

@@ -13,7 +13,7 @@
 ```sh
 curl -fL 'https://api.openstreetmap.org/api/0.6/map?bbox=129.2155,35.8297,129.222,35.8355' -o out/gyerim.osm
 python scripts/extract-gyerim-woodland.py out/gyerim.osm data/gyerim-woodland.odbl.json
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 node scripts/prepare-forest-blender-stock.mts out/blender-stock
 blender -b --python-exit-code 1 -P scripts/build-gyerim-woodland.py -- \
   --data data/gyerim-woodland.odbl.json --city out/world-editable/city-detail.glb \

@@ -39,7 +39,7 @@ We loaded the new roads with terrain and buildings from the existing downtown Bl
 ```sh
 # Python: requires osmium and shapely. Check the source PBF header sequence and SHA-256.
 python scripts/prepare-road-detail.py south-korea.osm.pbf data/gyeongju-scene.json.gz data/road-detail.osm.odbl.json.gz
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 
 blender -b --python-exit-code 1 --python scripts/road-detail.py -- \
   --input data/road-detail.osm.odbl.json.gz --region data/gyeongju-scene.json.gz \
@@ -79,7 +79,7 @@ Eight `tunnel=building_passage` pieces without negative layers remain at grade. 
 Only the review render raises underground surfaces in plan view. The source and live viewer apply no such height adjustment. After compression, only the central and southeast surface tiles differed. The lane/light GLB and three other tiles were byte-identical. Six Blender source fragments restore to SHA-256 `9941874110fe104da33265067aa07cc06d7ecddffe02c050c8bd214fd0484e5c`.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 --python scripts/assemble-world.blender.py -- out/world-editable out/gyeongju-world.blend
 blender -b --python-exit-code 1 --python scripts/render-road-coverage.py -- out/roads/road-detail.blend docs/renders/gyeongju-road-coverage.jpg
 ```
@@ -91,12 +91,12 @@ Old surfaces copied centerline height to both edges. The uphill edge could sink 
 The new export queries actual web GLB terrain triangles and seams at Woljeonggyo and the school. It drapes both edges and the center of wide roads separately, subdividing only where the surface crosses terrain. Triangle centroids and edge midpoints are tested and section heights adjusted as needed. Paint takes its height from the new road triangles, and bridges get thin sides. Tunnels remain separate and are not shown above water. The Blender world also clips downtown, Gampo and the two seams out of the regional terrain, as the web does. These are visualization heights, not surveyed road elevations.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 --python scripts/road-detail.py -- \
   --input data/road-detail.osm.odbl.json.gz --region data/gyeongju-scene.json.gz \
   --gampo data/gampo-dsm.json.gz --terrain-assets out/world-editable --out out/roads
 # Run gltfpack as shown above to build the new GLBs, then rebuild the combined file.
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 --python scripts/assemble-world.blender.py -- out/world-editable out/gyeongju-world.blend
 blender -b --python-exit-code 1 --python scripts/check-road-ground-fit.py -- out/gyeongju-world.blend
 ```

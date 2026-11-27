@@ -18,7 +18,7 @@ blender -b --python-exit-code 1 -P scripts/assemble-night-packages.blender.py --
 
 ```sh
 npm ci
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/assemble-world.blender.py -- out/world-editable out/gyeongju-editable.blend
 blender -b --python-exit-code 1 -P scripts/assemble-night-packages.blender.py -- out/gyeongju-everything.blend --world out/gyeongju-editable.blend
 ```
@@ -83,7 +83,7 @@ Blender 4.3.2とNode.js依存が必要。リポジトリルートで実行する
 
 ```sh
 npm ci
-node scripts/rebuild-verified-blender.mjs out/gyeongju-everything.blend
+node scripts/rebuild-verified-blender.mts out/gyeongju-everything.blend
 ```
 
 BlenderがPATHにない場合は `BLENDER` に実行ファイルのパスを指定する。選択地理レイヤーをメートル単位で読み、第1～25回の大きな分割Blender原本まで検証して一つにまとめる。実際に開き直して構造を確認した後、指定名で保存する。同名出力は上書きしない。元の道路がすべてそろう場合だけ詳細道路セットを使い、適切な道路SHAがなければ江辺路の塗装は非表示の編集コレクションに残す。川北の編集シーンもウェブの全道路を検証したかのようには自動有効化しない。

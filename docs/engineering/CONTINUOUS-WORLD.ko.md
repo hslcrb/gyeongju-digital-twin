@@ -16,7 +16,7 @@
 ```sh
 npm ci
 python scripts/prepare-world-ground.py
-node scripts/unpack-world-glbs.mjs /tmp/gyeongju-unpacked
+node scripts/unpack-world-glbs.mts /tmp/gyeongju-unpacked
 blender -b --python scripts/assemble-world.blender.py -- \
   /tmp/gyeongju-unpacked /tmp/gyeongju-world.blend
 ```

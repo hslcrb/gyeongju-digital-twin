@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {applyEditableFaceExclusion,uniteEditableFaceSpecs} from '../scripts/world-editable-glb.mjs';
+import {applyEditableFaceExclusion,uniteEditableFaceSpecs} from '../scripts/world-editable-glb.mts';
 import {loadSource} from './load-source.mjs';
 const {prepareLayeredProxyExclusion}=await loadSource('../src/proxy-triangles.ts');
 const read=p=>readFileSync(new URL('../'+p,import.meta.url));

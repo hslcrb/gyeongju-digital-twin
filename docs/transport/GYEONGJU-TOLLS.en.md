@@ -36,7 +36,7 @@ OSM roof vectors are maps, not survey data. These three follow OSM roof plans bu
 ## Reproduction
 
 ```bash
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-gyeongju-tolls.py -- \
   --input data/gyeongju-toll-footprints.json --terrain out/world-editable/gyeongju.glb \
   --out out/tolls --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc

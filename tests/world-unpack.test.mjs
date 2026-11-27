@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {deepEqual,equal,ok,rejects} from 'node:assert/strict';
-import {decodeEditableGlb} from '../scripts/world-editable-glb.mjs';
+import {decodeEditableGlb} from '../scripts/world-editable-glb.mts';
 import {deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.ts';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const read=asset=>readFile(new URL('../assets/'+asset+'.glb',import.meta.url));
@@ -35,7 +35,7 @@ test('uncompressed embedded GLBs pass through and a truncated header cannot crea
 });
 
 test('the Blender preparation applies only the 82 verified Gyochon faces while the released city file is untouched',async()=>{
- const {applyEditableFaceExclusion}=await import('../scripts/world-editable-glb.mjs');
+ const {applyEditableFaceExclusion}=await import('../scripts/world-editable-glb.mts');
  const base=await read('city-detail'),u=await decodeEditableGlb(base);
  const g=await deriveGyochonCurrentProxy(base);
  const v=await applyEditableFaceExclusion(base,g);
@@ -65,7 +65,7 @@ test('an equivalent city GLB with a different SHA is proven again, never accepte
 
 test('native preparation applies both checked facade owners on shared existing materials without losing either',async()=>{
  const base=await read('city-detail');
- const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mts');
  const {deriveBusCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.ts');
  const [a,b]=await Promise.all([deriveGyochonCurrentProxy(base),deriveBusCurrentProxy(base)]);
  const g=uniteEditableFaceSpecs({'gyochon-choi-exterior':a,'gyeongju-bus-terminals-exterior':b});
@@ -78,7 +78,7 @@ test('native preparation applies both checked facade owners on shared existing m
 
 test('native and web agree on all three independent city facade owners',async()=>{
  const base=await read('city-detail');
- const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mts');
  const {deriveBusCurrentProxy,deriveEupseongCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.ts');
  const [a,b,c]=await Promise.all([deriveGyochonCurrentProxy(base),deriveBusCurrentProxy(base),deriveEupseongCurrentProxy(base)]);
  const g=uniteEditableFaceSpecs({'gyochon-choi-exterior':a,'gyeongju-bus-terminals-exterior':b,'gyeongju-eupseong-exterior':c});
@@ -90,7 +90,7 @@ test('native and web agree on all three independent city facade owners',async()=
 
 test('native preparation and runtime can use four independently verified facade owners without duplicating indices',async()=>{
  const base=await read('city-detail');
- const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mts');
  const {deriveBusCurrentProxy,deriveEupseongCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.ts');
  const {deriveSorabolCurrentProxy}=await import('../scripts/derive-sorabol-current-proxy.ts');
  const [a,b,c]=await Promise.all([deriveGyochonCurrentProxy(base),deriveBusCurrentProxy(base),deriveEupseongCurrentProxy(base)]);
@@ -105,7 +105,7 @@ test('native preparation and runtime can use four independently verified facade 
 
 test('fifth city owner matches the historic gable independently and all 189 indices stay disjoint',async()=>{
  const base=await read('city-detail');
- const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mts');
  const {deriveBusCurrentProxy,deriveEupseongCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.ts');
  const {deriveSorabolCurrentProxy}=await import('../scripts/derive-sorabol-current-proxy.ts');
  const {deriveHyanggyoCurrentProxy}=await import('../scripts/derive-hyanggyo-current-proxy.ts');
@@ -121,7 +121,7 @@ test('fifth city owner matches the historic gable independently and all 189 indi
 
 test('sixth owner of the Lifelong Family Center follows the current city and retains all unrelated 211 faces',async()=>{
  const data=await read('city-detail');
- const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mts');
  const {deriveBusCurrentProxy,deriveEupseongCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.ts');
  const {deriveSorabolCurrentProxy}=await import('../scripts/derive-sorabol-current-proxy.ts');
  const {deriveHyanggyoCurrentProxy}=await import('../scripts/derive-hyanggyo-current-proxy.ts');
@@ -140,7 +140,7 @@ test('sixth owner of the Lifelong Family Center follows the current city and ret
 
 test('the two Hwangnam Bread front wings add only their 20 faces to the previous 211 city faces',async()=>{
  const data=await read('city-detail');
- const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mjs');
+ const {applyEditableFaceExclusion,uniteEditableFaceSpecs}=await import('../scripts/world-editable-glb.mts');
  const {deriveBusCurrentProxy,deriveEupseongCurrentProxy}=await import('../scripts/derive-gyochon-proxy-triangles.ts');
  const extra=await Promise.all([
   import('../scripts/derive-sorabol-current-proxy.ts'),import('../scripts/derive-hyanggyo-current-proxy.ts'),

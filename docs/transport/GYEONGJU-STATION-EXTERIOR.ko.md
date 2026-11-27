@@ -17,7 +17,7 @@
 역사 중심 좌표는 기존 ‘station’ 위치와 일치하고, 웹 상세 에셋에는 독립 기준 노드 `gyeongju-station-exterior-focus`를 두었다. 모델을 불러왔을 때만 기존 ‘경주역 역동 개념’과 ‘경주역 지붕 개념’을 숨기므로 로드가 실패할 때 역사가 사라지지 않는다. Blender 작업 파일에서 편집한 도시 배치와 Three.js 로더에서 확인한 GLB 좌표·메시를 비교했다.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-gyeongju-station-exterior.py -- \
   --repo . --source data/gyeongju-station-exterior.json \
   --terrain out/world-editable/gyeongju.glb --out out \

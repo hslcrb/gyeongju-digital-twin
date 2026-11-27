@@ -44,7 +44,7 @@ node scripts/extract-nogok-rendered-faces.ts assets/gyeongju.glb assets/road-net
 blender -b --python-exit-code 1 --python scripts/build-nogok-rail-bridge.py -- data/nogok-rail-bridge.odbl.json /tmp/nogok-rendered.json /tmp/nogok-model
 # Project Meshopt build tool
 npx gltfpack -i /tmp/nogok-model/nogok-rail-bridge.glb -o assets/nogok-rail-bridge.glb -cc -kn -km -ke
-node scripts/finalize-nogok-proof.mjs /tmp/nogok-model/nogok-rail-bridge-metrics.json assets/gyeongju.glb assets/nogok-rail-bridge.glb data/nogok-rail-bridge-metrics.json
+node scripts/finalize-nogok-proof.mts /tmp/nogok-model/nogok-rail-bridge-metrics.json assets/gyeongju.glb assets/nogok-rail-bridge.glb data/nogok-rail-bridge-metrics.json
 NOGOK_FIXTURE_ASSETS=assets node --test tests/nogok-rail-bridge.test.mjs
 ```
 

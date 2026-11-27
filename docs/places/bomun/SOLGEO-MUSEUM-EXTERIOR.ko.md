@@ -19,7 +19,7 @@
 모델에는 미술 작품, 실내, 외부 조형물의 복제품, 비공개 시설 또는 실제 운영 정보가 없다. 원본 사진·지도 타일을 텍스처로 재게시하지 않았다. OSM 좌표와 태그 © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). 자료 해시와 추적 범위는 `data/solgeo-museum-exterior.json`에 남겼다.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-solgeo-museum-exterior.py -- \
   --repo . --source data/solgeo-museum-exterior.json --terrain out/world-editable/gyeongju.glb --out out
 npx --no-install gltfpack -i out/solgeo-museum-exterior.glb -o assets/solgeo-museum-exterior.glb -c -kn -km -ke -vpf -vp 20

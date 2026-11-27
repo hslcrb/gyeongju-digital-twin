@@ -36,7 +36,7 @@
 ルートでVite依存を入れる。Blender 4.3以上、展開済み原本GLB、ハングルフォントが必要。ローカルパスは環境に合わせる。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 --python scripts/build-road-streetscape.py -- \
   --repo . --terrain out/world-editable --snapshot data/road-streetscape.osm.odbl.json.gz \
   --font /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc \

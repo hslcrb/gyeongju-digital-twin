@@ -26,7 +26,7 @@ Cyclesで灯台と海岸を描画し、Three.jsで実GLB二つを読み、座標
 OSM座標・海岸線 © OpenStreetMap contributors、[ODbL 1.0](https://www.openstreetmap.org/copyright)。範囲とハッシュは `data/songdaemal-lighthouse-exterior.json`。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-songdaemal-lighthouse-exterior.py -- \
   --repo . --source data/songdaemal-lighthouse-exterior.json --terrain out/world-editable/gampo.glb --out out
 npx --no-install gltfpack -i out/songdaemal-lighthouse-exterior.glb -o assets/songdaemal-lighthouse-exterior.glb -c -kn -km -ke -vpf -vp 20

@@ -23,7 +23,7 @@
 - OSM座標 © OpenStreetMap contributors、[ODbL 1.0](https://www.openstreetmap.org/copyright)。原本範囲とハッシュは `data/gyeongju-arts-center-exterior.json` に記録しました。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-gyeongju-arts-center-exterior.py -- \
   --repo . --source data/gyeongju-arts-center-exterior.json --terrain out/world-editable/gyeongju.glb --out out
 npx --no-install gltfpack -i out/gyeongju-arts-center-exterior.glb -o assets/gyeongju-arts-center-exterior.glb -c -kn -km -ke -vpf -vp 20

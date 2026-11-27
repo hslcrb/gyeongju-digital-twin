@@ -21,7 +21,7 @@ Coordinates: `[129.21793182, 35.84440158]`; easting and northing in the existing
 Public map coordinates and tags: © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). Snapshot hashes and references are in `data/old-gyeongju-station-exterior.json`.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-old-gyeongju-station-exterior.py -- \
   --repo . --source data/old-gyeongju-station-exterior.json --terrain out/world-editable/city-detail.glb \
   --out out --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc

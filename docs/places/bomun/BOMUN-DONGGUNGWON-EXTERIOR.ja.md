@@ -25,7 +25,7 @@
 © OpenStreetMap contributors、[ODbL 1.0](https://www.openstreetmap.org/copyright)。地図原資料の範囲、ハッシュ、参照写真は `data/bomun-donggungwon-exterior.json` を参照。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-bomun-donggungwon-exterior.py -- \
   --repo . --source data/bomun-donggungwon-exterior.json --terrain out/world-editable/gyeongju.glb \
   --out out --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc

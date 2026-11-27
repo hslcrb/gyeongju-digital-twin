@@ -34,7 +34,7 @@
 저장소 루트에서 Vite 의존성을 설치하고 Blender 4.3 이상, 해제된 원본 GLB, 한글 글꼴이 필요하다. 로컬 파일 경로는 시스템에 맞게 바꾼다.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 --python scripts/build-road-streetscape.py -- \
   --repo . --terrain out/world-editable --snapshot data/road-streetscape.osm.odbl.json.gz \
   --font /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc \
