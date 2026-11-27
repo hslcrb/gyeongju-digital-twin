@@ -23,4 +23,4 @@
 ![토함산 DSM과 3.20m 여유를 확인한 자유 비행](renders/free-flight-tohamsan-floor-390.jpg)
 
 재실행: `node --test tests/flight-{solids,terrain,controls,authored-coast-and-mound}.test.mjs`.
-브라우저는 `npm run build` 후 `WIDTH=390 MOUNTAIN=1 CHROMIUM=/path/to/chromium PLAYWRIGHT_REQUIRE=/path/to/playwright-core SHOT_DIR=/path/to/output node tests/browser-flight-solid.cjs`.
+브라우저는 `npm run build` 후 `WIDTH=390 MOUNTAIN=1 CHROMIUM=/path/to/chromium PLAYWRIGHT_REQUIRE=/path/to/playwright-core SHOT_DIR=/path/to/output node tests/browser-flight-solid.ts`.

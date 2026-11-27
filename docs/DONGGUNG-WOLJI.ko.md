@@ -51,4 +51,4 @@ Chromium 실제 WebGL에서 Meshopt 압축 GLB를 같은 카메라로 다시 열
 ![웹 GLB 수정 전](renders/wolji-web-roof-before.jpg)
 ![웹 GLB 수정 후](renders/wolji-web-roof-after.jpg)
 
-이전 GLB를 `before/production.glb`에 놓고 `CHROMIUM=/path/to/chromium node tests/measure-wolji-roof-web.mjs`로 재현할 수 있다. `WOLJI_BASELINE_URL`에 다른 테스트 서버 경로도 설정할 수 있다.
+이전 GLB를 `before/production.glb`에 놓고 `CHROMIUM=/path/to/chromium node tests/measure-wolji-roof-web.ts`로 재현할 수 있다. `WOLJI_BASELINE_URL`에 다른 테스트 서버 경로도 설정할 수 있다.

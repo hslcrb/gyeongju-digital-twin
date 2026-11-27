@@ -20,5 +20,5 @@ python scripts/extract-seokguram-exterior.py --osm /path/to/public-osm-area.xml
 blender -b --python-exit-code 1 --python scripts/seokguram-exterior.blender.py -- /tmp/seokguram --render
 node_modules/.bin/gltfpack -i /tmp/seokguram/seokguram-exterior.glb -o assets/seokguram-exterior.glb -cc -noq -kn -km
 node --test tests/seokguram-exterior.test.mjs
-CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/seokguram node tests/browser-seokguram-exterior.mjs
+CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/seokguram node tests/browser-seokguram-exterior.ts
 ```

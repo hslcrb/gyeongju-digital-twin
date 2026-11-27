@@ -22,8 +22,8 @@
     node_modules/.bin/gltfpack -i out/gampo-office/gampo-office.glb -o assets/gampo-office.glb -cc -vp 16 -vn 10 -km
     node --test tests/gampo-office.test.mjs
     npm run build
-    CHROMIUM=/path/to/chromium node tests/browser-gampo-office.mjs
-    CHECK_PROXY_FALLBACK=1 CHROMIUM=/path/to/chromium node tests/browser-gampo-office.mjs
+    CHROMIUM=/path/to/chromium node tests/browser-gampo-office.ts
+    CHECK_PROXY_FALLBACK=1 CHROMIUM=/path/to/chromium node tests/browser-gampo-office.ts
 
 브라우저 검사는 상세 링크의 단일 모델 요청, 감포 원본 활성 여부, 일치한 프록시 10면 대체와 원본 해시가 바뀌었을 때의 상세 비활성화를 확인한다.
 

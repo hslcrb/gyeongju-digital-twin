@@ -38,4 +38,4 @@ npm run build
 
 ![실제 경주 웹 뷰어에서 포석로 1083 보행](renders/world-walk-sipwon.jpg)
 
-로컬에서 dist를 정적 서버로 열고 PLAYWRIGHT_REQUIRE와 CHROMIUM을 지정한 뒤, WALK_BASE가 그 서버로 향하게 해 **node tests/browser-walk.cjs**를 실행하면 두 조작을 다시 검수한다.
+로컬에서 dist를 정적 서버로 열고 PLAYWRIGHT_REQUIRE와 CHROMIUM을 지정한 뒤, WALK_BASE가 그 서버로 향하게 해 **node tests/browser-walk.ts**를 실행하면 두 조작을 다시 검수한다.

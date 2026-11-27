@@ -23,7 +23,7 @@ blender -b -t 8 --python-exit-code 1 --python scripts/build-oksan-seowon.py -- b
 gltfpack -i build-oksan/gyeongju-oksan-seowon-exterior.glb -o assets/gyeongju-oksan-seowon-exterior.glb -cc -vp 16 -vn 10 -km
 node --test tests/gyeongju-oksan-seowon-exterior.test.mjs
 npm run build
-CHROMIUM=chromium SHOT_DIR=build-oksan node tests/browser-gyeongju-oksan-seowon-exterior.mjs
+CHROMIUM=chromium SHOT_DIR=build-oksan node tests/browser-gyeongju-oksan-seowon-exterior.ts
 ```
 
 필요하면 Blender 생성기 `--font`로 Noto Serif CJK를 지정한다. 독립 Cycles 2컷, 위치/두 기단·양끝 지붕/3개 표식 Node 테스트, 33개 편집 가능 메시 .blend 재개방 및 Chromium의 `?place=oksan-gate`, `?place=oksan-mubyeonru` 두 별도 실제 지도 보기를 확인했다.

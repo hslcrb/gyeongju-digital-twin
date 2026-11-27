@@ -37,7 +37,7 @@
 2. [도로·DSM 입력 샘플](../data/hwarang-grade-context.odbl.json)을 사용한다. 데이터 추출을 반복할 때는 `scripts/prepare-hwarang-grade-context.py`에 원본 OSM XML, GLO-30 GeoTIFF, 기존 레이아웃 JSON, 출력 경로를 순서대로 넘긴다. OSM 데이터 © OpenStreetMap contributors, ODbL 1.0.
 3. 기존 전시관 Blender 원본에서 `blender -b <기존-전시관.blend> --python scripts/regrade-hwarang-village.py -- data/hwarang-village-layout.odbl.json data/hwarang-grade-context.odbl.json /tmp/hwarang-renderer.json /tmp/hwarang-grade-build`를 실행한다. Blender Python에서 Shapely 2.1 이상이 필요하다. 최종 GLB는 프로젝트 Meshopt 빌드 파이프라인을 사용한다.
 4. `HWARANG_FIXTURE_ASSETS=/path/to/baseline-assets node --test tests/hwarang-road-grade.test.mjs`. Blender 비교는 `blender -b <해당-전시관.blend> --python scripts/render-hwarang-grade-proof.py -- before /tmp/hwarang-renderer.json before.jpg`처럼 실행하고, 수정본은 `after`로 실행한다.
-5. 브라우저 검증은 `scripts/hwarang-web-proof`의 Vite 장면과 위 3개 원본 GLB 및 새 GLB를 같은 경로에 두고, `CHROMIUM_BIN=/path/to/chromium PROOF_URL=http://localhost:5191/ node scripts/hwarang-web-proof/run-browser.cjs`로 실행한다. 필요하면 `PLAYWRIGHT_REQUIRE`에 playwright-core 경로를 지정한다.
+5. 브라우저 검증은 `scripts/hwarang-web-proof`의 Vite 장면과 위 3개 원본 GLB 및 새 GLB를 같은 경로에 두고, `CHROMIUM_BIN=/path/to/chromium PROOF_URL=http://localhost:5191/ node scripts/hwarang-web-proof/run-browser.ts`로 실행한다. 필요하면 `PLAYWRIGHT_REQUIRE`에 playwright-core 경로를 지정한다.
 
 ## 전역 도로: 다음 확인 순서
 지역 폴백 지형, 원본 도로 타일 5종, 차선/시설 도로 상세, 부지 저작 도로를 별개 레이어로 기록한다. 같은 좌표에서 포장 높이·공유 삼각형·도색 도형 출처를 함께 확인해야 육교나 터널을 중복 도로로 잘못 지우지 않는다. 개발용 체크아웃에서 광역 타일 일부와 전체 도로 상세가 빠지면 정확한 전역 교차 검사를 통과한 것으로 보지 않는다. 도로 상세 기존 산출물의 태그 유무와 실제의 도색, 교통표지, 가드레일 설치 여부 역시 별개다. 이번 수정 범위는 근거가 재현된 화랑전시관 주변과 석현로 접속부다.

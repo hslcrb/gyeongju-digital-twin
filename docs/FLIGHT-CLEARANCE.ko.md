@@ -19,7 +19,7 @@
 ```sh
 node --test tests/flight-sweep-clearance-regression.test.mjs tests/flight-controls.test.mjs tests/flight-solids.test.mjs tests/flight-terrain.test.mjs
 npm run build
-MOUNTAIN=1 DEPLOY_DIST=dist PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node tests/browser-flight-solid.cjs
+MOUNTAIN=1 DEPLOY_DIST=dist PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node tests/browser-flight-solid.ts
 ```
 
-후면 브라우저 검증 장면은 `tests/flight-rear-web-proof`에서 실제 지역/근화여중/근화여중 접합 지형 GLB와 현재 `src`를 Vite로 노출하여 실행한다. `PROOF_URL`, `PLAYWRIGHT_REQUIRE`, `CHROMIUM`, `SHOT_DIR`를 넘기고 `node tests/flight-rear-web-proof/run.cjs`를 실행한다. 직접 카메라 위치를 바꾸는 외부 API나 다른 움직임 모드는 이 검증 범위가 아니다.
+후면 브라우저 검증 장면은 `tests/flight-rear-web-proof`에서 실제 지역/근화여중/근화여중 접합 지형 GLB와 현재 `src`를 Vite로 노출하여 실행한다. `PROOF_URL`, `PLAYWRIGHT_REQUIRE`, `CHROMIUM`, `SHOT_DIR`를 넘기고 `node tests/flight-rear-web-proof/run.ts`를 실행한다. 직접 카메라 위치를 바꾸는 외부 API나 다른 움직임 모드는 이 검증 범위가 아니다.

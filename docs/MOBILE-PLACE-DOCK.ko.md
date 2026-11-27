@@ -8,7 +8,7 @@
 
 ## 검수 방법
 
-프로덕션 빌드를 로컬에서 서빙한 뒤 Chromium Playwright 터치 검수 스크립트 **scripts/smoke-mobile-dock.cjs**를 사용했다. 설정 변수는 **GJ_DOCK_URL**(로컬 링크), **GJ_DOCK_SCREENSHOTS**, **CHROMIUM**이며 필요한 경우 **PLAYWRIGHT_MODULE**로 설치된 Playwright 경로를 지정할 수 있다. 웹의 실제 지도·도시 GLB를 사용하지만 느린 소프트웨어 렌더러에서 무관한 배경 에셋 로드는 제한했다. 아래는 현장 휴대전화 성능 시험이나 iOS Safari 실기기 검증이 아니다.
+프로덕션 빌드를 로컬에서 서빙한 뒤 Chromium Playwright 터치 검수 스크립트 **scripts/smoke-mobile-dock.ts**를 사용했다. 설정 변수는 **GJ_DOCK_URL**(로컬 링크), **GJ_DOCK_SCREENSHOTS**, **CHROMIUM**이며 필요한 경우 **PLAYWRIGHT_MODULE**로 설치된 Playwright 경로를 지정할 수 있다. 웹의 실제 지도·도시 GLB를 사용하지만 느린 소프트웨어 렌더러에서 무관한 배경 에셋 로드는 제한했다. 아래는 현장 휴대전화 성능 시험이나 iOS Safari 실기기 검증이 아니다.
 
 - 세로 **390×844** / 가로 **844×390**: 실제 Chromium 터치 이벤트로 장소 줄을 스와이프해 가로 위치만 바뀌는 것을 확인했다. 장소 버튼을 탭하면 선택 표시가 바뀌고 황리단길 도시 모델을 불러왔다. 비행 상승 버튼을 누르는 동안 카메라 좌표가 변했고 보행 모드로도 전환했다. 도구를 연 상태에서 패드와 버튼 위치가 겹치지 않았다.
 - Chromium의 네이티브 safe-area 재정의에서 왼쪽 19px, 오른쪽 23px, 위 11px, 아래 17px를 적용하고 메뉴·조작 위치가 해당 경계 밖에 나가지 않는지 확인했다. 장면만 보기로 하단 목록을 숨기면 지도는 전체 높이로 돌아온다.

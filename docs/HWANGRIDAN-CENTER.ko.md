@@ -22,10 +22,11 @@ blender -b -t 8 --factory-startup --python-exit-code 1 --python scripts/hwangrid
 npx --no-install gltfpack -i out-center/hwangridan-center-raw.glb -o assets/hwangridan-center.glb -cc -vpf -vn 12 -kn -km
 npm test
 npm run build
-node tests/browser-smoke.mjs
+node tests/browser-smoke.ts
 ```
 
 Blender 원본은 미터 단위. 웹 좌표는 도시 OSM 외곽의 중심과 회전에 맞추고 기존 표고 샘플을 적용한다. Noto Sans CJK Bold는 입체 문자 메시로만 쓰며 폰트 파일은 배포하지 않는다.
 
 ![생활문화센터 전면과 계단·경사로를 함께 담은 Blender 렌더](renders/hwangridan-center-exterior.jpg)
 ![경사로와 자동문, 유리 발코니의 근거리 Blender 렌더](renders/hwangridan-center-ramp.jpg)
+

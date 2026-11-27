@@ -25,7 +25,7 @@ blender -b -t 10 --factory-startup --python-exit-code 1 --python scripts/hwangna
 npx --no-install gltfpack -i out-hwangnam/hwangnamgwan-raw.glb -o assets/hwangnamgwan.glb -cc -vpf -vn 12 -kn -km
 npm test
 npm run build
-node tests/browser-smoke.mjs
+node tests/browser-smoke.ts
 ```
 
 ![낮은 로비, 중앙 대문, 2층 누각을 함께 놓은 포석로 정면 Blender 렌더](renders/hwangnamgwan-street.jpg)
@@ -37,3 +37,4 @@ node tests/browser-smoke.mjs
 - 최종 웹 자산: 1,193,680바이트, 메시 67개, 삼각형 115,032개. 기존 지역 모델에 더해 선행 다운로드하지 않고 이 장소를 처음 선택할 때 요청한다.
 - 전체 Node 테스트 18/18. 실제 Three.js GLB 디코더로 범위를 확인하고, 지면 위 1.65m에서 정문 앞 5m의 통로가 열려 있고 옆 방향에는 문·벽이 걸리는지 레이캐스트했다.
 - TypeScript 및 Vite 프로덕션 빌드 통과. Chromium 1280×850과 390×844에서 지역→실사진 전면→전역 복귀 및 중복 요청 방지를 확인했다. 광역 GLB는 기존 재생성 테스트 자산을 사용했다. 실제 운영 도메인이나 Access 설정은 수정하지 않았다. Vite의 기존 500kB 번들 경고는 그대로다.
+

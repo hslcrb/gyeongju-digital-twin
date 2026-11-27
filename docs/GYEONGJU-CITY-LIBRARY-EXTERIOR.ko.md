@@ -23,7 +23,7 @@ blender -b -t 8 --python-exit-code 1 --python scripts/build-gyeongju-city-librar
 gltfpack -i build-library/gyeongju-city-library-exterior.glb -o assets/gyeongju-city-library-exterior.glb -cc -vp 16 -vn 10 -kn -km
 node --test tests/gyeongju-city-library-exterior.test.mjs
 npm run build
-CHROMIUM=chromium SHOT_DIR=build-library node tests/browser-gyeongju-city-library-exterior.mjs
+CHROMIUM=chromium SHOT_DIR=build-library node tests/browser-gyeongju-city-library-exterior.ts
 ```
 
 재현 시 Blender 실행 환경에 Noto Sans CJK를 준비하거나 `--font`로 해당 폰트 경로를 지정한다. 배포 로더 기준 `?place=gyeongju-city-library`. Chromium 검증은 이 장소의 단독 GLB 한 번 로드와 실제 기존 앱 드로잉을 확인한다. Cycles 렌더는 외관 전체와 정면 사선의 두 각도다.

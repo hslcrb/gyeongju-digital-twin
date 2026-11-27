@@ -21,5 +21,5 @@ blender -b --python-exit-code 1 --python scripts/hwangseong-elementary-exterior.
 node_modules/.bin/gltfpack -i /tmp/hwangseong/hwangseong-elementary-exterior.glb -o assets/hwangseong-elementary-exterior.glb -c -noq -kn -km
 node --test tests/hwangseong-exterior.test.mjs
 npm run build
-CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/hwangseong node tests/browser-hwangseong.mjs
+CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/hwangseong node tests/browser-hwangseong.ts
 ```

@@ -30,7 +30,7 @@ npx --no-install gltfpack -i out/songdaemal/songdaemal-rock-shore.raw.glb \
 node --test tests/songdaemal-rock-shore.test.mjs
 npm run build
 CHROMIUM=/path/to/chromium PLAYWRIGHT_REQUIRE=/path/to/playwright-core \
-  node tests/browser-songdaemal-rock.cjs
+  node tests/browser-songdaemal-rock.ts
 ```
 
 GLB 위치 양자화를 강하게 걸면 가는 파편의 모서리 둘이 같은 점에 합쳐지는 경우가 있었다. 림을 정확히 닫은 메시를 보장하기 위해 최종본은 위치 양자화를 끄고 Meshopt 압축만 사용했다. 원본 gampo.glb SHA-256은 b629580951fd27e6f53b6b5b71df00e354e7f5f2272655dc3fc74e1e55f75226, 바뀌지 않는 구등대/신등대 GLB SHA-256은 1d4f030a9c503d46b89dafbc180687b7e76a09ff3cafeb55d35276f6ffeef46f다.

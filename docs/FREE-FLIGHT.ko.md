@@ -11,7 +11,7 @@
 ## 확인 방법
 
 `node --test tests/flight-terrain.test.mjs`: 월드 변환, 상세 지형 우선순위, 단일 프레임 내 능선 교차, 최저 하강 제한.
-`npm run build` 후 `CHROMIUM=/path/to/chromium SHOT_DIR=./out/flight node tests/browser-flight.mjs`: 실제 웹 페이지에서 토함산으로 이동하고 가속 하강을 계속 눌러 DSM 표면 위 3.2m를 유지하는지 확인한다. WASD 전진, 다시 상승, Esc 종료도 함께 검사한다. [실제 Chromium 토함산 자유비행 시점](renders/gyeongju-free-flight-tohamsan.jpg).
+`npm run build` 후 `CHROMIUM=/path/to/chromium SHOT_DIR=./out/flight node tests/browser-flight.ts`: 실제 웹 페이지에서 토함산으로 이동하고 가속 하강을 계속 눌러 DSM 표면 위 3.2m를 유지하는지 확인한다. WASD 전진, 다시 상승, Esc 종료도 함께 검사한다. [실제 Chromium 토함산 자유비행 시점](renders/gyeongju-free-flight-tohamsan.jpg).
 
 ## 실제 봉분과 노출 암반의 지면
 

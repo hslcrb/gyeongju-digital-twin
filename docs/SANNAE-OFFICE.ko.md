@@ -22,5 +22,5 @@ python scripts/prepare-sannae-place.py out/sannae/grade.json src/sannae-office-p
 node_modules/.bin/gltfpack -i out/sannae/sannae-office.glb -o assets/sannae-office.glb -cc -vp 16 -vn 10 -km
 node --test tests/sannae-office.test.mjs
 npm run build
-CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-sannae-office.mjs
+CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-sannae-office.ts
 ```

@@ -23,7 +23,7 @@ blender -b --python-exit-code 1 --python scripts/gyeongju-cityhall-exterior.blen
 node_modules/.bin/gltfpack -i /tmp/cityhall/gyeongju-cityhall-exterior.glb -o assets/gyeongju-cityhall-exterior.glb -cc -noq -kn -km
 node --test tests/gyeongju-cityhall-exterior.test.mjs
 npm run build
-CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/cityhall node tests/browser-gyeongju-cityhall-exterior.mjs
+CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/cityhall node tests/browser-gyeongju-cityhall-exterior.ts
 ```
 
 이름표는 로컬 시스템의 Noto Sans CJK를 사용해 글자를 메시로 변환했다(OFL 1.1). 폰트 바이너리는 결과에 포함되지 않는다. 필요한 경우 `--font`로 같은 계열 설치 경로를 지정할 수 있다.

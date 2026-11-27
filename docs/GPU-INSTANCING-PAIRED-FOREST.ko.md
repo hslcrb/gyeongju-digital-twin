@@ -102,7 +102,7 @@
 npm ci
 node scripts/audit-gpu-instancing.mjs assets docs/gpu-instancing-baseline-manifest.json > gpu-inventory.json
 node --test tests/paired-model-lod.test.mjs tests/static-world-batches.test.mjs
-CHROMIUM=/path/to/chromium PROOF_IMAGE_DIR=./gpu-captures node tests/measure-paired-gpu.mjs > gpu-webgl.json
+CHROMIUM=/path/to/chromium PROOF_IMAGE_DIR=./gpu-captures node tests/measure-paired-gpu.ts > gpu-webgl.json
 npm run build
 ```
 

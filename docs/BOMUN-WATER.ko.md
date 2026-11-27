@@ -32,11 +32,11 @@ npx gltfpack -i /tmp/bomun-build/bomun-water.glb -o assets/bomun-water.glb -cc -
 node --test tests/bomun-water.test.mjs
 npm run build
 CHROMIUM=/path/to/chromium PLAYWRIGHT_REQUIRE=/path/to/playwright-core \
-  node tests/browser-bomun-water.cjs
+  node tests/browser-bomun-water.ts
 # 개발 확인 전용 카메라 주입. 공개 번들에 이 파일을 적용하지 않는다.
 npx vite build -c tests/bomun-water-viewer-proof.config.ts --outDir dist-pose
 WORK_DIST=dist-pose BOMUN_POSE_PROOF=1 CHROMIUM=/path/to/chromium \
-  PLAYWRIGHT_REQUIRE=/path/to/playwright-core node tests/browser-bomun-water.cjs
+  PLAYWRIGHT_REQUIRE=/path/to/playwright-core node tests/browser-bomun-water.ts
 ```
 
 BOMUN_POSE_PROOF의 첫 위치만 테스트 도구로 지정한다. 아래로 내려가는 동작과 지면 정지는 제품과 같은 자유 비행 버튼·키 입력으로 시험한다. 전체 도시와 시설에 대한 FPS 검증이 아니라, 보문 지역을 별도로 재현하고 기존 지형·관련 자산을 같이 켠 Chromium 소프트웨어 렌더 검사다.

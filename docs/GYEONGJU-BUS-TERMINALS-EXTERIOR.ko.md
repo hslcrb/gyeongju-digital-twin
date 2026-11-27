@@ -30,5 +30,5 @@ node scripts/derive-terminal-proxy-triangles.mjs assets/city-detail.glb /tmp/ter
 blender -b --python-exit-code 1 --python scripts/build-gyeongju-bus-terminals.py -- /tmp/terminal --render
 npx --no-install gltfpack -i /tmp/terminal/gyeongju-bus-terminals-exterior.glb -o assets/gyeongju-bus-terminals-exterior.glb -cc -noq -kn -km
 node --test tests/gyeongju-bus-terminals-exterior.test.mjs
-CHROMIUM=chromium SHOT_DIR=/tmp/terminal-web node tests/browser-gyeongju-bus-terminals-exterior.mjs
+CHROMIUM=chromium SHOT_DIR=/tmp/terminal-web node tests/browser-gyeongju-bus-terminals-exterior.ts
 ```

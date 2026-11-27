@@ -19,4 +19,4 @@
 
 GPU 지오메트리 제출은 근경에서 약 8% 줄었고 높은 원경은 수관을 유지해 늘었다. 근경 회전의 소프트웨어 제출 시간은 390px 0.8→0.9ms, 1000px 0.8→0.9ms여서 이 차이를 GPU 속도 개선으로 판단하지 않는다. 전체 실제 사이트 FPS나 휴대폰 GPU는 이 시험이 아니다. [프레임 원시 값](forest-continuity-measurements.json).
 
-재현: [하네스](../tests/forest-render-proof/view.html)의 비교용 이전 숲 모듈을 `git show 795cd3a:src/gyeongju-forest.ts`에서 가져와 `tests/forest-render-proof/forest-baseline.ts`로 저장한다. 그 파일의 `../data/` 경로는 `../../data/`, `./gyeongju-forest-data`는 `../../src/gyeongju-forest-data`로 바꾼다. 저장소 루트에서 `npx vite --config tests/forest-render-proof/vite.config.mjs --port 5194`, 별도 프로세스에서 `CHROMIUM=... PLAYWRIGHT_REQUIRE=... node tests/forest-render-proof/measure.cjs`를 실행한다. 비교용 사본은 운영 빌드에 포함하지 않는다.
+재현: [하네스](../tests/forest-render-proof/view.html)의 비교용 이전 숲 모듈을 `git show 795cd3a:src/gyeongju-forest.ts`에서 가져와 `tests/forest-render-proof/forest-baseline.ts`로 저장한다. 그 파일의 `../data/` 경로는 `../../data/`, `./gyeongju-forest-data`는 `../../src/gyeongju-forest-data`로 바꾼다. 저장소 루트에서 `npx vite --config tests/forest-render-proof/vite.config.ts --port 5194`, 별도 프로세스에서 `CHROMIUM=... PLAYWRIGHT_REQUIRE=... node tests/forest-render-proof/measure.ts`를 실행한다. 비교용 사본은 운영 빌드에 포함하지 않는다.

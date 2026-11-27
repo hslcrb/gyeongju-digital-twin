@@ -24,5 +24,5 @@ Chromium SwiftShader, 4× MSAA, 1,000×620. 실제 ESA 커버와 표시 DSM, 수
 실제 WebGL 재현은 기존 비교 모듈을 임시 파일로 추출하고, Chromium 경로를 지정해 실행한다. 비교 모듈은 커밋하지 않는다.
 
     git show f6c76692:src/gyeongju-forest.ts > src/gyeongju-forest-baseline.ts
-    CHROMIUM=/path/to/chromium node tests/measure-forest-clearance-web.mjs
+    CHROMIUM=/path/to/chromium node tests/measure-forest-clearance-web.ts
     rm src/gyeongju-forest-baseline.ts

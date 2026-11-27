@@ -46,5 +46,5 @@ blender -b --python-exit-code 1 -P scripts/build-night-optical-lab.blender.py --
 node --test tests/night-weather-optics.test.mjs tests/street-weather.test.mjs tests/street-astronomy.test.mjs
 npm run build
 # Playwright와 Chromium이 설치된 환경의 실제 렌더 검수
-node tests/browser-night-weather.cjs
+node tests/browser-night-weather.ts
 ```

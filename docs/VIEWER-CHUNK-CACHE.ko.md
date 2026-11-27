@@ -46,7 +46,7 @@
 node scripts/bench-viewer-chunks.mjs out/bench-unsplit --unsplit
 node scripts/bench-viewer-chunks.mjs out/bench-split
 # Chromium과 Playwright가 설치된 환경. 별도 실행 파일은 CHROMIUM으로 지정.
-node scripts/bench-viewer-browser.cjs out/bench-unsplit/viewer-XXX out/bench-split/viewer-YYY assets > out/measurements.json
+node scripts/bench-viewer-browser.ts out/bench-unsplit/viewer-XXX out/bench-split/viewer-YYY assets > out/measurements.json
 ```
 
 각 viewer 하위 폴더에는 baseline과 copy-only 빌드가 있어야 한다. 비교기는 성공/실패를 출력하고 ROWS_FILE을 지정하면 완료한 짝별로 기록한다.

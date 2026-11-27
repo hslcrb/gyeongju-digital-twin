@@ -17,7 +17,7 @@ cp out/production-main.ts src/main.ts
 python scripts/instrument-static-glb-test.py
 npm run build
 mv dist out/optimized
-CHROMIUM=/path/to/chromium SHOT_DIR=out/evidence node tests/browser-static-transform.mjs
+CHROMIUM=/path/to/chromium SHOT_DIR=out/evidence node tests/browser-static-transform.ts
 python scripts/compare-static-glb-scenes.py
 ```
 
