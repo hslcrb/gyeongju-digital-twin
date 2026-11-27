@@ -8,7 +8,8 @@ const root=new URL('../',import.meta.url),r=(p:string)=>readFile(new URL(p,root)
 test('day/night editorial gallery accounts for every scoped asset and links real files',async()=>{
  const manifest=parseFixture<{id:string}[]>(await r('data/facility-gallery.json'));
  const report=parseFixture<{confirmed:number;rows:GalleryRow[]}>(await r('data/facility-gallery-report.json'));
- const doc=await r('docs/FACILITY-DAY-NIGHT-GALLERY.ko.md');
+ const docPath='docs/photo-gallery/FACILITY-DAY-NIGHT-GALLERY.ko.md';
+ const doc=await r(docPath);
  const rows=report.rows;
  assert.equal(rows.length,manifest.length);
  assert.deepEqual(rows.map(x=>x.id),manifest.map(x=>x.id));
@@ -28,9 +29,10 @@ test('day/night editorial gallery accounts for every scoped asset and links real
   assert.match(file,/^[a-z]+-\d\d\.webp$/);
   const path='docs/renders/facility-atlas/'+file,b=await readFile(new URL(path,root));
   assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');
-  assert.ok(doc.includes(path.slice(5)));
+  assert.ok(doc.includes('../'+path.slice(5)));
  }
  assert.ok(sheets.length>=34);
- const paths=[...doc.matchAll(/\]\((renders\/[^()\s]+)\)/g)].map(x=>x[1]);
- for(const path of new Set(paths))await access(new URL('docs/'+path,root));
+ const paths=[...doc.matchAll(/\]\((\.\.\/renders\/[^()\s]+)\)/g)].map(x=>x[1]);
+ assert.ok(paths.length>=sheets.length);
+ for(const path of new Set(paths))await access(new URL(path,new URL(docPath,root)));
 });

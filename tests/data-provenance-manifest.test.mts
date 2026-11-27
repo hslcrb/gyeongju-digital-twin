@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 const generator=fileURLToPath(new URL('../scripts/build-data-provenance.mts',import.meta.url));
 type FileProvenance={path:string;bytes:number;gitBlob:string;sha256:string;sourceKeys:string[];note:string};
 type Inventory={commit:string;fileCount:number;totalBytes:number;filesWithExplicitFileReferences:number;files:FileProvenance[]};
-const manifest:Inventory=JSON.parse(readFileSync(new URL('../docs/gyeongju-data-provenance-7184082.json',import.meta.url),'utf8'));
+const manifest:Inventory=JSON.parse(readFileSync(new URL('../docs/data/gyeongju-data-provenance-7184082.json',import.meta.url),'utf8'));
 test('pinned inventory has every unique file, stable count and per-file SHA/content category',()=>{
  assert.equal(manifest.commit,'71840825d32bc6441cb9d66c2fe86e755f869ff3');
  assert.equal(manifest.fileCount,253);

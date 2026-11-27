@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {test} from 'node:test';
-const root=new URL('../docs/',import.meta.url);
+const root=new URL('../docs/photo-gallery/',import.meta.url);
 const body=readFileSync(new URL('NIGHT-LOCATION-INDEX-20261127.ko.md',root),'utf-8');
 test('the overnight catalogue counts unique site scopes and every named evidence link exists',()=>{
   const sections=[...body.matchAll(/^## (.+) \((\d+)\)\n([\s\S]*?)(?=^## |$(?![\s\S]))/gm)];
