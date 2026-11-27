@@ -1,0 +1,4065 @@
+{
+  "browser": "158.0.8127.0",
+  "work": "studio setup; same camera per day/night pair",
+  "confirmed": 122,
+  "rows": [
+    {
+      "id": "geunhwa-middle-exterior",
+      "asset": "geunhwa-middle-exterior.glb",
+      "title": "근화여자중학교",
+      "family": "education",
+      "sha256": "98ad6512bd706f925306086591b9c3d350e2ec1d7eff5c3202ddcca2c2291c27",
+      "geometry": {
+        "dimensions": [
+          0.10000000500000006,
+          0.01967485149774252,
+          0.028209962310498327
+        ],
+        "triangles": 30447,
+        "meshes": 70
+      },
+      "views": {
+        "day": {
+          "file": "geunhwa-middle-exterior-day.jpg",
+          "sha256": "68e1f92e2078be65adfcd56c62bc04f74fa16bf13d7b3854ef800269c6823a5c",
+          "calls": 72,
+          "triangles": 31513,
+          "bytes": 38639
+        },
+        "night": {
+          "file": "geunhwa-middle-exterior-night.jpg",
+          "sha256": "3c416979438d67b215f808f425d5dec765c16d189f3985490ae99c7343250236",
+          "calls": 72,
+          "triangles": 31513,
+          "bytes": 40166
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangseong-elementary-exterior",
+      "asset": "hwangseong-elementary-exterior.glb",
+      "title": "황성초등학교",
+      "family": "education",
+      "sha256": "a9eb74c461535d3b8a74b1fb2fd58dfff6e70e21725eb9b8931d9e05e3181238",
+      "geometry": {
+        "dimensions": [
+          0.12005385521707002,
+          0.014530915402545738,
+          0.0299798625184744
+        ],
+        "triangles": 19574,
+        "meshes": 28
+      },
+      "views": {
+        "day": {
+          "file": "hwangseong-elementary-exterior-day.jpg",
+          "sha256": "a662407eb8e934dbfdb98f6f422528ba1f5053bc7734733f31f3057a79d6cda4",
+          "calls": 30,
+          "triangles": 20640,
+          "bytes": 30538
+        },
+        "night": {
+          "file": "hwangseong-elementary-exterior-night.jpg",
+          "sha256": "d8f00630db66e1e599cff5c02b6eaf8274a5b397df8e19a2f5d6811bfec10bc1",
+          "calls": 30,
+          "triangles": 20640,
+          "bytes": 29360
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bulguk-kindergarten-exterior",
+      "asset": "bulguk-kindergarten-exterior.glb",
+      "title": "불국유치원",
+      "family": "education",
+      "sha256": "b87715b87b7221c842abe9fd15f66b21a18dd2850da0d7a15317fb1055a7da48",
+      "geometry": {
+        "dimensions": [
+          0.05900001520000009,
+          0.032536149000000014,
+          0.06400012969999969
+        ],
+        "triangles": 4192,
+        "meshes": 19
+      },
+      "views": {
+        "day": {
+          "file": "bulguk-kindergarten-exterior-day.jpg",
+          "sha256": "e5f8ea6fd5256eed95278181a397135437bbd14a6e98e2727e59c84af491dbd7",
+          "calls": 21,
+          "triangles": 5258,
+          "bytes": 14206
+        },
+        "night": {
+          "file": "bulguk-kindergarten-exterior-night.jpg",
+          "sha256": "80cb1ada21995d96c552a143c729c817e705af63a416b949ec408920d934e0ca",
+          "calls": 21,
+          "triangles": 5258,
+          "bytes": 16376
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "premium-dance-building",
+      "asset": "premium-dance-building.glb",
+      "title": "프리미엄댄스학원",
+      "family": "education",
+      "sha256": "0fe85f13d8de0920384b8a74779d06796011544b7bec46494ee41b43e19c4012",
+      "geometry": {
+        "dimensions": [
+          0.023062769321435694,
+          0.0070300258295012685,
+          0.019342961528404645
+        ],
+        "triangles": 3204,
+        "meshes": 15
+      },
+      "views": {
+        "day": {
+          "file": "premium-dance-building-day.jpg",
+          "sha256": "4f54ffa0c10d7395c3488af9da0694bcbac54f7117d349cacd3c9d349e925e85",
+          "calls": 17,
+          "triangles": 4270,
+          "bytes": 24825
+        },
+        "night": {
+          "file": "premium-dance-building-night.jpg",
+          "sha256": "e835f8417cc71ac05f80041474e060a781aa5c9f7ea5cca92311a867d3eb1e77",
+          "calls": 17,
+          "triangles": 4270,
+          "bytes": 24444
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-museum-exterior",
+      "asset": "gyeongju-museum-exterior.glb",
+      "title": "국립경주박물관",
+      "family": "civic",
+      "sha256": "166627ff3ec614e5ceb484a9a7591b1e20c584deaf39e148f8b54bf49303bd72",
+      "geometry": {
+        "dimensions": [
+          0.25800001289999996,
+          0.025279649083982392,
+          0.19900000995
+        ],
+        "triangles": 53582,
+        "meshes": 77
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-museum-exterior-day.jpg",
+          "sha256": "a9cb139826dfeddfc6582b873d66a5b0c9c399b7c18333ad67cc86bb3578ed2d",
+          "calls": 79,
+          "triangles": 54648,
+          "bytes": 23917
+        },
+        "night": {
+          "file": "gyeongju-museum-exterior-night.jpg",
+          "sha256": "b58e5d71e02605c23b3199e0aeb07e539c1ecff6780622539af79012a2aad360",
+          "calls": 79,
+          "triangles": 54648,
+          "bytes": 26196
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-station-exterior",
+      "asset": "gyeongju-station-exterior.glb",
+      "title": "경주역",
+      "family": "civic",
+      "sha256": "b581b4090375c691b0268a8e1b7dbb02375d32ea02131c7ade8690aef95bd47c",
+      "geometry": {
+        "dimensions": [
+          0.32920074499999963,
+          0.09967565540000001,
+          0.26974105800000014
+        ],
+        "triangles": 40096,
+        "meshes": 28
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-station-exterior-day.jpg",
+          "sha256": "fe2ddf2016abc6da49d27f563ba2711c48e18454211163a697c3f3edc7fe1b96",
+          "calls": 30,
+          "triangles": 41162,
+          "bytes": 15029
+        },
+        "night": {
+          "file": "gyeongju-station-exterior-night.jpg",
+          "sha256": "8be2be75c45c1ab2387278dfd82adcdc535cf38292e8dd9ec0e11cd692b0124d",
+          "calls": 30,
+          "triangles": 41162,
+          "bytes": 16830
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-arts-center-exterior",
+      "asset": "gyeongju-arts-center-exterior.glb",
+      "title": "경주예술의전당",
+      "family": "civic",
+      "sha256": "4205800540bd69d79625f2f3ffe514b1137866820b76b2ab721a3da21d8cc962",
+      "geometry": {
+        "dimensions": [
+          0.1392102241,
+          0.04194530845000001,
+          0.2013211250000002
+        ],
+        "triangles": 27418,
+        "meshes": 31
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-arts-center-exterior-day.jpg",
+          "sha256": "52fe6ba5d6577711046a475a0b3507047fefd04403640a811c5660fdad8a959b",
+          "calls": 33,
+          "triangles": 28484,
+          "bytes": 20249
+        },
+        "night": {
+          "file": "gyeongju-arts-center-exterior-night.jpg",
+          "sha256": "ed61547025dc23c37cfc8db895302bbfbf53910df404a050717613377093fc04",
+          "calls": 33,
+          "triangles": 28484,
+          "bytes": 22133
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-cityhall-exterior",
+      "asset": "gyeongju-cityhall-exterior.glb",
+      "title": "경주시청",
+      "family": "civic",
+      "sha256": "e8f0942ddbd181851136d3f3abfa4d810a4c7d8d081d320b09e1e904f64e4969",
+      "geometry": {
+        "dimensions": [
+          0.06804365385699751,
+          0.01709048384752415,
+          0.04493297006147756
+        ],
+        "triangles": 46596,
+        "meshes": 45
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-cityhall-exterior-day.jpg",
+          "sha256": "e2dcbbe07c5eb60cc48695a3971f5cda41a16c16c2a6098e68e3ee0316538579",
+          "calls": 47,
+          "triangles": 47662,
+          "bytes": 38807
+        },
+        "night": {
+          "file": "gyeongju-cityhall-exterior-night.jpg",
+          "sha256": "dae862b9e48797b4a328ed22362ba7b97ce5bef70cb992cc8fa6fba393a47054",
+          "calls": 47,
+          "triangles": 47662,
+          "bytes": 39328
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwarang-village-hall",
+      "asset": "hwarang-village-hall-grade.glb",
+      "title": "화랑마을 화랑전시관 · 본관과 누각",
+      "family": "civic",
+      "sha256": "18078794e7063350035c9f690d59479ba202dedfb16fc4c95df53b4cd910715f",
+      "geometry": {
+        "dimensions": [
+          0.07050529963204477,
+          0.015390396,
+          0.06579589999999991
+        ],
+        "triangles": 42978,
+        "meshes": 14
+      },
+      "views": {
+        "day": {
+          "file": "hwarang-village-hall-day.jpg",
+          "sha256": "600879745dc0ddb7011da174c6c42e6161c17e8b992369bf2cb17d71a3a20e53",
+          "calls": 16,
+          "triangles": 44044,
+          "bytes": 22062
+        },
+        "night": {
+          "file": "hwarang-village-hall-night.jpg",
+          "sha256": "942978b791134218b40e9c8b883d0569425ea3c83a7192e0d6aff865e16d57a4",
+          "calls": 16,
+          "triangles": 44044,
+          "bytes": 27206
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "old-gyeongju-station-exterior",
+      "asset": "old-gyeongju-station-exterior.glb",
+      "title": "경주문화관1918",
+      "family": "civic",
+      "sha256": "8d5466f561981837e08fa14d73bcc7a3fb3eff14a5c3219d953ce095456cbbb6",
+      "geometry": {
+        "dimensions": [
+          0.05609488479999991,
+          0.009730458258000008,
+          0.09680032729999999
+        ],
+        "triangles": 183300,
+        "meshes": 52
+      },
+      "views": {
+        "day": {
+          "file": "old-gyeongju-station-exterior-day.jpg",
+          "sha256": "850be591d8ea6bb3f0c28524ddf34b19de85472a56f236e0e9745d63796299bc",
+          "calls": 54,
+          "triangles": 184366,
+          "bytes": 23884
+        },
+        "night": {
+          "file": "old-gyeongju-station-exterior-night.jpg",
+          "sha256": "96f9cf5e20785c4933b8dd7f8d169dc31e817865de1b907f64f1960a5cb0b4c2",
+          "calls": 54,
+          "triangles": 184366,
+          "bytes": 27685
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-civic-stadium-exterior",
+      "asset": "gyeongju-civic-stadium-exterior.glb",
+      "title": "경주시민운동장",
+      "family": "civic",
+      "sha256": "2e2479841cd74b4186657bc974569c227facd19e3c35fe34c122e1d1d67bf47b",
+      "geometry": {
+        "dimensions": [
+          0.1491131895556591,
+          0.03283561012178042,
+          0.20738135836906713
+        ],
+        "triangles": 6764,
+        "meshes": 23
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-civic-stadium-exterior-day.jpg",
+          "sha256": "f5784668c8a0923272dc64bb77846d8822bf3b6e2f27c197308769948b506858",
+          "calls": 25,
+          "triangles": 7830,
+          "bytes": 17614
+        },
+        "night": {
+          "file": "gyeongju-civic-stadium-exterior-night.jpg",
+          "sha256": "af80fb5c9638645d382f75d02c43510680558d84d56f8cdddad8c58bfaa9dd8c",
+          "calls": 25,
+          "triangles": 7830,
+          "bytes": 20182
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bomun-donggungwon-exterior",
+      "asset": "bomun-donggungwon-exterior.glb",
+      "title": "경주동궁원 식물원",
+      "family": "civic",
+      "sha256": "3c67b71c95029601a133a3e152edcee3ccec8f58f833813e78d835b2c98032b3",
+      "geometry": {
+        "dimensions": [
+          0.1086528302000005,
+          0.02372032406000002,
+          0.11960077289999993
+        ],
+        "triangles": 122412,
+        "meshes": 32
+      },
+      "views": {
+        "day": {
+          "file": "bomun-donggungwon-exterior-day.jpg",
+          "sha256": "9096c6b45b6f7919b55ddd9a57f0959b4a1bda9c3ccf319f26fc20b185a39ec3",
+          "calls": 34,
+          "triangles": 123478,
+          "bytes": 22390
+        },
+        "night": {
+          "file": "bomun-donggungwon-exterior-night.jpg",
+          "sha256": "c9d25d766beca949155df5790521b339f66fcc41ae5130a9f5394f59dd1befcd",
+          "calls": 34,
+          "triangles": 123478,
+          "bytes": 25088
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bomun-stage-exterior",
+      "asset": "bomun-stage-exterior.glb",
+      "title": "보문호수상공연장",
+      "family": "civic",
+      "sha256": "adcf26dd2628764ce4d9caa38b08a7f1fd5d1d14b0373f06b18c87b1bb7911de",
+      "geometry": {
+        "dimensions": [
+          0.12914749945784987,
+          0.02741713990809999,
+          0.08868396318750005
+        ],
+        "triangles": 76637,
+        "meshes": 31
+      },
+      "views": {
+        "day": {
+          "file": "bomun-stage-exterior-day.jpg",
+          "sha256": "e5637a4bf2ad3d8955abf707b75aaee2e2aedbfc99d4bbb01752ea48a158e18a",
+          "calls": 33,
+          "triangles": 77703,
+          "bytes": 23927
+        },
+        "night": {
+          "file": "bomun-stage-exterior-night.jpg",
+          "sha256": "25e51333e78373d3fb526b2d3a0a84e398f726243b64338d2f166d8eb9b3e888",
+          "calls": 33,
+          "triangles": 77703,
+          "bytes": 26261
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-tower-city",
+      "asset": "gyeongju-tower-city.glb",
+      "title": "경주타워",
+      "family": "civic",
+      "sha256": "4d35f0dd844c52a30d34a996b75e276b6f2edda160ae8ed7bf7508dcb4c0585a",
+      "geometry": {
+        "dimensions": [
+          0.0680000033999999,
+          0.0878105665205281,
+          0.06800000340000001
+        ],
+        "triangles": 53684,
+        "meshes": 44
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-tower-city-day.jpg",
+          "sha256": "eb902c4e64e77e26e1ee93e78f35b1f3ed4a41a0fb0cd8629caad24c3bf67ac2",
+          "calls": 46,
+          "triangles": 54750,
+          "bytes": 23546
+        },
+        "night": {
+          "file": "gyeongju-tower-city-night.jpg",
+          "sha256": "ba1b8ad3eb56ec22f88169786a54d78effac8b2ec6e5f5eccae08b1868e471ae",
+          "calls": 46,
+          "triangles": 54750,
+          "bytes": 24039
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "solgeo-museum-exterior",
+      "asset": "solgeo-museum-exterior.glb",
+      "title": "솔거미술관",
+      "family": "civic",
+      "sha256": "686b30b20530429f56ecd947fcf1c79d7242b9897f2053e1491118671a387604",
+      "geometry": {
+        "dimensions": [
+          0.13170480730000023,
+          0.018548011779999984,
+          0.15676927549999997
+        ],
+        "triangles": 30604,
+        "meshes": 35
+      },
+      "views": {
+        "day": {
+          "file": "solgeo-museum-exterior-day.jpg",
+          "sha256": "0420f32f28432f78ff09ffc59db8e01dfc6eb6e7cc80ee367429bc3cf516bc22",
+          "calls": 37,
+          "triangles": 31670,
+          "bytes": 15765
+        },
+        "night": {
+          "file": "solgeo-museum-exterior-night.jpg",
+          "sha256": "4a328f7fad91168553aa8d8fc74758467203390973db7d5643de5ff2ff5c5745",
+          "calls": 37,
+          "triangles": 31670,
+          "bytes": 15608
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangnyong-history-center",
+      "asset": "hwangnyong-history-center.glb",
+      "title": "황룡사 역사문화관",
+      "family": "civic",
+      "sha256": "092702043f9948c3c9189a3219fc909547f76ed83a434ac0ca3809c5d7aefdf3",
+      "geometry": {
+        "dimensions": [
+          0.04864982961698128,
+          0.01717190734963532,
+          0.06984613630575665
+        ],
+        "triangles": 335222,
+        "meshes": 138
+      },
+      "views": {
+        "day": {
+          "file": "hwangnyong-history-center-day.jpg",
+          "sha256": "9dfbf719c6647b89168efd072d79511b01273fe9a5cb136eb5466fe2b57d3cae",
+          "calls": 140,
+          "triangles": 336288,
+          "bytes": 37090
+        },
+        "night": {
+          "file": "hwangnyong-history-center-night.jpg",
+          "sha256": "6d457a3e80493ce189cf3919ffb2d7521a190799c76b9d5277c7aca3f54f6789",
+          "calls": 140,
+          "triangles": 336288,
+          "bytes": 37199
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-bus-terminals-exterior",
+      "asset": "gyeongju-bus-terminals-exterior.glb",
+      "title": "경주 고속·시외버스터미널",
+      "family": "civic",
+      "sha256": "447647296063f435a30c826d48359cd60fd8d0db83c9426b741c771b5abb0f8c",
+      "geometry": {
+        "dimensions": [
+          0.1321547546277374,
+          0.01140148839007439,
+          0.1628381393419066
+        ],
+        "triangles": 8672,
+        "meshes": 44
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-bus-terminals-exterior-day.jpg",
+          "sha256": "084f1c7e4413ae09bca2c632a37a276f84c35d92f58ddc397a57b06af453b806",
+          "calls": 46,
+          "triangles": 9738,
+          "bytes": 12721
+        },
+        "night": {
+          "file": "gyeongju-bus-terminals-exterior-night.jpg",
+          "sha256": "fe6fc57778b65a6a9a799595f79ce2b48bf40bb0765ca0e484af2c2e4797f86a",
+          "calls": 46,
+          "triangles": 9738,
+          "bytes": 13817
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-hico-exterior",
+      "asset": "gyeongju-hico-exterior.glb",
+      "title": "경주화백컨벤션센터",
+      "family": "civic",
+      "sha256": "bebcef8e047520ac0ca625c3378f803daa7a539be9e9d373a7df6cde24d7c9da",
+      "geometry": {
+        "dimensions": [
+          0.15552878996376318,
+          0.04234235147711746,
+          0.1582893386050932
+        ],
+        "triangles": 35809,
+        "meshes": 52
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-hico-exterior-day.jpg",
+          "sha256": "f639449b857bf37e1998e629e3e7d78a204ff01c90dfa3cbc6c5e2be1a942756",
+          "calls": 54,
+          "triangles": 36875,
+          "bytes": 21924
+        },
+        "night": {
+          "file": "gyeongju-hico-exterior-night.jpg",
+          "sha256": "e855da7452cb31598a359861a011a14660cf47198fd7a77827a91630069b29b3",
+          "calls": 54,
+          "triangles": 36875,
+          "bytes": 23117
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-city-library-exterior",
+      "asset": "gyeongju-city-library-exterior.glb",
+      "title": "경주시립도서관",
+      "family": "civic",
+      "sha256": "59084b5698e24dfa7a8b9ba1e4d6af74366a9f627e82d4131f7396c472353d53",
+      "geometry": {
+        "dimensions": [
+          0.08169575115436845,
+          0.01873694574804724,
+          0.05865032156118799
+        ],
+        "triangles": 111427,
+        "meshes": 54
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-city-library-exterior-day.jpg",
+          "sha256": "5ea2c5fd328baa5755dfbbd215177f1faa17aec2e81ca982e1005d8023b59cae",
+          "calls": 56,
+          "triangles": 112493,
+          "bytes": 33972
+        },
+        "night": {
+          "file": "gyeongju-city-library-exterior-night.jpg",
+          "sha256": "5ec59cc32070e1525dd8de08de07e68bc60486eb39e02b859434d8ad6178790e",
+          "calls": 56,
+          "triangles": 112493,
+          "bytes": 34640
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-post-office-exterior",
+      "asset": "gyeongju-post-office-exterior.glb",
+      "title": "경주우체국",
+      "family": "civic",
+      "sha256": "adda9b63efbf8e24f33795968ba9055e9df597fe6ed49330692be690fc65cb7f",
+      "geometry": {
+        "dimensions": [
+          0.034677374027322516,
+          0.013471530626576508,
+          0.03601313489668212
+        ],
+        "triangles": 25217,
+        "meshes": 45
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-post-office-exterior-day.jpg",
+          "sha256": "f591380ff9e9e91e581bad13008bdb76ac84c1b93826fadc3a9f9d48c8d4fce6",
+          "calls": 47,
+          "triangles": 26283,
+          "bytes": 21261
+        },
+        "night": {
+          "file": "gyeongju-post-office-exterior-night.jpg",
+          "sha256": "4f6e2a4819298c2af19fade41bf745d5af7abf9af9c5097365f080f75b230ce0",
+          "calls": 47,
+          "triangles": 26283,
+          "bytes": 19164
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-jungdo-tower-exterior",
+      "asset": "gyeongju-jungdo-tower-exterior.glb",
+      "title": "황룡원 중도타워",
+      "family": "civic",
+      "sha256": "dcd1910b0cf6a2d5b4e9c525ad97d61ef8aaee9a9406ade685c5f4c4dfb3efb7",
+      "geometry": {
+        "dimensions": [
+          0.0429587036613599,
+          0.0867099496257,
+          0.04296267298841999
+        ],
+        "triangles": 265842,
+        "meshes": 24
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-jungdo-tower-exterior-day.jpg",
+          "sha256": "ef54de4c0bb2ff4790576653439a68db5305956117cf6c563a6caecb8ad6b5db",
+          "calls": 26,
+          "triangles": 266908,
+          "bytes": 23617
+        },
+        "night": {
+          "file": "gyeongju-jungdo-tower-exterior-night.jpg",
+          "sha256": "07a271945d722bae3b862e067d3acca1b0759e4e8cba2f46977b5b608ca1e024",
+          "calls": 26,
+          "triangles": 266908,
+          "bytes": 20747
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "silla-science-museum-exterior-city",
+      "asset": "silla-science-museum-exterior-city.glb",
+      "title": "신라역사과학관",
+      "family": "civic",
+      "sha256": "934415dce1d2cae2b218ad65660756369f0d89c8a33e74d8c4efdafbcff700ae",
+      "geometry": {
+        "dimensions": [
+          0.028205377157313194,
+          0.0141030280451514,
+          0.028722772819644415
+        ],
+        "triangles": 22698,
+        "meshes": 39
+      },
+      "views": {
+        "day": {
+          "file": "silla-science-museum-exterior-city-day.jpg",
+          "sha256": "9f01242eb0825c761c588bf74240170c7e060866f6054005cfddb558fe5ac878",
+          "calls": 41,
+          "triangles": 23764,
+          "bytes": 16351
+        },
+        "night": {
+          "file": "silla-science-museum-exterior-city-night.jpg",
+          "sha256": "9199a451034384c40bdcb02a86b9a4a348a020e001855f228c3c2c624d6ffa8b",
+          "calls": 41,
+          "triangles": 23764,
+          "bytes": 18345
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "sorabol-cultural-hall-exterior",
+      "asset": "sorabol-cultural-hall-exterior.glb",
+      "title": "서라벌문화회관",
+      "family": "civic",
+      "sha256": "4bdd3a1ca36816341183c76a045d4757ec9d4076952bc0446672b3a21b41e6a8",
+      "geometry": {
+        "dimensions": [
+          0.043016195300000004,
+          0.013203829560999997,
+          0.0593481064000001
+        ],
+        "triangles": 56200,
+        "meshes": 29
+      },
+      "views": {
+        "day": {
+          "file": "sorabol-cultural-hall-exterior-day.jpg",
+          "sha256": "8c9e07fd3f6073f504aca43dca4115ffe738685571883e73e3e151615c7fd352",
+          "calls": 31,
+          "triangles": 57266,
+          "bytes": 17497
+        },
+        "night": {
+          "file": "sorabol-cultural-hall-exterior-night.jpg",
+          "sha256": "4bdfefbf2ee668b0fb64cbbc1e5ce6a131c3ecff3fc7249cecdb2dc1fdf97f4e",
+          "calls": 31,
+          "triangles": 57266,
+          "bytes": 18847
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangnam-civic-exterior-city",
+      "asset": "hwangnam-civic-exterior-city.glb",
+      "title": "황남동행정복지센터",
+      "family": "civic",
+      "sha256": "3ac5450eb249fac8bc2b064a4f465b8983d3ca82f4dc027744ac438ad221edbc",
+      "geometry": {
+        "dimensions": [
+          0.029070802253540085,
+          0.009031830285591486,
+          0.028486817824340815
+        ],
+        "triangles": 113186,
+        "meshes": 48
+      },
+      "views": {
+        "day": {
+          "file": "hwangnam-civic-exterior-city-day.jpg",
+          "sha256": "fd86e3d7c9fe779f82211f0bd57c6ddf22d6cbdd639f2d92ea6a0538be6f5031",
+          "calls": 50,
+          "triangles": 114252,
+          "bytes": 37575
+        },
+        "night": {
+          "file": "hwangnam-civic-exterior-city-night.jpg",
+          "sha256": "995013f5f58db568d25dc5881c9f4d981fdc3f9c82475fbbed20ad71f2b064fd",
+          "calls": 50,
+          "triangles": 114252,
+          "bytes": 38392
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-lifelong-family-exterior-city",
+      "asset": "gyeongju-lifelong-family-exterior-city.glb",
+      "title": "경주시평생학습가족관",
+      "family": "civic",
+      "sha256": "4de382d8be26946d703aa5383eb35f399d65851520cf605de93376c7e41ff3a9",
+      "geometry": {
+        "dimensions": [
+          0.06244948872993333,
+          0.010378212524910599,
+          0.05724417285412087
+        ],
+        "triangles": 195090,
+        "meshes": 64
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-lifelong-family-exterior-city-day.jpg",
+          "sha256": "25e0e7360262b099733b8810ac8d3fe3f3da703bdee92d12b463537ecbc0eecd",
+          "calls": 66,
+          "triangles": 196156,
+          "bytes": 37163
+        },
+        "night": {
+          "file": "gyeongju-lifelong-family-exterior-city-night.jpg",
+          "sha256": "bb71996fef53ffcbdfb49effb32c48c274dd9cfa066de12f57059f8852ffe65e",
+          "calls": 66,
+          "triangles": 196156,
+          "bytes": 39458
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-birdpark-exterior-city",
+      "asset": "gyeongju-birdpark-exterior-city.glb",
+      "title": "경주 버드파크",
+      "family": "civic",
+      "sha256": "4c7f26f2836364aab7d6b78bf162a9913f3f2e98d9685afd6abe088e94185164",
+      "geometry": {
+        "dimensions": [
+          0.1295653200420741,
+          0.02872845605642274,
+          0.09732489243288267
+        ],
+        "triangles": 61029,
+        "meshes": 72
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-birdpark-exterior-city-day.jpg",
+          "sha256": "19d2391900002b7ad43f00cf81576ea880ca13b2765031d0ba04cc0b8db127a8",
+          "calls": 74,
+          "triangles": 62095,
+          "bytes": 21278
+        },
+        "night": {
+          "file": "gyeongju-birdpark-exterior-city-night.jpg",
+          "sha256": "dcf3305592ab32581ccf51a1b4c75d86a2a71b1e24ac32c1d0625cd54606517c",
+          "calls": 74,
+          "triangles": 62095,
+          "bytes": 22176
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "wise-centennial-exterior-city",
+      "asset": "wise-centennial-exterior-city.glb",
+      "title": "동국대 WISE 100주년기념관",
+      "family": "civic",
+      "sha256": "ffee5e08ded19459c9873bebc15aefc27019ac58fdb2352b76b3fac17284be8b",
+      "geometry": {
+        "dimensions": [
+          0.17217150981097018,
+          0.039850832092541505,
+          0.16288611034855105
+        ],
+        "triangles": 50752,
+        "meshes": 57
+      },
+      "views": {
+        "day": {
+          "file": "wise-centennial-exterior-city-day.jpg",
+          "sha256": "dba7bc0007c3e2e001dcec60de8deece588a6548137d91a6815409d739d46a95",
+          "calls": 59,
+          "triangles": 51818,
+          "bytes": 18825
+        },
+        "night": {
+          "file": "wise-centennial-exterior-city-night.jpg",
+          "sha256": "cd90c3d96bcd4eb2ea9ea50c836c50a5b846a6b483f21c890692079adde4b982",
+          "calls": 59,
+          "triangles": 51818,
+          "bytes": 19489
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-sports-center-exterior-city",
+      "asset": "gyeongju-sports-center-exterior-city.glb",
+      "title": "경주국민체육센터",
+      "family": "civic",
+      "sha256": "b921c8cf9cad9f0dd190dae091334d8997590604ee091658c914cd8b195aa2d6",
+      "geometry": {
+        "dimensions": [
+          0.0529378141664546,
+          0.013007935245396736,
+          0.055683949393572796
+        ],
+        "triangles": 16674,
+        "meshes": 48
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-sports-center-exterior-city-day.jpg",
+          "sha256": "f336cd81aba8905fd3da3c07bec97934021e9d14556f394f84bfaad9c5ddedea",
+          "calls": 50,
+          "triangles": 17740,
+          "bytes": 26104
+        },
+        "night": {
+          "file": "gyeongju-sports-center-exterior-city-night.jpg",
+          "sha256": "90c61fbf637756c33fa4eb1d680432f65276b473f86f6dac00c4ab672f5e2cba",
+          "calls": 50,
+          "triangles": 17740,
+          "bytes": 24357
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "songhwa-library-exterior-city",
+      "asset": "songhwa-library-exterior-city.glb",
+      "title": "송화도서관",
+      "family": "civic",
+      "sha256": "abb2962c3eb16b0449e18d44b701a884b5297120c806e52a8a7369b73ad9f402",
+      "geometry": {
+        "dimensions": [
+          0.04071894794685216,
+          0.01956421000821046,
+          0.02979491364603226
+        ],
+        "triangles": 14443,
+        "meshes": 47
+      },
+      "views": {
+        "day": {
+          "file": "songhwa-library-exterior-city-day.jpg",
+          "sha256": "07aafdfe3958ba86bce5aab4c61b88f98235e99696b7eb3af83195db3af888a4",
+          "calls": 49,
+          "triangles": 15509,
+          "bytes": 11126
+        },
+        "night": {
+          "file": "songhwa-library-exterior-city-night.jpg",
+          "sha256": "d1160fc9ed6a6bc9d9da3215732b81bd722ca63b5f0e970a3e13a866d75e173a",
+          "calls": 49,
+          "triangles": 15509,
+          "bytes": 13734
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "sannae-office",
+      "asset": "sannae-office.glb",
+      "title": "산내면행정복지센터",
+      "family": "civic",
+      "sha256": "3552ee48b9e3cc52fbc652dffb7274c067689836816cd698956a297b3ef7f0d5",
+      "geometry": {
+        "dimensions": [
+          0.043296812696954845,
+          0.01166870078360599,
+          0.022682019890316596
+        ],
+        "triangles": 24478,
+        "meshes": 18
+      },
+      "views": {
+        "day": {
+          "file": "sannae-office-day.jpg",
+          "sha256": "fba83bdee8cd409d43718d82d5a24c32b013dd04868aaf7bca13c2761cb7f3d6",
+          "calls": 20,
+          "triangles": 25544,
+          "bytes": 26790
+        },
+        "night": {
+          "file": "sannae-office-night.jpg",
+          "sha256": "5d9c59047ae7f2ae953e1e009fc0ac37c278411d75702ce4dbc78ce7a2d53402",
+          "calls": 20,
+          "triangles": 25544,
+          "bytes": 27116
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "angang-office",
+      "asset": "angang-office.glb",
+      "title": "북경주행정복지센터",
+      "family": "civic",
+      "sha256": "08dcde6eac4a7e0af51b240ff86823d6b78d7a3427652f2d48ed6baee72e08dd",
+      "geometry": {
+        "dimensions": [
+          0.05583214872930009,
+          0.01524212974618,
+          0.051679773770779036
+        ],
+        "triangles": 28532,
+        "meshes": 14
+      },
+      "views": {
+        "day": {
+          "file": "angang-office-day.jpg",
+          "sha256": "97e80233b4644bece0a2110fe94e1eeeef444c91290ab143b61866aaec4485f4",
+          "calls": 16,
+          "triangles": 29598,
+          "bytes": 14962
+        },
+        "night": {
+          "file": "angang-office-night.jpg",
+          "sha256": "14c0d56dd6217d264d74ff0d90d9c06309f625055a23ca51dc9a745136cf2a8d",
+          "calls": 16,
+          "triangles": 29598,
+          "bytes": 15652
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "yangnam-residents-hall-exterior-city",
+      "asset": "yangnam-residents-hall-exterior-city.glb",
+      "title": "양남면주민회관",
+      "family": "civic",
+      "sha256": "aac6d557447bac066e0c5c4d6904ab35b1f7848f86db2df67cc8159b11ed7a33",
+      "geometry": {
+        "dimensions": [
+          0.0391595435094132,
+          0.01300903385045166,
+          0.040500126727732066
+        ],
+        "triangles": 20654,
+        "meshes": 61
+      },
+      "views": {
+        "day": {
+          "file": "yangnam-residents-hall-exterior-city-day.jpg",
+          "sha256": "bad12798eb575d89ad4b5e37dc7f6d5be057a56ca9ddab575d83b5ecaeaa307c",
+          "calls": 63,
+          "triangles": 21720,
+          "bytes": 17445
+        },
+        "night": {
+          "file": "yangnam-residents-hall-exterior-city-night.jpg",
+          "sha256": "78a63025520ee39e93d9fb69a4871df2649df1b8164cc8d019b848e3c541b1bb",
+          "calls": 63,
+          "triangles": 21720,
+          "bytes": 17456
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gampo-office",
+      "asset": "gampo-office.glb",
+      "title": "감포읍행정복지센터",
+      "family": "civic",
+      "sha256": "37268c4dd89d7beeaaa608e8a5170488d11eb06a4061eaa8fd45b8894e9793fc",
+      "geometry": {
+        "dimensions": [
+          0.04483795295870863,
+          0.014205013799172002,
+          0.029239941948521864
+        ],
+        "triangles": 9088,
+        "meshes": 13
+      },
+      "views": {
+        "day": {
+          "file": "gampo-office-day.jpg",
+          "sha256": "ffe8cbab4cfda97ad3ccfcffe1fdde72a6c2d6dfeff05721ab84156ff6039fe2",
+          "calls": 15,
+          "triangles": 10154,
+          "bytes": 22437
+        },
+        "night": {
+          "file": "gampo-office-night.jpg",
+          "sha256": "cbb5519dc0d100d96a466ec143e1ae8816a86413ef06bf401228d1a8c4da9cfe",
+          "calls": 15,
+          "triangles": 10154,
+          "bytes": 25101
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "cheonbuk-community-exterior-city",
+      "asset": "cheonbuk-community-exterior-city.glb",
+      "title": "천북면주민자치센터",
+      "family": "civic",
+      "sha256": "208fe1d2cc3d9ff700e56452b37a8a8d032548f757288c12c1151aecd3a79d54",
+      "geometry": {
+        "dimensions": [
+          0.03756573166166266,
+          0.008888855424442746,
+          0.021469348036610825
+        ],
+        "triangles": 11364,
+        "meshes": 28
+      },
+      "views": {
+        "day": {
+          "file": "cheonbuk-community-exterior-city-day.jpg",
+          "sha256": "14881c3b4b92818cfef9bca27e9ae83e08514a7ee4584f8e4c30745cd2029877",
+          "calls": 30,
+          "triangles": 12430,
+          "bytes": 18355
+        },
+        "night": {
+          "file": "cheonbuk-community-exterior-city-night.jpg",
+          "sha256": "38af2949a485c0ffae97a2061143cd2a9d7588d72a45a366ae29036b25c7a4e7",
+          "calls": 30,
+          "triangles": 12430,
+          "bytes": 18756
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "wooyang-museum-exterior",
+      "asset": "wooyang-museum-exterior.glb",
+      "title": "우양미술관",
+      "family": "civic",
+      "sha256": "8af90e2427f4ba34eecf9edcdacba5cddf46384c88f40e3d645eff4c71fc5d5c",
+      "geometry": {
+        "dimensions": [
+          0.08089000685970138,
+          0.012364044839202198,
+          0.09373955266072587
+        ],
+        "triangles": 88047,
+        "meshes": 46
+      },
+      "views": {
+        "day": {
+          "file": "wooyang-museum-exterior-day.jpg",
+          "sha256": "cd2f8406e4b2801ebc430b723c9122c0fc05a83cde28435a07d0c526374cfb2f",
+          "calls": 48,
+          "triangles": 89113,
+          "bytes": 22510
+        },
+        "night": {
+          "file": "wooyang-museum-exterior-night.jpg",
+          "sha256": "a6a3d09c23e1385c02931e3ea7f229003ad94e2bfc2bfd46aa28987d9a4b9d8e",
+          "calls": 48,
+          "triangles": 89113,
+          "bytes": 20747
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-seo-toll",
+      "asset": "gyeongju-seo-toll.glb",
+      "title": "서경주 톨게이트",
+      "family": "civic",
+      "sha256": "3f37d24e6c7e04d1adb73dda077cd9e9bba7e7166b39c8b501d0b9912a0932b4",
+      "geometry": {
+        "dimensions": [
+          0.04393911360000047,
+          0.008988916870000002,
+          0.08465480800000003
+        ],
+        "triangles": 4704,
+        "meshes": 16
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-seo-toll-day.jpg",
+          "sha256": "1048a443cf9bff01504267980de0d21e61a656c920a5860d1da1cbbaf919ecf8",
+          "calls": 18,
+          "triangles": 5770,
+          "bytes": 25188
+        },
+        "night": {
+          "file": "gyeongju-seo-toll-night.jpg",
+          "sha256": "a4fd51c08c42fb1e366379634ddda6b5d832bdc9c7fc329779cfa9ac4469df11",
+          "calls": 18,
+          "triangles": 5770,
+          "bytes": 23206
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-dong-toll",
+      "asset": "gyeongju-dong-toll.glb",
+      "title": "동경주 톨게이트",
+      "family": "civic",
+      "sha256": "f7cd3fd7d423fefdb77b90a57cc6dac83dd637bfa4213fd11700b85f403a71c6",
+      "geometry": {
+        "dimensions": [
+          0.08514308920000246,
+          0.01409101486,
+          0.07881546019999952
+        ],
+        "triangles": 4896,
+        "meshes": 16
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-dong-toll-day.jpg",
+          "sha256": "85307a4707419e388eee9912287f08d4886482a4a5efaaa38e43a8116af677ff",
+          "calls": 18,
+          "triangles": 5962,
+          "bytes": 14761
+        },
+        "night": {
+          "file": "gyeongju-dong-toll-night.jpg",
+          "sha256": "818de31f3490f48c3dddfaa68b40d1881fbee53611b7bc78d9d4cb0ddb8c668e",
+          "calls": 18,
+          "triangles": 5962,
+          "bytes": 13466
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-nam-toll",
+      "asset": "gyeongju-nam-toll.glb",
+      "title": "남경주 톨게이트",
+      "family": "civic",
+      "sha256": "092ff247f4191fe9ca238f38398647199be06fcad4ec77c558eea9feb77860c2",
+      "geometry": {
+        "dimensions": [
+          0.041141033199998844,
+          0.011281669140000006,
+          0.08361530299999842
+        ],
+        "triangles": 4628,
+        "meshes": 16
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-nam-toll-day.jpg",
+          "sha256": "1907fc00840452f33b7ae339eec5f2528544c5d2012ede5ec8b6dc584c917022",
+          "calls": 18,
+          "triangles": 5694,
+          "bytes": 21156
+        },
+        "night": {
+          "file": "gyeongju-nam-toll-night.jpg",
+          "sha256": "86bc5a9b62cd1b81e541ebc22202c93a2c7a539a70b9d06a9af50af9b8cf9f87",
+          "calls": 18,
+          "triangles": 5694,
+          "bytes": 20813
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-toll",
+      "asset": "gyeongju-toll.glb",
+      "title": "경주 톨게이트",
+      "family": "civic",
+      "sha256": "bde9efbd4ea330b1f819992087490fe1486b2e2883420d20667dee757a032d77",
+      "geometry": {
+        "dimensions": [
+          0.10486602779999998,
+          0.013833582440000006,
+          0.0995531082000003
+        ],
+        "triangles": 22694,
+        "meshes": 29
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-toll-day.jpg",
+          "sha256": "1c89743a616a3accd1dd86db42068c20ba51aa2eaa6c04605b3265d72be6469b",
+          "calls": 31,
+          "triangles": 23760,
+          "bytes": 22818
+        },
+        "night": {
+          "file": "gyeongju-toll-night.jpg",
+          "sha256": "7b3d174b4a9eed16e0b1c04a6e74060474f3e69d170dfb197391129afc038956",
+          "calls": 31,
+          "triangles": 23760,
+          "bytes": 23283
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "cheomseongdae",
+      "asset": "cheomseongdae.glb",
+      "title": "첨성대",
+      "family": "heritage",
+      "sha256": "4b238178701b330a674e3c62884ee0182ed5e4f76984bd11b2a620b83d5d4aa0",
+      "geometry": {
+        "dimensions": [
+          0.006801593355931779,
+          0.009504997725249861,
+          0.006801623875933305
+        ],
+        "triangles": 16364,
+        "meshes": 42
+      },
+      "views": {
+        "day": {
+          "file": "cheomseongdae-day.jpg",
+          "sha256": "a4cc60b4e0a950faf8f1a5558b2e7a7ca63e2a5714971007cf73fd255d599335",
+          "calls": 44,
+          "triangles": 17430,
+          "bytes": 19544
+        },
+        "night": {
+          "file": "cheomseongdae-night.jpg",
+          "sha256": "3c5c434ef95f5d27ac6112681ababa746ddb78e8e2f14b489b9f873e4cc958e1",
+          "calls": 44,
+          "triangles": 17430,
+          "bytes": 26004
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "woljeonggyo",
+      "asset": "woljeonggyo.glb",
+      "title": "월정교",
+      "family": "heritage",
+      "status": "not-rendered",
+      "error": "asset missing"
+    },
+    {
+      "id": "silla-great-bell-city",
+      "asset": "silla-great-bell-city.glb",
+      "title": "신라대종 종각",
+      "family": "heritage",
+      "sha256": "ca48e23811a4713c71865467f65411f70e565f9e4c692c874fa3bb452e4b97cf",
+      "geometry": {
+        "dimensions": [
+          0.02400000399999999,
+          0.011619640864499972,
+          0.02599996300000007
+        ],
+        "triangles": 122120,
+        "meshes": 77
+      },
+      "views": {
+        "day": {
+          "file": "silla-great-bell-city-day.jpg",
+          "sha256": "17130566ffd8f90ca2172ea5f656c58083d0c408d42d3aeb2eeb9a31308396bd",
+          "calls": 79,
+          "triangles": 123186,
+          "bytes": 28679
+        },
+        "night": {
+          "file": "silla-great-bell-city-night.jpg",
+          "sha256": "ae850429cfa211bdff15965bab95c46509919f023487e3c8d4c4c35dc755b543",
+          "calls": 79,
+          "triangles": 123186,
+          "bytes": 29782
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "donggung-wolji",
+      "asset": "donggung-wolji.glb",
+      "title": "동궁과 월지",
+      "family": "heritage",
+      "sha256": "a6166ff8927028cff8a02fe0fc52bd949d455a874acdf1dab242c047efee9775",
+      "geometry": {
+        "dimensions": [
+          0.33105468000000005,
+          0.01760482790000001,
+          0.29299926800000003
+        ],
+        "triangles": 82890,
+        "meshes": 47
+      },
+      "views": {
+        "day": {
+          "file": "donggung-wolji-day.jpg",
+          "sha256": "f548444e1ff502e1117809b233cdb7f1a3bc2416355d44db2a6cf5752cae5222",
+          "calls": 49,
+          "triangles": 83956,
+          "bytes": 21860
+        },
+        "night": {
+          "file": "donggung-wolji-night.jpg",
+          "sha256": "e0519badf91d0a4361cbce714ba1bf12ab12410fbeead16447a6ddc151479d32",
+          "calls": 49,
+          "triangles": 83956,
+          "bytes": 24055
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bunhwangsa",
+      "asset": "bunhwangsa.glb",
+      "title": "분황사",
+      "family": "heritage",
+      "sha256": "4b870d875f075796a26cf66320b9f90c9b058821f2b35884e60a65234b6158c2",
+      "geometry": {
+        "dimensions": [
+          0.12465117507054346,
+          0.01005984535399225,
+          0.11540479459274544
+        ],
+        "triangles": 108036,
+        "meshes": 64
+      },
+      "views": {
+        "day": {
+          "file": "bunhwangsa-day.jpg",
+          "sha256": "e671c11639645a73497c53b46c386314b6d90f16044d206ce9be338212aca452",
+          "calls": 66,
+          "triangles": 109102,
+          "bytes": 14011
+        },
+        "night": {
+          "file": "bunhwangsa-night.jpg",
+          "sha256": "1d4db8ef9cb9a3f0ecc575253a3707a1baeea80423b0c967696f81ed51a88617",
+          "calls": 66,
+          "triangles": 109102,
+          "bytes": 15323
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "daereungwon-exterior",
+      "asset": "daereungwon-exterior.glb",
+      "title": "대릉원",
+      "family": "heritage",
+      "sha256": "8b60ca80642b3949edb7813a75b2811806127b95e1126bf51aed283970734e38",
+      "geometry": {
+        "dimensions": [
+          0.45212173499999997,
+          0.025966584720000005,
+          0.526779175
+        ],
+        "triangles": 35988,
+        "meshes": 64
+      },
+      "views": {
+        "day": {
+          "file": "daereungwon-exterior-day.jpg",
+          "sha256": "3975cd9650ea3f30e9af13368de637a118691e5832db2f3ca59f71897e332d48",
+          "calls": 66,
+          "triangles": 37054,
+          "bytes": 14534
+        },
+        "night": {
+          "file": "daereungwon-exterior-night.jpg",
+          "sha256": "c8672159c03e4f8ad565aa414b303d54439366f20b11a106fec4fa528e303ffd",
+          "calls": 66,
+          "triangles": 37054,
+          "bytes": 18127
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "seokguram-exterior",
+      "asset": "seokguram-exterior.glb",
+      "title": "석굴암 목조 보호각",
+      "family": "heritage",
+      "sha256": "4870a682fb4b0fbdfa660ff6c82aa8d962cc5eb6c19bcae7d8dc1186b0f1aa9c",
+      "geometry": {
+        "dimensions": [
+          0.011546295486217772,
+          0.009398546449927325,
+          0.013354155479960994
+        ],
+        "triangles": 43890,
+        "meshes": 45
+      },
+      "views": {
+        "day": {
+          "file": "seokguram-exterior-day.jpg",
+          "sha256": "1cf7ad4ae0e12abad4091590966267987725cd39ffedc57959e74ab1364781e7",
+          "calls": 47,
+          "triangles": 44956,
+          "bytes": 32622
+        },
+        "night": {
+          "file": "seokguram-exterior-night.jpg",
+          "sha256": "c43fa32ebbe28ac54ca864b2175638c5195c675e25310ade735700bcefc6f71e",
+          "calls": 47,
+          "triangles": 44956,
+          "bytes": 31373
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "yangdong-gwangajeong",
+      "asset": "yangdong-gwangajeong.glb",
+      "title": "양동마을 관가정",
+      "family": "heritage",
+      "sha256": "3245b05d64ad0b1ae51920cafc1f929adee7880b94ccb9424d60c09be2285ca3",
+      "geometry": {
+        "dimensions": [
+          0.08299995000000004,
+          0.03799134120000001,
+          0.07999989999999713
+        ],
+        "triangles": 28063,
+        "meshes": 17
+      },
+      "views": {
+        "day": {
+          "file": "yangdong-gwangajeong-day.jpg",
+          "sha256": "af2fbb791cc069ffc087c9ca34a8c2b4ba8128aeb3f1b580a7b202cada9d857e",
+          "calls": 19,
+          "triangles": 29129,
+          "bytes": 23132
+        },
+        "night": {
+          "file": "yangdong-gwangajeong-night.jpg",
+          "sha256": "fce5c7a0ec5c51468dab7a01e53460333e0e8b714f8369ccc4b4fbe4435be839",
+          "calls": 19,
+          "triangles": 29129,
+          "bytes": 24142
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gameunsa-pagodas",
+      "asset": "gameunsa-pagodas.glb",
+      "title": "감은사지 동·서 탑",
+      "family": "heritage",
+      "sha256": "970a585a03aa9cab690cf4fb1ee67168735c34a46331c91e6430b46c62b53515",
+      "geometry": {
+        "dimensions": [
+          0.13500030000000152,
+          0.0689967973,
+          0.13500023000000105
+        ],
+        "triangles": 11314,
+        "meshes": 40
+      },
+      "views": {
+        "day": {
+          "file": "gameunsa-pagodas-day.jpg",
+          "sha256": "5827a8a3e58835689aba02c86841ec2fc1b4ef600d9f576b6c9dd0d91ca79ead",
+          "calls": 42,
+          "triangles": 12380,
+          "bytes": 16076
+        },
+        "night": {
+          "file": "gameunsa-pagodas-night.jpg",
+          "sha256": "c0d6cb9da2ea9fa637f7b27d4be66da8e7702cb0cb3f9b81603777282e4596e0",
+          "calls": 42,
+          "triangles": 12380,
+          "bytes": 16804
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bonghwangdae-exterior",
+      "asset": "bonghwangdae-exterior.glb",
+      "title": "노동리 봉황대",
+      "family": "heritage",
+      "sha256": "23ab3b08e5dbe091e0b7228da830d8929d98346cd2a35c4b770cdc0ede402cee",
+      "geometry": {
+        "dimensions": [
+          0.14650480269339,
+          0.03028821136071,
+          0.11232660847413001
+        ],
+        "triangles": 95346,
+        "meshes": 13
+      },
+      "views": {
+        "day": {
+          "file": "bonghwangdae-exterior-day.jpg",
+          "sha256": "b284f76ae2cb9049f13ddaecc40b2c3dceb54b7d7f0e6374da656dd3395eb88f",
+          "calls": 15,
+          "triangles": 96412,
+          "bytes": 21651
+        },
+        "night": {
+          "file": "bonghwangdae-exterior-night.jpg",
+          "sha256": "642c6f18cffa41ceb9cb1dfc045a103d72e0b34089b2614e676540181e1a82b3",
+          "calls": 15,
+          "triangles": 96412,
+          "bytes": 22966
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "wolseong-seokbinggo-exterior-city",
+      "asset": "wolseong-seokbinggo-exterior-city.glb",
+      "title": "경주 석빙고",
+      "family": "heritage",
+      "sha256": "a4c831ffeeefaad153c8405b7af280e190f9a5a3b2f349c0c5501212c01b542c",
+      "geometry": {
+        "dimensions": [
+          0.02346874991030523,
+          0.004708625185431248,
+          0.0382109258108857
+        ],
+        "triangles": 34504,
+        "meshes": 20
+      },
+      "views": {
+        "day": {
+          "file": "wolseong-seokbinggo-exterior-city-day.jpg",
+          "sha256": "484a40a5eb477b6ad894e9e97112b424b5c887fb12b37078cb69d8cff4018452",
+          "calls": 22,
+          "triangles": 35570,
+          "bytes": 17588
+        },
+        "night": {
+          "file": "wolseong-seokbinggo-exterior-city-night.jpg",
+          "sha256": "1718339f1121b297d291dd020893e12c7e82b9c33e3dde6a928bd823dc1875a4",
+          "calls": 22,
+          "triangles": 35570,
+          "bytes": 17996
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyochon-choi-exterior",
+      "asset": "gyochon-choi-exterior.glb",
+      "title": "교촌 최부자댁",
+      "family": "heritage",
+      "sha256": "8cff88f60b9e6b333cd052498c9d0b131279840c7daf11ff60d175be638d3bc8",
+      "geometry": {
+        "dimensions": [
+          0.05370763024014241,
+          0.00738241287736062,
+          0.040114452412429
+        ],
+        "triangles": 210258,
+        "meshes": 189
+      },
+      "views": {
+        "day": {
+          "file": "gyochon-choi-exterior-day.jpg",
+          "sha256": "e04f5101294a76873ac349b913c064f63534b22b81c094cef21de10c7348d3ff",
+          "calls": 191,
+          "triangles": 211324,
+          "bytes": 29623
+        },
+        "night": {
+          "file": "gyochon-choi-exterior-night.jpg",
+          "sha256": "6228e75b35b8090b94f72beed5dfe40c2786e56e34b5ae279e667e09d8cd4f8a",
+          "calls": 191,
+          "triangles": 211324,
+          "bytes": 28280
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "oreung-exterior",
+      "asset": "oreung-exterior.glb",
+      "title": "경주 오릉",
+      "family": "heritage",
+      "sha256": "d24f49148c9f267fd3da928c2544cb52208967e90049c6a7a133a37bf619ba5f",
+      "geometry": {
+        "dimensions": [
+          0.3399068408137577,
+          0.031036751526515347,
+          0.36427089320832073
+        ],
+        "triangles": 5133433,
+        "meshes": 169
+      },
+      "views": {
+        "day": {
+          "file": "oreung-exterior-day.jpg",
+          "sha256": "3cd6e5b777fc1ac53d2d812e6dcb60d5498dab748a5de64ea3b2d9e80be1c7af",
+          "calls": 171,
+          "triangles": 5134499,
+          "bytes": 36738
+        },
+        "night": {
+          "file": "oreung-exterior-night.jpg",
+          "sha256": "e401cd367bdabf5fc186620f71595577b19d0dec4ae5535a7fde8ce7dc6acbac",
+          "calls": 171,
+          "triangles": 5134499,
+          "bytes": 32832
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangnyong-ruins-exterior",
+      "asset": "hwangnyong-ruins-exterior.glb",
+      "title": "황룡사지 목탑지·중금당지",
+      "family": "heritage",
+      "sha256": "22a22fd0fcfb33110a502c651ff533d9c58b590b33484db431c6761088b07f97",
+      "geometry": {
+        "dimensions": [
+          0.06145286559999996,
+          0.002459004517000013,
+          0.07935333249999998
+        ],
+        "triangles": 12444,
+        "meshes": 40
+      },
+      "views": {
+        "day": {
+          "file": "hwangnyong-ruins-exterior-day.jpg",
+          "sha256": "fac55df6af13bcfe3812f2d39a8a113056183db5a0b100a53cbe6b92f4e1f0e1",
+          "calls": 42,
+          "triangles": 13510,
+          "bytes": 18896
+        },
+        "night": {
+          "file": "hwangnyong-ruins-exterior-night.jpg",
+          "sha256": "d788368935fc4418b1c697b7b299fb6a04bba2d73b53590a59efa4e9a8d740de",
+          "calls": 42,
+          "triangles": 13510,
+          "bytes": 21160
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "tongiljeon-exterior",
+      "asset": "tongiljeon-exterior.glb",
+      "title": "경주 통일전",
+      "family": "heritage",
+      "sha256": "a843aaf0cb06f8ddab33485e7339c63181475bca3509fef4fd34c2e64cef5c7f",
+      "geometry": {
+        "dimensions": [
+          0.10400056840000005,
+          0.0422508717,
+          0.08399963380000042
+        ],
+        "triangles": 119484,
+        "meshes": 63
+      },
+      "views": {
+        "day": {
+          "file": "tongiljeon-exterior-day.jpg",
+          "sha256": "e5f8bfb8e04f35bc41606c95d8172fae50670a4b9d1afbd5359bfdd5865c7d11",
+          "calls": 65,
+          "triangles": 120550,
+          "bytes": 21862
+        },
+        "night": {
+          "file": "tongiljeon-exterior-night.jpg",
+          "sha256": "35646cd5d266001eaacd36248cdf854e63a04a4de95ddfedf798ec649162ebf8",
+          "calls": 65,
+          "triangles": 120550,
+          "bytes": 20049
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-eupseong-exterior",
+      "asset": "gyeongju-eupseong-exterior.glb",
+      "title": "경주읍성 향일문",
+      "family": "heritage",
+      "sha256": "a4d20ae09bef15c82618248603da10735dce531e862c786f6bce0691856b52e8",
+      "geometry": {
+        "dimensions": [
+          0.025503694999999993,
+          0.012570276807,
+          0.08510017399999992
+        ],
+        "triangles": 58984,
+        "meshes": 55
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-eupseong-exterior-day.jpg",
+          "sha256": "d9ba4bc61a54f03e3fbabf5a2b4b7a2e9eedaf5831d32c16881019fc33d1e444",
+          "calls": 57,
+          "triangles": 60050,
+          "bytes": 22865
+        },
+        "night": {
+          "file": "gyeongju-eupseong-exterior-night.jpg",
+          "sha256": "5eb39669ca30739b76081dec60a7561290f1395e4ec6b5de679488d4e1950af0",
+          "calls": 57,
+          "triangles": 60050,
+          "bytes": 23911
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "nawon-five-story-pagoda",
+      "asset": "nawon-five-story-pagoda.glb",
+      "title": "나원리 오층석탑",
+      "family": "heritage",
+      "sha256": "5cac6bdc0b1a793b253c65a6387c95a8d8844d2c4749306e5d86cbf4612ddecb",
+      "geometry": {
+        "dimensions": [
+          0.03500008580000001,
+          0.023979425400000004,
+          0.029000043799999986
+        ],
+        "triangles": 26528,
+        "meshes": 19
+      },
+      "views": {
+        "day": {
+          "file": "nawon-five-story-pagoda-day.jpg",
+          "sha256": "d5b39e5e1e9e26ac223a8a1b236132bcfb38b011270e641cff5ef787c8cc6462",
+          "calls": 21,
+          "triangles": 27594,
+          "bytes": 19695
+        },
+        "night": {
+          "file": "nawon-five-story-pagoda-night.jpg",
+          "sha256": "910a25315eb06d785e309b91b3c36a88876e2b56115764243e154fb2bae175e6",
+          "calls": 21,
+          "triangles": 27594,
+          "bytes": 19990
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "samneung-exterior",
+      "asset": "samneung-exterior.glb",
+      "title": "배동 삼릉",
+      "family": "heritage",
+      "sha256": "e2df2521676b99c5e397778808977ea708483a74da35a10cf7774145e4522ec6",
+      "geometry": {
+        "dimensions": [
+          0.14084688625085445,
+          0.043085671385374114,
+          0.09038118309824794
+        ],
+        "triangles": 862031,
+        "meshes": 73
+      },
+      "views": {
+        "day": {
+          "file": "samneung-exterior-day.jpg",
+          "sha256": "fd97301e5ecafd05d03dd319e01b1b9ab0ae272ea18b87cb5da5b4203652f41f",
+          "calls": 75,
+          "triangles": 863097,
+          "bytes": 27646
+        },
+        "night": {
+          "file": "samneung-exterior-night.jpg",
+          "sha256": "2345cd0ae392ea80c48ffbcea41c3c920ad740e26dd5bd46f210c33379da9efa",
+          "calls": 75,
+          "triangles": 863097,
+          "bytes": 22548
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "igyeondae-pavilion-exterior-city",
+      "asset": "igyeondae-pavilion-exterior-city.glb",
+      "title": "이견대 누각",
+      "family": "heritage",
+      "sha256": "f2c7083a1388af87ddb3357053f3aed6d6d895746dcf5e5e0958f9fbf9522e2f",
+      "geometry": {
+        "dimensions": [
+          0.016601600000001326,
+          0.009190559300000001,
+          0.014648440000000207
+        ],
+        "triangles": 58594,
+        "meshes": 27
+      },
+      "views": {
+        "day": {
+          "file": "igyeondae-pavilion-exterior-city-day.jpg",
+          "sha256": "c8d25368f8a99d5c9fd82f6a58cf911dec5fcb83395b902118c268abd2aeafe1",
+          "calls": 29,
+          "triangles": 59660,
+          "bytes": 25999
+        },
+        "night": {
+          "file": "igyeondae-pavilion-exterior-city-night.jpg",
+          "sha256": "110670225c572e3c39987c59e843bc2faeb928261619ebe1d65a7489054917e1",
+          "calls": 29,
+          "triangles": 59660,
+          "bytes": 26235
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "muyeol-royal-tomb-exterior",
+      "asset": "muyeol-royal-tomb-exterior.glb",
+      "title": "태종무열왕릉",
+      "family": "heritage",
+      "sha256": "520e1dac2164d49b4d9365d37c0859b972270d84775dd9b680090388fc118c4c",
+      "geometry": {
+        "dimensions": [
+          0.09708857539999993,
+          0.01999032498,
+          0.040996551500000034
+        ],
+        "triangles": 59086,
+        "meshes": 18
+      },
+      "views": {
+        "day": {
+          "file": "muyeol-royal-tomb-exterior-day.jpg",
+          "sha256": "3962e4bf1e9fee5e4a70352ab34a6ea24f86e2e3778691d219ef89a8999203b4",
+          "calls": 20,
+          "triangles": 60152,
+          "bytes": 11971
+        },
+        "night": {
+          "file": "muyeol-royal-tomb-exterior-night.jpg",
+          "sha256": "f3e43587473f641b26d3b95985eeb126406a9865d2231dff8cb735e2b0331ce2",
+          "calls": 20,
+          "triangles": 60152,
+          "bytes": 12110
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "geumjangdae-pavilion-exterior-city",
+      "asset": "geumjangdae-pavilion-exterior-city.glb",
+      "title": "금장대 누각",
+      "family": "heritage",
+      "sha256": "503a2c482737f6200d19f5e9a608691d17acefe3c5645a5b3ee62e31c845e6a6",
+      "geometry": {
+        "dimensions": [
+          0.02468872100000008,
+          0.0117111206,
+          0.026000980000000062
+        ],
+        "triangles": 77638,
+        "meshes": 29
+      },
+      "views": {
+        "day": {
+          "file": "geumjangdae-pavilion-exterior-city-day.jpg",
+          "sha256": "3720938f38d92d695daeedd35dfa4a87e50a06de653116284c1e3761932eb5fd",
+          "calls": 31,
+          "triangles": 78704,
+          "bytes": 26095
+        },
+        "night": {
+          "file": "geumjangdae-pavilion-exterior-city-night.jpg",
+          "sha256": "70760673b08b3f2e2f3f14b16a290d9c5d97fb53e1eee2cf9ef7f75916d5e99c",
+          "calls": 31,
+          "triangles": 78704,
+          "bytes": 25200
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-sungdeokjeon-exterior",
+      "asset": "gyeongju-sungdeokjeon-exterior.glb",
+      "title": "숭덕전 본전",
+      "family": "heritage",
+      "sha256": "72507498942e0313bf7fba0ddf1ad0950fd5325881750cdea9c2e5a989194ef3",
+      "geometry": {
+        "dimensions": [
+          0.009263157738714,
+          0.007416708683313997,
+          0.013596296499509997
+        ],
+        "triangles": 32430,
+        "meshes": 23
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-sungdeokjeon-exterior-day.jpg",
+          "sha256": "b3b2cacdbc24d1c1ed1ee49c5fbed0f7e736dbe8a7312e6a2b08e7c58fc7bf92",
+          "calls": 25,
+          "triangles": 33496,
+          "bytes": 30625
+        },
+        "night": {
+          "file": "gyeongju-sungdeokjeon-exterior-night.jpg",
+          "sha256": "9f63dbf411e5d0e829c45a1793cc0ceff11def3acb97046ab9da07bf131491f4",
+          "calls": 25,
+          "triangles": 33496,
+          "bytes": 30411
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hyanggyo-daeseongjeon-exterior",
+      "asset": "hyanggyo-daeseongjeon-exterior.glb",
+      "title": "경주향교 대성전",
+      "family": "heritage",
+      "sha256": "6ef10c3a312ba7b544a8c874cb2528b3981097a3810003e3c1d9834980d7280d",
+      "geometry": {
+        "dimensions": [
+          0.02586340900000006,
+          0.009511336681000002,
+          0.02455747130000001
+        ],
+        "triangles": 49696,
+        "meshes": 28
+      },
+      "views": {
+        "day": {
+          "file": "hyanggyo-daeseongjeon-exterior-day.jpg",
+          "sha256": "31a2795a01bc2666dd5f996e72060d17b0bbf729339d34f157a991f9b5fe000b",
+          "calls": 30,
+          "triangles": 50762,
+          "bytes": 30762
+        },
+        "night": {
+          "file": "hyanggyo-daeseongjeon-exterior-night.jpg",
+          "sha256": "48263c9dcfd9a9142b37f947e523aabe19e0452eef21cbb0c66b4c684d594c80",
+          "calls": 30,
+          "triangles": 50762,
+          "bytes": 31847
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-oksan-seowon-exterior",
+      "asset": "gyeongju-oksan-seowon-exterior.glb",
+      "title": "옥산서원 역락문·무변루",
+      "family": "heritage",
+      "sha256": "d3f1ac1c37c01bb04cce893176d1746e07266110575f581260591820d1d08a7d",
+      "geometry": {
+        "dimensions": [
+          0.01966619472935971,
+          0.012854222190159997,
+          0.01952545397513461
+        ],
+        "triangles": 46688,
+        "meshes": 32
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-oksan-seowon-exterior-day.jpg",
+          "sha256": "66b8b5fceb1cd2c8ded83a0c8528ac20fda686a062994debb70d9eef87638a75",
+          "calls": 34,
+          "triangles": 47754,
+          "bytes": 24480
+        },
+        "night": {
+          "file": "gyeongju-oksan-seowon-exterior-night.jpg",
+          "sha256": "86e2fa54b0d08a2130ec9bff6d125f7f23bba55a6ac7d974ebbb517aeb17ca8f",
+          "calls": 34,
+          "triangles": 47754,
+          "bytes": 21436
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "janghang-west-pagoda",
+      "asset": "janghang-west-pagoda.glb",
+      "title": "장항리사지 서 오층석탑",
+      "family": "heritage",
+      "sha256": "dd4daa0a9d49407b866d7590b9586ee225907d86a81a29383edf7c51f0197b0f",
+      "geometry": {
+        "dimensions": [
+          0.007722794022328117,
+          0.01125496589248498,
+          0.007724683159809231
+        ],
+        "triangles": 35896,
+        "meshes": 9
+      },
+      "views": {
+        "day": {
+          "file": "janghang-west-pagoda-day.jpg",
+          "sha256": "a0bbf1fbc68ef7779a73adf027d33fe9945d143110595eba01b7b0cb6833bf5a",
+          "calls": 11,
+          "triangles": 36962,
+          "bytes": 14881
+        },
+        "night": {
+          "file": "janghang-west-pagoda-night.jpg",
+          "sha256": "d8114216916a58520ead0c2d5ee28030acce8f763a490df56493fd2fbd3728d9",
+          "calls": 11,
+          "triangles": 36962,
+          "bytes": 18262
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "kim-yusin-tomb-exterior",
+      "asset": "kim-yusin-tomb-exterior.glb",
+      "title": "김유신묘",
+      "family": "heritage",
+      "sha256": "d2fd17b2be4a9a836ee1b4e42472a6ff2ff763217b6565bc8d9f392726cee0a7",
+      "geometry": {
+        "dimensions": [
+          0.022700071400000077,
+          0.008886098859999997,
+          0.022700071400000077
+        ],
+        "triangles": 60200,
+        "meshes": 21
+      },
+      "views": {
+        "day": {
+          "file": "kim-yusin-tomb-exterior-day.jpg",
+          "sha256": "5ed68f50ae393edd6702a27b5222069b99fb1d6948dffb4106ce86d9a01ef4ef",
+          "calls": 23,
+          "triangles": 61266,
+          "bytes": 21644
+        },
+        "night": {
+          "file": "kim-yusin-tomb-exterior-night.jpg",
+          "sha256": "49a05487c8fb8e00fce22bec7c200e0e67136eacb605618b033ef984cc6a80a6",
+          "calls": 23,
+          "triangles": 61266,
+          "bytes": 22882
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "cheongun-pagodas",
+      "asset": "cheongun-pagodas.glb",
+      "title": "천군동 동·서 탑",
+      "family": "heritage",
+      "sha256": "857b334a34942fa7c71cec16320eef92c8d93c2bca1c4c21630a7be9d1d88504",
+      "geometry": {
+        "dimensions": [
+          0.0325007433869251,
+          0.008091586619380003,
+          0.011481265127805
+        ],
+        "triangles": 10038,
+        "meshes": 7
+      },
+      "views": {
+        "day": {
+          "file": "cheongun-pagodas-day.jpg",
+          "sha256": "76eeef37246e6fb59e93da5c6d35999d230c787d437d2885f90950744b48919f",
+          "calls": 9,
+          "triangles": 11104,
+          "bytes": 16990
+        },
+        "night": {
+          "file": "cheongun-pagodas-night.jpg",
+          "sha256": "99bd21575b8b49e777c26b4cb10c9dd5f8a2f087ea83535f43818816b6b4f460",
+          "calls": 9,
+          "triangles": 11104,
+          "bytes": 20423
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "yongjang-pagoda",
+      "asset": "yongjang-pagoda.glb",
+      "title": "용장사곡 삼층석탑",
+      "family": "heritage",
+      "sha256": "3a13bd30391bb9e5dfadbdbf75eca05a816e18cec8ac6580adf600105720eae6",
+      "geometry": {
+        "dimensions": [
+          0.008079767102538105,
+          0.009310186325295011,
+          0.006861707477099799
+        ],
+        "triangles": 5330,
+        "meshes": 11
+      },
+      "views": {
+        "day": {
+          "file": "yongjang-pagoda-day.jpg",
+          "sha256": "fdbb305cd7dad1ad5d8afc48a09ab8d7053c80cf1ce109cd48a745a38d48c846",
+          "calls": 13,
+          "triangles": 6396,
+          "bytes": 14467
+        },
+        "night": {
+          "file": "yongjang-pagoda-night.jpg",
+          "sha256": "cf22f3b37924e1c83a529f179c90a3be8f5771d8a54031cd30b8282843bb60a9",
+          "calls": 13,
+          "triangles": 6396,
+          "bytes": 18365
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hyangdan-gate",
+      "asset": "hyangdan-gate.glb",
+      "title": "양동 향단 외측 대문",
+      "family": "heritage",
+      "sha256": "e2d826c23eab68d8ac943ad60a71049c9e824344b2ea241eaad0ea81ec3a4b97",
+      "geometry": {
+        "dimensions": [
+          0.004128926185897885,
+          0.005630471047335002,
+          0.00452800359514427
+        ],
+        "triangles": 11598,
+        "meshes": 16
+      },
+      "views": {
+        "day": {
+          "file": "hyangdan-gate-day.jpg",
+          "sha256": "74e285bbf2762bdcbcded0bf824dcc28318097361b571b96dffde2f8b5fb847b",
+          "calls": 18,
+          "triangles": 12664,
+          "bytes": 23998
+        },
+        "night": {
+          "file": "hyangdan-gate-night.jpg",
+          "sha256": "f5b0a5c9a42b9e9eec9f07bf0266192b78caaf2f7d96b0ff6b0c041bc3492d93",
+          "calls": 18,
+          "triangles": 12664,
+          "bytes": 23905
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "wonseong-tomb",
+      "asset": "wonseong-tomb.glb",
+      "title": "외동 원성왕릉",
+      "family": "heritage",
+      "sha256": "765255f07444f7b2d72fae6958ccbef87112e6d0a48545bff28ebfba0523ce45",
+      "geometry": {
+        "dimensions": [
+          0.025594764503999556,
+          0.008613589412384992,
+          0.028333663712324153
+        ],
+        "triangles": 26292,
+        "meshes": 8
+      },
+      "views": {
+        "day": {
+          "file": "wonseong-tomb-day.jpg",
+          "sha256": "6c76b5a44eb56afad09ab5122c6e2849c06bb2095c404d392776cbfd4eb9a26f",
+          "calls": 10,
+          "triangles": 27358,
+          "bytes": 19859
+        },
+        "night": {
+          "file": "wonseong-tomb-night.jpg",
+          "sha256": "6c41b4b59c96a8758abb09c43b5f7154d593f4536b5cb0c1bc957c4f5c100581",
+          "calls": 10,
+          "triangles": 27358,
+          "bytes": 22348
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bulguksa",
+      "asset": "bulguksa.glb",
+      "title": "불국사",
+      "family": "heritage",
+      "sha256": "d7aecdb6cf5845d6426c3dfda72babfc6525e2e59a0ebc708f9491b5e84f1943",
+      "geometry": {
+        "dimensions": [
+          0.3032184871326553,
+          0.07590293879999999,
+          0.29630971023194075
+        ],
+        "triangles": 488682,
+        "meshes": 529
+      },
+      "views": {
+        "day": {
+          "file": "bulguksa-day.jpg",
+          "sha256": "9d16b707e575bedcdc11d9d1f70f71164b1c9a48281fdd51d8fd60fc2eedc831",
+          "calls": 531,
+          "triangles": 489748,
+          "bytes": 17436
+        },
+        "night": {
+          "file": "bulguksa-night.jpg",
+          "sha256": "9bac8b3bf68b3f719bd3f7c3078aefc6f1c539a0f558ff4ffaf5616067b1288b",
+          "calls": 531,
+          "triangles": 489748,
+          "bytes": 18968
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-central-market-city",
+      "asset": "gyeongju-central-market-city.glb",
+      "title": "경주 중앙시장",
+      "family": "street",
+      "sha256": "0534b89ff9a0658bc33ead2ac954d653b67a3a84a43d4cc598b432c80d305a11",
+      "geometry": {
+        "dimensions": [
+          0.06309033525451663,
+          0.011810906057545284,
+          0.010093117260655982
+        ],
+        "triangles": 28169,
+        "meshes": 74
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-central-market-city-day.jpg",
+          "sha256": "7485b267d9f063c9591dba2b366b10590876f1ca6059d2d50354c77f91d53864",
+          "calls": 76,
+          "triangles": 29235,
+          "bytes": 40179
+        },
+        "night": {
+          "file": "gyeongju-central-market-city-night.jpg",
+          "sha256": "9372d0d4d4ba864e6d7584921eb9e7909abe5022c75a5ba4c0dc2e9b28ce9b79",
+          "calls": 76,
+          "triangles": 29235,
+          "bytes": 42592
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gampo-public-market-exterior-city",
+      "asset": "gampo-public-market-exterior-city.glb",
+      "title": "감포공설시장",
+      "family": "street",
+      "sha256": "7c175cfc6084bf1c8f0c17bc34b9d38dbf0a205a888501df30fcb0bbf3c75125",
+      "geometry": {
+        "dimensions": [
+          0.06777758786999755,
+          0.01147439575,
+          0.05480151370000019
+        ],
+        "triangles": 14778,
+        "meshes": 31
+      },
+      "views": {
+        "day": {
+          "file": "gampo-public-market-exterior-city-day.jpg",
+          "sha256": "097cfcd174fbee779745a02840a17db0c5591f744b7bf12b8d806dc5a9864a1f",
+          "calls": 33,
+          "triangles": 15844,
+          "bytes": 25230
+        },
+        "night": {
+          "file": "gampo-public-market-exterior-city-night.jpg",
+          "sha256": "9cb96ca6375b8bd4e3b6b6006b7bb8e2b123662a213f87ba8a7adfa72d840a16",
+          "calls": 33,
+          "triangles": 15844,
+          "bytes": 24371
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "seongdong-market-entrance",
+      "asset": "seongdong-market-entrance.glb",
+      "title": "성동시장 서편 입구",
+      "family": "street",
+      "sha256": "cd555274be8a6870f4a41e464bb83133e82335159f8a7df4cd1ae94465815dc7",
+      "geometry": {
+        "dimensions": [
+          0.004595786330000018,
+          0.005631760690600007,
+          0.0013531185689998892
+        ],
+        "triangles": 16312,
+        "meshes": 58
+      },
+      "views": {
+        "day": {
+          "file": "seongdong-market-entrance-day.jpg",
+          "sha256": "658abbbbc1a9f85016bcbbce5e4ff7ef8c35cb5fcb29fa9fc4b0353f69e75b3a",
+          "calls": 60,
+          "triangles": 17378,
+          "bytes": 20338
+        },
+        "night": {
+          "file": "seongdong-market-entrance-night.jpg",
+          "sha256": "4bf170d858a1ba682e8246a10f4341cfcc6b6c7a75bfffd4871a0451671958b6",
+          "calls": 60,
+          "triangles": 17378,
+          "bytes": 20140
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangnam-bread-main-exterior",
+      "asset": "hwangnam-bread-main-exterior.glb",
+      "title": "황남빵 본점",
+      "family": "street",
+      "sha256": "8c1457247aaf8daf78636e1fd2d0b3622843f44cdb65e8c58a5c16f77638c637",
+      "geometry": {
+        "dimensions": [
+          0.029219984999999976,
+          0.0092457053244,
+          0.02602152525099999
+        ],
+        "triangles": 13732,
+        "meshes": 52
+      },
+      "views": {
+        "day": {
+          "file": "hwangnam-bread-main-exterior-day.jpg",
+          "sha256": "508bdfb29046f70c157cc78e8d4da60dc72e7fc86a04f63a3c450cfca4027b1b",
+          "calls": 54,
+          "triangles": 14798,
+          "bytes": 27557
+        },
+        "night": {
+          "file": "hwangnam-bread-main-exterior-night.jpg",
+          "sha256": "89bf5ebd035e51f7e3b70b4cd19f24b502b0cf98d69a0656c661325b67af191e",
+          "calls": 54,
+          "triangles": 14798,
+          "bytes": 30336
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangnam-sand-storefront",
+      "asset": "hwangnam-sand-storefront.glb",
+      "title": "황남샌드",
+      "family": "street",
+      "sha256": "a857b5b2932c67e4c2717f8f69f6ed5c6f641565d2bc489f1bc91d9308e64547",
+      "geometry": {
+        "dimensions": [
+          0.0009298734370000034,
+          0.0036749904997000066,
+          0.007398307320000019
+        ],
+        "triangles": 23460,
+        "meshes": 32
+      },
+      "views": {
+        "day": {
+          "file": "hwangnam-sand-storefront-day.jpg",
+          "sha256": "067083090b8fa7401c9601f64685749a0677c77bc143370c040b439eab2e901f",
+          "calls": 34,
+          "triangles": 24526,
+          "bytes": 16189
+        },
+        "night": {
+          "file": "hwangnam-sand-storefront-night.jpg",
+          "sha256": "77a9a79a35330d9aa5394502315ff24922a1fbcf447c781efbb41c5cca085b76",
+          "calls": 34,
+          "triangles": 24526,
+          "bytes": 13189
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "ryomi-hanok-front",
+      "asset": "ryomi-hanok-front.glb",
+      "title": "황리단길 료미",
+      "family": "street",
+      "sha256": "c10577b05a9732732b36da80c50f7cab05dbc1e4a3b6b303eeba592f3b8cd433",
+      "geometry": {
+        "dimensions": [
+          0.01588410138999999,
+          0.005695082243200006,
+          0.006341725589999958
+        ],
+        "triangles": 56596,
+        "meshes": 42
+      },
+      "views": {
+        "day": {
+          "file": "ryomi-hanok-front-day.jpg",
+          "sha256": "9c1c87fd5de6be3358388cf2549b67bb198cfd8a75d40d4e2dcaf73740eefbe1",
+          "calls": 44,
+          "triangles": 57662,
+          "bytes": 38857
+        },
+        "night": {
+          "file": "ryomi-hanok-front-night.jpg",
+          "sha256": "d14603a8b5f842bf1efb899fbc8f6812fbc7c56b39bfe9c44db9be716690d60e",
+          "calls": 44,
+          "triangles": 57662,
+          "bytes": 42365
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "oedong-market-exterior-city",
+      "asset": "oedong-market-exterior-city.glb",
+      "title": "외동공설시장",
+      "family": "street",
+      "sha256": "f719f4c6aed76cff65258b5280c6052c26928736186493ba57abc7bb428c06df",
+      "geometry": {
+        "dimensions": [
+          0.050948234818418925,
+          0.012821026539451275,
+          0.045513214804127955
+        ],
+        "triangles": 15512,
+        "meshes": 11
+      },
+      "views": {
+        "day": {
+          "file": "oedong-market-exterior-city-day.jpg",
+          "sha256": "d03b51d117e2cfab9ac4f5812b036430c02109ba9825f6a2c1793f05d50b68f9",
+          "calls": 13,
+          "triangles": 16578,
+          "bytes": 13069
+        },
+        "night": {
+          "file": "oedong-market-exterior-city-night.jpg",
+          "sha256": "caeef9de4277d5fa6dc8ee2912196f0453c0a6adae966e2c24bf222e900e2e43",
+          "calls": 13,
+          "triangles": 16578,
+          "bytes": 16372
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "misil-cafe-frontage",
+      "asset": "misil-cafe-frontage.glb",
+      "title": "카페 미실",
+      "family": "street",
+      "sha256": "7ec33a6e23549cfe617264dcd442149bf053fdf7adb9e2f59e48b815371bd2d8",
+      "geometry": {
+        "dimensions": [
+          0.003684647385999995,
+          0.0049867257439000084,
+          0.007572501900000028
+        ],
+        "triangles": 30806,
+        "meshes": 45
+      },
+      "views": {
+        "day": {
+          "file": "misil-cafe-frontage-day.jpg",
+          "sha256": "85c02be234787016807ed78f5c370b5190bc708225486b049f4394a2eaf88989",
+          "calls": 47,
+          "triangles": 31872,
+          "bytes": 29410
+        },
+        "night": {
+          "file": "misil-cafe-frontage-night.jpg",
+          "sha256": "4ca5576ccd29ef4d60f4135ff1e796f204c5f594448bfc7714a3fe09644c02d3",
+          "calls": 47,
+          "triangles": 31872,
+          "bytes": 29003
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "munhwa-stationery-frontage",
+      "asset": "munhwa-stationery-frontage.glb",
+      "title": "문화문구",
+      "family": "street",
+      "sha256": "95d304a6d59324ba2ad172351f7db5e5ecaa3e73a567f00c848a1b363206a119",
+      "geometry": {
+        "dimensions": [
+          0.009657263750000034,
+          0.004598729316,
+          0.011930435900000036
+        ],
+        "triangles": 37845,
+        "meshes": 53
+      },
+      "views": {
+        "day": {
+          "file": "munhwa-stationery-frontage-day.jpg",
+          "sha256": "0c6ec1f864d4ce22b788fe777bebd35e395366be6bed5530390ee55c4057d621",
+          "calls": 55,
+          "triangles": 38911,
+          "bytes": 27699
+        },
+        "night": {
+          "file": "munhwa-stationery-frontage-night.jpg",
+          "sha256": "9fed23ca40d51e0e73dcd3e36104ea99b65808f50e98f4e91a9ccd793dcea51c",
+          "calls": 55,
+          "triangles": 38911,
+          "bytes": 28378
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gampo-barada-frontage",
+      "asset": "gampo-barada-frontage.glb",
+      "title": "감포항 바라다",
+      "family": "street",
+      "sha256": "b452481b13502052ae513f3e26a0cb1d33925c5d1701d8a9de5627036faa63d0",
+      "geometry": {
+        "dimensions": [
+          0.009326696399998724,
+          0.016058079869,
+          0.009594440459999909
+        ],
+        "triangles": 7329,
+        "meshes": 37
+      },
+      "views": {
+        "day": {
+          "file": "gampo-barada-frontage-day.jpg",
+          "sha256": "4cfbd7630397d6be1ccfa3cefcec5bce1634d65e2028882d55de927012da4707",
+          "calls": 39,
+          "triangles": 8395,
+          "bytes": 8984
+        },
+        "night": {
+          "file": "gampo-barada-frontage-night.jpg",
+          "sha256": "fb28271a530a577ce27e794dfd9199d5f0581fbdfca0a2ec7c82318fbf12d418",
+          "calls": 39,
+          "triangles": 8395,
+          "bytes": 13799
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-sipwonppang-frontage",
+      "asset": "gyeongju-sipwonppang-frontage.glb",
+      "title": "경주 황금십원빵",
+      "family": "street",
+      "sha256": "91366ac0b9e1036d0cf18ceec8f3d075422c0571bd262e01eb139470d23d1618",
+      "geometry": {
+        "dimensions": [
+          0.004055841976338279,
+          0.005566973014348636,
+          0.00519859358060748
+        ],
+        "triangles": 13928,
+        "meshes": 54
+      },
+      "views": {
+        "day": {
+          "file": "gyeongju-sipwonppang-frontage-day.jpg",
+          "sha256": "27249f799d35c33a2d843fc65b6ffdd565d1c7f12679f012eeac1669e7f641f2",
+          "calls": 56,
+          "triangles": 14994,
+          "bytes": 26646
+        },
+        "night": {
+          "file": "gyeongju-sipwonppang-frontage-night.jpg",
+          "sha256": "a82921003df1d3300ddae09cc546d67fa464266945d9b8a5b99e45b46b082d49",
+          "calls": 56,
+          "triangles": 14994,
+          "bytes": 24203
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangnam-jjondeugi-sign",
+      "asset": "hwangnam-jjondeugi-sign.glb",
+      "title": "황남쫀드기 외부 간판",
+      "family": "street",
+      "sha256": "800c8aa0f1ee13714d890cf00e417cb227f33fe56212ea5abff66aeb26495f30",
+      "geometry": {
+        "dimensions": [
+          0.00042895600392094113,
+          0.00039700318985015637,
+          0.00331395440293214
+        ],
+        "triangles": 6212,
+        "meshes": 17
+      },
+      "views": {
+        "day": {
+          "file": "hwangnam-jjondeugi-sign-day.jpg",
+          "sha256": "54600ef11549077a0201fa8ef5115866912472b8486b7c2597b4d7e88f943b75",
+          "calls": 19,
+          "triangles": 7278,
+          "bytes": 26133
+        },
+        "night": {
+          "file": "hwangnam-jjondeugi-sign-night.jpg",
+          "sha256": "c40dfe841619b60a8c62691ead98345048061ad54baea2dbb9bf33c1a3de16c5",
+          "calls": 19,
+          "triangles": 7278,
+          "bytes": 19122
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangnamgwan",
+      "asset": "hwangnamgwan.glb",
+      "title": "황남관",
+      "family": "street",
+      "status": "not-rendered",
+      "error": "asset missing"
+    },
+    {
+      "id": "hwangridan-center",
+      "asset": "hwangridan-center.glb",
+      "title": "황리단길 생활문화센터",
+      "family": "street",
+      "status": "not-rendered",
+      "error": "asset missing"
+    },
+    {
+      "id": "gampo-south-breakwater-lighthouse-city",
+      "asset": "gampo-south-breakwater-lighthouse-city.glb",
+      "title": "감포항 남방파제등대",
+      "family": "coast",
+      "sha256": "51aa4f2c82653ccb7448c8c82e2e451a2692d108a3e0c765468c51d0d394db18",
+      "geometry": {
+        "dimensions": [
+          0.010950350556868216,
+          0.01604500080405,
+          0.010950350556868216
+        ],
+        "triangles": 11560,
+        "meshes": 30
+      },
+      "views": {
+        "day": {
+          "file": "gampo-south-breakwater-lighthouse-city-day.jpg",
+          "sha256": "bdc3569ab9db7b61fca27ebdb6ec871962a1153965730d0215c7461968ad2a35",
+          "calls": 32,
+          "triangles": 12626,
+          "bytes": 17087
+        },
+        "night": {
+          "file": "gampo-south-breakwater-lighthouse-city-night.jpg",
+          "sha256": "81eceec4678f217c9944661f791e2ff69d57b82da133531871669bb7cf48a195",
+          "calls": 32,
+          "triangles": 12626,
+          "bytes": 19736
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "munmu-daewangam",
+      "asset": "munmu-daewangam.glb",
+      "title": "문무대왕릉 대왕암",
+      "family": "coast",
+      "sha256": "c256e32f23b1ffe42a336e74e7c9dee7595a59005773903617fb1c33a762b5ba",
+      "geometry": {
+        "dimensions": [
+          0.10986330000000066,
+          0.006239987911,
+          0.09399409999999975
+        ],
+        "triangles": 52202,
+        "meshes": 8
+      },
+      "views": {
+        "day": {
+          "file": "munmu-daewangam-day.jpg",
+          "sha256": "48c5d7731183677a9dafbf7b14cd42a645129e291d1cbc388817b844d442477f",
+          "calls": 10,
+          "triangles": 53268,
+          "bytes": 20476
+        },
+        "night": {
+          "file": "munmu-daewangam-night.jpg",
+          "sha256": "01d00bfbbe3286ef419dc227b85c6eb051e5c7f2580500db7395df5a5e2ea71f",
+          "calls": 10,
+          "triangles": 53268,
+          "bytes": 16564
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gampo-yonggul-exterior-city",
+      "asset": "gampo-yonggul-exterior-city.glb",
+      "title": "전촌 용굴",
+      "family": "coast",
+      "sha256": "d08fd46d66f225bf4a52926e1ebc33335726b6338e9f85c887354d14fb01636d",
+      "geometry": {
+        "dimensions": [
+          0.1078247276912343,
+          0.07325621537281059,
+          0.07900000394999918
+        ],
+        "triangles": 54196,
+        "meshes": 10
+      },
+      "views": {
+        "day": {
+          "file": "gampo-yonggul-exterior-city-day.jpg",
+          "sha256": "b191972009d162a7abda08e46fa47bc93654a3966fb45cfa514394ef95457233",
+          "calls": 12,
+          "triangles": 55262,
+          "bytes": 20449
+        },
+        "night": {
+          "file": "gampo-yonggul-exterior-city-night.jpg",
+          "sha256": "03650586c1781c195c0b0a26e31b90dff13b9b245c28d6ce736093fca172b31a",
+          "calls": 12,
+          "triangles": 55262,
+          "bytes": 20720
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "yangnam-columnar-fan-city",
+      "asset": "yangnam-columnar-fan-city.glb",
+      "title": "양남 부채꼴 주상절리",
+      "family": "coast",
+      "sha256": "0f0f312aaa06034c888cfdeb8de96d60d0b8553d6106760807c7d5cf987ba688",
+      "geometry": {
+        "dimensions": [
+          0.3670277893513898,
+          0.05225077369253856,
+          0.29200001459999925
+        ],
+        "triangles": 69942,
+        "meshes": 10
+      },
+      "views": {
+        "day": {
+          "file": "yangnam-columnar-fan-city-day.jpg",
+          "sha256": "b210c4388b11dbf29d6ec1e139f95559846d037aceb90ac77f4a4fe5ae4bc8fa",
+          "calls": 12,
+          "triangles": 71008,
+          "bytes": 22882
+        },
+        "night": {
+          "file": "yangnam-columnar-fan-city-night.jpg",
+          "sha256": "327af73bdec153dc38e8e044f68bf70572eab06211dd0095a766c82d6a8904dc",
+          "calls": 12,
+          "triangles": 71008,
+          "bytes": 20178
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "songdaemal-lighthouse-exterior",
+      "asset": "songdaemal-lighthouse-exterior.glb",
+      "title": "송대말 구·신등대",
+      "family": "coast",
+      "sha256": "1d4f030a9c503d46b89dafbc180687b7e76a09ff3cafeb55d35276f6ffeef46f",
+      "geometry": {
+        "dimensions": [
+          0.07784986500000102,
+          0.037716865499999995,
+          0.13867807359999995
+        ],
+        "triangles": 27408,
+        "meshes": 55
+      },
+      "views": {
+        "day": {
+          "file": "songdaemal-lighthouse-exterior-day.jpg",
+          "sha256": "8537bd6a2ff12f1f0a256e79a162cd0ca3058d9ed90860237fa33f3ef62f524d",
+          "calls": 57,
+          "triangles": 28474,
+          "bytes": 13666
+        },
+        "night": {
+          "file": "songdaemal-lighthouse-exterior-night.jpg",
+          "sha256": "7e828c7fc8c7b91e3b133a36d800c2a3ac8ce4cb84b92a0e36014fb3c838017a",
+          "calls": 57,
+          "triangles": 28474,
+          "bytes": 14602
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "oryu-pine-strips-city",
+      "asset": "oryu-pine-strips-city.glb",
+      "title": "오류고아라해변 해송",
+      "family": "coast",
+      "sha256": "3752fa0d0103fcc33a7c94573b4089f487a26bd217c9fe944ad7632730208da8",
+      "geometry": {
+        "dimensions": [
+          0.07006426092999973,
+          0.023861663924509998,
+          0.15899026382000003
+        ],
+        "triangles": 214376,
+        "meshes": 86
+      },
+      "views": {
+        "day": {
+          "file": "oryu-pine-strips-city-day.jpg",
+          "sha256": "138c2f64a78a0ee9fe5dca16ee70835a7b47d9603de26a959f6275b1638fd22e",
+          "calls": 88,
+          "triangles": 215442,
+          "bytes": 18563
+        },
+        "night": {
+          "file": "oryu-pine-strips-city-night.jpg",
+          "sha256": "4c0bdd669596f355db87a9eb5ee8c9186836d2b8cca856b1b17538af68b2128f",
+          "calls": 88,
+          "triangles": 215442,
+          "bytes": 11281
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "najeong-sand-fringe-city",
+      "asset": "najeong-sand-fringe-city.glb",
+      "title": "나정고운모래해변",
+      "family": "coast",
+      "sha256": "b566988ac1a44a61a7116ee1d947c4e1283cce1bb00b070265f12f060c1e315a",
+      "geometry": {
+        "dimensions": [
+          0.010515868660000649,
+          0.00114452838,
+          0.08023262030000033
+        ],
+        "triangles": 7634,
+        "meshes": 2
+      },
+      "views": {
+        "day": {
+          "file": "najeong-sand-fringe-city-day.jpg",
+          "sha256": "a23a778bf053e2a14d050fbeb278ea1a2bc03eff5ff906a48146cd09a3060173",
+          "calls": 4,
+          "triangles": 8700,
+          "bytes": 13151
+        },
+        "night": {
+          "file": "najeong-sand-fringe-city-night.jpg",
+          "sha256": "b746650da24794313a99206716d6a3eb0c365637ecce70d603c1545916d12998",
+          "calls": 4,
+          "triangles": 8700,
+          "bytes": 13995
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "jeonchon-pine-grove-city",
+      "asset": "jeonchon-pine-grove-city.glb",
+      "title": "전촌솔밭해변 해송",
+      "family": "coast",
+      "sha256": "0bbf04e82c5c92f815786d84b5c804306d3230cf0327314f5373f3502e603f89",
+      "geometry": {
+        "dimensions": [
+          0.06468298011999707,
+          0.0318476129334,
+          0.14470958531000022
+        ],
+        "triangles": 176796,
+        "meshes": 78
+      },
+      "views": {
+        "day": {
+          "file": "jeonchon-pine-grove-city-day.jpg",
+          "sha256": "e8abac3bf927402cc100b28fc20d71feab3c2a7c3464cf80eed70323cc68cd63",
+          "calls": 80,
+          "triangles": 177862,
+          "bytes": 34988
+        },
+        "night": {
+          "file": "jeonchon-pine-grove-city-night.jpg",
+          "sha256": "1c47a92928772b8828aa9c936dd360ab0fc66ee56587b0fdf310686e67cbb04f",
+          "calls": 80,
+          "triangles": 177862,
+          "bytes": 18150
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bonggil-landward-sandscape",
+      "asset": "bonggil-landward-sandscape.glb",
+      "title": "봉길대왕암해변 모래와 잔풀",
+      "family": "coast",
+      "sha256": "673ced8b21a6bb047e0309377275a07473962bca5933e48f2749f6d23e173e2c",
+      "geometry": {
+        "dimensions": [
+          0.03745208494365215,
+          0.006064941408112645,
+          0.08371070772409439
+        ],
+        "triangles": 9393,
+        "meshes": 4
+      },
+      "views": {
+        "day": {
+          "file": "bonggil-landward-sandscape-day.jpg",
+          "sha256": "f6196e9b42a4345dea2c2dd2901dace5a6ba208c25648645e3633d80db2a4f91",
+          "calls": 6,
+          "triangles": 10459,
+          "bytes": 11197
+        },
+        "night": {
+          "file": "bonggil-landward-sandscape-night.jpg",
+          "sha256": "67ee7d0d0c366d05d7db194db3b788390f8e7c3394a38796fde33bbe5e463412",
+          "calls": 6,
+          "triangles": 10459,
+          "bytes": 12039
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gwanseong-pine-edge",
+      "asset": "gwanseong-pine-edge.glb",
+      "title": "관성솔밭해변",
+      "family": "coast",
+      "sha256": "0486a0d1e01e05bd482efb4fa0a3ddb5e44e65788d32ce4bb45cdd71d920c342",
+      "geometry": {
+        "dimensions": [
+          0.06853994717395295,
+          0.017514945806446303,
+          0.09284162767576731
+        ],
+        "triangles": 536375,
+        "meshes": 34
+      },
+      "views": {
+        "day": {
+          "file": "gwanseong-pine-edge-day.jpg",
+          "sha256": "0edd5eb73136ac6127e43c782bc6aaa8c6ed08066770298ce2e43a34154cf36e",
+          "calls": 36,
+          "triangles": 537441,
+          "bytes": 24246
+        },
+        "night": {
+          "file": "gwanseong-pine-edge-night.jpg",
+          "sha256": "18e746a0523e5c92811c6f1eb56a4be0a15db7989d617237733b1dd3f8397c1c",
+          "calls": 36,
+          "triangles": 537441,
+          "bytes": 20722
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "haseo-jinri-shingle",
+      "asset": "haseo-jinri-shingle.glb",
+      "title": "하서 진리해변 몽돌",
+      "family": "coast",
+      "sha256": "dfee66e6854b4ab3698cda9365efb1b51ab70b8fb85cd7e4a65555a31cb18f5e",
+      "geometry": {
+        "dimensions": [
+          0.10727078840136528,
+          0.00730024732183665,
+          0.10847364738583565
+        ],
+        "triangles": 43895,
+        "meshes": 3
+      },
+      "views": {
+        "day": {
+          "file": "haseo-jinri-shingle-day.jpg",
+          "sha256": "7b22b1ad1a36dd5631c8d7e9549ea8294c9ab76eabc718fef2f2c4546c3d3312",
+          "calls": 5,
+          "triangles": 44961,
+          "bytes": 13371
+        },
+        "night": {
+          "file": "haseo-jinri-shingle-night.jpg",
+          "sha256": "8645d85e7a64adc73a6612bc75a645d643ecb74ca17ebe961a3d2f029d440488",
+          "calls": 5,
+          "triangles": 44961,
+          "bytes": 14131
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "jeonchon-outer-rock-exposure",
+      "asset": "jeonchon-outer-rock-exposure.glb",
+      "title": "전촌항 바깥 노출 암반",
+      "family": "coast",
+      "sha256": "d9e4e34d2c0394946bc9558f0c05eed23a01f72ebcff381f855b13f8b7778dd1",
+      "geometry": {
+        "dimensions": [
+          0.04454318806529045,
+          0.004124178667552769,
+          0.015775897074490786
+        ],
+        "triangles": 10844,
+        "meshes": 4
+      },
+      "views": {
+        "day": {
+          "file": "jeonchon-outer-rock-exposure-day.jpg",
+          "sha256": "5b2dc65723a883bb129621818f81c6e447d71ddba73c27c43292aee5f83f0e2e",
+          "calls": 6,
+          "triangles": 11910,
+          "bytes": 15943
+        },
+        "night": {
+          "file": "jeonchon-outer-rock-exposure-night.jpg",
+          "sha256": "39fc8f0458bad9466efcd2ca16430c0417c7e88a01b4e684fa36095752938f46",
+          "calls": 6,
+          "triangles": 11910,
+          "bytes": 14958
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "cheoksa-north-rock",
+      "asset": "cheoksa-north-rock.glb",
+      "title": "척사 북쪽 노출 암반",
+      "family": "coast",
+      "sha256": "5d7560f54fa62149a0e0dc4f669a13dbe57bbab263c79438d1c92c5acf8c8e42",
+      "geometry": {
+        "dimensions": [
+          0.01839752495288849,
+          0.010700927581638098,
+          0.020303865894675255
+        ],
+        "triangles": 11746,
+        "meshes": 4
+      },
+      "views": {
+        "day": {
+          "file": "cheoksa-north-rock-day.jpg",
+          "sha256": "fac79a5d14f41507aee52e5ce6962e0e53d8b360ff667b14a34317937434a87b",
+          "calls": 6,
+          "triangles": 12812,
+          "bytes": 17175
+        },
+        "night": {
+          "file": "cheoksa-north-rock-night.jpg",
+          "sha256": "6f5727ba8592c1e861d531223f521076815891ac75309f7e2ba24901db86f1e5",
+          "calls": 6,
+          "triangles": 12812,
+          "bytes": 18101
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gampo-yongoreum-plaza",
+      "asset": "gampo-yongoreum-plaza.glb",
+      "title": "감포 용오름광장",
+      "family": "coast",
+      "sha256": "f2975c30e44c6260d2e4e296a7c7ac3260a71fdb03fea604bd86d2fb1d408335",
+      "geometry": {
+        "dimensions": [
+          0.06681206077337265,
+          0.002475071858498268,
+          0.0947670266032219
+        ],
+        "triangles": 10757,
+        "meshes": 6
+      },
+      "views": {
+        "day": {
+          "file": "gampo-yongoreum-plaza-day.jpg",
+          "sha256": "814473e3aff1d5fcf8fcc149edab2de3fbb40fa381c4a960eaf259152b9e5e5f",
+          "calls": 8,
+          "triangles": 11823,
+          "bytes": 13246
+        },
+        "night": {
+          "file": "gampo-yongoreum-plaza-night.jpg",
+          "sha256": "30c90f1f1d2e7c00370d9a4c2c036adf19cb008513d0448b09c70d38ccd5a72f",
+          "calls": 8,
+          "triangles": 11823,
+          "bytes": 15305
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "najeong-campgrounds-city",
+      "asset": "najeong-campgrounds-city.glb",
+      "title": "나정 오토캠핑장부지",
+      "family": "coast",
+      "sha256": "39ee5cd3ceb37a08b45f0023d837ddffbee38492ed0098514c16850d26fa03df",
+      "geometry": {
+        "dimensions": [
+          0.02632917842795024,
+          0.0024263917213195804,
+          0.20718992455143326
+        ],
+        "triangles": 8510,
+        "meshes": 19
+      },
+      "views": {
+        "day": {
+          "file": "najeong-campgrounds-city-day.jpg",
+          "sha256": "4aa9c3f478651a5dc524530bb3d9a437cadfbe69383119d30419a9074a433595",
+          "calls": 21,
+          "triangles": 9576,
+          "bytes": 13073
+        },
+        "night": {
+          "file": "najeong-campgrounds-city-night.jpg",
+          "sha256": "338582edf6ca3fb5f7824fe97c4490009d40d1975699b0bd303676b416d06a4c",
+          "calls": 21,
+          "triangles": 9576,
+          "bytes": 15230
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "najeong-camp-info-exterior-city",
+      "asset": "najeong-camp-info-exterior-city.glb",
+      "title": "나정 캠핑장 안내실",
+      "family": "coast",
+      "sha256": "766ce75483a81bcb0c0352a76a19f8ae86aa89f7bc6094dda10ad854b991a893",
+      "geometry": {
+        "dimensions": [
+          0.0059920492826108784,
+          0.00302112594605629,
+          0.005344661931969696
+        ],
+        "triangles": 3432,
+        "meshes": 32
+      },
+      "views": {
+        "day": {
+          "file": "najeong-camp-info-exterior-city-day.jpg",
+          "sha256": "b842da468225f0cfb1c2af897c2323935ae98b2264ddf7d3930a10a9ce025013",
+          "calls": 34,
+          "triangles": 4498,
+          "bytes": 19042
+        },
+        "night": {
+          "file": "najeong-camp-info-exterior-city-night.jpg",
+          "sha256": "ffdc82db4c261001159b3330fa9cd04ac8cff128248c7caf729fec449eca4f46",
+          "calls": 34,
+          "triangles": 4498,
+          "bytes": 17650
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyerim-woodland",
+      "asset": "gyerim-woodland.glb",
+      "title": "계림",
+      "family": "landscape",
+      "sha256": "4647e27ef6c24392402cd9a7de421081100b2f3ecc7bff4a3344451e3b5d0e35",
+      "geometry": {
+        "dimensions": [
+          0.2853976180557516,
+          0.032803560729921216,
+          0.22154497784127763
+        ],
+        "triangles": 74165,
+        "meshes": 11
+      },
+      "views": {
+        "day": {
+          "file": "gyerim-woodland-day.jpg",
+          "sha256": "44b41a972f798af0c7056aca79f05d7c34875c01249dd6bd9770bf975ff96daf",
+          "calls": 13,
+          "triangles": 75231,
+          "bytes": 33190
+        },
+        "night": {
+          "file": "gyerim-woodland-night.jpg",
+          "sha256": "f9171f2ae533d77a55bb92979c1e2094b7d3d523b50661f98759bbbc1e034d9d",
+          "calls": 13,
+          "triangles": 75231,
+          "bytes": 19935
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bomun-mulneoul",
+      "asset": "bomun-mulneoul.glb",
+      "title": "보문호 물너울교",
+      "family": "landscape",
+      "sha256": "96e602b3903b3e92138cb6ffd7820cac89da239983cbc9d0b39138242f6f9dad",
+      "geometry": {
+        "dimensions": [
+          0.12345695000000045,
+          0.030690013999999988,
+          0.15607857000000003
+        ],
+        "triangles": 35122,
+        "meshes": 19
+      },
+      "views": {
+        "day": {
+          "file": "bomun-mulneoul-day.jpg",
+          "sha256": "c1b145621d7cddcc1a6f014391bd448bba2169b531a4396c1bb29eb1e060d24a",
+          "calls": 23,
+          "triangles": 36372,
+          "bytes": 13387
+        },
+        "night": {
+          "file": "bomun-mulneoul-night.jpg",
+          "sha256": "c0abf60eacd51e4e7ee9b567a15a9ab414aa007a58f8e419dfe36812f188b096",
+          "calls": 23,
+          "triangles": 36372,
+          "bytes": 15993
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bomun-pavilion-exterior",
+      "asset": "bomun-pavilion-exterior.glb",
+      "title": "보문정과 연못",
+      "family": "landscape",
+      "sha256": "02013ed11a18fdb88c4ddea38ae6d83eeb71a43ffa3b562f83472095987f8124",
+      "geometry": {
+        "dimensions": [
+          0.08800000460255042,
+          0.021664638349851856,
+          0.05423410675047524
+        ],
+        "triangles": 349416,
+        "meshes": 122
+      },
+      "views": {
+        "day": {
+          "file": "bomun-pavilion-exterior-day.jpg",
+          "sha256": "d61f7c63c75a29fa6f60e8eb5a5d859e20b6ec13a68ebe0a150d44d7e9c4454b",
+          "calls": 124,
+          "triangles": 350482,
+          "bytes": 27199
+        },
+        "night": {
+          "file": "bomun-pavilion-exterior-night.jpg",
+          "sha256": "2b6b3e524316f42f97e66024f9044995fecd89bb84d0141b5561e7ebfad46fab",
+          "calls": 124,
+          "triangles": 350482,
+          "bytes": 27120
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "east-historic-garden",
+      "asset": "east-historic-garden.glb",
+      "title": "동부사적지 꽃단지",
+      "family": "landscape",
+      "sha256": "1dfab74de804528a5e527e7e0d57020b0e5739f75df7383b8e990054a8cd8aaf",
+      "geometry": {
+        "dimensions": [
+          0.229005865752697,
+          0.006274552084505558,
+          0.28359073400497437
+        ],
+        "triangles": 1577410,
+        "meshes": 198
+      },
+      "views": {
+        "day": {
+          "file": "east-historic-garden-day.jpg",
+          "sha256": "0c9d96e2f536033a80ea4854a36872bd996c3c407b0776333d77fb42094d5b2a",
+          "calls": 200,
+          "triangles": 1578476,
+          "bytes": 17205
+        },
+        "night": {
+          "file": "east-historic-garden-night.jpg",
+          "sha256": "80d4a69510399425177a1876691b20ecace9248fecd54cf56661aa50d2bdbfd7",
+          "calls": 200,
+          "triangles": 1578476,
+          "bytes": 17297
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangseong-park-woodland",
+      "asset": "hwangseong-park-woodland.glb",
+      "title": "황성공원 솔숲",
+      "family": "landscape",
+      "sha256": "c5ecbf5724a4100df2ba87d70687411527f74fc1fe5212dbc807154341c8bfdc",
+      "geometry": {
+        "dimensions": [
+          0.29151015832644894,
+          0.03786184377291235,
+          0.2618816564380513
+        ],
+        "triangles": 3580262,
+        "meshes": 159
+      },
+      "views": {
+        "day": {
+          "file": "hwangseong-park-woodland-day.jpg",
+          "sha256": "76fa368d9b9099351e1d39384e8f1af1a083209031ba21bc68d1d99e15039ddb",
+          "calls": 161,
+          "triangles": 3581328,
+          "bytes": 28442
+        },
+        "night": {
+          "file": "hwangseong-park-woodland-night.jpg",
+          "sha256": "85d8c984e766974d0b74be2fb62329bef77b6110d6d1731a6aefead90cc7fa8b",
+          "calls": 161,
+          "triangles": 3581328,
+          "bytes": 23819
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "seocheon-left-bank",
+      "asset": "seocheon-left-bank.glb",
+      "title": "서천 흥무공원 앞 둔치",
+      "family": "landscape",
+      "sha256": "31c7557180489881e397b5366e0a579bda89c9359a117cd629d645069116ccc9",
+      "geometry": {
+        "dimensions": [
+          0.3645614832639694,
+          0.02628183038905263,
+          0.3455238789319992
+        ],
+        "triangles": 840031,
+        "meshes": 135
+      },
+      "views": {
+        "day": {
+          "file": "seocheon-left-bank-day.jpg",
+          "sha256": "0989f75c6d0433eb812dcc5d7e00ba32d5dc95618e0394aea286094f66591e36",
+          "calls": 137,
+          "triangles": 841097,
+          "bytes": 18162
+        },
+        "night": {
+          "file": "seocheon-left-bank-night.jpg",
+          "sha256": "81fde20c158453f057cee0a3152a9a26b580028dbc5c265422196d281503ad86",
+          "calls": 137,
+          "triangles": 841097,
+          "bytes": 19830
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bomun-woodland",
+      "asset": "bomun-woodland.glb",
+      "title": "보문호 서쪽 호반길",
+      "family": "landscape",
+      "sha256": "85ae91d9fca9927cbd80648a78caa189e2d132f638a7a1f31c32cfdea0bc3457",
+      "geometry": {
+        "dimensions": [
+          0.19933572112069786,
+          0.044840350372337134,
+          0.060433954145638236
+        ],
+        "triangles": 336180,
+        "meshes": 33
+      },
+      "views": {
+        "day": {
+          "file": "bomun-woodland-day.jpg",
+          "sha256": "92f54e1ce9ea17c1b84cef7675604153f44a2879437d5088b4789ec3e8558c8c",
+          "calls": 35,
+          "triangles": 337246,
+          "bytes": 16589
+        },
+        "night": {
+          "file": "bomun-woodland-night.jpg",
+          "sha256": "be21a6b1bc664aab431d09f3bb442c9c15ade0c88d3de3feffe4fb0eed35d887",
+          "calls": 35,
+          "triangles": 337246,
+          "bytes": 12817
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bomun-north-verge",
+      "asset": "bomun-north-verge.glb",
+      "title": "보문호 북안 수관과 잔풀",
+      "family": "landscape",
+      "sha256": "650138d74b9225d144a1a449a7948b2010ab53b1fad27b1f6521083de131fbac",
+      "geometry": {
+        "dimensions": [
+          0.03211510812673701,
+          0.013345190741624435,
+          0.05873108380482894
+        ],
+        "triangles": 146232,
+        "meshes": 12
+      },
+      "views": {
+        "day": {
+          "file": "bomun-north-verge-day.jpg",
+          "sha256": "cad57be0d86b2dd8b41a21b17d9b8d792c39243b1b0191a70b8773890111a1fd",
+          "calls": 14,
+          "triangles": 147298,
+          "bytes": 14984
+        },
+        "night": {
+          "file": "bomun-north-verge-night.jpg",
+          "sha256": "c5f1f242c361c0bbb7bc409f23e4c88940b196d85e32fe7fd5878ad16654fb3d",
+          "calls": 14,
+          "triangles": 147298,
+          "bytes": 13330
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bomun-north-shore",
+      "asset": "bomun-north-shore.glb",
+      "title": "보문호 북안 수면 연결",
+      "family": "landscape",
+      "sha256": "9286adf2d0704e0384753bd64125e14717ebe8a84c9e3067ba57cd49dfdbf274",
+      "geometry": {
+        "dimensions": [
+          0.23199999332427979,
+          0.012666992144659162,
+          0.14500000327825546
+        ],
+        "triangles": 62746,
+        "meshes": 1
+      },
+      "views": {
+        "day": {
+          "file": "bomun-north-shore-day.jpg",
+          "sha256": "f31b412e6073b2c276c4d024eee2edabb905cc106cdf7a8fb45c12cf194f0bef",
+          "calls": 3,
+          "triangles": 63812,
+          "bytes": 9402
+        },
+        "night": {
+          "file": "bomun-north-shore-night.jpg",
+          "sha256": "fc4d9a9e67e2f357cd4712ade6df5c4ff372f441b7e8fc6fcbb66cd52c2d59ee",
+          "calls": 3,
+          "triangles": 63812,
+          "bytes": 12460
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "danseok-hill-wood-edge",
+      "asset": "danseok-hill-wood-edge.glb",
+      "title": "화랑의 언덕 남쪽 초지",
+      "family": "landscape",
+      "sha256": "c90aa1e466e35336c7acd7e7eac49db631ec8173a9b87bc231f6bc1b913043ae",
+      "geometry": {
+        "dimensions": [
+          0.1545421384238974,
+          0.05425658021712221,
+          0.2939639336970279
+        ],
+        "triangles": 286268,
+        "meshes": 49
+      },
+      "views": {
+        "day": {
+          "file": "danseok-hill-wood-edge-day.jpg",
+          "sha256": "2ea2cdd39ea09b549c01ab62d2d7c12f88761b102512da68316c179ea46594b7",
+          "calls": 51,
+          "triangles": 287334,
+          "bytes": 8197
+        },
+        "night": {
+          "file": "danseok-hill-wood-edge-night.jpg",
+          "sha256": "2b43117c90056440aea119ca1765fad66b7f055558522b150d4c241ebe140b9e",
+          "calls": 51,
+          "triangles": 287334,
+          "bytes": 6077
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "bukcheon-flower-verge",
+      "asset": "bukcheon-flower-verge.glb",
+      "title": "북천 알천북로 꽃 비탈",
+      "family": "landscape",
+      "sha256": "6db88064ea2339c901d6d0b44fb0ebaca4472cf2b4fffc475fefaeee41d46eb7",
+      "geometry": {
+        "dimensions": [
+          0.1025273686755126,
+          0.003244771520664297,
+          0.047792733428067447
+        ],
+        "triangles": 2035988,
+        "meshes": 214
+      },
+      "views": {
+        "day": {
+          "file": "bukcheon-flower-verge-day.jpg",
+          "sha256": "a12484b206436d01bd502f2d89e86bb4a3c2d3c8010445c361dde22b48ecb4aa",
+          "calls": 216,
+          "triangles": 2037054,
+          "bytes": 21063
+        },
+        "night": {
+          "file": "bukcheon-flower-verge-night.jpg",
+          "sha256": "593b2f2cbe441d6319b62bdc8a3c89de0f9a05ad628839bac5526779fc43bb63",
+          "calls": 216,
+          "triangles": 2037054,
+          "bytes": 17255
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "toham-woody-slope",
+      "asset": "toham-woody-slope.glb",
+      "title": "조항산 수목경관숲",
+      "family": "landscape",
+      "sha256": "824cab2118d1199e0ab56527ad8328a2fefa26b9ecac6c121636b276085af7f5",
+      "geometry": {
+        "dimensions": [
+          0.04478599578598619,
+          0.01046704962573275,
+          0.027747731858466906
+        ],
+        "triangles": 628964,
+        "meshes": 98
+      },
+      "views": {
+        "day": {
+          "file": "toham-woody-slope-day.jpg",
+          "sha256": "f3b5864508e783265693f1bb99fb1ddffe8f3e6ef5de57905f7b97f7131780d2",
+          "calls": 100,
+          "triangles": 630030,
+          "bytes": 32585
+        },
+        "night": {
+          "file": "toham-woody-slope-night.jpg",
+          "sha256": "f654b8083d49441bef82afc369b01514321b4ab01028b7b251a957b710924a66",
+          "calls": 100,
+          "triangles": 630030,
+          "bytes": 19690
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gyeongju-world-park",
+      "asset": "gyeongju-world-park.glb",
+      "title": "경주월드",
+      "family": "rides",
+      "status": "not-rendered",
+      "error": "asset missing"
+    },
+    {
+      "id": "draken-mugunghwaho",
+      "asset": "draken-mugunghwaho.glb",
+      "title": "드라켄용 무궁화호",
+      "family": "rides",
+      "sha256": "a3d24a2c9ae92d310c6ca5405cdec41f14b299d1ac943e295a7fda33e29ef782",
+      "geometry": {
+        "dimensions": [
+          3.18395996,
+          5.302932742,
+          23.571289
+        ],
+        "triangles": 74930,
+        "meshes": 125
+      },
+      "views": {
+        "day": {
+          "file": "draken-mugunghwaho-day.jpg",
+          "sha256": "1dfda20a4676f47ce0f43175f080a56ca58407a99b7719520e56459ab7b258ba",
+          "calls": 137,
+          "triangles": 76712,
+          "bytes": 31686
+        },
+        "night": {
+          "file": "draken-mugunghwaho-night.jpg",
+          "sha256": "9c3867e1de5594c4b93fd22d875b1db5b4dcf0cb8ba211097b91c135886db4d7",
+          "calls": 137,
+          "triangles": 76712,
+          "bytes": 28269
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "ktx-sancheon-power",
+      "asset": "ktx-sancheon-power.glb",
+      "title": "KTX-산천 동력차",
+      "family": "rides",
+      "sha256": "f6bf5a0a6b585376f5b0dc4585760ea29a8541f5010304ac3d89799c4f48ef2d",
+      "geometry": {
+        "dimensions": [
+          2.8380000591278076,
+          4.883000154048204,
+          22.750000193715096
+        ],
+        "triangles": 8558,
+        "meshes": 158
+      },
+      "views": {
+        "day": {
+          "file": "ktx-sancheon-power-day.jpg",
+          "sha256": "386e77db612646d392f22a44851ac8dda6d44d4432214c24193f63a88c8b106b",
+          "calls": 160,
+          "triangles": 9624,
+          "bytes": 23505
+        },
+        "night": {
+          "file": "ktx-sancheon-power-night.jpg",
+          "sha256": "c0f6bf47a244312179dc9b2ca68343419ba742d0ea5eb860932c8d105aff9ee4",
+          "calls": 160,
+          "triangles": 9624,
+          "bytes": 18010
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "ktx-sancheon-coach",
+      "asset": "ktx-sancheon-coach.glb",
+      "title": "KTX-산천 객차",
+      "family": "rides",
+      "sha256": "6ee08ec503aa445611bb6bc6372b74aae9e040efdbdc7cfc360a8bcc1617e5aa",
+      "geometry": {
+        "dimensions": [
+          2.8380000591278076,
+          4.237500018905848,
+          19.25000038743019
+        ],
+        "triangles": 8002,
+        "meshes": 161
+      },
+      "views": {
+        "day": {
+          "file": "ktx-sancheon-coach-day.jpg",
+          "sha256": "35f56fff0f570177897e358e22aa731c8aed81e023f3b02fa40c9844a9ffe785",
+          "calls": 163,
+          "triangles": 9068,
+          "bytes": 28267
+        },
+        "night": {
+          "file": "ktx-sancheon-coach-night.jpg",
+          "sha256": "a7d3f3fa77fa4c3eebabdd575fac85352483583c53dad92ad909df243fee5627",
+          "calls": 163,
+          "triangles": 9068,
+          "bytes": 23458
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "museum-art",
+      "asset": "gyeongju-museum-exterior.glb",
+      "title": "국립경주박물관 · 미술관",
+      "family": "civic",
+      "sha256": "166627ff3ec614e5ceb484a9a7591b1e20c584deaf39e148f8b54bf49303bd72",
+      "geometry": {
+        "dimensions": [
+          0.04395395400360913,
+          0.011080025259001244,
+          0.06355015571077954
+        ],
+        "triangles": 8686,
+        "meshes": 22
+      },
+      "views": {
+        "day": {
+          "file": "museum-art-day.jpg",
+          "sha256": "bcd247dd085b245d626aa3a72cd4784554210a09dc1663dc3b53335a9e55c1c5",
+          "calls": 24,
+          "triangles": 9752,
+          "bytes": 19917
+        },
+        "night": {
+          "file": "museum-art-night.jpg",
+          "sha256": "9c92fcb4d2077e594f780eaac6ab45eb5206c2f2f7ffb289a1279cea7e9718ba",
+          "calls": 24,
+          "triangles": 9752,
+          "bytes": 18482
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "museum-historic",
+      "asset": "gyeongju-museum-exterior.glb",
+      "title": "국립경주박물관 · 신라역사관",
+      "family": "civic",
+      "sha256": "166627ff3ec614e5ceb484a9a7591b1e20c584deaf39e148f8b54bf49303bd72",
+      "geometry": {
+        "dimensions": [
+          0.07205433122972016,
+          0.014900021313001027,
+          0.06681511216717662
+        ],
+        "triangles": 9856,
+        "meshes": 20
+      },
+      "views": {
+        "day": {
+          "file": "museum-historic-day.jpg",
+          "sha256": "f3446e783e0a84a87c8816b3107b2b0b840dfce6ceb775dba903cc59465a0b34",
+          "calls": 22,
+          "triangles": 10922,
+          "bytes": 21133
+        },
+        "night": {
+          "file": "museum-historic-night.jpg",
+          "sha256": "2ee509fe7b1f13cf5e264dde13d0e25a05e15fa52bc97e05c2213ad19cc7a23c",
+          "calls": 22,
+          "triangles": 10922,
+          "bytes": 23970
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "museum-special",
+      "asset": "gyeongju-museum-exterior.glb",
+      "title": "국립경주박물관 · 특별전시관",
+      "family": "civic",
+      "sha256": "166627ff3ec614e5ceb484a9a7591b1e20c584deaf39e148f8b54bf49303bd72",
+      "geometry": {
+        "dimensions": [
+          0.031960065064835064,
+          0.008010019701500962,
+          0.046246741163713856
+        ],
+        "triangles": 8100,
+        "meshes": 17
+      },
+      "views": {
+        "day": {
+          "file": "museum-special-day.jpg",
+          "sha256": "9b7b9cc5a8d279e76bbd4acf2fafdbbd55187768e25e662225b1fd8aff59efca",
+          "calls": 19,
+          "triangles": 9166,
+          "bytes": 20600
+        },
+        "night": {
+          "file": "museum-special-night.jpg",
+          "sha256": "6375a277ab80de37ab18fc3659970bedcdc0492712a1634d14c5d59c2231927a",
+          "calls": 19,
+          "triangles": 9166,
+          "bytes": 20192
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "museum-wolji",
+      "asset": "gyeongju-museum-exterior.glb",
+      "title": "국립경주박물관 · 월지관",
+      "family": "civic",
+      "sha256": "166627ff3ec614e5ceb484a9a7591b1e20c584deaf39e148f8b54bf49303bd72",
+      "geometry": {
+        "dimensions": [
+          0.02348374063289782,
+          0.008330013694500663,
+          0.05700311735027119
+        ],
+        "triangles": 9012,
+        "meshes": 17
+      },
+      "views": {
+        "day": {
+          "file": "museum-wolji-day.jpg",
+          "sha256": "6e8eddb6e8e8b0aadead2f621942b34df83c4c35d25bc34460c5e129f39e1015",
+          "calls": 19,
+          "triangles": 10078,
+          "bytes": 21001
+        },
+        "night": {
+          "file": "museum-wolji-night.jpg",
+          "sha256": "82e65ca5d3974ed93616752adba6f6bccb77df988f7713a940b24a0c106a0920",
+          "calls": 19,
+          "triangles": 10078,
+          "bytes": 20781
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "gabae-hyangju",
+      "asset": "hwangridan-streetfronts.glb",
+      "title": "가배향주",
+      "family": "street",
+      "sha256": "4b5856d7d8d491efa4d19da7d1cb08867726421c2cd8afec313b501ff69bc2b8",
+      "geometry": {
+        "dimensions": [
+          0.009762449018017288,
+          0.0037890169084508346,
+          0.013660049076160141
+        ],
+        "triangles": 8788,
+        "meshes": 26
+      },
+      "views": {
+        "day": {
+          "file": "gabae-hyangju-day.jpg",
+          "sha256": "c93a92786cdcc730529b9a2cf399a85654b326dc80117f4b1b271d95bba7bb4c",
+          "calls": 28,
+          "triangles": 9854,
+          "bytes": 15370
+        },
+        "night": {
+          "file": "gabae-hyangju-night.jpg",
+          "sha256": "afac05d1ec8dd265e9fed53af98b324823ce2e1759c7a5f35ba5d7061949c12a",
+          "calls": 28,
+          "triangles": 9854,
+          "bytes": 16252
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "olivee",
+      "asset": "hwangridan-streetfronts.glb",
+      "title": "올리브",
+      "family": "street",
+      "sha256": "4b5856d7d8d491efa4d19da7d1cb08867726421c2cd8afec313b501ff69bc2b8",
+      "geometry": {
+        "dimensions": [
+          0.00985922042615267,
+          0.004885086303254307,
+          0.013260993310962976
+        ],
+        "triangles": 15248,
+        "meshes": 46
+      },
+      "views": {
+        "day": {
+          "file": "olivee-day.jpg",
+          "sha256": "04ea3c60a8a8147b6c9e62c43032ef2938fb0fd0153c22409d253177810bc952",
+          "calls": 48,
+          "triangles": 16314,
+          "bytes": 28585
+        },
+        "night": {
+          "file": "olivee-night.jpg",
+          "sha256": "b45a94477eb8c1174f2a3d92ba38e61f3d3f223b6bc2feb0995fed8b02f94804",
+          "calls": 48,
+          "triangles": 16314,
+          "bytes": 24246
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "no-words",
+      "asset": "hwangridan-streetfronts.glb",
+      "title": "노워즈",
+      "family": "street",
+      "sha256": "4b5856d7d8d491efa4d19da7d1cb08867726421c2cd8afec313b501ff69bc2b8",
+      "geometry": {
+        "dimensions": [
+          0.009932571486239689,
+          0.006389969188498448,
+          0.011737372041787264
+        ],
+        "triangles": 18200,
+        "meshes": 28
+      },
+      "views": {
+        "day": {
+          "file": "no-words-day.jpg",
+          "sha256": "19d3c5d6a32cb19910cf81c6e781b6ede69ebce4cc62d0532042fdbf0bdf7fd7",
+          "calls": 30,
+          "triangles": 19266,
+          "bytes": 11259
+        },
+        "night": {
+          "file": "no-words-night.jpg",
+          "sha256": "8f8a0282376c5dbd66d85180ed2a71e1435ee85951b70d8b4acc73de8997eed8",
+          "calls": 30,
+          "triangles": 19266,
+          "bytes": 13882
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangnam-jutaek",
+      "asset": "hwangridan-streetfronts.glb",
+      "title": "황남주택",
+      "family": "street",
+      "sha256": "4b5856d7d8d491efa4d19da7d1cb08867726421c2cd8afec313b501ff69bc2b8",
+      "geometry": {
+        "dimensions": [
+          0.014914737396738043,
+          0.004714920284746002,
+          0.011954536939910776
+        ],
+        "triangles": 20900,
+        "meshes": 47
+      },
+      "views": {
+        "day": {
+          "file": "hwangnam-jutaek-day.jpg",
+          "sha256": "fd7a32d429b087e980c0f5fb3282cfc134943a20b21e094ccd1c55452d64c694",
+          "calls": 49,
+          "triangles": 21966,
+          "bytes": 36011
+        },
+        "night": {
+          "file": "hwangnam-jutaek-night.jpg",
+          "sha256": "b606edd88b6e7e6f96ce4afa082266417df25f85b594651bb57b72b93d72d6a9",
+          "calls": 49,
+          "triangles": 21966,
+          "bytes": 33730
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "hwangnam-toad",
+      "asset": "hwangridan-streetfronts.glb",
+      "title": "황남 두꺼비식당",
+      "family": "street",
+      "sha256": "4b5856d7d8d491efa4d19da7d1cb08867726421c2cd8afec313b501ff69bc2b8",
+      "geometry": {
+        "dimensions": [
+          0.008554905725714435,
+          0.005034988650749417,
+          0.00880878325974166
+        ],
+        "triangles": 21976,
+        "meshes": 44
+      },
+      "views": {
+        "day": {
+          "file": "hwangnam-toad-day.jpg",
+          "sha256": "1ce71d9a718721aaaa2978b45cc4563b63881e66589f4b3869bb15c3ed1feaa4",
+          "calls": 46,
+          "triangles": 23042,
+          "bytes": 27528
+        },
+        "night": {
+          "file": "hwangnam-toad-night.jpg",
+          "sha256": "2135f224ecb2d4e918ac1aa3d9439d9d57c7b9d45a493280dc7333caed72a0bc",
+          "calls": 46,
+          "triangles": 23042,
+          "bytes": 26149
+        }
+      },
+      "status": "rendered"
+    },
+    {
+      "id": "daereungwon-stonewall-city",
+      "asset": "daereungwon-stonewall-city.glb",
+      "title": "대릉원 서쪽 돌담",
+      "family": "heritage",
+      "sha256": "1ca535f1e051e647ef47e400d80de824cce93f23314fbec1c453e620b8e34edf",
+      "geometry": {
+        "dimensions": [
+          0.2428283688,
+          0.009909301992999997,
+          0.27727127119999995
+        ],
+        "triangles": 198586,
+        "meshes": 17
+      },
+      "views": {
+        "day": {
+          "file": "daereungwon-stonewall-city-day.jpg",
+          "sha256": "097af8ccb2b75bf1a63dfc6697fa56c8ace4f839aee435a26db55cf4ecc0cb92",
+          "calls": 19,
+          "triangles": 199652,
+          "bytes": 8461
+        },
+        "night": {
+          "file": "daereungwon-stonewall-city-night.jpg",
+          "sha256": "73c074d915caaa57d0135bd7a8d18b4322f17399f1d22c0c2b452ef85ae7c9c3",
+          "calls": 19,
+          "triangles": 199652,
+          "bytes": 8598
+        }
+      },
+      "status": "rendered"
+    }
+  ]
+}

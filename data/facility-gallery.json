@@ -1,0 +1,998 @@
+[
+  {
+    "id": "geunhwa-middle-exterior",
+    "asset": "geunhwa-middle-exterior.glb",
+    "title": "근화여자중학교",
+    "family": "education",
+    "direction": [
+      1.0,
+      0.5,
+      1.34
+    ]
+  },
+  {
+    "id": "hwangseong-elementary-exterior",
+    "asset": "hwangseong-elementary-exterior.glb",
+    "title": "황성초등학교",
+    "family": "education",
+    "direction": [
+      0.77,
+      0.63,
+      1.35
+    ]
+  },
+  {
+    "id": "bulguk-kindergarten-exterior",
+    "asset": "bulguk-kindergarten-exterior.glb",
+    "title": "불국유치원",
+    "family": "education",
+    "direction": [
+      -0.9,
+      0.54,
+      1.3
+    ]
+  },
+  {
+    "id": "premium-dance-building",
+    "asset": "premium-dance-building.glb",
+    "title": "프리미엄댄스학원",
+    "family": "education",
+    "direction": [
+      0.95,
+      0.5,
+      1.32
+    ]
+  },
+  {
+    "id": "gyeongju-museum-exterior",
+    "asset": "gyeongju-museum-exterior.glb",
+    "title": "국립경주박물관",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-station-exterior",
+    "asset": "gyeongju-station-exterior.glb",
+    "title": "경주역",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-arts-center-exterior",
+    "asset": "gyeongju-arts-center-exterior.glb",
+    "title": "경주예술의전당",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-cityhall-exterior",
+    "asset": "gyeongju-cityhall-exterior.glb",
+    "title": "경주시청",
+    "family": "civic"
+  },
+  {
+    "id": "hwarang-village-hall",
+    "asset": "hwarang-village-hall-grade.glb",
+    "title": "화랑마을 화랑전시관 · 본관과 누각",
+    "family": "civic",
+    "nodes": "^Hwarang_(StoneCurve|StoneCourse|Parapet|Facade|RoofDeck|Annex|UpperWing|RoofGarden|RoofWing|TerracePavilion|Entry_)",
+    "direction": [
+      -0.95,
+      0.58,
+      1.26
+    ]
+  },
+  {
+    "id": "old-gyeongju-station-exterior",
+    "asset": "old-gyeongju-station-exterior.glb",
+    "title": "경주문화관1918",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-civic-stadium-exterior",
+    "asset": "gyeongju-civic-stadium-exterior.glb",
+    "title": "경주시민운동장",
+    "family": "civic"
+  },
+  {
+    "id": "bomun-donggungwon-exterior",
+    "asset": "bomun-donggungwon-exterior.glb",
+    "title": "경주동궁원 식물원",
+    "family": "civic"
+  },
+  {
+    "id": "bomun-stage-exterior",
+    "asset": "bomun-stage-exterior.glb",
+    "title": "보문호수상공연장",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-tower-city",
+    "asset": "gyeongju-tower-city.glb",
+    "title": "경주타워",
+    "family": "civic"
+  },
+  {
+    "id": "solgeo-museum-exterior",
+    "asset": "solgeo-museum-exterior.glb",
+    "title": "솔거미술관",
+    "family": "civic"
+  },
+  {
+    "id": "hwangnyong-history-center",
+    "asset": "hwangnyong-history-center.glb",
+    "title": "황룡사 역사문화관",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-bus-terminals-exterior",
+    "asset": "gyeongju-bus-terminals-exterior.glb",
+    "title": "경주 고속·시외버스터미널",
+    "family": "civic",
+    "direction": [
+      -0.65,
+      0.65,
+      1.35
+    ]
+  },
+  {
+    "id": "gyeongju-hico-exterior",
+    "asset": "gyeongju-hico-exterior.glb",
+    "title": "경주화백컨벤션센터",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-city-library-exterior",
+    "asset": "gyeongju-city-library-exterior.glb",
+    "title": "경주시립도서관",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-post-office-exterior",
+    "asset": "gyeongju-post-office-exterior.glb",
+    "title": "경주우체국",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-jungdo-tower-exterior",
+    "asset": "gyeongju-jungdo-tower-exterior.glb",
+    "title": "황룡원 중도타워",
+    "family": "civic"
+  },
+  {
+    "id": "silla-science-museum-exterior-city",
+    "asset": "silla-science-museum-exterior-city.glb",
+    "title": "신라역사과학관",
+    "family": "civic"
+  },
+  {
+    "id": "sorabol-cultural-hall-exterior",
+    "asset": "sorabol-cultural-hall-exterior.glb",
+    "title": "서라벌문화회관",
+    "family": "civic"
+  },
+  {
+    "id": "hwangnam-civic-exterior-city",
+    "asset": "hwangnam-civic-exterior-city.glb",
+    "title": "황남동행정복지센터",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-lifelong-family-exterior-city",
+    "asset": "gyeongju-lifelong-family-exterior-city.glb",
+    "title": "경주시평생학습가족관",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-birdpark-exterior-city",
+    "asset": "gyeongju-birdpark-exterior-city.glb",
+    "title": "경주 버드파크",
+    "family": "civic"
+  },
+  {
+    "id": "wise-centennial-exterior-city",
+    "asset": "wise-centennial-exterior-city.glb",
+    "title": "동국대 WISE 100주년기념관",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-sports-center-exterior-city",
+    "asset": "gyeongju-sports-center-exterior-city.glb",
+    "title": "경주국민체육센터",
+    "family": "civic"
+  },
+  {
+    "id": "songhwa-library-exterior-city",
+    "asset": "songhwa-library-exterior-city.glb",
+    "title": "송화도서관",
+    "family": "civic"
+  },
+  {
+    "id": "sannae-office",
+    "asset": "sannae-office.glb",
+    "title": "산내면행정복지센터",
+    "family": "civic"
+  },
+  {
+    "id": "angang-office",
+    "asset": "angang-office.glb",
+    "title": "북경주행정복지센터",
+    "family": "civic"
+  },
+  {
+    "id": "yangnam-residents-hall-exterior-city",
+    "asset": "yangnam-residents-hall-exterior-city.glb",
+    "title": "양남면주민회관",
+    "family": "civic"
+  },
+  {
+    "id": "gampo-office",
+    "asset": "gampo-office.glb",
+    "title": "감포읍행정복지센터",
+    "family": "civic"
+  },
+  {
+    "id": "cheonbuk-community-exterior-city",
+    "asset": "cheonbuk-community-exterior-city.glb",
+    "title": "천북면주민자치센터",
+    "family": "civic"
+  },
+  {
+    "id": "wooyang-museum-exterior",
+    "asset": "wooyang-museum-exterior.glb",
+    "title": "우양미술관",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-seo-toll",
+    "asset": "gyeongju-seo-toll.glb",
+    "title": "서경주 톨게이트",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-dong-toll",
+    "asset": "gyeongju-dong-toll.glb",
+    "title": "동경주 톨게이트",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-nam-toll",
+    "asset": "gyeongju-nam-toll.glb",
+    "title": "남경주 톨게이트",
+    "family": "civic"
+  },
+  {
+    "id": "gyeongju-toll",
+    "asset": "gyeongju-toll.glb",
+    "title": "경주 톨게이트",
+    "family": "civic"
+  },
+  {
+    "id": "cheomseongdae",
+    "asset": "cheomseongdae.glb",
+    "title": "첨성대",
+    "family": "heritage"
+  },
+  {
+    "id": "woljeonggyo",
+    "asset": "woljeonggyo.glb",
+    "title": "월정교",
+    "family": "heritage"
+  },
+  {
+    "id": "silla-great-bell-city",
+    "asset": "silla-great-bell-city.glb",
+    "title": "신라대종 종각",
+    "family": "heritage"
+  },
+  {
+    "id": "donggung-wolji",
+    "asset": "donggung-wolji.glb",
+    "title": "동궁과 월지",
+    "family": "heritage"
+  },
+  {
+    "id": "bunhwangsa",
+    "asset": "bunhwangsa.glb",
+    "title": "분황사",
+    "family": "heritage"
+  },
+  {
+    "id": "daereungwon-exterior",
+    "asset": "daereungwon-exterior.glb",
+    "title": "대릉원",
+    "family": "heritage"
+  },
+  {
+    "id": "seokguram-exterior",
+    "asset": "seokguram-exterior.glb",
+    "title": "석굴암 목조 보호각",
+    "family": "heritage"
+  },
+  {
+    "id": "yangdong-gwangajeong",
+    "asset": "yangdong-gwangajeong.glb",
+    "title": "양동마을 관가정",
+    "family": "heritage"
+  },
+  {
+    "id": "gameunsa-pagodas",
+    "asset": "gameunsa-pagodas.glb",
+    "title": "감은사지 동·서 탑",
+    "family": "heritage"
+  },
+  {
+    "id": "bonghwangdae-exterior",
+    "asset": "bonghwangdae-exterior.glb",
+    "title": "노동리 봉황대",
+    "family": "heritage"
+  },
+  {
+    "id": "wolseong-seokbinggo-exterior-city",
+    "asset": "wolseong-seokbinggo-exterior-city.glb",
+    "title": "경주 석빙고",
+    "family": "heritage"
+  },
+  {
+    "id": "gyochon-choi-exterior",
+    "asset": "gyochon-choi-exterior.glb",
+    "title": "교촌 최부자댁",
+    "family": "heritage"
+  },
+  {
+    "id": "oreung-exterior",
+    "asset": "oreung-exterior.glb",
+    "title": "경주 오릉",
+    "family": "heritage"
+  },
+  {
+    "id": "hwangnyong-ruins-exterior",
+    "asset": "hwangnyong-ruins-exterior.glb",
+    "title": "황룡사지 목탑지·중금당지",
+    "family": "heritage"
+  },
+  {
+    "id": "tongiljeon-exterior",
+    "asset": "tongiljeon-exterior.glb",
+    "title": "경주 통일전",
+    "family": "heritage"
+  },
+  {
+    "id": "gyeongju-eupseong-exterior",
+    "asset": "gyeongju-eupseong-exterior.glb",
+    "title": "경주읍성 향일문",
+    "family": "heritage"
+  },
+  {
+    "id": "nawon-five-story-pagoda",
+    "asset": "nawon-five-story-pagoda.glb",
+    "title": "나원리 오층석탑",
+    "family": "heritage"
+  },
+  {
+    "id": "samneung-exterior",
+    "asset": "samneung-exterior.glb",
+    "title": "배동 삼릉",
+    "family": "heritage"
+  },
+  {
+    "id": "igyeondae-pavilion-exterior-city",
+    "asset": "igyeondae-pavilion-exterior-city.glb",
+    "title": "이견대 누각",
+    "family": "heritage"
+  },
+  {
+    "id": "muyeol-royal-tomb-exterior",
+    "asset": "muyeol-royal-tomb-exterior.glb",
+    "title": "태종무열왕릉",
+    "family": "heritage"
+  },
+  {
+    "id": "geumjangdae-pavilion-exterior-city",
+    "asset": "geumjangdae-pavilion-exterior-city.glb",
+    "title": "금장대 누각",
+    "family": "heritage"
+  },
+  {
+    "id": "gyeongju-sungdeokjeon-exterior",
+    "asset": "gyeongju-sungdeokjeon-exterior.glb",
+    "title": "숭덕전 본전",
+    "family": "heritage"
+  },
+  {
+    "id": "hyanggyo-daeseongjeon-exterior",
+    "asset": "hyanggyo-daeseongjeon-exterior.glb",
+    "title": "경주향교 대성전",
+    "family": "heritage"
+  },
+  {
+    "id": "gyeongju-oksan-seowon-exterior",
+    "asset": "gyeongju-oksan-seowon-exterior.glb",
+    "title": "옥산서원 역락문·무변루",
+    "family": "heritage"
+  },
+  {
+    "id": "janghang-west-pagoda",
+    "asset": "janghang-west-pagoda.glb",
+    "title": "장항리사지 서 오층석탑",
+    "family": "heritage"
+  },
+  {
+    "id": "kim-yusin-tomb-exterior",
+    "asset": "kim-yusin-tomb-exterior.glb",
+    "title": "김유신묘",
+    "family": "heritage"
+  },
+  {
+    "id": "cheongun-pagodas",
+    "asset": "cheongun-pagodas.glb",
+    "title": "천군동 동·서 탑",
+    "family": "heritage"
+  },
+  {
+    "id": "yongjang-pagoda",
+    "asset": "yongjang-pagoda.glb",
+    "title": "용장사곡 삼층석탑",
+    "family": "heritage"
+  },
+  {
+    "id": "hyangdan-gate",
+    "asset": "hyangdan-gate.glb",
+    "title": "양동 향단 외측 대문",
+    "family": "heritage"
+  },
+  {
+    "id": "wonseong-tomb",
+    "asset": "wonseong-tomb.glb",
+    "title": "외동 원성왕릉",
+    "family": "heritage"
+  },
+  {
+    "id": "bulguksa",
+    "asset": "bulguksa.glb",
+    "title": "불국사",
+    "family": "heritage"
+  },
+  {
+    "id": "gyeongju-central-market-city",
+    "asset": "gyeongju-central-market-city.glb",
+    "title": "경주 중앙시장",
+    "family": "street",
+    "direction": [
+      -0.21,
+      0.35,
+      -1.0
+    ]
+  },
+  {
+    "id": "gampo-public-market-exterior-city",
+    "asset": "gampo-public-market-exterior-city.glb",
+    "title": "감포공설시장",
+    "family": "street",
+    "direction": [
+      0.94,
+      0.26,
+      -0.33
+    ]
+  },
+  {
+    "id": "seongdong-market-entrance",
+    "asset": "seongdong-market-entrance.glb",
+    "title": "성동시장 서편 입구",
+    "family": "street"
+  },
+  {
+    "id": "hwangnam-bread-main-exterior",
+    "asset": "hwangnam-bread-main-exterior.glb",
+    "title": "황남빵 본점",
+    "family": "street"
+  },
+  {
+    "id": "hwangnam-sand-storefront",
+    "asset": "hwangnam-sand-storefront.glb",
+    "title": "황남샌드",
+    "family": "street"
+  },
+  {
+    "id": "ryomi-hanok-front",
+    "asset": "ryomi-hanok-front.glb",
+    "title": "황리단길 료미",
+    "family": "street"
+  },
+  {
+    "id": "oedong-market-exterior-city",
+    "asset": "oedong-market-exterior-city.glb",
+    "title": "외동공설시장",
+    "family": "street"
+  },
+  {
+    "id": "misil-cafe-frontage",
+    "asset": "misil-cafe-frontage.glb",
+    "title": "카페 미실",
+    "family": "street"
+  },
+  {
+    "id": "munhwa-stationery-frontage",
+    "asset": "munhwa-stationery-frontage.glb",
+    "title": "문화문구",
+    "family": "street"
+  },
+  {
+    "id": "gampo-barada-frontage",
+    "asset": "gampo-barada-frontage.glb",
+    "title": "감포항 바라다",
+    "family": "street"
+  },
+  {
+    "id": "gyeongju-sipwonppang-frontage",
+    "asset": "gyeongju-sipwonppang-frontage.glb",
+    "title": "경주 황금십원빵",
+    "family": "street"
+  },
+  {
+    "id": "hwangnam-jjondeugi-sign",
+    "asset": "hwangnam-jjondeugi-sign.glb",
+    "title": "황남쫀드기 외부 간판",
+    "family": "street"
+  },
+  {
+    "id": "hwangnamgwan",
+    "asset": "hwangnamgwan.glb",
+    "title": "황남관",
+    "family": "street"
+  },
+  {
+    "id": "hwangridan-center",
+    "asset": "hwangridan-center.glb",
+    "title": "황리단길 생활문화센터",
+    "family": "street"
+  },
+  {
+    "id": "gampo-south-breakwater-lighthouse-city",
+    "asset": "gampo-south-breakwater-lighthouse-city.glb",
+    "title": "감포항 남방파제등대",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "munmu-daewangam",
+    "asset": "munmu-daewangam.glb",
+    "title": "문무대왕릉 대왕암",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "gampo-yonggul-exterior-city",
+    "asset": "gampo-yonggul-exterior-city.glb",
+    "title": "전촌 용굴",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "yangnam-columnar-fan-city",
+    "asset": "yangnam-columnar-fan-city.glb",
+    "title": "양남 부채꼴 주상절리",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "songdaemal-lighthouse-exterior",
+    "asset": "songdaemal-lighthouse-exterior.glb",
+    "title": "송대말 구·신등대",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "oryu-pine-strips-city",
+    "asset": "oryu-pine-strips-city.glb",
+    "title": "오류고아라해변 해송",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "najeong-sand-fringe-city",
+    "asset": "najeong-sand-fringe-city.glb",
+    "title": "나정고운모래해변",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "jeonchon-pine-grove-city",
+    "asset": "jeonchon-pine-grove-city.glb",
+    "title": "전촌솔밭해변 해송",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "bonggil-landward-sandscape",
+    "asset": "bonggil-landward-sandscape.glb",
+    "title": "봉길대왕암해변 모래와 잔풀",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "gwanseong-pine-edge",
+    "asset": "gwanseong-pine-edge.glb",
+    "title": "관성솔밭해변",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "haseo-jinri-shingle",
+    "asset": "haseo-jinri-shingle.glb",
+    "title": "하서 진리해변 몽돌",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "jeonchon-outer-rock-exposure",
+    "asset": "jeonchon-outer-rock-exposure.glb",
+    "title": "전촌항 바깥 노출 암반",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "cheoksa-north-rock",
+    "asset": "cheoksa-north-rock.glb",
+    "title": "척사 북쪽 노출 암반",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "gampo-yongoreum-plaza",
+    "asset": "gampo-yongoreum-plaza.glb",
+    "title": "감포 용오름광장",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "najeong-campgrounds-city",
+    "asset": "najeong-campgrounds-city.glb",
+    "title": "나정 오토캠핑장부지",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "najeong-camp-info-exterior-city",
+    "asset": "najeong-camp-info-exterior-city.glb",
+    "title": "나정 캠핑장 안내실",
+    "family": "coast",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "gyerim-woodland",
+    "asset": "gyerim-woodland.glb",
+    "title": "계림",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "bomun-mulneoul",
+    "asset": "bomun-mulneoul.glb",
+    "title": "보문호 물너울교",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "bomun-pavilion-exterior",
+    "asset": "bomun-pavilion-exterior.glb",
+    "title": "보문정과 연못",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "east-historic-garden",
+    "asset": "east-historic-garden.glb",
+    "title": "동부사적지 꽃단지",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "hwangseong-park-woodland",
+    "asset": "hwangseong-park-woodland.glb",
+    "title": "황성공원 솔숲",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "seocheon-left-bank",
+    "asset": "seocheon-left-bank.glb",
+    "title": "서천 흥무공원 앞 둔치",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "bomun-woodland",
+    "asset": "bomun-woodland.glb",
+    "title": "보문호 서쪽 호반길",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "bomun-north-verge",
+    "asset": "bomun-north-verge.glb",
+    "title": "보문호 북안 수관과 잔풀",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "bomun-north-shore",
+    "asset": "bomun-north-shore.glb",
+    "title": "보문호 북안 수면 연결",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "danseok-hill-wood-edge",
+    "asset": "danseok-hill-wood-edge.glb",
+    "title": "화랑의 언덕 남쪽 초지",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "bukcheon-flower-verge",
+    "asset": "bukcheon-flower-verge.glb",
+    "title": "북천 알천북로 꽃 비탈",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "toham-woody-slope",
+    "asset": "toham-woody-slope.glb",
+    "title": "조항산 수목경관숲",
+    "family": "landscape",
+    "direction": [
+      0.95,
+      0.77,
+      1.33
+    ]
+  },
+  {
+    "id": "gyeongju-world-park",
+    "asset": "gyeongju-world-park.glb",
+    "title": "경주월드",
+    "family": "rides"
+  },
+  {
+    "id": "draken-mugunghwaho",
+    "asset": "draken-mugunghwaho.glb",
+    "title": "드라켄용 무궁화호",
+    "family": "rides"
+  },
+  {
+    "id": "ktx-sancheon-power",
+    "asset": "ktx-sancheon-power.glb",
+    "title": "KTX-산천 동력차",
+    "family": "rides"
+  },
+  {
+    "id": "ktx-sancheon-coach",
+    "asset": "ktx-sancheon-coach.glb",
+    "title": "KTX-산천 객차",
+    "family": "rides"
+  },
+  {
+    "id": "museum-art",
+    "title": "국립경주박물관 · 미술관",
+    "asset": "gyeongju-museum-exterior.glb",
+    "family": "civic",
+    "node": "^Museum_Art$",
+    "direction": [
+      0.88,
+      0.43,
+      1.26
+    ]
+  },
+  {
+    "id": "museum-historic",
+    "title": "국립경주박물관 · 신라역사관",
+    "asset": "gyeongju-museum-exterior.glb",
+    "family": "civic",
+    "node": "^Museum_Historic$",
+    "direction": [
+      0.88,
+      0.43,
+      1.26
+    ]
+  },
+  {
+    "id": "museum-special",
+    "title": "국립경주박물관 · 특별전시관",
+    "asset": "gyeongju-museum-exterior.glb",
+    "family": "civic",
+    "node": "^Museum_Special$",
+    "direction": [
+      0.88,
+      0.43,
+      1.26
+    ]
+  },
+  {
+    "id": "museum-wolji",
+    "title": "국립경주박물관 · 월지관",
+    "asset": "gyeongju-museum-exterior.glb",
+    "family": "civic",
+    "node": "^Museum_Wolji$",
+    "direction": [
+      0.88,
+      0.43,
+      1.26
+    ]
+  },
+  {
+    "id": "gabae-hyangju",
+    "title": "가배향주",
+    "asset": "hwangridan-streetfronts.glb",
+    "family": "street",
+    "node": "^shop_gabae-hyangju$",
+    "direction": [
+      -1,
+      0.42,
+      0.85
+    ]
+  },
+  {
+    "id": "olivee",
+    "title": "올리브",
+    "asset": "hwangridan-streetfronts.glb",
+    "family": "street",
+    "node": "^shop_olivee$",
+    "direction": [
+      1,
+      0.42,
+      0.85
+    ]
+  },
+  {
+    "id": "no-words",
+    "title": "노워즈",
+    "asset": "hwangridan-streetfronts.glb",
+    "family": "street",
+    "node": "^shop_no-words$",
+    "direction": [
+      1,
+      0.42,
+      0.85
+    ]
+  },
+  {
+    "id": "hwangnam-jutaek",
+    "title": "황남주택",
+    "asset": "hwangridan-streetfronts.glb",
+    "family": "street",
+    "node": "^shop_hwangnam-jutaek$",
+    "direction": [
+      -1,
+      0.42,
+      0.85
+    ]
+  },
+  {
+    "id": "hwangnam-toad",
+    "title": "황남 두꺼비식당",
+    "asset": "hwangridan-streetfronts.glb",
+    "family": "street",
+    "node": "^shop_hwangnam-toad$",
+    "direction": [
+      1,
+      0.42,
+      0.85
+    ]
+  },
+  {
+    "id": "daereungwon-stonewall-city",
+    "asset": "daereungwon-stonewall-city.glb",
+    "title": "대릉원 서쪽 돌담",
+    "family": "heritage",
+    "direction": [
+      -0.76,
+      0.42,
+      1.28
+    ]
+  }
+]

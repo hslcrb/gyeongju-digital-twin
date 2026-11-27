@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFile,access,readdir} from 'node:fs/promises';
+const root=new URL('../',import.meta.url),r=p=>readFile(new URL(p,root),'utf8');
+test('day/night editorial gallery accounts for every scoped asset and links real files',async()=>{
+ const manifest=JSON.parse(await r('data/facility-gallery.json'));
+ const report=JSON.parse(await r('data/facility-gallery-report.json'));
+ const doc=await r('docs/FACILITY-DAY-NIGHT-GALLERY.ko.md');
+ const rows=report.rows;
+ assert.equal(rows.length,manifest.length);
+ assert.deepEqual(rows.map(x=>x.id),manifest.map(x=>x.id));
+ const done=rows.filter(x=>x.status==='rendered');
+ assert.equal(done.length,report.confirmed);
+ assert.ok(done.length>=100);
+ for(const row of done){
+  assert.match(row.sha256,/^[a-f0-9]{64}$/);
+  assert.notEqual(row.views.day.sha256,row.views.night.sha256);
+  for(const v of [row.views.day,row.views.night])assert.ok(v.calls>=3&&v.bytes>3500);
+ }
+ for(const row of rows.filter(x=>x.status!=='rendered'))assert.ok(doc.includes(row.title),'missing coverage reason '+row.id);
+ assert.ok(doc.includes(String(done.length*2)+'컷'));
+ const sheets=await readdir(new URL('docs/renders/facility-atlas/',root));
+ for(const file of sheets){
+  assert.match(file,/^[a-z]+-\d\d\.webp$/);
+  const path='docs/renders/facility-atlas/'+file,b=await readFile(new URL(path,root));
+  assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');
+  assert.ok(doc.includes(path.slice(5)));
+ }
+ assert.ok(sheets.length>=34);
+ const paths=[...doc.matchAll(/\]\((renders\/[^()\s]+)\)/g)].map(x=>x[1]);
+ for(const path of new Set(paths))await access(new URL('docs/'+path,root));
+});
