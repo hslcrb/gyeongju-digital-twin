@@ -117,6 +117,29 @@ class UpdaterTest(unittest.TestCase):
         self.assertFalse((self.parent / ".chrome-observer-update.lock").exists())
         self.assertFalse(any(self.parent.glob(".chrome-observer-stage-*")))
 
+    def test_alarm_release_allows_only_the_exact_worker_and_permissions(self):
+        extras = [("chrome-observer/release-worker.js", b"worker"),
+                  ("chrome-observer/release-check.js", b"checker")]
+        flags = dict(permissions=["activeTab", "scripting", "alarms"],
+                     background={"service_worker": "release-worker.js", "type": "module"})
+        bundle = archive(manifest("1.3.0", **flags), extras)
+        self.assertEqual(updater.manifest_version(manifest("1.2.0")), (1, 2, 0))
+        self.assertIn("release-worker.js", updater.inspect_zip(bundle, (1, 3, 0)))
+        self.assertEqual(updater.run(self.path, True, MockReleases(bundle,[release("1.3.0", bundle)]))[1][0], (1, 3, 0))
+        self.assertEqual(updater.installed_version(self.path), (1, 3, 0))
+        for fields in [
+            {**flags, "permissions": flags["permissions"] + ["storage"]},
+            {**flags, "background": {"service_worker": "probe.js", "type": "module"}},
+            {**flags, "background": None},
+            {**flags, "host_permissions": ["https://api.github.com/*"]},
+        ]:
+            with self.assertRaises(updater.UpdateError):
+                updater.inspect_zip(archive(manifest("1.3.0", **fields), extras), (1, 3, 0))
+        with self.assertRaises(updater.UpdateError):
+            updater.inspect_zip(archive(manifest("1.3.0", **flags)), (1, 3, 0))
+        with self.assertRaises(updater.UpdateError):
+            updater.inspect_zip(archive(manifest("1.2.0", **flags), extras), (1, 2, 0))
+
     def test_no_reinstall_or_downgrade(self):
         package = archive()
         getter = MockReleases(package, [release("0.9.0", package), release("1.0.0", package)])

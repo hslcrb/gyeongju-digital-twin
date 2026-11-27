@@ -13,3 +13,6 @@ a{display:inline-block;margin-top:12px;color:inherit}
 #issue-status:empty{display:none}
 #submit-panel label,#submit-panel select{display:block;margin-bottom:7px}
 #submit-panel select{font:inherit;max-width:100%}
+
+#release-notice{margin-top:12px;padding-top:4px;border-top:1px solid currentColor}
+#release-notice a{margin:0 10px 0 0}

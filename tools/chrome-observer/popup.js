@@ -2,6 +2,7 @@ import {formatReport, isViewer} from './report.js';
 import {rememberIssue,restoreIssue,forgetIssue} from './issue-draft.js';
 import {viewerProbe} from './probe.js';
 import {captureViewer, screenshotName} from './capture.js';
+import {releaseLinks, STATUS_MESSAGE} from './release-check.js';
 
 const start = document.querySelector('#start');
 const capture = document.querySelector('#capture');
@@ -106,3 +107,16 @@ if (tab?.id !== undefined && tab.windowId !== undefined && isViewer(tab.url)) {
 } else {
   status.textContent = '경주 트윈(twin.gyeongju.rhee.life) 탭에서만 동작합니다.';
 }
+
+async function showReleaseNotice() {
+  try {
+    const status = await chrome.runtime.sendMessage({type: STATUS_MESSAGE});
+    const links = releaseLinks(status?.version, chrome.runtime.getManifest().version);
+    if (!links) return;
+    document.querySelector('#release-version').textContent = '새 버전 ' + links.version + '을 설치할 수 있습니다.';
+    document.querySelector('#release-zip').href = links.zip;
+    document.querySelector('#release-sha').href = links.sha256;
+    document.querySelector('#release-notice').hidden = false;
+  } catch { /* release discovery never affects measuring or capturing */ }
+}
+void showReleaseNotice();
