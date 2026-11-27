@@ -1,0 +1,40 @@
+{
+  "samples": 4,
+  "stages": {
+    "before": {
+      "draws": 2,
+      "triangles": 24,
+      "batchCount": 1,
+      "count": 0,
+      "asphalt": 0
+    },
+    "onRoad": {
+      "draws": 2,
+      "triangles": 24,
+      "batchCount": 1,
+      "count": 0,
+      "asphalt": 0
+    },
+    "press": {
+      "draws": 3,
+      "triangles": 2040,
+      "batchCount": 1,
+      "count": 16,
+      "asphalt": 0
+    },
+    "relax": {
+      "draws": 3,
+      "triangles": 2040,
+      "batchCount": 1,
+      "count": 16,
+      "asphalt": 0
+    },
+    "after": {
+      "draws": 2,
+      "triangles": 24,
+      "batchCount": 1,
+      "count": 0,
+      "asphalt": 0
+    }
+  }
+}

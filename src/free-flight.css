@@ -16,3 +16,22 @@
 #layout[data-quiet-view] #map:not([data-flight=active]) #hint{display:none}
 @media(max-width:690px){#quiet-view{top:.5rem;right:5.2rem}}
 @media(pointer:coarse){#quiet-view{right:.5rem}#badges{padding-right:3.2rem}}
+
+#walk-toggle{position:absolute;top:3.55rem;right:.9rem;width:auto;min-height:36px;font-size:.75rem;padding:.5rem .65rem;background:#172322ed}
+#walk-toggle:disabled{opacity:.55;cursor:default}
+#walk-toggle[aria-pressed=true]{color:#f8dc9c;border-color:#bb9960}
+#map[data-walk=active] canvas{cursor:grab}
+#map[data-walk=active] canvas:active{cursor:grabbing}
+#map[data-walk=active] #hint,#map[data-walk=unavailable] #hint{display:block;max-width:calc(100% - 1.8rem)}
+#layout[data-quiet-view] #map[data-walk=active] #hint{display:block}
+#motion-pad{display:none}
+@media(max-width:690px){#walk-toggle{right:.5rem;top:3.2rem}}
+@media(pointer:coarse){
+  #flight-toggle{display:block;min-height:40px}
+  #walk-toggle{min-height:40px}
+  #quiet-view{right:5.4rem}
+  #badges{padding-right:8.5rem}
+  #map[data-walk=active] #motion-pad,#map[data-flight=active] #motion-pad{display:grid;grid-template-columns:repeat(4,44px);gap:4px;position:absolute;bottom:4rem;right:.6rem;touch-action:none}
+  #motion-pad button{width:44px;min-width:44px;height:44px;padding:0;text-align:center;font-size:1.1rem;background:#172322ed;touch-action:none}
+  #map:not([data-flight=active]) #motion-pad .air-motion{display:none}
+}

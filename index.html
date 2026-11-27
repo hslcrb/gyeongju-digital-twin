@@ -31,6 +31,15 @@
     <div id="badges"><span id="status" role="status">3D 모델을 불러오는 중</span><span id="active" hidden></span></div>
     <button id="quiet-view" type="button" aria-label="장면만 보기" aria-keyshortcuts="I" aria-pressed="false" aria-controls="panel badges" title="장면만 보기 (I)"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="quiet-enter" d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path class="quiet-return" d="M4 8h4V4m8 0v4h4M8 20v-4H4m16 0h-4v4"/></svg></button>
     <button id="flight-toggle" type="button" aria-keyshortcuts="F" aria-pressed="false" aria-describedby="hint" disabled>자유 비행</button>
+    <button id="walk-toggle" type="button" aria-keyshortcuts="G" aria-pressed="false" aria-describedby="hint" disabled>보행</button>
+    <div id="motion-pad" role="group" aria-label="터치 이동">
+      <button data-key="KeyA" type="button" aria-label="왼쪽">←</button>
+      <button data-key="KeyW" type="button" aria-label="앞으로">↑</button>
+      <button data-key="KeyS" type="button" aria-label="뒤로">↓</button>
+      <button data-key="KeyD" type="button" aria-label="오른쪽">→</button>
+      <button data-key="KeyQ" class="air-motion" type="button" aria-label="하강">−</button>
+      <button data-key="KeyE" class="air-motion" type="button" aria-label="상승">+</button>
+    </div>
     <section id="draken-ride" aria-label="드라켄 가상 탑승" hidden>
       <label class="draken-stock" hidden>주행 차량
         <select data-draken-stock disabled>
