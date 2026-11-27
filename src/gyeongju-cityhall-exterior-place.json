@@ -12,11 +12,35 @@
     "elevation": 48.121675,
     "zoom": 86,
     "source": "https://www.openstreetmap.org/way/1138401440",
-    "detail": "경주시청 공개 본관 · 격자형 정면 유리와 태양광 지붕 · 사진/OSM 기반 근사",
+    "detail": "공개 본관·신관·증축관·별관 외장 · 공식 공중사진·OSM 외곽 기반 근사",
+    "eyeOffsetMetres": [
+      81,
+      86,
+      158
+    ],
+    "frameFovDegrees": 51,
+    "minHorizontalFovDegrees": 55
+  },
+  {
+    "id": "cityhall-frontage",
+    "name": "경주시청 · 본관 정면",
+    "group": "교통·생활",
+    "lon": 129.224843773,
+    "lat": 35.85623395,
+    "xy": [
+      1249.4177,
+      2693.1673
+    ],
+    "elevation": 48.121675,
+    "zoom": 86,
+    "source": "https://www.openstreetmap.org/way/1138401440",
+    "detail": "기존 본관 정면 · 세로 돌기둥과 격자 유리 · 옥상 태양광",
     "eyeOffsetMetres": [
       9,
       13,
       83
-    ]
+    ],
+    "frameFovDegrees": 51,
+    "minHorizontalFovDegrees": 56
   }
 ]

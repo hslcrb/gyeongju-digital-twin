@@ -4,7 +4,7 @@ from pathlib import Path
 from mathutils import Vector,Matrix
 from mathutils.bvhtree import BVHTree
 from math import sin,cos,pi
-PACK,OUT=map(Path,sys.argv[sys.argv.index('--')+1:]);OUT=OUT.resolve();OUT.mkdir(parents=True,exist_ok=True)
+cli=sys.argv[sys.argv.index('--')+1:];PACK,OUT=map(Path,cli[:2]);OUT=OUT.resolve();OUT.mkdir(parents=True,exist_ok=True)
 S=json.loads(PACK.read_text());E,N=7066.130724219952,-64.06759800012114
 B=BVHTree.FromPolygons(S['v'],S['f'],all_triangles=True)
 def ref(x,y):
@@ -32,11 +32,13 @@ def mat(n,h,metal=0,rough=.68,vm=False):
         c=ns.new('ShaderNodeVertexColor');c.layer_name='ParkFace';m.node_tree.links.new(c.outputs['Color'],p.inputs['Base Color'])
     return m
 glass=[mat('청록 외피 색조 '+str(i+1),h,.38,.19+i%3*.037) for i,h in enumerate(['658B8B','749A96','75958C','6B8E8C','69908E','5A7C7D','578381','809889','779393','658885','94A49D','9FAD9A','829D90','758584'])]
+observation=[mat('상부 전망층 반사 유리 '+h,h,.24,.30) for h in ['AB9869','B5A479','968963','7C8373']]
 metal=mat('청회색 외장 격자','91A5A2',.57,.31)
 edge=mat('바깥 모서리 밝은 구조색','A8B5AD',.50,.37)
 side=mat('측면 밝은 외부 수직 띠','9AABA6',.43,.41)
-liner=mat('탑 윤곽 알루미늄 절개면','B5B7AC',.44,.49,True)
-trim=mat('절개면 대문자 모서리','C6C7BC',.47,.39)
+liner=mat('탑 윤곽 흑자색 청동 절개면','624D4F',.25,.57,True)
+trim=mat('절개면 바깥의 얇은 브론즈 코핑','806A63',.30,.41)
+returnSeam=mat('절개면 줄눈의 낮은 명도','49383B',.08,.7)
 roof=mat('외부 옥상 불투명 실루엣','536666',.25,.76)
 granite=mat('공개 외부 기단 석재','B7B3A5',.0,.79)
 dark=mat('기단 윗단 줄눈','8C8A80',.0,.85)
@@ -96,11 +98,12 @@ def clip(poly,w0,w1,z0,z1):
         if (A>=0)!=(B0>=0):
             t=A/(A-B0);out.append((a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))
     return out
-levels=sorted(set([v[0] for v in PR]+[i*1.97 for i in range(42) if i*1.97<82]+[70.4,72.0,74.4,76.5,77.02,81.62]))
+levels=sorted(set([v[0] for v in PR]+[i*1.97 for i in range(42) if i*1.97<82]+[70.4,71.28,73.2,75.12,76.5,77.02,81.62]))
 cells=[i*(W/2)/12 for i in range(13)]
 def G(i,j,z,sgn):
     c=r.choices([1,2,3,4,6,7,8,9],[25,18,14,13,2,5,4,11])[0] # varied from public teal exterior
-    if 73.0<z<77.2 and i<10:c=r.choice([2,8,10,11,12,13])
+    if 71.28<z<75.12 and i<=5:return observation[r.choices(range(4),[2,3,2,1])[0]]
+    if 75.12<=z<77.2 and i<10:c=r.choice([2,8,10,11,12,13])
     elif 69.6<z<72.3 and i%3!=0:c=r.choice([1,2,5,8,12,13])
     return glass[c]
 # Solid part of north/south curtain wall only; no polygon, bar or floor bridges the cut.
@@ -178,9 +181,13 @@ for sign in [-1,1]:
             value=max(0,x-shift)
             q=(sign*value,d,z)
             V.append(q)
-            t=.86+.13*factor+.065*sin(z*.67+j*.77)
-            if z>58.88:t*=.73
-            C.append(tuple(k*t for k in (.448,.447,.403)))
+            # Both actual exterior returns, not a dark facade decal. The ends
+            # catch bronze light; underturned eaves carry the darkest panels.
+            slope=PR0[min(i+1,n-1)][1]-PR0[max(0,i-1)][1]
+            under=max(0,min(1,slope/.62))
+            t=.60+.31*factor+(.034*sin(z*.67+j*.77))-.20*under
+            if z>58.88:t*=.81
+            C.append(tuple(k*t for k in (.210,.128,.136)))
     for j in range(len(dys)-1):
         for i in range(n-1):
             a=base+j*n+i;b=a+1;c=b+n;d=a+n
@@ -190,7 +197,17 @@ for sign in [-1,1]:
             if min(w0,w1)<.13:continue
             x0=w0-(.10+.066*sin(z0*2.86))*sin(pi*abs(d)/(D/2))
             x1=w1-(.10+.066*sin(z1*2.86))*sin(pi*abs(d)/(D/2))
-            beam('절개면 세로 패널 줄눈',trim,(sign*(x0-.009),d,z0),(sign*(x1-.009),d,z1),.026,.022)
+            beam('절개면 세로 패널 줄눈',returnSeam,(sign*(x0-.009),d,z0),(sign*(x1-.009),d,z1),.026,.022)
+    for i,(z,x) in enumerate(PR0):
+        if x<.35 or z<2.5 or i%3:continue
+        def seam_x(d):
+            return x-(.10+.066*sin(z*2.86))*sin(pi*abs(d)/(D/2))
+        for da,db in zip(dys,dys[1:]):
+            # Inset single-sided ribbon: a cladding seam needs no closed volume.
+            # Its small offset is only into the side, never across the opening.
+            q=[(sign*(seam_x(d)-.028),d,z+v) for d,v in
+                [(da,-.017),(db,-.017),(db,.017),(da,.017)]]
+            flat('실루엣 절개면 수평 접합선',returnSeam,q if sign<0 else q[::-1])
     for d in [-D/2-.055,D/2+.055]:
         for (z0,w0),(z1,w1) in zip(PR0,PR0[1:]):
             if min(w0,w1)<.2:continue
@@ -319,8 +336,9 @@ CAMS=[((6,150,42.2),(0,0,40.7),37.4),((-47,143,42.9),(0,0,40.7),36.9)]
 camera(*CAMS[0]);sc['scope']='공개 외관에 대한 근사, 실측·운영·내부 도면·실제 이동 경로 아님.'
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'gyeongju-tower.blend'),compress=True)
 export('gyeongju-tower.glb')
-render('gyeongju-tower-axis.jpg')
-camera(*CAMS[1]);render('gyeongju-tower-oblique.jpg')
+if '--no-render' not in cli:
+    render('gyeongju-tower-axis.jpg')
+    camera(*CAMS[1]);render('gyeongju-tower-oblique.jpg')
 for o in list(studio.objects):bpy.data.objects.remove(o,do_unlink=True)
 bpy.data.collections.remove(studio);sc.camera=None;bpy.context.view_layer.update()
 Gm=Matrix.Translation((E*.001,N*.001,Z0*.001))@Matrix.Diagonal((.001,.001,.001,1))

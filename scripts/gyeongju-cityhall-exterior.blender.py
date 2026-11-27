@@ -5,10 +5,11 @@ import bpy
 from mathutils import Matrix,Vector
 p=argparse.ArgumentParser()
 p.add_argument('output',type=Path);p.add_argument('--render',action='store_true')
+p.add_argument('--scope',choices=('main','campus'),default='campus');p.add_argument('--proof',action='store_true')
 p.add_argument('--font',type=Path,default=Path('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'))
 args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
 repo=Path(__file__).resolve().parents[1]
-site=json.loads((repo/'data/gyeongju-cityhall-exterior.json').read_text())['main']
+data=json.loads((repo/'data/gyeongju-cityhall-exterior.json').read_text());site=data['main']
 out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
@@ -26,6 +27,12 @@ palette={
  'Paving':((.314,.322,.303),.96),'PavingLight':((.443,.436,.381),.91),
  'Grass':((.175,.225,.100),.93),'PineDeep':((.057,.129,.088),.96),'PineLight':((.104,.208,.111),.96),
  'PineBark':((.174,.111,.076),.94),
+ 'CampusLightStone':((.625,.646,.617),.74),'CampusSilverStone':((.541,.573,.582),.69),
+ 'CampusStoneShadow':((.292,.330,.330),.79),'CampusRoofTan':((.384,.389,.333),.77),
+ 'CampusSlateGlass':((.098,.173,.194),.41),'CampusTealGlass':((.047,.233,.232),.40),
+ 'CampusGreenBlueGlass':((.050,.178,.165),.42),'CampusBlueCrown':((.097,.360,.481),.62),
+ 'CampusArch':((.112,.143,.145),.76),'CampusArchSeam':((.173,.197,.186),.82),
+ 'CampusGroundCover':((.202,.225,.108),.98),
 }
 mats={}
 for name,(rgb,rough) in palette.items():
@@ -166,6 +173,140 @@ def grade(x,y):
     i,j=math.floor(a),math.floor(b);u,v=a-i,b-j
     H=grid['heights'];p,q,r,s=H[j][i],H[j][i+1],H[j+1][i],H[j+1][i+1]
     return 2*(p+(q-p)*u+(s-q)*v if u>=v else p+(s-r)*u+(r-p)*v)-site['datum']
+# Campus masses are exterior-only sections of the same projected public outline.
+# The parts are split by the visible aerial roof seams, not by internal floor plans.
+def half(ring, dim, val, above):
+    if not ring:return []
+    def in_(p):return (p[dim]-val)*(1 if above else -1)>=0
+    out=[];p=ring[-1];pl=in_(p)
+    for q in ring:
+        ql=in_(q)
+        if pl!=ql:
+            t=(val-p[dim])/(q[dim]-p[dim]);out.append(tuple(p[k]+t*(q[k]-p[k]) for k in range(2)))
+        if ql:out.append(tuple(q))
+        p,pl=q,ql
+    return out
+def band(ring,dim,lo,hi):
+    return half(half(ring,dim,lo,True),dim,hi,False)
+def ccw(ring):
+    area=sum(px*qy-qx*py for (px,py),(qx,qy) in zip(ring,ring[1:]+ring[:1]))
+    return ring if area>0 else list(reversed(ring))
+def roofpoly(g,m,ring,height):
+    if len(ring)>=3:face(g,m,[(x,y,height(x,y)) for x,y in ccw(ring)])
+def campus_shell(g,ring,material,top):
+    if len(ring)<3:return
+    # Extend below the highest visible cut line; do not alter the host DSM.
+    floor=min(grade(x,y) for x,y in ring)-.24
+    volume(g,material,ring,floor,top)
+def glazed_elevation(g,ring,levels,window_width,glass,faces):
+    # Only south and the west/courtyard side are supported by the aerial views.
+    for (ax,ay),(bx,by) in zip(ccw(ring),ccw(ring)[1:]+ccw(ring)[:1]):
+        dx,dy=bx-ax,by-ay; ln=math.hypot(dx,dy)
+        if ln<3:continue
+        tx,ty=dx/ln,dy/ln; nx,ny=ty,-tx
+        if not faces(nx,ny,ax,ay,bx,by):continue
+        def p(u,z,off):
+            return (ax+tx*u+nx*off,ay+ty*u+ny*off,z)
+        pieces=max(1,round((ln-.85)/window_width))
+        for j in range(pieces):
+            a=.43+(ln-.86)*j/pieces+.12;b=.43+(ln-.86)*(j+1)/pieces-.12
+            for z,h in levels:
+                if b-a<.35:continue
+                mm=glass[(j+round(z))%len(glass)]
+                face(g,mm,[p(a,z,.017),p(b,z,.017),p(b,z+h,.017),p(a,z+h,.017)])
+                beam(g,'CampusStoneShadow',p(a,z,.021),p(b,z,.021),.057,.063)
+                beam(g,'CampusStoneShadow',p(a,z+h,.021),p(b,z+h,.021),.062,.067)
+                if b-a>1.4:
+                    mid=(a+b)/2
+                    beam(g,'Mullion',p(mid,z,.023),p(mid,z+h,.023),.056,.062)
+def parapet(g,ring,z,mat):
+    for (x,y),(X,Y) in zip(ring,ring[1:]+ring[:1]):
+        beam(g,mat,(x,y,z),(X,Y,z),.27,.22)
+def add_campus():
+    cfg=data['campus'];east=cfg['eastWingAndExtension'];ann=cfg['detachedRearAnnex'];cut=cfg['visualSectionsLocalY']
+    blueY=cut['blueCrownLimit'];archY=cut['arcRoofLimit'];extY=cut['rearExtensionBegin']
+    blue=band(east,1,-100,blueY);arch=band(east,1,blueY,archY);terrace=band(east,1,archY,extY)
+    high=half(east,1,extY,True)
+    southwest=lambda dx,dy,*_:dx<-.40 or dy<-.70
+    public_south=lambda dx,dy,*_:dy<-.52
+    # The nearest photographed cream-faced block, pale blue rooftop crown and
+    # repeated opaque dark pane recesses. Interior offices are deliberately absent.
+    campus_shell('21_NewWingBlueCrown_PublicExterior',blue,'CampusLightStone',12.25)
+    roofpoly('21_NewWingBlueCrown_PublicExterior','CampusBlueCrown',blue,lambda x,y:12.28)
+    parapet('21_NewWingBlueCrown_PublicExterior',blue,12.46,'CampusLightStone')
+    glazed_elevation('22_NewWingBlueCrown_ExteriorGlazing',blue,
+        [(1.42,1.33),(4.41,1.32),(7.39,1.42),(10.1,1.22)],2.38,['CampusSlateGlass','GlazingGrey'],southwest)
+    # Raised roof with a rounded silhouette over the next visible east wing,
+    # bounded by the traced connected footprint (no guessed hidden room).
+    campus_shell('23_NewWingArchedRoof_PublicExterior',arch,'CampusLightStone',12.68)
+    xa=min(z[0] for z in arch);xb=max(z[0] for z in arch)
+    arc=lambda x,y:12.68+1.89*math.sin(math.pi*max(0,min(1,(x-xa)/(xb-xa))))
+    for i in range(12):
+        a=xa+(xb-xa)*i/12;b=xa+(xb-xa)*(i+1)/12;part=band(arch,0,a,b)
+        roofpoly('23_NewWingArchedRoof_PublicExterior','CampusArch',part,arc)
+        if len(part)>2 and i not in (0,11):
+            seam=band(arch,0,a+.04,a+.10)
+            roofpoly('24_NewWingArcVisibleRoofSeams','CampusArchSeam',seam,lambda x,y:arc(x,y)+.028)
+    for (x,y),(X,Y) in zip(ccw(arch),ccw(arch)[1:]+ccw(arch)[:1]):
+        marks=[0.,1.]
+        if abs(X-x)>1e-6:
+            for i in range(1,12):
+                u=(xa+(xb-xa)*i/12-x)/(X-x)
+                if 0<u<1:marks.append(u)
+        marks.sort()
+        for a,b in zip(marks,marks[1:]):
+            u,v,w,z=x+(X-x)*a,y+(Y-y)*a,x+(X-x)*b,y+(Y-y)*b
+            if arc(u,v)+arc(w,z)>25.363:
+                face('23_NewWingArchedRoof_PublicExterior','CampusArch',[(u,v,12.68),(w,z,12.68),
+                   (w,z,arc(w,z)),(u,v,arc(u,v))])
+    glazed_elevation('25_NewWingArc_ExteriorGlazing',arch,[(2,1.36),(5.42,1.40),(8.71,1.41)],2.52,
+        ['GlazingDeep','CampusSlateGlass','CampusSlateGlass'],southwest)
+    # Opaque courtyard front, visible pale ledge and greenish seating of the
+    # exposed upper exterior terrace. Planting is simplified, not a route layout.
+    campus_shell('26_NewWingTerrace_PublicExterior',terrace,'CampusLightStone',11.34)
+    roofpoly('26_NewWingTerrace_PublicExterior','CampusRoofTan',terrace,lambda x,y:11.38)
+    parapet('26_NewWingTerrace_PublicExterior',terrace,11.59,'CampusLightStone')
+    glazed_elevation('27_NewWingTerrace_ExteriorGlazing',terrace,[(1.63,1.42),(4.45,1.46),(7.35,1.54)],
+        2.59,['CampusSlateGlass','CampusTealGlass','GlazingDeep'],southwest)
+    for i,(X,A,B,w) in enumerate([(49,-28,-21,6.9),(59,-18,-11,7.3),(54,-9,-1,10.0),(60,1,7,6.9),(52,9,13,7.2)]):
+        ring=band(band(terrace,1,A,B),0,X-w/2,X+w/2)
+        roofpoly('28_NewWingTerrace_VisiblePlanting','CampusGroundCover',ring,lambda x,y:11.409)
+    # The taller rear extension is unmistakable in the official photograph.
+    # Its shared solar/dark glazed exterior is represented as in-camera shape.
+    campus_shell('31_RearExtension_PublicExterior',high,'CampusSilverStone',21.46)
+    roofpoly('31_RearExtension_PublicExterior','CampusRoofTan',high,lambda x,y:21.49)
+    parapet('31_RearExtension_PublicExterior',high,21.68,'CampusLightStone')
+    glazed_elevation('32_RearExtension_ExteriorGlazing',high,
+        [(5.47,2.05),(9.12,2.08),(12.82,2.09),(16.53,2.1)],3.05,
+        ['CampusTealGlass','CampusSlateGlass','CampusTealGlass','GlazingDeep'],southwest)
+    xx=min(x for x,y in high);XX=max(x for x,y in high); Y=max(y for x,y in high)
+    panelField=band(band(high,0,xx+1.04,XX-1.04),1,Y-13.8,Y-2.48)
+    zz=lambda x,y:21.55+(Y-y)*.069
+    roofpoly('33_RearExtension_VisibleSolarRows','CampusArch',panelField,lambda x,y:zz(x,y)-.028)
+    for (x,y),(u,v) in zip(ccw(panelField),ccw(panelField)[1:]+ccw(panelField)[:1]):
+        face('33_RearExtension_VisibleSolarRows','CampusSilverStone',[(x,y,21.49),(u,v,21.49),
+            (u,v,zz(u,v)-.028),(x,y,zz(x,y)-.028)])
+    for j in range(4):
+        for i in range(21):
+            a=xx+1.12+i*(XX-xx-2.24)/21;b=a+(XX-xx-2.24)/21-.086
+            row=band(band(high,0,a,b),1,Y-13.7+j*2.84,Y-11.06+j*2.84)
+            if len(row)<3:continue
+            zz=lambda x,y:21.55+(Y-y)*.069
+            roofpoly('33_RearExtension_VisibleSolarRows', ['PVBlue','PVMid','PVDark'][(i*7+j*3)%3],row,zz)
+            for (x,y),(u,v) in zip(row,row[1:]+row[:1]):
+                beam('34_RearExtension_SolarEdges','PVEdge',(x,y,zz(x,y)+.011),(u,v,zz(u,v)+.011),.023,.022)
+    # Public detached annex footprint is its separate OSM way. Show only the
+    # long pale fascia and deep teal panel rhythm that the aerial resolves.
+    campus_shell('41_DetachedAnnex_PublicExterior',ann,'CampusLightStone',7.28)
+    roofpoly('41_DetachedAnnex_PublicExterior','CampusRoofTan',ann,lambda x,y:7.32)
+    parapet('41_DetachedAnnex_PublicExterior',ann,7.48,'CampusLightStone')
+    glazed_elevation('42_DetachedAnnex_ExteriorTealBand',ann,[(1.55,1.28),(4.79,1.53)],2.54,
+        ['CampusTealGlass','CampusGreenBlueGlass','CampusTealGlass'],public_south)
+    front=min(ann,key=lambda p:p[1]);far=min((p for p in ann if p!=front),key=lambda p:p[1])
+    beam('43_DetachedAnnex_LongPaleFascia','CampusLightStone',(front[0],front[1]-.10,6.47),(far[0],far[1]-.10,6.47),.195,.19)
+
+if args.scope=='campus':add_campus()
+
 def strip(g,L,R,A,B,m,size=1.7,lift=.078):
     cx,cy=math.ceil((R-L)/size),math.ceil((B-A)/size)
     for i in range(cx):
@@ -213,7 +354,7 @@ if args.font.is_file():
     o.location=(W*.416,y-.546,13.91);o.rotation_euler=(math.pi/2,0,0);o.data.materials.append(mats['Sign'])
     bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.convert(target='MESH')
 scene['Scope']='Public first-sight exterior only. No floorplans, interior, adjacent departments, public operation or access details.'
-scene['Sources']='Public city aerial https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=1584; broadsheet exterior photos; OSM 1138401440.'
+scene['Sources']='Official exterior aerial main 1582, new wing 1583, annex 1584; public dated frontage photos; OSM 1138401440 and 1333352590.'
 world=bpy.data.worlds.new('Gyeongju civic daylight');world.use_nodes=True;scene.world=world
 nt=world.node_tree;bg=nt.nodes['Background'];sky=nt.nodes.new('ShaderNodeTexSky')
 sky.sky_type='NISHITA';sky.sun_disc=False;sky.sun_elevation=.86;sky.sun_rotation=-.85
@@ -228,12 +369,17 @@ scene.render.engine='CYCLES';scene.cycles.samples=29
 scene.cycles.use_denoising=bool(getattr(bpy.app.build_options,'openimagedenoise',False))
 scene.render.resolution_x=1360;scene.render.resolution_y=820;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='JPEG';scene.render.image_settings.quality=92
+if args.proof:
+    camera((95,-151,125),(13,-20,9),31)
+    scene.cycles.samples=20
+    scene.render.resolution_x=1180;scene.render.resolution_y=788
 for a in bpy.context.screen.areas:
     if a.type=='VIEW_3D':a.spaces.active.region_3d.view_perspective='CAMERA'
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'gyeongju-cityhall-exterior.blend'),compress=True)
 if args.render:
     scene.render.filepath=str(out/'gyeongju-cityhall-exterior.jpg');bpy.ops.render.render(write_still=True)
-    camera((-18,-45.4,10.6),(0,y-1.65,7.2),41)
+    if args.proof:camera((39,-75,32),(30,-22,8),33)
+    else:camera((-18,-45.4,10.6),(0,y-1.65,7.2),41)
     scene.render.filepath=str(out/'gyeongju-cityhall-exterior-detail.jpg');bpy.ops.render.render(write_still=True)
 x,y=site['center'];z=site['datum']
 mx=Matrix.Translation((x*.001,y*.001,z*.001)) @ Matrix.Rotation(site['angle'],4,'Z') @ Matrix.Scale(.001,4)
