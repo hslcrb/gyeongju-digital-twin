@@ -70,7 +70,7 @@ export function createFlightTerrain(){
     });
     return added;
   }
-  function height(x:number,z:number){
+  function surfaceHeight(x:number,z:number){
     let high=-Infinity,best=-Infinity;
     const test=([ax,az,ay,bx,bz,by,cx,cz,cy,inv,priority,active]:Face)=>{
       if(priority<best||(active&&!active()))return;
@@ -82,8 +82,9 @@ export function createFlightTerrain(){
     };
     for(const tri of buckets.get(key(idx(x),idx(z)))??[])test(tri);
     for(const tri of large)test(tri);
-    return Number.isFinite(high)?Math.max(0,high):0;
+    return Number.isFinite(high)?Math.max(0,high):undefined;
   }
+  const height=(x:number,z:number)=>surfaceHeight(x,z)??0;
   /** Sample exact horizontal triangle crossing parameters, not a fixed walking grid. */
   function peak(x0:number,z0:number,x1:number,z1:number){
     const dx=x1-x0,dz=z1-z0;
@@ -119,7 +120,7 @@ export function createFlightTerrain(){
     for(const f of large)test(f);
     return high;
   }
-  return {add,height,peak,maximum:()=>maximum,get ready(){return regional;}};
+  return {add,height,surfaceHeight,peak,maximum:()=>maximum,get ready(){return regional;}};
 }
 export const flightClearance=.0032;  // 3.2 display metres, including camera near-plane margin
 type SweepOptions={maximum?:()=>number;peak?:(x0:number,z0:number,x1:number,z1:number)=>number;

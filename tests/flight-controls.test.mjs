@@ -7,6 +7,7 @@ const flightUrl=new URL('../src/free-flight.ts',import.meta.url);
 const code=ts.transpileModule(readFileSync(flightUrl,'utf8'),{
  compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},
 }).outputText.replace(/from ['"]\.\/flight-solids['"]/,()=> 'from '+JSON.stringify(new URL('../src/flight-solids.ts',import.meta.url).href))
+ .replace(/from ['"]\.\/walk-motion['"]/,()=> 'from '+JSON.stringify(new URL('../src/walk-motion.ts',import.meta.url).href))
  .replace(/from ['"]three['"]/,()=> 'from '+JSON.stringify(import.meta.resolve('three')))
  .replace(/from ['"]\.\/flight-terrain['"]/,()=> 'from '+JSON.stringify(new URL('../src/flight-terrain.ts',import.meta.url).href));
 const {createFreeFlight}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));

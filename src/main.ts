@@ -1,3 +1,5 @@
+import {createWalkSurfaces} from './walk-surfaces';
+import {createWalkGrass} from './walk-grass';
 import {worldStreamOrder} from './world-stream-priority';
 import {DONG_TOLL_ASSET,type DongTollProof} from './dong-toll-approach';
 import {setNogokRailReplacement,type NogokProof} from './nogok-rail-ownership';
@@ -183,10 +185,21 @@ controls.maxDistance=132;
 controls.maxPolarAngle=Math.PI*.49;
 controls.listenToKeyEvents(canvas);
 const flightTerrain=createFlightTerrain(),flightSolids=createFlightSolids();
+const walkSurfaces=createWalkSurfaces(flightTerrain.surfaceHeight);
+const walkGrass=createWalkGrass(cityRoot,draw);
+walkGrass.setSurface((x,z)=>{
+  const t=walkSurfaces.sample(x,z);
+  return t&&!t.blocked&&t.grass?t.height:undefined;
+});
 const flight=createFreeFlight({
   camera,canvas,map,terrain:flightTerrain,solids:flightSolids,draw,
   button:document.querySelector<HTMLButtonElement>('#flight-toggle')!,
   hint:document.querySelector<HTMLElement>('#hint')!,
+  walk:{button:document.querySelector<HTMLButtonElement>('#walk-toggle')!,
+    pad:document.querySelector<HTMLElement>('#motion-pad')!,support:walkSurfaces.sample,
+    origin:()=>new Vector3(controls.target.x,Math.max(camera.position.y,controls.target.y+.004),controls.target.z),
+    step:walkGrass.step,clear:walkGrass.clear},
+
   orbit:enabled=>{
     controls.enabled=enabled;
     if(enabled){
@@ -229,6 +242,7 @@ function draw(){
         if(map.dataset.forestGPUAllocations!==gpu)map.dataset.forestGPUAllocations=gpu;
       }
       camera.updateMatrixWorld();
+      const grassMoving=!document.hidden&&walkGrass.frame(now);
       const seaMoving=eastSea.frame(now,camera,document.hidden,reducedSeaMotion.matches);
       const lakeMoving=bomunWater.frame(now,camera,document.hidden,reducedSeaMotion.matches);
       if(map.dataset.bomunWaterMotion!==(lakeMoving?'moving':'still'))map.dataset.bomunWaterMotion=lakeMoving?'moving':'still';
@@ -291,7 +305,7 @@ function draw(){
       }
       const aaMode=spatialAA.render(scene,camera);
       if(map.dataset.antialias!==aaMode)map.dataset.antialias=aaMode;
-      if(seaMoving||lakeMoving)draw();});
+      if(seaMoving||lakeMoving||grassMoving)draw();});
 }
 function fit(){
   const w=map.clientWidth,h=map.clientHeight;
@@ -739,6 +753,7 @@ const world=createContinuousWorld(cityRoot,
         forest?.decorate(layer);
       }
       // Walls and roofs use exact visible layer triangles, never building-height columns.
+      walkSurfaces.add(model);
       if(flightSolids.add(model))flight.sync();
       const railBridge=mounted.get('nogok-rail-bridge.glb'),railRegional=mounted.get('gyeongju.glb');
       if(railBridge){
@@ -971,6 +986,7 @@ async function openModel(){
     applyWorldComposition(mounted,__SHOP_CUTS__,__DONG_TOLL_PROOF__);
     eastSea.install(regionalModel);
     exteriorNight.install('gyeongju.glb',regionalModel);
+    walkSurfaces.add(regionalModel);
     flightTerrain.add(regionalModel);
     flightSolids.add(regionalModel);
     flight.sync();

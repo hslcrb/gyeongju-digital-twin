@@ -144,11 +144,11 @@ export function createFlightSolids(){
     });
     return changed;
   }
-  function stop(start:Vector3,delta:Vector3){
+  function stop(start:Vector3,delta:Vector3,radius=flightBodyRadius){
     if(delta.lengthSq()<eps*eps)return 1;
     finish.copy(start).add(delta);
-    queryBox.min.copy(start).min(finish).addScalar(-flightBodyRadius);
-    queryBox.max.copy(start).max(finish).addScalar(flightBodyRadius);
+    queryBox.min.copy(start).min(finish).addScalar(-radius);
+    queryBox.max.copy(start).max(finish).addScalar(radius);
     const x0=cell(queryBox.min.x),x1=cell(queryBox.max.x),z0=cell(queryBox.min.z),z1=cell(queryBox.max.z);
     considered.clear();checked.clear();trace.meshes=trace.triangles=0;trace.obstacle='';
     let best=1;
@@ -161,7 +161,7 @@ export function createFlightSolids(){
       const test=(f:Face)=>{
         if(checked.has(f)||!f.bounds.intersectsBox(queryBox))return;
         checked.add(f);trace.triangles++;
-        const hit=intersectSphereTriangle(start,delta,flightBodyRadius,f,r.mesh,best);
+        const hit=intersectSphereTriangle(start,delta,radius,f,r.mesh,best);
         if(hit<best){best=hit;trace.obstacle=r.label;}
       };
       for(let z=z0;z<=z1&&best>0;z++)for(let x=x0;x<=x1&&best>0;x++)
