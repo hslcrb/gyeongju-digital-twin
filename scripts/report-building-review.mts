@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {buildReviewQueue,decodeBuildingReviewRow,type Unit} from './building-review-queue.ts';
 const path=process.argv[2]??'data/';
-const read=(name:string):unknown=>JSON.parse(gunzipSync(readFileSync(path+name)));
+const read=(name:string):unknown=>JSON.parse(gunzipSync(readFileSync(path+name)).toString('utf8'));
 const source=read('gyeongju-building-coverage-audit.odbl.json.gz') as {records:unknown[]};
 if(!Array.isArray(source.records))throw Error('Review records absent');
 const boundaries=read('gyeongju-admin-20260701.geojson.gz') as {features:{id:string;properties:{category:string;name:string;unit:Unit['kind']};geometry:{type:string;coordinates:Unit['polygons']}}[]};

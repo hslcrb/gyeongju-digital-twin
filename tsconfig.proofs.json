@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "tests/proof-windows.d.ts",
+    "scripts/geunhwa-web-proof/scene.ts",
+    "scripts/nogok-web-proof/scene.ts",
+    "tests/expressway-web-proof/scene.ts",
+    "tests/flight-rear-web-proof/scene.ts"
+  ]
+}
