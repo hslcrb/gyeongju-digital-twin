@@ -99,9 +99,21 @@ const appliedRules=new WeakMap<Group,Map<string,RuleSnapshot>>();
  */
 export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:readonly Rect[] = [],dongProof:DongTollProof|null=null, furnitureVerified=false) {
   const replacedMaterials=new Set<string>();
+  const presence=new Map<string,boolean>();
+  const present=(asset:string)=>{
+    const known=presence.get(asset);
+    if(known!==undefined)return known;
+    const mounted=layers.has(asset+'.glb');
+    presence.set(asset,mounted);
+    return mounted;
+  };
   let reads:Map<string,boolean>|undefined;
-  const has=(f:string)=>{
-    const asset=f+'.glb',seen=layers.has(asset);
+  const has=(asset:string)=>{
+    // All meshes in this synchronous pass see the same mounted layer set.
+    // Each rule still records both present and absent dependencies once.
+    const known=reads?.get(asset);
+    if(known!==undefined)return known;
+    const seen=present(asset);
     reads?.set(asset,seen);
     return seen;
   };
@@ -120,7 +132,11 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     let states=appliedRules.get(model);
     if(!states)appliedRules.set(model,states=new Map());
     const old=states.get(asset);
-    if(old?.variant===variant&&[...old.dependencies].every(([dep,flag])=>layers.has(dep)===flag))return;
+    if(old?.variant===variant){
+      let current=true;
+      for(const [dep,flag] of old.dependencies)if(present(dep)!==flag){current=false;break;}
+      if(current)return;
+    }
     const dependencies=new Map<string,boolean>();
     reads=dependencies;
     try{
