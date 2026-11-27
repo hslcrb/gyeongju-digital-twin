@@ -24,7 +24,7 @@ An independent 3D map you can walk or fly through in your browser. Explore parts
 
 ## How it was made
 
-Public maps and elevation data set the layout. I modeled scenes in Blender and exported them as compact GLB assets for the web viewer. I used ChatGPT Dots to help with the code, research notes and scene checks. [Development log and verification](docs/DEVLOG.en.md)
+Public maps and elevation data set the layout. I modeled scenes in Blender and exported them as compact GLB assets for the web viewer. I used ChatGPT Dots to help with the code, research notes and scene checks. [Development log and verification](docs/DEVLOG.en.md) · [Build a one-block twin](docs/BUILD-HOWTO.en.md)
 
 ## A route for your first visit
 

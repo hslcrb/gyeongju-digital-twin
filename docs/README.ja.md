@@ -2,6 +2,8 @@
 
 [한국어](README.md) · [English](README.en.md) · 日本語
 
+[1街区を作る実習](BUILD-HOWTO.ja.md)
+
 [よくある質問](FAQ.ja.md) · [言語別の対応状況](LANGUAGE-COVERAGE.ja.md) · [編集ガイド](EDITORIAL-GUIDE.ja.md) · [ブランチ整理の記録](BRANCH-POLICY.ja.md)
 
 [プロジェクト概要](../README.ja.md) · [Issue の提出方法](../CONTRIBUTING.ja.md)

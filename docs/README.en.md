@@ -2,6 +2,8 @@
 
 [한국어](README.md) · English · [日本語](README.ja.md)
 
+[Build a one-block twin](BUILD-HOWTO.en.md)
+
 [Frequently asked questions](FAQ.en.md) · [Language coverage](LANGUAGE-COVERAGE.en.md) · [Editorial guide](EDITORIAL-GUIDE.en.md) · [Branch cleanup record](BRANCH-POLICY.en.md)
 
 [Project overview](../README.en.md) · [Issue reporting guide](../CONTRIBUTING.en.md)
