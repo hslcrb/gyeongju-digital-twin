@@ -10,7 +10,7 @@ test('Cheomseongdae loads in Three at the existing world position, with a genuin
   const buf = await readFile(path);
   assert.ok(buf.byteLength<250_000, String(buf.byteLength));
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-    .parseAsync(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength),'');
+    .parseAsync(Uint8Array.from(buf).buffer,'');
   gltf.scene.updateMatrixWorld(true);
   const bound=new Box3().setFromObject(gltf.scene);
   const anchor=new Vector3(.7205,.0884,-.3003);

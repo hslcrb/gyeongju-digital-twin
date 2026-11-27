@@ -21,7 +21,7 @@ Blenderの編集シーンは **メートル** 単位で、敷地の演出はレ�
 ```sh
 blender -b --factory-startup -t 4 --python-exit-code 1 --python scripts/cheomseongdae.py -- .
 npx --no-install gltfpack -i assets/cheomseongdae.raw.glb -o assets/cheomseongdae.glb -cc -vpf -vn 12 -km
-node --test tests/cheomseongdae-exterior.test.mjs
+node --test tests/cheomseongdae-exterior.test.mts
 ```
 
 Three.js GLTFLoaderとMeshoptDecoderで直接デコードし、ファイル容量、位置、基壇と構造物全体の寸法を検査しました。正方形の開口中央を通るレイは最初の面を抜けて奥の壁に届き、その横のレイは手前の石に先に当たることを比較しています。このアセット検査と、広域ビューアへの統合や本番へのデプロイは別です。

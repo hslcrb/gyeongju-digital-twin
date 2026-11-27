@@ -1,3 +1,4 @@
+import {Mesh} from 'three';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile,stat} from 'node:fs/promises';
@@ -29,10 +30,10 @@ test('optimized photo-backed GLB decodes with archived surfaces and spatial sepa
  assert((await stat(path)).size<2_100_000);
  const [scene]=await load(path);
  assert(scene.getObjectByName('skunkworks-hanok-focus'));
- const names=[];let textureCount=0,meshCount=0;
+ const names: string[]=[];let textureCount=0,meshCount=0;
  scene.traverse(o=>{
   names.push(o.name);
-  if(!o.isMesh)return;
+  if(!(o instanceof Mesh))return;
   meshCount++;if(o.material.map){textureCount++;assert(o.geometry.getAttribute('uv'));}
   geoms(o,t=>{for(const p of t)assert(p[2]>78.7&&p[2]<87.6,JSON.stringify(p));});
  });

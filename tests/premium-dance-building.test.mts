@@ -1,27 +1,28 @@
+import type {Object3D} from 'three';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {Box3,Raycaster,Vector3} from 'three';
+import {Mesh,Box3,Raycaster,Vector3} from 'three';
 
-const path=(s)=>new URL('../'+s,import.meta.url);
+const path=(s: string)=>new URL('../'+s,import.meta.url);
 const modelName='assets/premium-dance-building.glb';
-const parse=async f=>{
+const parse=async (f: string)=>{
   const b=readFileSync(path(f));
-  const j=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));
+  const j=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12))) as {extensionsUsed:string[];images?:unknown[];cameras?:unknown[];animations?:unknown[];nodes:{name?:string}[]};
   const loads=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(Uint8Array.from(b).buffer,'');
   loads.scene.updateMatrixWorld(true);
   return {...loads,j,b};
 };
-const d=JSON.parse(readFileSync(path('data/premium-dance-building.odbl.json'),'utf8'));
+const d=JSON.parse(readFileSync(path('data/premium-dance-building.odbl.json'),'utf8')) as typeof import("../data/premium-dance-building.odbl.json");
 const building=parse(modelName);
-const node=(g,n)=>{
+const node=(g:Object3D,n:string)=>{
   const o=g.getObjectByName(n);
-  assert.ok(o?.isMesh,`missing or not mesh: ${n}`);
+  assert.ok(o instanceof Mesh,`missing or not mesh: ${n}`);
   return o;
 };
-const box=(g,n)=>new Box3().setFromObject(node(g,n));
+const box=(g:Object3D,n:string)=>new Box3().setFromObject(node(g,n));
 
 test('same OSM footprint and address, three above-grade storeys and a precisely scoped dated frontage',async()=>{
   const {j,b,scene}=await building;
@@ -35,7 +36,7 @@ test('same OSM footprint and address, three above-grade storeys and a precisely 
   assert.equal(d.exteriorPhotoDate,'2024-10-31');
   assert.deepEqual(d.roadview.map(p=>p.id),[1187221224,1187221220]);
   assert.equal(d.facadeOrientation,'east');
-  assert.ok(b.length<230000,b.length);
+  assert.ok(b.length<230000,String(b.length));
   assert.ok(j.extensionsUsed.includes('EXT_meshopt_compression'));
   assert.ok(!j.images?.length,'reference images and map textures must not be shipped');
   assert.equal(j.cameras?.length??0,0,'no QA camera in runtime export');
@@ -63,7 +64,7 @@ test('dated east fascia, south-end academy entrance lettering and adjacent retai
   for(const [panelName,lettersName] of data){
     const panel=box(scene,panelName),letters=box(scene,lettersName);
     const eastSlope=(d.footprint[5][0]-d.footprint[0][0])/(d.footprint[5][1]-d.footprint[0][1]);
-    const faceSpace=n=>{
+    const faceSpace=(n: string)=>{
       const o=node(scene,n),attr=o.geometry.attributes.position;
       const v=new Vector3(),r=[];
       for(let i=0;i<attr.count;i++){
@@ -93,12 +94,12 @@ test('dated east fascia, south-end academy entrance lettering and adjacent retai
 test('academy threshold is aligned to the existing central street and outside its carriageway projection',async()=>{
   const {scene}=await building;
   const {scene:roads}=await parse('assets/road-network-central.glb');
-  const roadFaces=[];
-  roads.traverse(o=>{if(o.isMesh&&/^Surface_Public_/.test(o.name))roadFaces.push(o);});
+  const roadFaces:Mesh[]=[];
+  roads.traverse(o=>{if((o instanceof Mesh)&&/^Surface_Public_/.test(o.name))roadFaces.push(o);});
   assert.ok(roadFaces.length>1);
   const reference=d.streetGroundAlignment.touchpointWorldMetres;
   const roadRay=new Raycaster(new Vector3(),new Vector3(0,-1,0));
-  function roadAt(x,z){
+  function roadAt(x: number,z: number){
     roadRay.ray.origin.set(x,.18,z);
     return roadRay.intersectObjects(roadFaces,false)[0];
   }

@@ -18,7 +18,7 @@ The editable Blender source uses meters; the web GLB uses kilometers in the exis
 ```sh
 blender -b -t 8 --factory-startup --python-exit-code 1 --python scripts/woljeonggyo.py -- out-woljeonggyo --render
 npx --no-install gltfpack -i out-woljeonggyo/woljeonggyo-raw.glb -o assets/woljeonggyo.glb -cc -vpf -vn 12 -kn -km
-node --test tests/woljeonggyo-exterior.test.mjs
+node --test tests/woljeonggyo-exterior.test.mts
 ```
 
 ![Blender view of the restored Woljeonggyo exterior from across Namcheon](../../renders/woljeonggyo-exterior.jpg)

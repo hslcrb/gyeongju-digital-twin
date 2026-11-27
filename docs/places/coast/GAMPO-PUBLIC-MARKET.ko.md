@@ -19,4 +19,4 @@
 
 ![외피와 지붕, 두 번째 Cycles 렌더](../../renders/gampo-public-market-roof.jpg)
 
-현재 뷰어는 배포용 감포 상세 DSM이 올라왔을 때 시장을 같은 위치에 합친다. 재현 시 `node scripts/sample-gampo-public-market.ts out/gampo-market-terrain.json`으로 실제 지표를 확인하고, `scripts/build-gampo-public-market.py` 입력으로 사용한다. `node --test tests/gampo-public-market.test.mjs`에서 현장 표고 대신 실제 GLB 지표와 포장 면 비접촉을 다시 검사한다.
+현재 뷰어는 배포용 감포 상세 DSM이 올라왔을 때 시장을 같은 위치에 합친다. 재현 시 `node scripts/sample-gampo-public-market.ts out/gampo-market-terrain.json`으로 실제 지표를 확인하고, `scripts/build-gampo-public-market.py` 입력으로 사용한다. `node --test tests/gampo-public-market.test.mts`에서 현장 표고 대신 실제 GLB 지표와 포장 면 비접촉을 다시 검사한다.

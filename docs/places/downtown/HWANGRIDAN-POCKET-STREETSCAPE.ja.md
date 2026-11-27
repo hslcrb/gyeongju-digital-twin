@@ -47,7 +47,7 @@ blender -b -t 6 --python-exit-code 1 --python scripts/build-hwangridan-pocket.py
   --materials assets/materials/hwangridan-pocket --out /tmp/hwangridan-pocket
 npx --no-install gltfpack -i /tmp/hwangridan-pocket/hwangridan-pocket-raw.glb \
   -o assets/hwangridan-pocket-streetscape.glb -cc -vp 13 -vt 12 -vn 9 -kn -km
-node --test tests/hwangridan-pocket.test.mjs
+node --test tests/hwangridan-pocket.test.mts
 blender -b -t 6 models/hwangridan-pocket-streetscape.blend --python-exit-code 1 \
   --python scripts/render-hwangridan-pocket.py -- /tmp/hwangridan-pocket-host.json docs/renders
 ```

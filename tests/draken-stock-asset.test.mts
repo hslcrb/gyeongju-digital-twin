@@ -11,7 +11,7 @@ test('canonical KTX power and coach decode with metre-scale bodies and wheel tre
   for(const [part,expected] of [['power',cfg.powerMetres],['coach',cfg.coachMetres]]){
     const bytes=await readFile(new URL('../assets/ktx-sancheon-'+part+'.glb',import.meta.url));
     assert.equal(bytes.toString('ascii',0,4),'glTF');
-    const {scene}=await gltf.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+    const {scene}=await gltf.parseAsync(Uint8Array.from(bytes).buffer,'');
     const box=new Box3().setFromObject(scene),size=box.getSize(new Vector3());
     assert.ok(Math.abs(size.z-expected)<.65,'authored metre length: '+size.z);
     assert.ok(Math.abs(box.min.y)<.12,'wheel treads are at rail height');

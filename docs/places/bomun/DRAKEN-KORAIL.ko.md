@@ -29,7 +29,7 @@ npx --no-install gltfpack -i out/draken/draken-mugunghwaho-raw.glb \
   -o assets/draken-mugunghwaho.glb -cc -vpf -vn 12 -kn -km
 blender -b -t 4 --python-exit-code 1 --python scripts/render-draken-train.py -- \
   --stock out/draken/draken-mugunghwaho.blend --out docs/renders/draken-korail-train.jpg
-node --test tests/draken-train-asset.test.mjs
+node --test tests/draken-train-asset.test.mts
 ```
 
 브라우저와 같은 Three.js Meshopt 디코더로 실제 배포 GLB를 재개방하고, 기관차·객차 루트가 각각 원점인지, 원래 미터 치수를 유지하는지, 차체마다 왼쪽·오른쪽 메시 한 개씩이 있는지, 렌더 재질이 정확한 남색 불투명 재질인지 확인했다. 아래 이미지는 동일 차량·로고 메시를 Blender에서 촬영한다. 레일과 스튜디오 조명은 배치 확인용으로만 넣었고 GLB에 내장되지 않는다.

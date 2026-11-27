@@ -16,7 +16,7 @@
 
 - 1ワールド単位=1 km、x=東、y=高さ、−z=北。アンカーは [9.0464094905,.3797198006,2.7634736043]。実際のアプリで使う地域 Copernicus DSM にレイキャストして支持部を配置しました。既存の斜面側では石垣の高さが異なり、接点の高さは現地測量値ではありません。弧状の敷石を地形に少し重ね、外端を埋めました。地形の切り取りや道路の置換はありません。
 - ワールド座標の編集用 Blender と最適化 GLB には公開外観とわずかな前面舗装だけを入れました。ローカルのレンダー原稿は既存地面、カメラ・照明を別に保存しています。Blender での再読込と実際の Three.js Meshopt ランタイムで、基壇・舗装の接地、開いて見えるアーチが後ろの閉塞を通過できないこと、仏国寺・石窟庵の既存モデルと重ならないことを確認します。
-- 再現：`scripts/derive-silla-science-museum.py`（写真・航空画像・座標比較）、`scripts/sample-silla-science-museum.ts`（配布地面）、Blender の `scripts/build-silla-science-museum.py`、gltfpack -cc -kn -ke -vpf -vn 12、`scripts/verify-silla-science-museum.blender.py`、`tests/silla-science-museum.test.mjs`。
+- 再現：`scripts/derive-silla-science-museum.py`（写真・航空画像・座標比較）、`scripts/sample-silla-science-museum.ts`（配布地面）、Blender の `scripts/build-silla-science-museum.py`、gltfpack -cc -kn -ke -vpf -vn 12、`scripts/verify-silla-science-museum.blender.py`、`tests/silla-science-museum.test.mts`。
 
 ![造形と前面石像に近い斜め視点の Cycles レンダー](../../renders/silla-science-museum-stone.jpg)
 

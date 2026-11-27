@@ -54,6 +54,6 @@
     blender -b --python scripts/build-birdpark.py -- /tmp/birdpark-context.json out/birdpark --mesh-only
     node_modules/.bin/gltfpack -i out/birdpark/gyeongju-birdpark-exterior-raw.glb -o assets/gyeongju-birdpark-exterior-city.glb -c -kn -km -ke -vpf -vp 20
     blender -b --python scripts/verify-birdpark.blender.py -- out/birdpark/gyeongju-birdpark-exterior-city.blend
-    BIRDPARK_REQUIRE_PHYSICAL=1 node --test tests/birdpark-exterior.test.mjs tests/birdpark-public-frontage.test.mjs
+    BIRDPARK_REQUIRE_PHYSICAL=1 node --test tests/birdpark-exterior.test.mts tests/birdpark-public-frontage.test.mjs
 
 동일 카메라의 전후 이미지가 필요하면 기본 커밋 7ffe391의 생성 스크립트로 만든 미터 단위 렌더 작가 파일과 새 생성 파일을 render-birdpark-matched.py에 각각 넘긴다. 실제 도시좌표의 Blender 원본과 편집자가 비교용으로 쓰는 카메라 있는 미터 파일은 서로 별개다. 검색 근거의 원본 사진은 프로젝트에 포함하지 않는다.

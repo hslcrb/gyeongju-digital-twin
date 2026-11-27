@@ -16,7 +16,7 @@
 ```sh
 blender -b -t 8 --factory-startup --python-exit-code 1 --python scripts/woljeonggyo.py -- out-woljeonggyo --render
 npx --no-install gltfpack -i out-woljeonggyo/woljeonggyo-raw.glb -o assets/woljeonggyo.glb -cc -vpf -vn 12 -kn -km
-node --test tests/woljeonggyo-exterior.test.mjs
+node --test tests/woljeonggyo-exterior.test.mts
 ```
 
 ![월정교 복원 외관을 남천 건너편에서 조망한 Blender 렌더](../../renders/woljeonggyo-exterior.jpg)

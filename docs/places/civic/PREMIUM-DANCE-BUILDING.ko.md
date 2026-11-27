@@ -36,7 +36,7 @@
 ```sh
 blender -b --python-exit-code 1 --python scripts/build-premium-dance-building.py -- /tmp/premium-dance --render
 npx --no-install gltfpack -i /tmp/premium-dance/premium-dance-building.raw.glb -o /tmp/premium-dance/premium-dance-building.glb -cc -kn -ke -vpf -vn 12
-node --test tests/premium-dance-building.test.mjs
+node --test tests/premium-dance-building.test.mts
 ```
 
 이전 버전의 동면도 비교 렌더하려면 생성 스크립트에 `--before /path/to/prior/premium-dance-building.blend`를 덧붙인다. 다섯 장면 통합 파일의 학원만 바꿀 때는 기존 파일을 먼저 열고 새 학원 파일과 별개 출력 경로를 전달한다.

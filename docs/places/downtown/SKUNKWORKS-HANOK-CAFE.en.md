@@ -47,5 +47,5 @@ blender -b -t 6 --python-exit-code 1 --python scripts/build-skunkworks-exterior.
   --materials assets/materials/skunkworks --out /tmp/skunkworks
 npx --no-install gltfpack -i /tmp/skunkworks/skunkworks-raw.glb \
   -o assets/skunkworks-hanok-exterior.glb -cc -vp 13 -vt 12 -vn 9 -kn -km
-node --test tests/skunkworks-hanok-exterior.test.mjs
+node --test tests/skunkworks-hanok-exterior.test.mts
 ```

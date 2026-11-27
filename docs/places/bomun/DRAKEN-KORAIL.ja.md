@@ -31,7 +31,7 @@ npx --no-install gltfpack -i out/draken/draken-mugunghwaho-raw.glb \
   -o assets/draken-mugunghwaho.glb -cc -vpf -vn 12 -kn -km
 blender -b -t 4 --python-exit-code 1 --python scripts/render-draken-train.py -- \
   --stock out/draken/draken-mugunghwaho.blend --out docs/renders/draken-korail-train.jpg
-node --test tests/draken-train-asset.test.mjs
+node --test tests/draken-train-asset.test.mts
 ```
 
 ブラウザーと同じ Three.js Meshopt デコーダーで実際の配布 GLB を開き直しました。両車両のルートが原点、元のメートル寸法を維持、各車体に左右1個ずつのメッシュ、正確な濃紺の不透明材質であることを確認しました。下の画像は同じ車両・ロゴメッシュを Blender で撮影したものです。レールとスタジオ照明は配置の確認用で、GLB には含まれません。

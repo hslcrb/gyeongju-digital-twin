@@ -16,7 +16,7 @@ At the museum at 33 Hadong Gongyechon-gil, Gyeongju, we modeled only what public
 
 - One world unit equals 1 km, x=east, y=up, −z=north. World anchor [9.0464094905,.3797198006,2.7634736043]. The backing was positioned by raycasting the app’s actual regional Copernicus DSM. The existing hillside retaining wall varies in height; modeled contacts are not field survey values. The front arc of stones slightly overlaps the terrain with outer edges buried. Neither a terrain cut nor road replacement was used.
 - The world-space editable Blender and optimized GLB contain the public exterior and a little front paving only. The local rendering source separately keeps existing ground, camera, and lights. Reopening in Blender and the actual Three.js Meshopt runtime confirms the base and paving contacts, an open-looking arch with non-traversable backing, and no overlap with existing Bulguksa and Seokguram assets.
-- Reproduction: `scripts/derive-silla-science-museum.py` (photos, aerial imagery, and coordinate comparison), `scripts/sample-silla-science-museum.ts` (deployed ground), Blender's `scripts/build-silla-science-museum.py`, gltfpack -cc -kn -ke -vpf -vn 12, `scripts/verify-silla-science-museum.blender.py`, and `tests/silla-science-museum.test.mjs`.
+- Reproduction: `scripts/derive-silla-science-museum.py` (photos, aerial imagery, and coordinate comparison), `scripts/sample-silla-science-museum.ts` (deployed ground), Blender's `scripts/build-silla-science-museum.py`, gltfpack -cc -kn -ke -vpf -vn 12, `scripts/verify-silla-science-museum.blender.py`, and `tests/silla-science-museum.test.mts`.
 
 ![Oblique close-up of sculpture and front stone figures in Cycles](../../renders/silla-science-museum-stone.jpg)
 

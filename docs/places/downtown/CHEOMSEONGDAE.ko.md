@@ -21,7 +21,7 @@ Blender의 편집용 장면은 **미터** 단위이고, 대지 연출은 렌더 
 ```sh
 blender -b --factory-startup -t 4 --python-exit-code 1 --python scripts/cheomseongdae.py -- .
 npx --no-install gltfpack -i assets/cheomseongdae.raw.glb -o assets/cheomseongdae.glb -cc -vpf -vn 12 -km
-node --test tests/cheomseongdae-exterior.test.mjs
+node --test tests/cheomseongdae-exterior.test.mts
 ```
 
 Three.js GLTFLoader 및 MeshoptDecoder로 직접 디코딩하여 모델 용량과 주소, 기단과 전체 구조의 크기를 검사했다. 정방형 개구부 중앙 레이는 첫 표면을 지나 뒤쪽 벽에 이르고, 옆 레이는 전면 돌을 먼저 치는지 비교한다. 광역 뷰어 통합·운영 배포는 이 자산 검사와 별개다.
