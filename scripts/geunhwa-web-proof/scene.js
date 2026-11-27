@@ -4,7 +4,7 @@ import{MeshoptDecoder}from'three/addons/libs/meshopt_decoder.module.js';
 const after=new URL(location.href).searchParams.has('after');
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const scene=new Scene();scene.background=new Color(.59,.71,.83);
-const [world,school,inlay]=await Promise.all(['gyeongju.glb','geunhwa-middle-exterior.glb',after?'geunhwa-continuous-grade.glb':null].map(async s=>s?(await loader.loadAsync(s)).scene:null));
+const [world,school,road,inlay]=await Promise.all(['gyeongju.glb','geunhwa-middle-exterior.glb','road-network-northeast.glb',after?'geunhwa-continuous-grade.glb':null].map(async s=>s?(await loader.loadAsync(s)).scene:null));
 const cut=after?new Vector4(1.31025,-4.44975,1.52975,-4.26525):new Vector4(1.333,-4.424,1.517,-4.295);
 world.traverse(o=>{
  if(o.isMesh&&/^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|footway|service|pedestrian|living_street)/.test(o.name)){
@@ -19,11 +19,11 @@ world.traverse(o=>{
   };m.needsUpdate=true;
  }
 });
-scene.add(world,school);if(inlay)scene.add(inlay);
+scene.add(world,school,road);if(inlay)scene.add(inlay);
 scene.add(new AmbientLight(0xb6c3d8,1.8));const light=new DirectionalLight(0xffefd9,2.4);light.position.set(1.2,1,1.6);scene.add(light);
 const renderer=new WebGLRenderer({antialias:true,preserveDrawingBuffer:true});document.body.appendChild(renderer.domElement);
 const aspect=innerWidth/innerHeight;const h=.17*Math.max(1,1/aspect);
 const camera=new OrthographicCamera(-h*aspect/2,h*aspect/2,h/2,-h/2,.01,2);
 camera.position.set(1.49,.210,-4.59);camera.lookAt(1.427,.090,-4.378);
 renderer.setSize(innerWidth,innerHeight);renderer.render(scene,camera);
-window.geunhwaGradeProof={after,verifiedSchoolVisible:school.visible,continuousInlayVisible:!!inlay};
+window.geunhwaGradeProof={after,verifiedSchoolVisible:school.visible,verifiedNortheastVisible:road.visible,continuousInlayVisible:!!inlay};

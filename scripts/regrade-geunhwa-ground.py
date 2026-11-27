@@ -6,6 +6,7 @@ from mathutils import Vector
 if 'BLENDER_VENDOR' in os.environ: sys.path.insert(0,os.environ['BLENDER_VENDOR'])
 from shapely.geometry import Polygon,box,LineString,Point
 from shapely import constrained_delaunay_triangles
+from shapely.ops import nearest_points
 
 C,B,O=map(Path,sys.argv[sys.argv.index('--')+1:]); O.mkdir(exist_ok=True,parents=True)
 d=json.loads(C.read_text()); src=json.loads(B.read_text())
@@ -29,12 +30,38 @@ def interp(t,x,y):
  return tuple(a[i]+j*(b[i]-a[i])+k*(c[i]-a[i]) for i in range(2,len(a)))
 def base(x,y):
  return next(v for t in T if (v:=interp(t,x,y)) is not None)
+def paved_tip():
+ q=src.get('road')
+ if not q:return []
+ if q['sha256']!='9663e1fa14e3753f79ddcd7f87b9f9ad77d6d199f97d0bf2f627c9e0e8e5830a':raise ValueError('Exact NE road required')
+ wanted=box(1377.55,4305.55,1393.62,4314.96)
+ result=[]
+ for t in q['triangles']:
+  poly=Polygon([(v[0],v[1]) for v in t])
+  if not poly.is_valid or not poly.intersects(wanted):continue
+  points=[*[(v[0],v[1]) for v in t],(poly.centroid.x,poly.centroid.y)]
+  if any(base(x,y)[0]-interp(t,x,y)[0]>.06 for x,y in points):
+   result.append((poly,t))
+ return result
+tip=paved_tip()
+if src.get('road') and not tip: raise ValueError('Missing exact buried driveway evidence')
+def lower_tip(probe,x,y):
+ if not (1360<x<1410 and 4288<y<4332):return 0.
+ loss=0.
+ for poly,t in tip:
+  dist=poly.distance(probe)
+  if dist>=10:continue
+  p=nearest_points(poly,probe)[0]
+  h=interp(t,p.x,p.y)[0]
+  loss=max(loss,(max(0,base(p.x,p.y)[0]-h)+.38)*(1-smooth((dist-1.9)/8.1)))
+ return loss
 def point(x,y):
  z,r,g,blue,nx,ny,nz=base(x,y); p=Point(x,y)
  near=min(x-x0,x1-x,y-y0,y1-y);b=smooth(near/26)
  route=min(smooth((line.distance(p)-w)/13) for line,w in roads)
  mix=(1-smooth(pad.distance(p)/50))*b*route
- return z+(datum-z)*mix,(r,g,blue),(nx,ny,nz),smooth(near/25)*route
+ loss=lower_tip(p,x,y)
+ return z+(datum-z)*mix-loss,(r,g,blue),(nx,ny,nz),max(smooth(near/25)*route,smooth(loss/.24))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene;scene.unit_settings.system='METRIC'
@@ -69,4 +96,4 @@ scene['scope']='Ground-only Blender asset. No road duplication, revision, or syn
 o['approach_osm_way']='1238003411';o['regional_sha256']=src['terrain']['sha256'];o['extent']=d['extent']
 bpy.ops.wm.save_as_mainfile(filepath=str((O/'geunhwa-continuous-grade.blend').resolve()),compress=True)
 bpy.ops.export_scene.gltf(filepath=str((O/'geunhwa-continuous-grade.glb').resolve()),export_format='GLB',export_extras=True)
-print(f'GEUNHWA {len(verts)} vertices, {len(faces)} triangles')
+print(f'GEUNHWA {len(verts)} vertices, {len(faces)} triangles, {len(tip)} verified terminating pavement-face witnesses')
