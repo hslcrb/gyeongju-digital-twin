@@ -76,45 +76,53 @@ function fill(record:IndexedMesh){
     record.count++;
   }
 }
-function intersectSphereTriangle(start:Vector3,delta:Vector3,r:number,face:Face,mesh:Mesh,best:number){
-  const t=face.tri;
-  let hit=best;
-  const accept=(alpha:number,contact:Vector3)=>{
-    // A boundary touch while moving away is not a second collision.
-    if(alpha>eps&&alpha<hit&&painted(mesh,face.slot,contact))hit=alpha;
-  };
+function vertexHit(start:Vector3,delta:Vector3,deltaSq:number,r:number,vertex:Vector3,mesh:Mesh,slot:number,best:number){
+  u.subVectors(start,vertex);
+  const d=u.dot(delta),b=d*d-deltaSq*(u.lengthSq()-r*r);
+  if(!(d<0&&b>=0))return best;
+  const alpha=(-d-Math.sqrt(b))/deltaSq;
+  return alpha>eps&&alpha<best&&painted(mesh,slot,vertex)?alpha:best;
+}
+function edgeHit(start:Vector3,delta:Vector3,r:number,a:Vector3,b:Vector3,mesh:Mesh,slot:number,best:number){
+  axis.subVectors(b,a);
+  const length=axis.lengthSq();
+  if(length<eps*eps)return best;
+  u.subVectors(start,a);
+  const f=u.dot(axis)/length,g=delta.dot(axis)/length;
+  u.addScaledVector(axis,-f);w.copy(delta).addScaledVector(axis,-g);
+  const aa=w.lengthSq(),bb=u.dot(w),cc=u.lengthSq()-r*r,k=bb*bb-aa*cc;
+  if(aa<=eps*eps||bb>=0||k<0)return best;
+  const alpha=(-bb-Math.sqrt(k))/aa,l=f+g*alpha;
+  if(alpha>eps&&alpha<best&&l>0&&l<1){
+    p.copy(a).addScaledVector(axis,l);
+    if(painted(mesh,slot,p))return alpha;
+  }
+  return best;
+}
+function intersectSphereTriangle(start:Vector3,delta:Vector3,deltaSq:number,r:number,face:Face,mesh:Mesh,best:number){
+  const {tri:t,slot}=face,{a,b,c:corner}=t;
   t.closestPointToPoint(start,near);
   u.subVectors(start,near);
-  if(u.lengthSq()<=r*r+eps*eps&&u.dot(delta)<-eps*eps&&painted(mesh,face.slot,near))return 0;
+  // A boundary touch while moving away is not a second collision.
+  if(u.lengthSq()<=r*r+eps*eps&&u.dot(delta)<-eps*eps&&painted(mesh,slot,near))return 0;
   t.getNormal(nrm);
-  const dist=u.subVectors(start,t.a).dot(nrm),dd=delta.dot(nrm);
+  const dist=u.subVectors(start,a).dot(nrm),dd=delta.dot(nrm);
   if(Math.abs(dd)>eps){
     const sign=dd<0?1:-1;
     const alpha=(sign*r-dist)/dd;
-    if(alpha>eps&&alpha<hit){
+    if(alpha>eps&&alpha<best){
       c.copy(start).addScaledVector(delta,alpha).addScaledVector(nrm,-sign*r);
-      if(t.containsPoint(c))accept(alpha,c);
+      if(t.containsPoint(c)&&painted(mesh,slot,c))best=alpha;
     }
   }
-  const d2=delta.lengthSq();
-  for(const vertex of [t.a,t.b,t.c]){
-    u.subVectors(start,vertex);
-    const d=u.dot(delta),b=d*d-d2*(u.lengthSq()-r*r);
-    if(d<0&&b>=0)accept((-d-Math.sqrt(b))/d2,vertex);
-  }
-  for(const [a,b] of [[t.a,t.b],[t.b,t.c],[t.c,t.a]]){
-    axis.subVectors(b,a);
-    const length=axis.lengthSq();
-    if(length<eps*eps)continue;
-    u.subVectors(start,a);
-    const f=u.dot(axis)/length,g=delta.dot(axis)/length;
-    u.addScaledVector(axis,-f);w.copy(delta).addScaledVector(axis,-g);
-    const aa=w.lengthSq(),bb=u.dot(w),cc=u.lengthSq()-r*r,k=bb*bb-aa*cc;
-    if(aa<=eps*eps||bb>=0||k<0)continue;
-    const alpha=(-bb-Math.sqrt(k))/aa,l=f+g*alpha;
-    if(alpha>eps&&alpha<hit&&l>0&&l<1){p.copy(a).addScaledVector(axis,l);accept(alpha,p);}
-  }
-  return hit;
+  // Keep the exact face, vertex and edge order without allocating worklists
+  // or a contact callback for every triangle in the swept broad phase.
+  best=vertexHit(start,delta,deltaSq,r,a,mesh,slot,best);
+  best=vertexHit(start,delta,deltaSq,r,b,mesh,slot,best);
+  best=vertexHit(start,delta,deltaSq,r,corner,mesh,slot,best);
+  best=edgeHit(start,delta,r,a,b,mesh,slot,best);
+  best=edgeHit(start,delta,r,b,corner,mesh,slot,best);
+  return edgeHit(start,delta,r,corner,a,mesh,slot,best);
 }
 
 export function createFlightSolids(){
@@ -147,23 +155,32 @@ export function createFlightSolids(){
     return changed;
   }
   function stop(start:Vector3,delta:Vector3,radius=flightBodyRadius){
-    if(delta.lengthSq()<eps*eps)return 1;
+    const deltaSq=delta.lengthSq();
+    if(deltaSq<eps*eps)return 1;
     finish.copy(start).add(delta);
     queryBox.min.copy(start).min(finish).addScalar(-radius);
     queryBox.max.copy(start).max(finish).addScalar(radius);
     const x0=cell(queryBox.min.x),x1=cell(queryBox.max.x),z0=cell(queryBox.min.z),z1=cell(queryBox.max.z);
-    considered.clear();checked.clear();trace.meshes=trace.triangles=0;trace.obstacle='';
+    // A record/face appears at most once when there is only one queried cell.
+    // 'wide' entries never also appear in a cell.
+    const sharedCells=x0!==x1||z0!==z1;
+    if(sharedCells){considered.clear();checked.clear();}
+    trace.meshes=trace.triangles=0;trace.obstacle='';
     let best=1;
     function inspect(r:IndexedMesh){
-      if(considered.has(r)||best===0)return;
-      considered.add(r);
+      if(best===0)return;
+      if(sharedCells){
+        if(considered.has(r))return;
+        considered.add(r);
+      }
       if(!r.box.intersectsBox(queryBox)||!visible(r.mesh))return;
       trace.meshes++;
       if(!r.loaded||r.index!==r.mesh.geometry.index||r.geo!==r.mesh.geometry)fill(r);
       const test=(f:Face)=>{
-        if(checked.has(f)||!f.bounds.intersectsBox(queryBox))return;
-        checked.add(f);trace.triangles++;
-        const hit=intersectSphereTriangle(start,delta,radius,f,r.mesh,best);
+        if((sharedCells&&checked.has(f))||!f.bounds.intersectsBox(queryBox))return;
+        if(sharedCells)checked.add(f);
+        trace.triangles++;
+        const hit=intersectSphereTriangle(start,delta,deltaSq,radius,f,r.mesh,best);
         if(hit<best){best=hit;trace.obstacle=r.label;}
       };
       for(let z=z0;z<=z1&&best>0;z++)for(let x=x0;x<=x1&&best>0;x++)
@@ -172,8 +189,9 @@ export function createFlightSolids(){
     }
     for(let z=z0;z<=z1&&best>0;z++)for(let x=x0;x<=x1&&best>0;x++)for(const r of grid.get(key(x,z))??[])inspect(r);
     for(const r of wide)inspect(r);
+    if(sharedCells){considered.clear();checked.clear();}
     if(best===1)return 1;
-    return Math.max(0,best-.000012/delta.length());
+    return Math.max(0,best-.000012/Math.sqrt(deltaSq));
   }
   return {add,stop,trace,get meshes(){return records.length;}};
 }
