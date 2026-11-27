@@ -103,10 +103,11 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 <a name="section-engineering"></a>
 
 <details>
-<summary>설계·렌더링·성능 · Engineering, rendering & performance · 設計・描画・性能 (33)</summary>
+<summary>설계·렌더링·성능 · Engineering, rendering & performance · 設計・描画・性能 (34)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
+| [저사양 기기의 3D 모델 로딩](engineering/LOW-MEMORY-STREAMING.ko.md) | [Low-memory world streaming](engineering/LOW-MEMORY-STREAMING.en.md) | [低メモリ端末向けの3D読み込み](engineering/LOW-MEMORY-STREAMING.ja.md) |
 | [텍스처가 있는 GLB를 Blender 도시 원본에 넣기](engineering/BLENDER-TEXTURED-WORLD.ko.md) | [Adding textured GLBs to the editable Blender city](engineering/BLENDER-TEXTURED-WORLD.en.md) | [テクスチャ付きGLBをBlenderの市街地原本に組み込む](engineering/BLENDER-TEXTURED-WORLD.ja.md) |
 | [Chromium 검수 코드의 TypeScript 이관](engineering/BROWSER-TYPESCRIPT.ko.md) | [Migrating Chromium review tools to TypeScript](engineering/BROWSER-TYPESCRIPT.en.md) | [Chromium 検証コードの TypeScript 移行](engineering/BROWSER-TYPESCRIPT.ja.md) |
 | [경주의 건물 야간 확산 조명](engineering/BUILDING-NIGHT-LIGHTING.ko.md) | [Diffuse night lighting for Gyeongju buildings](engineering/BUILDING-NIGHT-LIGHTING.en.md) | [慶州の建物の夜間拡散照明](engineering/BUILDING-NIGHT-LIGHTING.ja.md) |
