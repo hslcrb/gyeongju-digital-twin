@@ -1,5 +1,6 @@
 import {expresswayFurnitureFeature,expresswayFurnitureReady,expresswayHostMark,route65Furniture} from './expressway-furniture-binding';
 import {DONG_TOLL_ASSET,dongTollReady,dongObsoleteTollFace,dongRoadFeature,dongExpressRamp,dongRebasedFixture,type DongTollProof} from './dong-toll-approach';
+import {isLegacySongdaemalPlatform,isRockCoastReady} from './rock-coast';
 import bomunNorthShoreCutData from './bomun-north-shore-cut.json';
 import {BufferGeometry,Float32BufferAttribute,Mesh,MeshStandardMaterial,Vector4, type Group, type Material, type Vector3} from 'three';
 import seocheonVisualInset from './seocheon-left-bank-cut.json';
@@ -300,6 +301,11 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   const songdaemal=layers.get('songdaemal-lighthouse-exterior.glb');
   const songdaemalReady=!!songdaemal&&has('gampo');
   if(songdaemal)songdaemal.visible=songdaemalReady;
+  const rockShore=layers.get('songdaemal-rock-shore.glb');
+  const rockReady=songdaemalReady&&isRockCoastReady(rockShore);
+  if(rockShore)rockShore.visible=rockReady;
+  set('songdaemal-lighthouse-exterior',name=>({visible:!rockReady||!isLegacySongdaemalPlatform(name),cuts:[]}),
+    String(rockReady));
   const gorge=layers.get('gampo-yonggul-exterior-city.glb');
   if(gorge)gorge.visible=has('gampo-nature-coast');
   set('gampo-nature-coast',name=>({

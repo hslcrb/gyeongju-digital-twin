@@ -16,6 +16,8 @@ const priorityFor=(name:string)=>{
   if(/^01_Context_(Foreground|Terrace|Sill)/.test(name))return 3;
   if(/^terrain[/_ -]|^감포 일대.*DSM/.test(name))return 4;
   if(/Copernicus.?DSM|^terrain$/.test(name))return 1;
+  if(/^RockCoast_Intertidal_/.test(name))return 3;
+  if(name==='동해_수평면_자연해안_송대말_암반접촉')return -1;
   if(/^동해/.test(name))return 0;
   return -1;
 };

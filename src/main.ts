@@ -218,7 +218,7 @@ const flight=createFreeFlight({
   },
 });
 const eastSea=createEastSea(),bomunWater=createBomunWater();
-const seaAssets=new Set(['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb','gampo-yonggul-exterior-city.glb']);
+const seaAssets=new Set(['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb','gampo-yonggul-exterior-city.glb','songdaemal-rock-shore.glb']);
 const oreungPines=createOreungPineLod();
 const bomunNorthCanopy=createBomunNorthCanopyLod();
 const gwanseongPines=createGwanseongPineLod();
@@ -592,6 +592,7 @@ const world=createContinuousWorld(cityRoot,
       }
       const groundSource={asset:spec.asset,active:spec.asset==='geunhwa-continuous-grade.glb'
         ?()=>model.visible&&mounted.has('geunhwa-middle-exterior.glb')&&plantedRoadTiles.every(name=>mounted.get(name)?.visible)
+        :spec.asset==='songdaemal-rock-shore.glb'?()=>model.visible
         :spec.asset==='cheoksa-north-rock.glb'?()=>mounted.has('gampo.glb')&&model.visible
         :spec.asset===DONG_TOLL_ASSET?()=>model.visible:undefined};
       const modelGroundChanged=flightTerrain.add(model,groundSource)||addedGround;
@@ -760,7 +761,7 @@ const world=createContinuousWorld(cityRoot,
           flight.sync();
         }
       }
-      if(spec.asset==='gampo.glb'||spec.asset==='cheoksa-north-rock.glb')flight.sync();
+      if(spec.asset==='gampo.glb'||spec.asset==='cheoksa-north-rock.glb'||spec.asset.startsWith('songdaemal-'))flight.sync();
       const roadway=mounted.get('gyeongju-expressways.glb');
       if(roadway&&(spec.asset==='gyeongju-expressways.glb'||shading.has('gyeongju-expressways.glb')))installExpresswayAsphalt(roadway);
       const furniture=mounted.get('gyeongju-expressway-furniture.glb');
@@ -851,6 +852,7 @@ const world=createContinuousWorld(cityRoot,
       map.dataset.sipwonFrontage=mounted.get('gyeongju-sipwonppang-frontage.glb')?.visible?'ready':'waiting';
     if(mounted.has('gampo-barada-frontage.glb'))map.dataset.gampoBaradaGround=mounted.get('gampo-barada-frontage.glb')?.visible?'ready':'ground-missing';
     if(mounted.has('gampo-yongoreum-plaza.glb'))map.dataset.yongoreumGround=mounted.get('gampo-yongoreum-plaza.glb')?.visible?'ready':'ground-missing';
+    if(mounted.has('songdaemal-rock-shore.glb'))map.dataset.rockShore=mounted.get('songdaemal-rock-shore.glb')?.visible?'verified':'waiting';
     if(mounted.has('cheoksa-north-rock.glb'))map.dataset.cheoksaGround=mounted.get('cheoksa-north-rock.glb')?.visible?'ready':'ground-missing';
     draw();
   });
@@ -898,7 +900,7 @@ function show(p:Place){
   const view=()=>{
     const model=spec?world.get(spec):undefined;
     const center=new Vector3(p.xy[0]/1000,p.elevation*2/1000,-p.xy[1]/1000);
-    if(p.eyeOffsetMetres&&model){
+    if(p.eyeOffsetMetres&&(model||p.id==='songdaemal-rock-shore')){
       const delta=new Vector3(...p.eyeOffsetMetres);
       setCamera(center,delta,delta.length()/1000,p.id==='bulguksa-court'&&!p.frameFovDegrees?Math.min(113,2*Math.atan(Math.tan(Math.PI*47/180)/camera.aspect)*180/Math.PI):authoredFov(p),p.frameNearMetres);
     }else if(spec?.frameNode){

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "songdaemal-rock-shore",
+    "name": "송대말 · 갯바위와 파도",
+    "group": "감포 · 해변과 자연",
+    "xy": [27124, -2809],
+    "elevation": 2.1,
+    "eyeOffsetMetres": [67, 31, 61],
+    "frameFovDegrees": 55,
+    "minHorizontalFovDegrees": 54,
+    "frameNearMetres": 0.4,
+    "zoom": 69,
+    "frameDirection": [1, 0.58, 0.80],
+    "detail": "감포읍 송대말등대 아래 갯바위 네 구역 · 공개 사진과 기존 해안선에 맞춘 층리 및 너울 접촉",
+    "source": "https://gyeongju.go.kr/tour/page.do?mnu_uid=4701"
+  }
+]

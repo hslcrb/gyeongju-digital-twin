@@ -1,3 +1,4 @@
+import {decorateRockCoast,ROCK_COAST_WATER} from './rock-coast.ts';
 import {Box3,BufferGeometry,Float32BufferAttribute,Frustum,Matrix4,Mesh,MeshStandardMaterial,Vector3,type Camera,type Group} from 'three';
 
 // direction, wavelength (m), period (s), amplitude (m), phase
@@ -173,11 +174,14 @@ export function createEastSea(){
   const decorated=new WeakSet<MeshStandardMaterial>(),bounds=new Map<Mesh,Box3>();
   const harborNames=/^동해[ _]*·[ _]*수심[ _]+없는[ _]+시각용[ _]+평면$/u;
   const harborMeshes=new WeakSet<Mesh>();
+  const rockMaterials=new WeakSet<MeshStandardMaterial>();
   const frustum=new Frustum(),matrix=new Matrix4(),nearest=new Vector3();
   function install(root:Group){
     root.updateWorldMatrix(true,true);
     root.traverse(node=>{
-      if(!(node instanceof Mesh)||!isEastSeaSurface(node.name))return;
+      if(!(node instanceof Mesh))return;
+      decorateRockCoast(node,clock,day,rockMaterials);
+      if(!isEastSeaSurface(node.name))return;
       if(harborNames.test(node.name)&&!harborMeshes.has(node)){
         harborMeshes.add(node);
         const refined=refineHarborWater(node.geometry);
@@ -189,7 +193,8 @@ export function createEastSea(){
         decorated.add(material);
         const compile=material.onBeforeCompile.bind(material);
         const key=material.customProgramCacheKey.bind(material);
-        const detachedRockWash=material.name.startsWith('Sea_Munmu_Shore');
+        const intertidalWash=material.name.startsWith(ROCK_COAST_WATER);
+        const detachedRockWash=material.name.startsWith('Sea_Munmu_Shore')||intertidalWash;
         const geometric=node.geometry.hasAttribute('harborWaterBorder');
         const coastal=/^동해_수평면_자연해안_/u.test(node.name);
         const shoreDepth=detachedRockWash||material.name.startsWith('Sea_GampoNature_ShoreDepth');
@@ -213,7 +218,11 @@ if(seaFineDetail>.5){
   #if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)
     optical=clamp((vColor.g-.116)/.081,0.,1.);
   #endif
-  float offshore=.42*smoothstep(.08,.22,optical)*(1.-smoothstep(.79,.99,optical));`}
+  float offshore=.42*smoothstep(.08,.22,optical)*(1.-smoothstep(.79,.99,optical));
+  ${intertidalWash?`#if defined(USE_COLOR) || defined(USE_COLOR_ALPHA)
+    offshore=smoothstep(5.,51.,vColor.r*56.);
+  #endif`:''}
+  `}
   float closeEnough=1.-smoothstep(1.9,4.35,distance(cameraPosition,meanSea));
   vSeaGeometry=seaDisplacement(swellPos)*offshore*closeEnough;
   ${coastal?`
@@ -221,6 +230,7 @@ if(seaFineDetail>.5){
   float raised=liftedBreaker(breakerEvent,optical,swellPos)+liftedBreaker(breakerEvent-1.,optical,swellPos);
   vSeaGeometry+=raised*closeEnough*smoothstep(.12,.26,optical)*(1.-smoothstep(.91,.99,optical));
   `:''}
+  ${intertidalWash?'vSeaGeometry=max(-.09,vSeaGeometry);':''}
   transformed.y+=vSeaGeometry*.001/max(.000001,abs(modelMatrix[1].y));
 }
 `:''}
@@ -291,7 +301,7 @@ ${detachedRockWash?'diffuseColor.a*=smoothstep(.015,.22,shore);':''}
           shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',
             '#include <lights_fragment_end>\nreflectedLight.directSpecular *= .24;\nreflectedLight.indirectSpecular *= .57;');
         };
-        material.customProgramCacheKey=()=>key()+(detachedRockWash?'|east-sea-rock-wash-v3':shoreDepth?'|east-sea-shoal-v5':geometric?'|east-sea-harbor-mesh-v1':'|east-sea-waves-v4');
+        material.customProgramCacheKey=()=>key()+(intertidalWash?'|east-sea-intertidal-v1':detachedRockWash?'|east-sea-rock-wash-v3':shoreDepth?'|east-sea-shoal-v5':geometric?'|east-sea-harbor-mesh-v1':'|east-sea-waves-v4');
         material.needsUpdate=true;
       }
     });
