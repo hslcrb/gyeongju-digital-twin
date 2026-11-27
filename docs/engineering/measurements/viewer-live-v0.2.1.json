@@ -1,0 +1,191 @@
+{
+  "measuredDateKST": "2026-11-27",
+  "url": "https://twin.gyeongju.rhee.life/?date=2026-11-27&light=day",
+  "release": "v0.2.1",
+  "productionCommit": "c402be60141472988c0dbbfffb0ff16ed4bc1b4b",
+  "productionDeploymentCompletedUTC": "2026-11-27T08:20:43.708749Z",
+  "chromium": "158.0.8127.0",
+  "renderer": "SwiftShader software WebGL2",
+  "profiles": {
+    "desktop": [
+      1280,
+      800
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "scope": "Cold sessions through a network proxy, regional camera drag during initial world streaming. FPS is actual scene WebGL draw cadence, not device or display FPS. Before observations precede guarded preload; no single verified pre-release build for each sample. No causal claim from the small samples or different network timings.",
+  "before": [
+    {
+      "profile": "desktop",
+      "trial": 1,
+      "http": 200,
+      "lcp": {
+        "time": 5992,
+        "element": "H1"
+      },
+      "ttfb": 5419,
+      "glb": [
+        {
+          "start": 6106.5,
+          "bytes": 1552032,
+          "source": "fetch"
+        }
+      ],
+      "firstCanvasOpportunityMs": 6930.20000000298,
+      "motion": {
+        "renderedFrames": 27,
+        "windowMs": 3910.429913,
+        "fps": 6.904611666926966,
+        "p95GapMs": 566.6379999999999,
+        "detail": "regional",
+        "forest": "mapped"
+      },
+      "errors": []
+    },
+    {
+      "profile": "desktop",
+      "trial": 2,
+      "excluded": "browser target crashed"
+    },
+    {
+      "profile": "desktop",
+      "trial": 3,
+      "http": 200,
+      "lcp": {
+        "time": 5064,
+        "element": "H1"
+      },
+      "ttfb": 4921,
+      "glb": [
+        {
+          "start": 5189.79999999702,
+          "bytes": 1552032,
+          "source": "fetch"
+        }
+      ],
+      "firstCanvasOpportunityMs": 5725.5999999940395,
+      "motion": {
+        "renderedFrames": 28,
+        "windowMs": 6360.815627000004,
+        "fps": 4.4019512027903,
+        "p95GapMs": 1183.2879999999996,
+        "detail": "regional",
+        "forest": "mapped"
+      },
+      "errors": []
+    },
+    {
+      "profile": "mobile",
+      "trial": 1,
+      "http": 200,
+      "lcp": {
+        "time": 5460,
+        "element": "BUTTON"
+      },
+      "ttfb": 5226.0999999940395,
+      "glb": [
+        {
+          "start": 5438.399999991059,
+          "bytes": 1552032,
+          "source": "fetch"
+        }
+      ],
+      "firstCanvasOpportunityMs": 5848.399999991059,
+      "motion": {
+        "renderedFrames": 21,
+        "windowMs": 2012.629172999994,
+        "fps": 10.434112891595289,
+        "p95GapMs": 166.65999999999985,
+        "detail": "regional",
+        "forest": "mapped"
+      },
+      "errors": []
+    },
+    {
+      "profile": "mobile",
+      "trial": 2,
+      "http": 200,
+      "lcp": {
+        "time": 6628,
+        "element": "BUTTON"
+      },
+      "ttfb": 6339.100000008941,
+      "glb": [
+        {
+          "start": 6603.4000000059605,
+          "bytes": 1552032,
+          "source": "fetch"
+        }
+      ],
+      "firstCanvasOpportunityMs": 7142.79999999702,
+      "motion": {
+        "renderedFrames": 20,
+        "windowMs": 1452.5619829999923,
+        "fps": 13.768775607560498,
+        "p95GapMs": 299.9879999999994,
+        "detail": "regional",
+        "forest": "mapped"
+      },
+      "errors": []
+    }
+  ],
+  "after": [
+    {
+      "profile": "desktop",
+      "trial": 1,
+      "http": 200,
+      "lcp": {
+        "time": 5320,
+        "element": "H1"
+      },
+      "ttfb": 5128.9000000059605,
+      "glb": [
+        {
+          "start": 5140.5999999940395,
+          "bytes": 1552032,
+          "source": "link"
+        }
+      ],
+      "firstCanvasOpportunityMs": 6008.79999999702,
+      "motion": {
+        "renderedFrames": 23,
+        "windowMs": 3387.599249000001,
+        "fps": 6.789468974758293,
+        "p95GapMs": 866.6319999999996,
+        "detail": "regional",
+        "forest": "mapped"
+      },
+      "errors": []
+    },
+    {
+      "profile": "mobile",
+      "trial": 1,
+      "http": 200,
+      "lcp": {
+        "time": 5400,
+        "element": "BUTTON"
+      },
+      "ttfb": 5020.29999999702,
+      "glb": [
+        {
+          "start": 5371.29999999702,
+          "bytes": 1552032,
+          "source": "fetch"
+        }
+      ],
+      "firstCanvasOpportunityMs": 6300.70000000298,
+      "motion": {
+        "renderedFrames": 23,
+        "windowMs": 3448.64855,
+        "fps": 6.66927918764004,
+        "p95GapMs": 983.2939999999999,
+        "detail": "regional",
+        "forest": "mapped"
+      },
+      "errors": []
+    }
+  ]
+}
