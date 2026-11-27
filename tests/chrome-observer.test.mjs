@@ -37,10 +37,11 @@ test('separates browser and actual submitted scene frames and omits unavailable 
   assert.match(formatReport({}), /미측정/);
 });
 
-test('has only click-scoped permissions and no always-on component', () => {
+test('has only click-scoped site access and the dedicated alarm worker', () => {
   const manifest = JSON.parse(fromRoot('tools/chrome-observer/manifest.json'));
   assert.equal(manifest.manifest_version, 3);
-  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting']);
-  for (const key of ['host_permissions', 'optional_host_permissions', 'background', 'content_scripts', 'externally_connectable'])
+  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'alarms']);
+  assert.deepEqual(manifest.background, {service_worker:'release-worker.js', type:'module'});
+  for (const key of ['host_permissions', 'optional_host_permissions', 'content_scripts', 'externally_connectable'])
     assert.equal(manifest[key], undefined, key);
 });

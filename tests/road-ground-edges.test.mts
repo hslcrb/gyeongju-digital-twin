@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import type {Mesh} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -61,7 +62,6 @@ test('actual packed slopes retain shared edge, bevel and toe samples',()=>{
  assert.ok(hit/n>.99,`${hit} / ${n}`);
 });
 test('all compared assets retain their exact bytes',()=>{
- const root=process.env.GJ_EDGE_ASSETS;
- assert.ok(root,'Set GJ_EDGE_ASSETS to the exact source assets directory');
+ const root=process.env.GJ_EDGE_ASSETS??fileURLToPath(new URL('../assets/',import.meta.url));
  for(const [file,want] of Object.entries(data.roadSha256))assert.equal(sha(readFileSync(path.join(root,file))),want,file);
 });
