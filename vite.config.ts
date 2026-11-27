@@ -128,11 +128,11 @@ if(readyRide?.ktx){
 const birdparkRoadProof=await proveBirdparkRoadOwnership(new URL('./',import.meta.url));
 const details: Record<string, unknown> = {};
 const background: unknown[] = [];
-function detail(ids: string[], asset: string, priority: number, note: string, frameAsset?: boolean, frameDirection?: [number,number,number], frameNode?: string) {
+function detail(ids: string[], asset: string, priority: number, note: string, frameAsset?: boolean, frameDirection?: [number,number,number], frameNode?: string, focusOnly=false) {
   if (!/^[a-z0-9-]+\.glb$/.test(asset)) throw new Error('Invalid detail asset name');
   const blob = bytes('./assets/' + asset);
   if (!blob) return;
-  const spec = {asset, revision: revision(blob), priority, note, frameAsset, frameDirection, frameNode};
+  const spec = {asset, revision: revision(blob), priority, note, frameAsset, frameDirection, frameNode, focusOnly};
   if(!ids.length)background.push(spec);
   for (const id of ids) details[id] = spec;
 }
@@ -707,6 +707,25 @@ const nogokProof=nogokData&&nogokPlaceData&&roadTiles.every(tile=>bytes('./asset
   ? verifiedNogokRailBridge(JSON.parse(nogokData.toString('utf8')),model,bytes('./assets/road-network-southwest.glb'),bytes('./assets/nogok-rail-bridge.glb')):null;
 const nogokPlaces=nogokProof&&nogokPlaceData?JSON.parse(nogokPlaceData.toString('utf8')) as ExtraPlace[]:[];
 for(const p of nogokPlaces)detail([p.id],'nogok-rail-bridge.glb',7,p.detail,false,p.frameDirection);
+const oedongEnvelopeData=bytes('./data/oedong-seongu-envelope-fit.json');
+const oedongEnvelopeLabel=bytes('./src/oedong-seongu-envelope-place.json');
+const oedongEnvelopeProof=oedongEnvelopeData?JSON.parse(oedongEnvelopeData.toString('utf8')) as {
+  roadOverlapM2:number;otherGeometryOverlapM2:number;roadNearestM:number;reviewedAssets:{name:string;sha256:string}[]
+}:null;
+const oedongEnvelopeGeometry=bytes('./assets/oedong-seongu-envelope.glb');
+const oedongEnvelopeReady=!!oedongEnvelopeGeometry
+  &&createHash('sha256').update(oedongEnvelopeGeometry).digest('hex')==='3f25312f72e12e02709660d720587bfccf8782ee47b6b681161793ccf398add5'
+  &&!!oedongEnvelopeProof&&oedongEnvelopeProof.roadOverlapM2===0&&oedongEnvelopeProof.otherGeometryOverlapM2===0
+  &&oedongEnvelopeProof.roadNearestM>4&&oedongEnvelopeProof.reviewedAssets.length>=10
+  &&oedongEnvelopeProof.reviewedAssets.every(row=>{
+    if(!/^[a-z0-9-]+\.glb$/.test(row.name))return false;
+    const data=bytes('./assets/'+row.name);
+    return !!data&&createHash('sha256').update(data).digest('hex')===row.sha256;
+  });
+console.info('Oedong GIS envelope:',oedongEnvelopeReady?'AVAILABLE ON FOCUS':'REFERENCE ONLY');
+const oedongEnvelopePlaces=oedongEnvelopeReady&&oedongEnvelopeLabel
+  ?JSON.parse(oedongEnvelopeLabel.toString('utf8')) as ExtraPlace[]:[];
+for(const p of oedongEnvelopePlaces)detail([p.id],'oedong-seongu-envelope.glb',10,p.detail,false,p.frameDirection,undefined,true);
 const taggedRoadData=bytes('./src/wonhwa-tagged-road-places.json');
 const taggedRoadPlaces=taggedRoadData&&roadTiles.every(tile=>bytes('./assets/'+tile))&&bytes('./assets/road-detail.glb')&&bytes('./assets/tagged-road-features.glb')
   ? JSON.parse(taggedRoadData.toString('utf8')) as {id:string;detail:string;frameDirection:[number,number,number]}[]:[];
@@ -765,7 +784,7 @@ export default defineConfig({
     __NOGOK_PROOF__:JSON.stringify(nogokProof),
     __BIRDPARK_ROAD_PROOF__:JSON.stringify(birdparkRoadProof),
     __CHEONBUK_ROAD_HOSTS__:JSON.stringify(cheonbukPlaces.length?cheonbukHostShas:{}),
-    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...visibleStorefronts,...hwangnamCivicPlaces,...hwangnamBreadPlaces,...skunkworksPlaces,...hwangnamSandPlaces,...ryomiPlaces,...misilPlaces,...munhwaPlaces,...templePlaces,...bunhwangPlaces,...marketPlaces,...daldongnaePlaces,...stonewallPlaces,...housingPlaces,...pocketPlaces,...seongdongPlaces,...seokguramPlaces,...yangdongPlaces,...hyangdanGatePlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...sportsPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...birdparkPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...verifiedCampPlaces,...najeongInfoPlaces,...gampoBaradaPlaces,...yongoreumPlazaPlaces,...cheoksaPlaces,...jeonchonOutcropPlaces,...haseoJinriPlaces,...gyochonPlaces,...hyanggyoPlaces,...oreungPlaces,...bomunNorthShorePlaces,...bomunNorthPlaces,...gwanseongPlaces,...bukcheonFlowersPlaces,...danseokHillPlaces,...tohamWoodyPlaces,...sungdeokjeonPlaces,...oksanPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...songhwaPlaces,...sorabolPlaces,...lifelongPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...sillaSciencePlaces,...hicoPlaces,...wooyangPlaces,...gampoMarketPlaces,...gampoOfficePlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...cheongunPlaces,...janghangPlaces,...yongjangPlaces,...muyeolPlaces,...wonseongPlaces,...sannaeOfficePlaces,...cheonbukPlaces,...angangOfficePlaces,...yangnamHallPlaces,...oedongMarketPlaces,...kimYusinPlaces,...wiseCentennialPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...terminalPaintPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...taggedRoadPlaces,...nogokPlaces,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
+    __EXTRA_PLACES__:JSON.stringify([...cityPlaces, ...additions, ...corridorPlaces, ...naturePlaces.filter(p=>!yonggulPlaces.some(q=>q.id===p.id)), ...museumPlaces, ...civicPlaces, ...yonggulPlaces,...expressPlaces, ...frontagePlaces, ...centerPlaces, ...visibleStorefronts,...hwangnamCivicPlaces,...hwangnamBreadPlaces,...skunkworksPlaces,...hwangnamSandPlaces,...ryomiPlaces,...misilPlaces,...munhwaPlaces,...templePlaces,...bunhwangPlaces,...marketPlaces,...daldongnaePlaces,...stonewallPlaces,...housingPlaces,...pocketPlaces,...seongdongPlaces,...seokguramPlaces,...yangdongPlaces,...hyangdanGatePlaces,...cityHallPlaces,...oldStationPlaces,...stadiumPlaces,...sportsPlaces,...artsPlaces,...hwarangPlaces,...bonghwangPlaces,...mulneoulPlaces,...donggungwonPlaces,...birdparkPlaces,...bomunStagePlaces,...gyeongjuTowerPlaces,...bomunPavilionPlaces,...solgeoPlaces,...hwangnyongHistoryPlaces,...hwangnyongRuinsPlaces,...seokbinggoPlaces,...eastGardenPlaces,...songdaemalPlaces,...oryuPinePlaces,...jeonchonPinePlaces,...bonggilLandwardPlaces,...najeongFringePlaces,...verifiedCampPlaces,...najeongInfoPlaces,...gampoBaradaPlaces,...yongoreumPlazaPlaces,...cheoksaPlaces,...jeonchonOutcropPlaces,...haseoJinriPlaces,...gyochonPlaces,...hyanggyoPlaces,...oreungPlaces,...bomunNorthShorePlaces,...bomunNorthPlaces,...gwanseongPlaces,...bukcheonFlowersPlaces,...danseokHillPlaces,...tohamWoodyPlaces,...sungdeokjeonPlaces,...oksanPlaces,...samneungPlaces,...hwangseongParkPlaces,...cityLibraryPlaces,...songhwaPlaces,...sorabolPlaces,...lifelongPlaces,...tongiljeonPlaces,...bomunWoodlandPlaces,...jungdoTowerPlaces,...sillaSciencePlaces,...hicoPlaces,...wooyangPlaces,...gampoMarketPlaces,...gampoOfficePlaces,...seocheonPlaces,...eupseongPlaces,...postOfficePlaces,...nawonPlaces,...cheongunPlaces,...janghangPlaces,...yongjangPlaces,...muyeolPlaces,...wonseongPlaces,...sannaeOfficePlaces,...cheonbukPlaces,...angangOfficePlaces,...yangnamHallPlaces,...oedongMarketPlaces,...kimYusinPlaces,...wiseCentennialPlaces,...geumjangdaePlaces,...igyeondaePlaces,...busPlaces,...terminalPaintPlaces,...yangnamPlaces,...lighthousePlaces,...localViewMetadata,...gyerimPlaces,...roadStreetPlace,...taggedRoadPlaces,...nogokPlaces,...oedongEnvelopePlaces,...parkPlaces.filter(p=>p.id!=='world'&&(p.id!=='draken-station'||readyRide))]),
   },
 });
 

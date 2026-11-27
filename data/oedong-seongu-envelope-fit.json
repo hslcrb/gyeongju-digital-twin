@@ -1,0 +1,97 @@
+{
+  "footprintPlanAreaM2": 581.4749143014789,
+  "vertices": 22,
+  "terrainHeightM": [
+    173.30419921875,
+    174.31201171875,
+    175.35894775390625
+  ],
+  "groundProbeCount": 143,
+  "foundationRayCount": 912,
+  "minBurialM": 0.18115966796875682,
+  "roadNearestM": 4.831262032903593,
+  "roadOverlapM2": 0,
+  "otherGeometryOverlapM2": 0,
+  "nearestOtherGeometryInWindowM": null,
+  "reviewedAssets": [
+    {
+      "name": "city-detail.glb",
+      "sha256": "73be9a6e635b24e4f1acc643f2f7c348ba4ee74e0863056dfe1132e6f09f6867",
+      "near": false
+    },
+    {
+      "name": "gyeongju-expressways.glb",
+      "sha256": "160af6b9eb1894a47432bfa744ffccc2e9d21786cde2cd4cb50a09acc26a643d",
+      "near": true
+    },
+    {
+      "name": "gyeongju.glb",
+      "sha256": "b2e79981c04bf62e4ec4c8206dc733eb985987b83d953fd7ea3ad4bec4c8b880",
+      "near": true
+    },
+    {
+      "name": "oedong-market-exterior-city.glb",
+      "sha256": "f719f4c6aed76cff65258b5280c6052c26928736186493ba57abc7bb428c06df",
+      "near": false
+    },
+    {
+      "name": "road-below-grade.glb",
+      "sha256": "e59145002f2f180ec110fce538b0094b198520cf4850e2cae72ce72f36e5f77d",
+      "near": true
+    },
+    {
+      "name": "road-detail.glb",
+      "sha256": "8fdae5341143d419696f0a46d41aa7ffc053bbaa84e1e074db1bc0f711362416",
+      "near": true
+    },
+    {
+      "name": "road-network-central.glb",
+      "sha256": "7f6e98440fdeb6695ec8efd99f39da890936935a577ddef39116c8ea410aec4c",
+      "near": false
+    },
+    {
+      "name": "road-network-northeast.glb",
+      "sha256": "9663e1fa14e3753f79ddcd7f87b9f9ad77d6d199f97d0bf2f627c9e0e8e5830a",
+      "near": false
+    },
+    {
+      "name": "road-network-northwest.glb",
+      "sha256": "3cd573ce4a6ab4f3aa864ec26357db07af9dd1d7b13ed54ac5a19d4ca2bdf59a",
+      "near": false
+    },
+    {
+      "name": "road-network-southeast.glb",
+      "sha256": "8759aef6d9aa4c092e5a9d71ec902ac8451dec4aa68960de4320d128a56c88c7",
+      "near": true
+    },
+    {
+      "name": "road-network-southwest.glb",
+      "sha256": "47c35cc9b3b24dcf89bb84571958c2d53b73c96aa1bac095f204713a86b685c3",
+      "near": false
+    },
+    {
+      "name": "road-streetscape.glb",
+      "sha256": "b6dc1c1effafd5e413a681c0eb2d61416b99d59f5ee3a8bba1d3f55e439392dd",
+      "near": false
+    }
+  ],
+  "sourceAssetsScanned": 137,
+  "unparsedAssets": [
+    [
+      "gyerim-woodland.glb",
+      "ReferenceError: self is not defined"
+    ],
+    [
+      "hwangridan-pocket-streetscape.glb",
+      "ReferenceError: self is not defined"
+    ]
+  ],
+  "roofTriangles": 20,
+  "bottomClosureWorldM": 173.0872119140625,
+  "roofTopWorldM": 189.31201171875,
+  "streetWorldTarget": [
+    10324.53407197898,
+    -13186.275018381893,
+    181.81201171875
+  ]
+}

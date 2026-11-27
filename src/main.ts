@@ -306,6 +306,7 @@ const initialStatus='경주시 전역 · 한 장면';
 const mounted=new Map<string,Group>();
 const failures=new Map<string,unknown>();
 const queue=[...new Map([...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAYERS__].map(spec=>[spec.asset,spec])).values()]
+  .filter(spec=>!spec.focusOnly)
   .sort((a,b)=>a.priority-b.priority);
 let selected:Place|undefined;
 let selectionVersion=0;

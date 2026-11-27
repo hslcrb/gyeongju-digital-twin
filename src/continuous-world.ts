@@ -9,6 +9,7 @@ export type WorldLayer = {
   revision:string;
   priority:number;
   frameAsset?:boolean;
+  focusOnly?:boolean;
   frameNode?:string;
   frameDirection?:[number,number,number];
   note:string;
