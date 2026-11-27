@@ -8,6 +8,7 @@ import {readForest,seed,treeSpecies,understoryCell,standAnchor,crownKey,crownPro
 import {regionalForestRanges} from './vegetation-distance';
 import {createForestInstanceBatches} from './forest-instance-batches';
 import {createForestClearance} from './forest-clearance';
+import {freshwaterAtRoot} from './forest-freshwater';
 type Loader=(file:string)=>Promise<ArrayBuffer>;
 type Slice={geo:BufferGeometry;mat:Material|Material[];local:Matrix4};
 type Stock=Record<Species,Slice[]>;
@@ -215,7 +216,7 @@ export async function createGyeongjuForest({root,renderer,load,draw,initialWorld
   let roadInterior:((x:number,y:number)=>boolean)|undefined;
   const keep=(tree:TreeSample)=>{
     const {x,y}=tree;
-    if(roadInterior?.(x,y))return false;
+    if(freshwaterAtRoot(x,y)||roadInterior?.(x,y))return false;
     for(const [west,south,east,north] of localPlanting.values())
       if(x>=west&&x<=east&&y>=south&&y<=north)return false;
     for(const polygons of localWoodPolygons.values())for(const {outer,holes,bounds:[minX,minY,maxX,maxY]} of polygons)
