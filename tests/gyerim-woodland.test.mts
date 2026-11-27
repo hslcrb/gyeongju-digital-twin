@@ -1,0 +1,33 @@
+import {InstancedMesh} from 'three';
+import {glbFixture} from './glb-fixture.mts';
+import {parseFixture} from './fixture-json.mts';
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {Box3} from 'three';
+// The Chromium test decodes the real embedded PNG; Node verifies geometry and glTF encoding.
+Object.defineProperty(globalThis,'self',{value:globalThis,configurable:true,writable:true});
+globalThis.createImageBitmap=async()=>({width:512,height:384,close(){}});
+const read=(n:string)=>readFileSync(new URL('../'+n,import.meta.url));
+test('Gyerim preserves mapped paths and separately packed georeferenced Blender ground detail',async()=>{
+ const d=parseFixture<typeof import('../data/gyerim-woodland.odbl.json')>((read('data/gyerim-woodland.odbl.json')).toString('utf8'));
+ assert.equal(d.boundaryWay,382133881);
+ assert.ok(new Set(d.routes.map(t=>t.osm)).size>=5);
+ assert.ok(d.routes.every(n=>!n.widthIsMeasured&&n.points.length>=2&&n.lengthM>4));
+ assert.deepEqual(d.boundary[0],d.boundary.at(-1));
+ const b=read('assets/gyerim-woodland.glb');
+ assert.ok(b.length<330000);
+ const header=glbFixture(b);
+ assert.ok(header.images?.length===1);
+ assert.ok(header.materials.some(m=>m.alphaMode==='MASK'&&m.name?.includes('foliage')));
+ assert.ok(header.extensionsUsed.includes('EXT_mesh_gpu_instancing'));
+ const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(Uint8Array.from(b).buffer,'');
+ const box=new Box3().setFromObject(scene);
+ const batches:InstancedMesh[]=[]; scene.traverse(m=>{if(m instanceof InstancedMesh)batches.push(m);});
+ assert.ok(batches.length<10&&batches.reduce((sum,m)=>sum+m.count,0)>=120);
+ assert.ok(box.min.x>.42&&box.max.x<.80&&box.min.z>-.15&&box.max.z<.12);
+ assert.ok(scene.getObjectByName('Gyerim_walkway_gravel'));
+ assert.ok(scene.getObjectByName('Gyerim_walkway_edges_and_base'));
+});
