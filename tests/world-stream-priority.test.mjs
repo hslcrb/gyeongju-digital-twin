@@ -24,3 +24,17 @@ test('focus-only still remains excluded from the automatic queue',()=>{
  const order=worldStreamOrder(Object.values(d),d,places,places[4]);
  assert.ok(!order.includes(focusOnly));assert.equal(order.length,4);
 });
+
+test('portal, rocky shore and school entry fetch their exact host sets early',()=>{
+ const park=layer('daereungwon-exterior',8),lamp=layer('songdaemal-lighthouse-exterior',8),grade=layer('geunhwa-continuous-grade',8);
+ const north=layer('road-network-northeast',8),earth=layer('geunhwa-earth-field',8);
+ const cases=[
+   ['cheonmachong-portal',-50,708,[city,park]],['songdaemal-rock-shore',27124,-2809,[gampo,lamp]],['geunhwa-girls-middle',1450,4420,[grade,north,earth]]
+ ];
+ for(const [id,x,y,needed] of cases){
+  const target=layer(id,5),focus=p(id,x,y),unrelated=layer('another-zone',0);
+  const order=worldStreamOrder([target,...needed,unrelated],{[id]:target},[focus],focus);
+  assert.equal(order[0],target);
+  assert.equal(order.at(-1),unrelated);
+ }
+});

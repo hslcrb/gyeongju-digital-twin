@@ -11,13 +11,13 @@
 
 | 보고 싶은 곳 | 열어 보기 | 모델과 검수 |
 | --- | --- | --- |
-| 대릉원 | [봉분과 산책로](https://twin.gyeongju.rhee.life/?place=daereungwon) | [봉분·탐방로](docs/DAEREUNGWON-EXTERIOR.ko.md) · [돌담](docs/DAEREUNGWON-STONEWALL.ko.md) |
-| 감포 | [전촌솔밭해변](https://twin.gyeongju.rhee.life/?place=gampo-jeonchon-beach) | [해안 지형](docs/GAMPO-NATURE.ko.md) · [해안 너울과 쇄파](docs/GAMPO-BREAKERS.ko.md) |
-| 보문호 | [보문호 북안](https://twin.gyeongju.rhee.life/?place=bomun-north-shore) | [물결·호안·카메라](docs/BOMUN-WATER.ko.md) |
-| 근화여중 | [본관 외관과 근거](docs/GEUNHWA-MIDDLE-EXTERIOR.ko.md) | [주변 지형 비교](docs/GEUNHWA-GRADE.ko.md). 공개 자료로 확인한 외부 장면입니다. |
+| 대릉원 | [봉분과 산책로](https://twin.gyeongju.rhee.life/?place=daereungwon) | [천마총 외부](docs/CHEONMACHONG-PORTAL.ko.md) · [봉분·탐방로](docs/DAEREUNGWON-EXTERIOR.ko.md) · [돌담](docs/DAEREUNGWON-STONEWALL.ko.md) |
+| 감포 | [송대말 갯바위](https://twin.gyeongju.rhee.life/?place=songdaemal-rock-shore) · [전촌솔밭해변](https://twin.gyeongju.rhee.life/?place=gampo-jeonchon-beach) | [송대말 암반과 너울](docs/SONGDAEMAL-INTERTIDAL.ko.md) · [해안 지형](docs/GAMPO-NATURE.ko.md) · [해안 너울과 쇄파](docs/GAMPO-BREAKERS.ko.md) |
+| 보문호 | [보문호 북안](https://twin.gyeongju.rhee.life/?place=bomun-north-shore) | [물결·호안·카메라](docs/BOMUN-WATER.ko.md) · [물속 나무 수정](docs/FOREST-FRESHWATER.ko.md) |
+| 근화여중 | [본관 외관과 근거](docs/GEUNHWA-MIDDLE-EXTERIOR.ko.md) | [운동장 북쪽 확인 구간](docs/GEUNHWA-EARTH-FIELD.ko.md) · [주변 지형](docs/GEUNHWA-GRADE.ko.md). 운동장 전체를 재현한 것은 아닙니다. |
 | 경주시청과 고속도로 | [시청 앞마당·공영주차장](https://twin.gyeongju.rhee.life/?place=cityhall-public-parking) | [시청 전후](docs/GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md) · [고속국도 1·20·65](docs/EXPRESSWAY-FURNITURE.ko.md) |
 
-**PC**에서는 `G`로 보행, `F`로 자유비행, `W/A/S/D`로 이동합니다. 비행 중 `Q/E`로 높이를 바꿉니다. **휴대폰**에서는 화면의 보행·비행 버튼과 이동 패드를 씁니다. [전체 조작과 통과 불가 조건](docs/WALK-AND-FLIGHT.ko.md). 뷰어는 Cloudflare Access, GitHub 자료는 저장소 권한이 필요합니다. 한쪽 권한이 다른 쪽을 열어 주지는 않습니다.
+**PC**에서는 `G`로 보행, `F`로 자유비행, `W/A/S/D`로 이동합니다. 비행 중 `Q/E`로 높이를 바꿉니다. **휴대폰**에서는 보행·비행 버튼과 이동 패드를 씁니다. **하단 장소 메뉴를 좌우로 밀고** 경계·시간 설정은 도구에서 엽니다. [모바일 세로·가로 조작](docs/MOBILE-PLACE-DOCK.ko.md). [전체 조작과 통과 불가 조건](docs/WALK-AND-FLIGHT.ko.md). 뷰어는 Cloudflare Access, GitHub 자료는 저장소 권한이 필요합니다. 한쪽 권한이 다른 쪽을 열어 주지는 않습니다.
 
 ## 리마인(REMINE) 여러분께
 
@@ -45,6 +45,7 @@ flowchart LR
 - **편집 원본과 화면용 파일:** `.blend`는 수정할 원본이고, GLB는 브라우저에 전달할 지오메트리입니다. [단일 기준 월드](models/gyeongju-world.blend)와 지역별 후속 모델의 역할은 다릅니다. [어떤 파일을 열지 보기](docs/BLENDER-DOWNLOAD.ko.md).
 - **반복 지오메트리:** 숲처럼 같은 메시를 반복하는 곳에서는 배치를 한꺼번에 GPU로 전달합니다. [숲 인스턴싱 전후](docs/GPU-INSTANCING-PAIRED-FOREST.ko.md).
 - **물과 계단 현상:** 해안의 너울·포말과 호수의 잔물결은 별개입니다. 웹 기본 경계 처리(MSAA)를 유지하고, `?aa=edge`는 선택형 공간 보강입니다. [물과 화면 검수 길잡이](docs/TECHNIQUES.ko.md).
+- **모바일 렌더:** 고밀도 터치 기기는 카메라 이동 중에만 픽셀을 줄이고 멈추면 복원합니다. [실험 결과와 한계](docs/MOBILE-MOTION-RESOLUTION.ko.md).
 - **직접 실행:** 저장소 접근 권한이 있다면 `npm ci && npm test && npm run build`로 확인한 다음 `npm run dev`로 탐색할 수 있습니다.
 
 [시설 낮·밤 렌더 갤러리](docs/FACILITY-DAY-NIGHT-GALLERY.ko.md) · [주제별 이전 렌더와 장면 기록](docs/TOUR-AND-RENDERS.ko.md) · 개발기 [한국어](docs/DEVLOG.ko.md) / [English](docs/DEVLOG.en.md) · [출처](docs/SOURCES.ko.md)
