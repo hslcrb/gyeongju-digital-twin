@@ -1,0 +1,17 @@
+{
+  "inputCommit": "7ffe39132eff3176be2b6512c3a65c0fce721d4b",
+  "northeastRoadGitBlob": "af62a8815646c45190eaf9b4d9ba340e48c6d905",
+  "northeastRoadSHA256": "9663e1fa14e3753f79ddcd7f87b9f9ad77d6d199f97d0bf2f627c9e0e8e5830a",
+  "gradeSHA256": "cdc25dff07da4a6bc43ecd788dd8f15063f57f662d317264f34565e07dfe856f",
+  "ready": true,
+  "count": 2309,
+  "miss": 0,
+  "roadSamplesNewlyCovered": 0,
+  "roadSamplesStillBuried": 0,
+  "roadSamplesInLocalCut": 114,
+  "maxGradeChangeOutsideLocalCutMetres": 0.000035866606,
+  "minPavementClearanceModelMetres": 0.34512097609,
+  "maxTipCutModelMetres": 2.22576672804,
+  "newRoadMeshes": 0,
+  "unitNote": "Vertical model coordinates, not measured site elevation."
+}

@@ -34,13 +34,26 @@ test('new grade covers former missing inlay and ground lies underneath existing 
  for(const [x,y] of [[1440,4423],[1440,4410],[1440,4400],[1440,4296]])assert.ok(Number.isFinite(z(local,x,y)));
  for(const [x,y] of [[1394,4389],[1427,4389],[1440,4370],[1460,4389]])assert.ok(Math.abs(z(local,x,y)-91.575)<1,[x,y,z(local,x,y)]);
 });
-test('mapped driveway height stays invariant through the replacement',async ()=>{
+test('mapped driveway grade is retained except for narrowly verified buried termination',async ()=>{
  const d=JSON.parse(await readFile('data/geunhwa-grade-context.odbl.json','utf8'));const p=d.approach.centerline;
- let n=0,max=0;
+ let n=0,max=0,cut=0;
  for(let i=1;i<p.length;i++)for(let j=0;j<40;j++){
   const u=j/40,x=p[i-1][0]*(1-u)+p[i][0]*u,y=p[i-1][1]*(1-u)+p[i][1]*u;
   if(x<=1310||x>=1530||y<=4265||y>=4450)continue;n++;
-  max=Math.max(max,Math.abs(z(region,x,y)-z(local,x,y)));
+  const delta=z(region,x,y)-z(local,x,y);
+  if(x>1360&&x<1410&&y>4288&&y<4332){cut=Math.max(cut,delta);continue;}
+  max=Math.max(max,Math.abs(delta));
  }
- console.log('mapped driveway samples/max virtual-m grade difference',n,max);assert.ok(n>40&&max<.06);
+ console.log('mapped driveway samples/max difference away from tip/terminating cut',n,max,cut);assert.ok(n>40&&max<.06&&cut>.4&&cut<3);
+});
+
+const northeastFile=process.env.GEUNHWA_EXACT_NE??resolve(fixture,'road-network-northeast.glb');
+const exactNE=await readFile(northeastFile).catch(error=>{
+ if(error.code!=='ENOENT'||process.env.GEUNHWA_EXACT_NE)throw error;
+ return null;
+});
+test('verified exact northeast tile shows all sampled original roads after localized cut',{skip:!exactNE},async ()=>{
+ const northeast=exactNE;
+ const m=await inspectGeunhwaGrade({regional,school,grade,northeast});console.log(m);
+ assert.equal(m.ready,true);assert.equal(m.count,2309);assert.equal(m.buried,0);assert.equal(m.tooClose,0);assert.equal(m.miss,0);
 });

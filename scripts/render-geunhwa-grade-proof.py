@@ -1,4 +1,4 @@
-"""Matching rear angles with exact school and regional terrain. Road layer not in fixture."""
+"""Matching rear angles with exact school, regional terrain and original road faces."""
 import os,bpy,json,sys
 from pathlib import Path
 from mathutils import Vector
@@ -15,7 +15,8 @@ def mesh(name,verts,faces):
  m=bpy.data.meshes.new(name);m.from_pydata(verts,[],faces);o=bpy.data.objects.new(name,m);scene.collection.objects.link(o);return o
 M=bpy.data.materials.new('regional proof terrain color');M.use_nodes=True
 bs=M.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=(.091,.128,.077,1);bs.inputs['Roughness'].default_value=.95
-for n,t in enumerate(json.loads(Path(region).read_text())['terrain']['triangles']):
+fixture=json.loads(Path(region).read_text())
+for n,t in enumerate(fixture['terrain']['triangles']):
  polys=Polygon([(p[0],p[1]) for p in t]).difference(box(*rect))
  faces=[];v=[];a,b,c=t
  det=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])
@@ -27,6 +28,15 @@ for n,t in enumerate(json.loads(Path(region).read_text())['terrain']['triangles'
   faces.append(tuple(range(len(v),len(v)+3)))
   for x,y in list(f.exterior.coords)[:3]:v.append((x/1000,y/1000,lerp(x,y)/1000))
  if faces:mesh('regional witnessed '+str(n),v,faces).data.materials.append(M)
+if fixture.get('road'):
+ road_material=bpy.data.materials.new('Original NE road geometry, proof asphalt')
+ road_material.use_nodes=True; road_m=road_material.node_tree.nodes.get('Principled BSDF')
+ road_m.inputs['Base Color'].default_value=(.042,.044,.042,1);road_m.inputs['Roughness'].default_value=.91
+ verts=[];faces=[]
+ for t in fixture['road']['triangles']:
+  faces.append(tuple(range(len(verts),len(verts)+3)))
+  for x,y,z in t:verts.append((x/1000,y/1000,z/1000))
+ if faces:mesh('Published regional road review witness',verts,faces).data.materials.append(road_material)
 bpy.ops.object.camera_add(location=(1.49,4.59,.210)); cam=bpy.context.object
 cam.rotation_euler=(Vector((1.427,4.378,.090))-cam.location).to_track_quat('-Z','Y').to_euler()
 cam.data.type='ORTHO';cam.data.ortho_scale=.17*980/660;cam.data.clip_start=.005;scene.camera=cam

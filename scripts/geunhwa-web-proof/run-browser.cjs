@@ -7,7 +7,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_REQUIRE || "playwright-core");
   await p.goto((process.env.PROOF_URL || "http://127.0.0.1:5192/")+(after?'?after':''));await p.waitForFunction(()=>!!window.geunhwaGradeProof,{},{timeout:20000});
   const s=await p.evaluate(()=>window.geunhwaGradeProof);
   await p.screenshot({path:'docs/renders/geunhwa-grade-web-'+w+'-'+(after?'after':'before')+'.jpg',quality:91});
-  if(errors.length||s.after!==after||!s.verifiedSchoolVisible||s.continuousInlayVisible!==after)throw Error(JSON.stringify({errors,s}));
+  if(errors.length||s.after!==after||!s.verifiedSchoolVisible||!s.verifiedNortheastVisible||s.continuousInlayVisible!==after)throw Error(JSON.stringify({errors,s}));
   console.log(w,h,s,errors);await p.close();
  }
  await b.close();

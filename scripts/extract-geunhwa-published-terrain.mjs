@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {Vector3,Matrix3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-const [regional,out]=process.argv.slice(2);
+const [regional,out,northeast]=process.argv.slice(2);
 if(!out)throw Error('regional.glb output.json');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -33,5 +33,6 @@ async function read(file,pattern,colour){
 }
 const terrain=await read(regional,/Copernicus.?DSM/i,true);
 if(terrain.triangles.length<4)throw Error('Missing actual terrain evidence');
-await writeFile(out,JSON.stringify({rect,terrain})+'\n');
+const road=northeast?await read(northeast,/^Surface_(?:Public|Private)_/,false):undefined;
+await writeFile(out,JSON.stringify({rect,terrain,road})+'\n');
 console.log(terrain.sha256,terrain.triangles.length);
