@@ -1,0 +1,17 @@
+{
+  "modelSHA256": "f0156bcfdfbac2b49fb6a1e0b4b7477b5287e896edfd622218f27775ccd1fbb3",
+  "roadSha256": {
+    "road-network-central.glb": "7f6e98440fdeb6695ec8efd99f39da890936935a577ddef39116c8ea410aec4c",
+    "road-network-northeast.glb": "9663e1fa14e3753f79ddcd7f87b9f9ad77d6d199f97d0bf2f627c9e0e8e5830a",
+    "road-network-northwest.glb": "3cd573ce4a6ab4f3aa864ec26357db07af9dd1d7b13ed54ac5a19d4ca2bdf59a",
+    "road-network-southeast.glb": "8759aef6d9aa4c092e5a9d71ec902ac8451dec4aa68960de4320d128a56c88c7",
+    "road-network-southwest.glb": "47c35cc9b3b24dcf89bb84571958c2d53b73c96aa1bac095f204713a86b685c3",
+    "gyeongju.glb": "b2e79981c04bf62e4ec4c8206dc733eb985987b83d953fd7ea3ad4bec4c8b880",
+    "gampo.glb": "b629580951fd27e6f53b6b5b71df00e354e7f5f2272655dc3fc74e1e55f75226",
+    "city-detail.glb": "73be9a6e635b24e4f1acc643f2f7c348ba4ee74e0863056dfe1132e6f09f6867",
+    "gampo-corridor.glb": "bdbe57eaeae1900c96415166ce3097cd197b91556e6aaaef8e03fa97e6a74131",
+    "road-streetscape.glb": "b6dc1c1effafd5e413a681c0eb2d61416b99d59f5ee3a8bba1d3f55e439392dd",
+    "road-detail.glb": "8fdae5341143d419696f0a46d41aa7ffc053bbaa84e1e074db1bc0f711362416",
+    "gyeongju-expressways.glb": "160af6b9eb1894a47432bfa744ffccc2e9d21786cde2cd4cb50a09acc26a643d"
+  }
+}
