@@ -1,0 +1,29 @@
+[
+  {
+    "id": "oedong-seongu-envelope",
+    "name": "외동 성우빌라 · GIS 외곽 시험",
+    "group": "공간 데이터 검수",
+    "lon": 129.32539769545454,
+    "lat": 35.71334583181818,
+    "xy": [
+      10324.53407197898,
+      -13186.275018381893
+    ],
+    "elevation": 90.906005859375,
+    "zoom": 82,
+    "detail": "공개 OSM 윤곽과 태그만 적용 · 4층 및 높이 15 m 태그 · 실측·파사드 미검증",
+    "eyeOffsetMetres": [
+      -49,
+      48,
+      71
+    ],
+    "frameDirection": [
+      -49,
+      48,
+      71
+    ],
+    "frameFovDegrees": 43,
+    "minHorizontalFovDegrees": 51,
+    "source": "https://www.openstreetmap.org/way/845876438"
+  }
+]
