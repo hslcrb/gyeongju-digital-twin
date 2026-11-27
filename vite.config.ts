@@ -809,7 +809,12 @@ export default defineConfig({
     if(name.includes('/node_modules/three/build/')||name.includes('/node_modules/three/src/'))return 'viewer-three-core';
   }}}},
 
-  plugins:[createRoadPlantingAsset(new URL('./',import.meta.url)),{name:'draken-authoring-route',
+  plugins:[{name:'preload-regional-world',transformIndexHtml(_html,context){
+    // The same revision and credential mode as modelResponse; no alternate URL.
+    if(!context.bundle)return;
+    return [{tag:'link',injectTo:'head',attrs:{rel:'preload',as:'fetch',
+      href:'./gyeongju.glb?v='+revision(model),crossorigin:'anonymous',fetchpriority:'low',media:'(min-width: 691px) and (pointer: fine)'}}];
+  }},createRoadPlantingAsset(new URL('./',import.meta.url)),{name:'draken-authoring-route',
     generateBundle(){
       if(readyRide&&drakenPoints)this.emitFile({type:'asset',fileName:'draken-track.json',source:drakenPoints});
     },
