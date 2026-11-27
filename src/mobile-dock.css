@@ -6,6 +6,19 @@
 #panel>#sources{order:2}
 #panel #places{order:1}
 
+/* Repository navigation stays in the side panel / mobile toolkit, off the 3D view. */
+#source-repository{
+  display:flex;align-items:center;gap:.7rem;min-height:44px;margin-top:.5rem;padding:.42rem .65rem;
+  border:1px solid #ffffff35;border-radius:.5rem;background:#26332b;color:#f0e9d8;
+  font-size:.82rem;font-weight:600;text-decoration:none
+}
+#source-repository:hover{background:#384437;border-color:#d5b97c;text-decoration:underline}
+#source-repository:focus-visible{outline:2px solid #e9c883;outline-offset:-2px}
+#source-repository img,#source-repository .repository-external{flex:none}
+#source-repository img{object-fit:contain}
+#source-repository .repository-external{margin-inline-start:auto;color:#d5b97c}
+.repository-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 /* A narrow display or a short, touch-oriented landscape display uses the dock. */
 @media(max-width:690px),(orientation:landscape) and (max-width:950px) and (max-height:540px),(pointer:coarse) and (orientation:landscape) and (max-height:600px){
   :root{

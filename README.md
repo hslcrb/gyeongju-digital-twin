@@ -17,7 +17,7 @@
 | 근화여중 | [본관 외관과 근거](docs/GEUNHWA-MIDDLE-EXTERIOR.ko.md) | [운동장 북쪽 확인 구간](docs/GEUNHWA-EARTH-FIELD.ko.md) · [주변 지형](docs/GEUNHWA-GRADE.ko.md). 운동장 전체를 재현한 것은 아닙니다. |
 | 경주시청과 고속도로 | [시청 앞마당·공영주차장](https://twin.gyeongju.rhee.life/?place=cityhall-public-parking) | [시청 전후](docs/GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md) · [고속국도 1·20·65](docs/EXPRESSWAY-FURNITURE.ko.md) |
 
-**PC**에서는 `G`로 보행, `F`로 자유비행, `W/A/S/D`로 이동합니다. 비행 중 `Q/E`로 높이를 바꿉니다. **휴대폰**에서는 보행·비행 버튼과 이동 패드를 씁니다. **하단 장소 메뉴를 좌우로 밀고** 경계·시간 설정은 도구에서 엽니다. [모바일 세로·가로 조작](docs/MOBILE-PLACE-DOCK.ko.md). [전체 조작과 통과 불가 조건](docs/WALK-AND-FLIGHT.ko.md). 뷰어는 Cloudflare Access, GitHub 자료는 저장소 권한이 필요합니다. 한쪽 권한이 다른 쪽을 열어 주지는 않습니다.
+**PC**에서는 `G`로 보행, `F`로 자유비행, `W/A/S/D`로 이동합니다. 비행 중 `Q/E`로 높이를 바꿉니다. **휴대폰**에서는 보행·비행 버튼과 이동 패드를 씁니다. **하단 장소 메뉴를 좌우로 밀고** 경계·시간 설정은 도구에서 엽니다. [모바일 세로·가로 조작](docs/MOBILE-PLACE-DOCK.ko.md). [전체 조작과 통과 불가 조건](docs/WALK-AND-FLIGHT.ko.md). 뷰어와 [GitHub 저장소](https://github.com/hslcrb/gyeongju-digital-twin)는 로그인 없이 열 수 있습니다. 뷰어의 PC 사이드바 또는 모바일 **도구 → 오픈소스 저장소 보기**에서 소스와 문서로 이동합니다.
 
 ## 리마인(REMINE) 여러분께
 
