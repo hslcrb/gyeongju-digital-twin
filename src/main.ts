@@ -1,3 +1,4 @@
+import {setNogokRailReplacement,type NogokProof} from './nogok-rail-ownership';
 import {createSpatialAA,requestedSpatialAA} from './spatial-aa';
 import {syncTaggedRoadFeatures,TAGGED_ROAD_FEATURE_ASSET,TAGGED_ROAD_CONTEXT} from './tagged-road-features';
 import {CENTRAL_MARKET_ASSET,createCentralMarketLighting} from './central-market-lighting';
@@ -62,6 +63,7 @@ type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
+declare const __NOGOK_PROOF__:NogokProof|null;
 declare const __BIRDPARK_ROAD_PROOF__:Parameters<typeof syncBirdparkRoadOwnership>[0];
 declare const __ROAD_PLANTING_MASK_REV__:string;
 declare const __BACKGROUND_LAYERS__:WorldLayer[];
@@ -704,6 +706,16 @@ const world=createContinuousWorld(cityRoot,
       }
       // Walls and roofs use exact visible layer triangles, never building-height columns.
       if(flightSolids.add(model))flight.sync();
+      const railBridge=mounted.get('nogok-rail-bridge.glb'),railRegional=mounted.get('gyeongju.glb');
+      if(railBridge){
+        const ready=!!railRegional&&!!__NOGOK_PROOF__&&plantedRoadTiles.every(tile=>mounted.get(tile)?.visible);
+        railBridge.visible=false;
+        if(railRegional&&__NOGOK_PROOF__){
+          const ok=setNogokRailReplacement(railRegional,__NOGOK_PROOF__,ready);
+          railBridge.visible=ready&&ok;
+        }
+        map.dataset.nogokRail=railBridge.visible?'verified':'fallback';
+      }
       batchStaticWorldMeshRepeats(spec.asset,model);
       for(const name of shading)exteriorNight.install(name,mounted.get(name)!);
       if(plantedRoadTiles.includes(spec.asset))syncRoadPlanting();
