@@ -30,7 +30,7 @@ test('Exact public-facing timber, real tile relief and no copied sign or shop in
  glazing.traverse(o=>{if(o.isMesh)assert.equal(o.material.transparent,false);});
  for(const node of root.children)assert.ok(!/interior|shop|road|gate|landscape/i.test(node.name));
 });
-test('Original south walls and rear roof remain, detailed roof lies above original pitched proxy',()=>{
+test('Original south walls and the pitched proxy remain below the detailed roof',()=>{
  let minClearance=Infinity;
  for(const u of [-4.4,-2.24,0,2.24,4.4])for(const v of [.18,.63,1.38,2.08,2.67,3.06]){
   const r=ray(...en(u,v));
@@ -43,7 +43,8 @@ test('Original south walls and rear roof remain, detailed roof lies above origin
  assert.ok(minClearance>.11);
  const behind=ray(...en(1.5,5.25));
  assert.ok(behind.intersectObject(city,true).some(q=>/^mapped-or-inferred-pitch/.test(q.object.name)));
- assert.equal(behind.intersectObject(a,true).length,0);
+ const rear=behind.intersectObject(a,true)[0];
+ assert.ok(rear&&rear.object.parent?.name==='Ryomi_Inferred_North_Roof');
  for(const u of [-6.85,-4.81,-2.34,0,2.81,5.61,7.14]){
   const [e,n]=en(u,-4);
   const r=new Raycaster(new Vector3(e*.001,(m.visualBaseM+1.16)*.001,-n*.001),new Vector3(ve,0,-vn),0,.020);
