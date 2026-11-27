@@ -275,42 +275,49 @@ for j in range(33):
   if x>18.4:continue
   k=R.choices([0,1,2,3],[20,49,19,12])[0];q=[(x,y),(x+.516,y),(x+.516,y+.325),(x,y+.325)]
   batch('PhotographedRedBrickSurfaceVariation_'+str(k),terra[k],ground).add([(x,y,grade(x,y)+.05+R.uniform(.001,.003)) for x,y in q],[(0,1,2,3)])
-# A small extension of the actual public red approach, staying on the court
-# between the front shell, its northwest green edge and southeast greenhouse
-# (read on the same z18 aerial; not a survey boundary). Terrain is not cut.
-# x_min converges northward to preserve the adjacent greenhouse footprint.
-ribbon_sections=[(-28.0,3.40,19.1),(-24.0,1.10,19.7),(-19.0,-2.6,20.05),(-15.1,-10.8,19.1),(-13.2,-15.2,18.9)]
-def span_at(y):
- for (a,lo,hi),(b,lo2,hi2) in zip(ribbon_sections,ribbon_sections[1:]):
+# Keep the forecourt on the east/entrance side of the existing public path.
+# The live NE road tile uses Surface_Public_Pavers for this frontage.
+# OSM 1009209898 and the released mesh agree on a separate west-side path.
+# Actual offending NE triangles 1746 and 1747 reach at most x=7.699m.
+# This mesh stays outside its corridor and does not replace road geometry.
+ribbon_sections=[(-28.0,8.40,19.1),(-24.0,8.40,19.7),(-19.0,8.40,20.05),(-15.1,8.40,19.1),(-13.2,8.40,18.9)]
+def span_at(y, sections=ribbon_sections):
+ for (a,lo,hi),(b,lo2,hi2) in zip(sections,sections[1:]):
   if a<=y<=b:
    t=(y-a)/(b-a);return lo+(lo2-lo)*t,hi+(hi2-hi)*t
  return None
 annex=Batch();approach_samples=[]
-rows=40;columns=40
+rows,columns=40,20
 xys=[]
+begin,end=ribbon_sections[0][0],ribbon_sections[-1][0]
 for j in range(rows+1):
- y=-28.0+(28-13.2)*j/rows
+ y=begin+(end-begin)*j/rows
  lo,hi=span_at(y)
  for i in range(columns+1):
   x=lo+(hi-lo)*i/columns; z=grade(x,y)
   h=.040 if 0<i<columns and 0<j else (-.022 if j==rows else -.024)
   xys.append((x,y,z+h))
-  if i%7==0 and j%7==0:approach_samples.append([x,y,z,h])
+  if i%3==0 and j%3==0:approach_samples.append([x,y,z,h])
 faces=[]
 for j in range(rows):
  for i in range(columns):
   o=j*(columns+1)+i;faces.append((o,o+1,o+columns+2,o+columns+1))
 annex.add(xys,faces)
 annex.mesh('BirdPark_OfficialPhotoPublicApproachGroundFitted',terra[1],ground)
-# Subtle alternating paver facets are not drawn over vegetation or public road.
+# Use the original patterns and RNG sequence, but emit only the bricks wholly
+# inside the shortened surface. Planters, façade and feathers retain their seed.
+original_sections=[(-28.0,3.40,19.1),(-24.0,1.10,19.7),(-19.0,-2.6,20.05),(-15.1,-10.8,19.1),(-13.2,-15.2,18.9)]
 for j in range(44):
  y=-27.84+j*.329
- lo,hi=span_at(y);lo2,hi2=span_at(y+.315);mn=max(lo,lo2)+.08;mx=min(hi,hi2)-.075
+ lo,hi=span_at(y,original_sections);lo2,hi2=span_at(y+.315,original_sections);mn=max(lo,lo2)+.08;mx=min(hi,hi2)-.075
+ trimmed,trimmed2=span_at(y),span_at(y+.315)
  for i in range(70):
   x=-14.91+.532*i+.265*(j%2)
   if not(mn<x and x+.516<mx):continue
   k=R.choices([0,1,2,3],[20,49,19,12])[0];q=[(x,y),(x+.516,y),(x+.516,y+.315),(x,y+.315)]
-  batch('PublicApproachRedPaverTop_'+str(k),terra[k],ground).add([(x,y,grade(x,y)+.044+R.uniform(.001,.003)) for x,y in q],[(0,1,2,3)])
+  wobble=[R.uniform(.001,.003) for _ in q]
+  if not(trimmed and trimmed2 and max(trimmed[0],trimmed2[0])+.08<x and x+.516<min(trimmed[1],trimmed2[1])-.075):continue
+  batch('PublicApproachRedPaverTop_'+str(k),terra[k],ground).add([(x,y,grade(x,y)+.044+dz) for (x,y),dz in zip(q,wobble)],[(0,1,2,3)])
 # Public KTO image shows a curved black-edged floral island to the left of
 # the pedestrian line and smaller containers next to the door. Colors are
 # seasonal illustrative approximations; always keep the direct aisle clear.

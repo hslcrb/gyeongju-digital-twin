@@ -37,17 +37,17 @@ test('coarse side/rear closure and forecourt meet existing DSM and preserve a cl
  const differences=[];
  // A single shared-height boundary between the old footprint and extension.
  // A gap in the coarse ground would reintroduce a visible green stripe.
- for(const x of [-8,0,9,17]){
+ for(const x of [9.3,12,15,17]){
   const yz=[];
   for(const [node,y] of [[apron,-13.201],[find('BirdPark_RealTerrainLocalBrickApron'),-13.199]]){
    R.set(w(x,y,45),vertical);
    const hit=R.intersectObject(node,false)[0];assert(hit);
    yz.push(hit.point.y*1000);
   }
-  assert(Math.abs(yz[1]-yz[0])<.002);
+  assert(Math.abs(yz[1]-yz[0])<.002,JSON.stringify({x,yz}));
  }
  for(const y of [-27,-25,-23,-21,-19,-17,-15,-14]){
-  for(const x of [5.9,9.,14.8]){
+  for(const x of [9.3,12.,15.2]){
    R.set(w(x,y,44),vertical);
    const ground=R.intersectObject(land,false)[0],surface=R.intersectObject(apron,false)[0];
    assert(ground&&surface,'expected terrain-based public approach');
@@ -66,6 +66,22 @@ test('coarse side/rear closure and forecourt meet existing DSM and preserve a cl
  const leaves=[];scene.traverse(o=>{if(/PublicSeasonalFlower/.test(o.name))leaves.push(o);});
  assert.equal(leaves.length,4);
  console.log({rearFoundationSamples:p.secondaryPlinthSamples.length,approachGroundSamples:differences.length,approachClampedLiftMetres:[Math.min(...differences),Math.max(...differences)]});
+});
+test('replacement entry ribbon does not reoccupy the released public path or extend past its boundary',()=>{
+ const body=find('BirdPark_OfficialPhotoPublicApproachGroundFitted');
+ const bounds=new Box3().setFromObject(body);assert(body?.isMesh&&!bounds.isEmpty());
+ const nodes=[];scene.traverse(o=>{if(o.isMesh&&/OfficialPhotoPublicApproachGroundFitted|PublicApproachRedPaverTop_/.test(o.name))nodes.push(o);});assert.equal(nodes.length,5);
+ for(const o of nodes){
+  const v=new Vector3(),positions=o.geometry.attributes.position;
+  for(let j=0;j<positions.count;j++){
+   const [x,y]=l(v.fromBufferAttribute(positions,j).applyMatrix4(o.matrixWorld));
+   assert(x>=8.398&&x<=20.052&&y>=-28.002&&y<=-13.198,[o.name,j,x,y]);
+  }
+ }
+ for(const [x,y] of [[5.8,-27],[6.2,-19],[6.7,-14],[7.9,-23],[14,-28.2]]){
+  R.set(w(x,y,45),vertical);
+  assert.equal(R.intersectObjects(nodes,false).length,0,[x,y]);
+ }
 });
 const A=(a,b)=>a[0]*b[0]+a[1]*b[1];
 const close=(a,b)=>[...a,...b].every(p=>Number.isFinite(p[0])&&Number.isFinite(p[1]));
@@ -98,7 +114,7 @@ test('unchanged fallback roads, and real NE physical roads when installed, do no
     const t=[pt(j),pt(j+1),pt(j+2)];total++;
     if(t.every(q=>q[0]>175)||t.every(q=>q[0]<-175)||t.every(q=>q[1]>125)||t.every(q=>q[1]<-275))continue;
     local++;
-    if(quads.some(q=>intersects(t,q)))overlaps.push([o.name,j/3]);
+    if(quads.some(q=>intersects(t,q)))overlaps.push({mesh:o.name,triangle:j/3,localXYMetres:t.map(([x,y])=>[+x.toFixed(3),+y.toFixed(3)])});
    }
   });
   assert(total>0,'unexpected road mesh names '+file);
