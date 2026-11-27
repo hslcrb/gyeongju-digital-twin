@@ -111,3 +111,11 @@ The [provenance guide](DATA-PROVENANCE.ko.md) indexes 253 source/data files toge
 The desktop sidebar and mobile **Tools** panel now link to this GitHub repository in a new tab. The link preserves the scene, has visible keyboard focus, and uses the unchanged white Invertocat SVG from [GitHub Primer](https://primer.github.io/design/foundations/icons/octovisuals/). It adds no overlay to the 3D viewport.
 
 Only the three Cloudflare Access applications for this project were removed: the production hostname, the Pages origin and the project's Pages deployment-hostname wildcard. Other projects' access policies, DNS and deployment integration were not changed. The repository owner made the GitHub repository public.
+
+## November 27: one lead image, a deeper gallery, and clearer docs
+
+The old README tried to explain all the models on the landing page. The Korean, English and Japanese editions now show one lead image, a short first route and the issue-reporting channel. The new FAQ distinguishes the role of ChatGPT Dots from official endorsement and states what is missing from the building-register data.
+
+The [stills archive](STILL-PHOTO-GALLERY.en.md) retains 676 pinned historic assets and gains five new, actual WebGL frames: Bulguksa, Bomunjeong, Songdaemal, Woljeonggyo and Gyeongju Central Market. Early default views were too distant or dark. We reframed from the courtyard and shore and recorded the 1600×1000 output, display time, camera, bundle and image hashes in the [capture record](../data/photo-essay-provenance.json). They are renders, not local photographs, measured weather or generated illustrations.
+
+The wording now says that feedback is accepted through GitHub Issues only. The [editorial guide](EDITORIAL-GUIDE.en.md) records the choice of terms and the [language inventory](LANGUAGE-COVERAGE.en.md) marks missing translations and companion editions. The [branch review](BRANCH-POLICY.en.md) removed 113 of 118 remote references after checking ancestry and retained main and four branches with unique commits. No access controls or model data changed in this step.

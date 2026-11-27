@@ -1,5 +1,7 @@
 # 경주월드 · 드라켄
 
+한국어 · [English](rides.en.md) · [日本語](rides.ja.md)
+
 [사진첩 처음](../STILL-PHOTO-GALLERY.ko.md) · [낮·밤 254컷](studio.ko.md)
 
 ![대표 장면](../renders/still-gallery/rides.webp)

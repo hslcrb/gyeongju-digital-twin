@@ -1,5 +1,6 @@
 import type {GalleryManifest} from '../scripts/still-gallery-types.mts';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile,readdir,stat} from 'node:fs/promises';
 import {join,dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -9,7 +10,7 @@ const docs=join(root,'docs'), pages=join(docs,'photo-gallery');
 const manifest=JSON.parse(await readFile(join(root,'data','still-gallery-manifest.json'),'utf8')) as GalleryManifest;
 const location='https://github.com/hslcrb/gyeongju-digital-twin/blob/'+manifest.sourceCommit+'/';
 test('album links every decoded still to exact original GitHub revision',async()=>{
- const names=(await readdir(pages)).filter(x=>x.endsWith('.ko.md'));
+ const names=(await readdir(pages)).filter(x=>x.endsWith('.ko.md')&&x!=='essay.ko.md');
  assert.equal(names.length,manifest.regionalPages+1);
  assert.equal(manifest.rows.length,676);
  assert.equal(new Set(manifest.rows.map(r=>r.path)).size,676);
@@ -43,4 +44,32 @@ test('only one compact cover per page; all picture/link targets are valid',async
  for(const path of ['geunhwa-earth-field-after.jpg','cheonmachong-portal-after.jpg','songdaemal-rock-web-after.jpg','skunkworks-after.jpg','cafe-neung-public-after.jpg'])assert(main.includes(path),path);
  assert(!/\.mp4|\.webm|\.gif|<iframe/.test(main));
  for(const m of main.matchAll(/\]\((photo-gallery\/[^)]+)\)/g))assert((await stat(join(docs,m[1]))).isFile());
+});
+
+test('language editions preserve the same pinned archive, captions and compact editorial stills',async()=>{
+ const originals=(await readdir(pages)).filter(n=>n.endsWith('.ko.md')&&n!=='essay.ko.md');
+ const paths=(value:string)=>[...value.matchAll(/\]\((https:\/\/github\.com\/[^)]+)\)/g)].map(x=>x[1]).sort();
+ for(const l of ['en','ja']){
+  for(const f of originals){
+   const ko=await readFile(join(pages,f),'utf8'), alt=await readFile(join(pages,f.replace('.ko.md',`.${l}.md`)),'utf8');
+   assert.deepEqual(paths(alt),paths(ko),f);
+  }
+  assert.deepEqual(paths(await readFile(join(docs,`STILL-PHOTO-GALLERY.${l}.md`),'utf8')),paths(await readFile(join(docs,'STILL-PHOTO-GALLERY.ko.md'),'utf8')));
+ }
+ const capture=JSON.parse(await readFile(join(root,'data/photo-essay-provenance.json'),'utf8')) as {imagesDirectory:string;images:{file:string;size:number[];bytes:number;sha256:string}[]};
+ assert.equal(capture.images.length,5);
+ let total=0;
+ for(const {file,size,bytes,sha256} of capture.images){
+  const data=await readFile(join(root,capture.imagesDirectory,file));
+  assert.deepEqual(size,[1600,1000]);assert.equal(data.toString('ascii',8,12),'WEBP');
+  assert.equal(data.length,bytes);assert.equal(createHash('sha256').update(data).digest('hex'),sha256);
+  assert(bytes<135000);total+=bytes;
+  for(const l of ['ko','en','ja'])assert((await readFile(join(pages,`essay.${l}.md`),'utf8')).includes(file));
+ }
+ assert(total<470000);
+ for(const name of ['README.md','README.en.md','README.ja.md']){
+  const md=await readFile(join(root,name),'utf8');
+  assert.equal((md.match(/!\[/g)||[]).length,1,name);
+  assert(md.includes('essay-02-woljeonggyo-bridgebank.webp'),name);
+ }
 });

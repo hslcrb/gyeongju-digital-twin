@@ -1,5 +1,7 @@
 # 봉길 · 문무대왕면 · 양남
 
+한국어 · [English](east-coast.en.md) · [日本語](east-coast.ja.md)
+
 [사진첩 처음](../STILL-PHOTO-GALLERY.ko.md) · [낮·밤 254컷](studio.ko.md)
 
 ![대표 장면](../renders/still-gallery/east-coast.webp)

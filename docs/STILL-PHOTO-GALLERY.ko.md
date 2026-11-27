@@ -1,10 +1,16 @@
 # 경주 디지털 트윈 사진첩
 
+한국어 · [English](STILL-PHOTO-GALLERY.en.md) · [日本語](STILL-PHOTO-GALLERY.ja.md)
+
 실제 경주 사진이 아닌 디지털 트윈 렌더·뷰어 정지 컷입니다.
 
-**원본 정지 이미지 676개 파일** · [127개 모델의 낮·밤 254컷](photo-gallery/studio.ko.md)
+**전체 스틸컷 681개** = 기존 고정본 676개 + 이번 화보 5개 · [127개 모델의 낮·밤 254컷](photo-gallery/studio.ko.md)
 
-## 새로 보강된 장면
+## 경주, 아침에서 밤까지
+
+[새로 찍은 스틸컷 다섯 장](photo-gallery/essay.ko.md): 불국사·보문정·송대말·월정교·경주 중앙시장.
+
+## 앞서 보강한 장면
 
 ![근화여중 운동장, 천마총, 송대말, 황리단길 쌈지공원, 스컹크웍스, 카페 능](renders/still-gallery/latest.webp)
 

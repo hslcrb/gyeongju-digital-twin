@@ -1,0 +1,153 @@
+{
+  "renderer": "Chromium WebGL, SwiftShader; existing released Vite app served locally; no AI imagery",
+  "sourceBundle": "index-CpoS0ib4.js",
+  "bundleSha256": "551299c0cd36ea280d88dd08c0f22c90f8fe05cab708e58cc8640dbd0cc1f261",
+  "date": "2026-11-27",
+  "timezone": "Asia/Seoul",
+  "capture": "quiet view, capture-only overlay hiding, DPR 1, reduced motion; relevant actual GLBs served per scene; no weather service connection or color grading; WebP compression",
+  "cameraAxes": "Actual viewer [easting, vertical display height, negative northing] in km; FOV is vertical degrees; asset altitude may be exaggerated.",
+  "images": [
+    {
+      "file": "essay-01-bulguk-daeungjeon.webp",
+      "title": "불국사 대웅전 앞마당",
+      "place": "bulguksa-court",
+      "size": [
+        1600,
+        1000
+      ],
+      "displayTime": "08:30",
+      "skyPreset": "scattered-04",
+      "camera": {
+        "pose": [
+          10.931144999999999,
+          0.5121048720080896,
+          4.683265
+        ],
+        "target": [
+          10.927651,
+          0.5042048720080896,
+          4.659923999999999
+        ],
+        "fov": 67.66239398144295
+      },
+      "asset": "bulguksa.glb",
+      "forestMode": "detailed",
+      "bytes": 122264,
+      "sha256": "5e9afca5f408d78de6ea6942b8caa01ff3f2893d42e5d02e6d75fe518420d405"
+    },
+    {
+      "file": "essay-05-bomunjeong-flowering-bank.webp",
+      "title": "보문정의 연못과 꽃나무",
+      "place": "bomun-pavilion",
+      "size": [
+        1600,
+        1000
+      ],
+      "displayTime": "09:31",
+      "skyPreset": "scattered-04",
+      "camera": {
+        "pose": [
+          7.040309504048953,
+          0.2334405774287149,
+          -0.9876749317931695
+        ],
+        "target": [
+          7.066309504048953,
+          0.2300405774287149,
+          -1.0036749317931695
+        ],
+        "fov": 51
+      },
+      "asset": "bomun-pavilion-exterior.glb",
+      "forestMode": "detailed",
+      "bytes": 129478,
+      "sha256": "18d026c643bd15e4d99fdfdd0a09cc5d92f81bc288127bf9afcd25aa49a646c9"
+    },
+    {
+      "file": "essay-03-songdaemal-reef.webp",
+      "title": "송대말 곶과 갯바위",
+      "place": "songdaemal-rock-shore",
+      "size": [
+        1600,
+        1000
+      ],
+      "displayTime": "15:35",
+      "skyPreset": "scattered-04",
+      "camera": {
+        "pose": [
+          27.191,
+          0.03520000000000001,
+          2.87
+        ],
+        "target": [
+          27.124,
+          0.004200000000000001,
+          2.809
+        ],
+        "fov": 55
+      },
+      "asset": "songdaemal-rock-shore.glb",
+      "forestMode": "mapped",
+      "bytes": 59064,
+      "sha256": "89ecac3574190c9f482be90a455e3ab760fe5f17c43c14df9634af4917b7d466"
+    },
+    {
+      "file": "essay-02-woljeonggyo-bridgebank.webp",
+      "title": "월정교 물가의 시선",
+      "place": "woljeonggyo",
+      "size": [
+        1600,
+        1000
+      ],
+      "displayTime": "16:44",
+      "skyPreset": "golden-04",
+      "camera": {
+        "pose": [
+          0.609,
+          0.108,
+          0.356
+        ],
+        "target": [
+          0.646,
+          0.104,
+          0.307
+        ],
+        "fov": 47
+      },
+      "asset": "woljeonggyo.glb",
+      "forestMode": "mapped",
+      "bytes": 86862,
+      "sha256": "405e06502f1f5c2b193d4e5b2e1aefde05e6bb887a26caf64e29c3100cdba348"
+    },
+    {
+      "file": "essay-04-central-market-after-dark.webp",
+      "title": "야시장 차양 아래",
+      "place": "central-night-market-arcade",
+      "size": [
+        1600,
+        1000
+      ],
+      "displayTime": "18:23",
+      "skyPreset": "night-04",
+      "camera": {
+        "pose": [
+          -0.4166500000000001,
+          0.08022628871917725,
+          -1.40239
+        ],
+        "target": [
+          -0.43550000000000005,
+          0.07931628871917726,
+          -1.4012
+        ],
+        "fov": 56
+      },
+      "asset": "gyeongju-central-market-city.glb",
+      "forestMode": "unavailable",
+      "bytes": 58546,
+      "sha256": "4705798f671bd59c6d6c4ae48a9346c60727398411d5f58a2ecd98d8d73f65b1"
+    }
+  ],
+  "sourceCommit": "2333e8376558f46a7569b86ce5be0a4da04e6691",
+  "imagesDirectory": "docs/renders/photo-essay"
+}

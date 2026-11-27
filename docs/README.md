@@ -1,5 +1,9 @@
 # 경주 디지털 트윈 문서 지도
 
+한국어 · [English](README.en.md) · [日本語](README.ja.md)
+
+[자주 묻는 질문](FAQ.ko.md) · [언어별 문서 현황](LANGUAGE-COVERAGE.ko.md) · [문서 편집 기준](EDITORIAL-GUIDE.ko.md) · [브랜치 정리 기록](BRANCH-POLICY.ko.md)
+
 [프로젝트 소개](../README.md) · [이슈 첫 제출](../CONTRIBUTING.md) · [English issue guide](../CONTRIBUTING.en.md)
 
 | 무엇을 찾나요? | 문서 |

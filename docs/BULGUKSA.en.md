@@ -1,0 +1,74 @@
+# Gyeongju Digital Twin development notes · Bulguksa Temple
+
+## Starting point: A scene defined by changes in level, not a building list
+
+The number of traditional roofs alone does not make Bulguksa recognizable. The stone embankment and two stairways seen from the lower courtyard, the two distinct pagodas in Daeungjeon’s higher courtyard, and the Geungnakjeon precinct one level lower to the west should read together. This scene depicts the **surviving exterior layout** of Bulguksa in Jinhyeon-dong, at the foot of Tohamsan. Seokguram and Bulguksa were inscribed as one World Heritage property in 1995, but we do not merge them into one location or claim to have reconstructed all the halls of the original Silla foundation. Stonework and wooden buildings restored over successive periods are not necessarily contemporary. See the [UNESCO listing](https://whc.unesco.org/en/list/736) and the [Korea Heritage Service historic site record, photos, and plans](https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333705020000&pageNo=1_1_1_1).
+
+## What should read first in each precinct
+
+| Precinct | Verified layout and form | What the scene should distinguish |
+|---|---|---|
+| Front stone embankment and Jahamun Gate | Cheongungyo (Blue Cloud Bridge) and Baegungyo (White Cloud Bridge) are stone stair bridges leading to Jahamun. Cheongungyo is the upper flight; Baegungyo is the wider, larger lower flight. The arch and stone balustrades at their connection define the front profile. | The lower courtyard, stairs over the arch and upper courtyard are not one flat surface. Long blocks, joints, the arch and balustrade depth should read as geometry rather than as an image over the embankment. |
+| Daeungjeon courtyard | Daeungjeon (the main Buddha hall) has five bays on the front and five on the side, a multi-bracket system and a hip-and-gable roof. Dabotap stands to the east and Seokgatap to the west. | Check pagodas using east and west, not viewpoint-dependent left and right. Layered roofing, shade under eaves, the raised platform and broad continuous bays convey the hall’s size. |
+| Dabotap and Seokgatap | Dabotap rises from a square platform with stairs on four sides through fitted columns and rails to an octagonal upper section. One stone lion remains. Seokgatap has two restrained base tiers and a three-story body; the present finial includes restoration work. | Seokgatap’s straight-lined base and three roofstones contrast with Dabotap’s many openings and rails. The remaining lion is not duplicated symmetrically without evidence for its precise orientation. |
+| Geungnakjeon and Anyangmun Gate | Geungnakjeon is west of Daeungjeon in a courtyard one level lower. The ten steps of lower Yeonhwagyo (Lotus Flower Bridge) connect to the eight steps of upper Chilbogyo (Seven Treasures Bridge) in front of Anyangmun. Geungnakjeon is a multi-bracket hall of three bays on both the front and side. | Do more than scale down the larger stairs. Preserve Yeonhwagyo’s lotus-petal relief, the lower courtyard and the connecting eastern corridor as distinct features. |
+| Behind Daeungjeon | Museoljeon is behind Daeungjeon. Gwaneumjeon, Birojeon and Nahanjeon sit at other levels farther back. Beomyeongnu and Jwagyeongnu mark the southern frontage. | Only implemented halls receive their own objects or view names. Verifying a hall on a plan does not mean it is present in the model. |
+
+Layout cross-checks: [Bulguksa’s official hall guide with site map and photographs](https://bulguksa.or.kr/bbs/content.php?co_id=palace), [National Institute of Korean History bird’s-eye plan](https://contents.history.go.kr/data/pdf/eh/eh_r0070_0010.pdf), and [Gyeongju’s account of the Daeungjeon embankment](https://www.gyeongju.go.kr/tour/page.do?chaNo=2515&cmd=2&mnu_uid=4797). Structure-specific sources: [Daeungjeon sign](https://www.heritage.go.kr/heri/cul/culGuidePostDetail.do?ccbaCpno=1123717440000&ccgbGbtype=IND&ccgbGbtypeNo=1&pageNo=1_5_0_0), [Cheongungyo and Baegungyo sign](https://www.heritage.go.kr/heri/cul/culGuidePostDetail.do?ccbaCpno=1113700230000&ccgbGbtype=IND&ccgbGbtypeNo=1&pageNo=1_5_0_0), [Yeonhwagyo and Chilbogyo sign](https://www.heritage.go.kr/heri/cul/culGuidePostDetail.do?ccbaCpno=1113700220000&ccgbGbtype=IND&ccgbGbtypeNo=1&pageNo=1_5_0_0), [National Research Institute of Cultural Heritage stone pagoda photographs and survey listings](https://portal.nrich.go.kr/kor/originalUsrView.do?info_idx=70&menuIdx=1046), and [the Dabotap conservation survey and photographs](https://portal.nrich.go.kr/kor/stoneUserView.do?menuIdx=738&stone_idx=1).
+
+## When sources differ: Check the measurement basis before the numbers
+
+- The [Korea Heritage Service World Heritage overview](https://heritage.go.kr/heri/html/HtmlPage.do?pageNo=1_2_2_1&pg=%2Funesco%2FHeritage%2FHeritage_01.jsp) gives Seokgatap as 8.2 m and Dabotap as 10.4 m. The [Heritage Service detailed three-story pagoda commentary](https://my.heritage.go.kr/public/commentary/culSelectDetail.do?ccbaAsno=0000210000000&ccbaCtcd=37&ccbaKdcd=11&menuId=03) gives 10.75 m and 10.29 m, respectively, and describes the restoration of the Seokgatap finial separately. We do not infer why the numbers differ. Separate the body from the finial and record the chosen height range and reference point so later survey values can replace them.
+- The individual Korea Heritage Service on-site signs describe 16 steps in upper Cheongungyo and 18 in lower Baegungyo. Comparisons must distinguish the number of steps from decisions about whether to count the transition or the top and bottom finishing treads. We do not use a symbolic explanation or summed count as a surveyed section.
+- Brown stone, timber, dancheong painted decoration, tiles, corridors, tree density and shade are visible reference features. Ornament, weathering, masonry joints, member thickness, and site elevations are **visual approximations** where they could not be compared to measured drawings. We do not claim to have verified Buddha statues, hall interiors, or hidden rear details. Plans and photos are linked as sources; originals with unverified usage terms are not included in the output.
+
+## Placement on the map and in one Blender source
+
+1. Record names of halls and precincts separately from reference points. UNESCO’s representative coordinate is for the combined World Heritage property and is not used as Daeungjeon’s center. Compare north and road approach direction when reading map geometry, and apply the project’s horizontal projection and vertical visualization scale only once. [UNESCO map metadata](https://whc.unesco.org/en/list/0736/maps/).
+2. Placement is an original mesh authoring process, not an upload of the plans. Manage components that need to be verified separately as named groups: main platforms, halls, pagodas, two stone stairways and corridors. Reuse common tiles and stone patterns without mixing the forms of the two pagodas or the large and small stairs.
+3. The web scene can load lightweight assets separately, while the editable reference belongs in the citywide Blender scene. Check hall orientations, the location of the temple center and reference scale in both. Verify that forest and default building layers do not mask the detailed precinct, comparing citywide approach and near viewing separately.
+
+## Integration checklist
+
+These are criteria to check, not results. Tests, renders and web addresses are recorded separately with the build that was verified.
+
+- **Front camera:** Are the stone retaining wall and lower courtyard distinct? Are the large stairs and the smaller western stairs immediately distinguishable?
+- **Courtyard camera:** Is Seokgatap west of Dabotap, and do their silhouettes contrast realistically in front of Daeungjeon?
+- **Overhead camera:** Can the viewer read the difference in height between the Daeungjeon and Geungnakjeon courtyards, the connection west of Geungnakjeon, and the relationship between the rear precinct and Tohamsan’s slope?
+- **Terrain fit:** Does ground float or intersect under any retaining walls? Do halls overlap, are there duplicate base-map buildings, or do trees cut through eaves or pagodas?
+- **Web and Blender:** Check actual asset loading when navigating on the map, that a missing asset does not leave only a misleading place label, and that mobile and desktop can switch from overhead to close views. GLB geometry, coordinate and material checks are tracked separately from render review.
+
+## Implementation record · 2026-11-26 KST
+
+1. **Coordinates:** Closed outlines of buildings and stone stairways plus points for the two pagodas from the OSM Map API were projected into the shared Gyeongju east/north meter grid. The temple’s working axes are rotated by about 9° to match the site. Approximate hall areas were checked against outlines, and the pagodas retain their west/east positions. The [snapshot](../data/bulguksa-footprints.odbl.json) contains footprints selected for rebuilding and direct links to OSM objects. © OpenStreetMap contributors, ODbL 1.0. Photographs and measured drawings are linked only.
+2. **Terrain:** Fine terrain is confined to a window about 234 × 224 m. The perimeter samples the same triangles from the existing 250 m DSM. Inside, we distinguish the front courtyard, Geungnakjeon, Daeungjeon, rear courtyard and upper levels. Daeungjeon’s display elevation of about 499.6 m follows the existing 2× vertical convention. Terrace differences are model approximations. Pagodas, columns, tiles and other components are not scaled vertically again.
+3. **Massing and materials:** Daeungjeon, Geungnakjeon, gates and upper halls have modeled bay spans and platforms. Multi-bracket supports, pillars and lattice, curved eaves, tile channels, hip-and-gable ends, and irregular stones of low retaining walls are separate. Dabotap has four stairways, octagonal rails and one lion silhouette. Seokgatap has two base tiers, a three-story body, and finial. Selected overall heights are about 10.30 m for Dabotap and 10.75 m for Seokgatap. Lion details and precise orientation, stair finishing and motifs are not survey reconstructions. The large stairway has 18 + 16 steps and the smaller one 10 + 8; lotus-petal relief is separate on lower Yeonhwagyo.
+4. **One scene:** The regional conceptual Bulguksa roof is hidden only when the detailed layer loads. Regional terrain is replaced only within the local window. The temple, front embankment, two pagodas and upper halls reuse the same terrain, canvas and GLB and retain automatic forecast-based skies. Free-flight ground probes prioritize the precinct courtyards and seam triangles. No wall collision, real-world visitor routes or operating advice has been added.
+5. **Corrections during review:** In the first web export glTF could not evaluate procedural Blender materials, making the roofs and ground white. Base colors were restored at export; the original stone and tile relief materials remain. The pagoda camera was initially obstructed by Jahamun’s eaves. It was moved above the eaves to overlook the courtyard, and the GLB materials and selected-place view were checked again.
+6. **Source scope:** [Bulguksa.blend](../models/bulguksa.blend) is the editable temple source with 29 named precinct and structure groups plus separate terrain seams and check cameras. The [city assembly script](../scripts/assemble-world.blender.py) now places the temple layer at the common origin and clips the existing terrain window. This commit did not overwrite the previous integrated `models/gyeongju-world.blend` binary itself.
+
+## Verification renders
+
+![Blender Cycles overview showing different courtyard levels at Daeungjeon and Geungnakjeon and halls behind toward Tohamsan](renders/bulguksa-overview.jpg)
+
+![Blender Cycles front view of the stone embankment and both stairways toward Jahamun](renders/bulguksa-stone-gates.jpg)
+
+![Cycles verification looking over the Daeungjeon courtyard with the west three-story pagoda and east Dabotap](renders/bulguksa-twin-pagodas.jpg)
+
+![Daeungjeon and both pagodas loaded into the same temple scene in the Gyeongju twin in Chromium](renders/bulguksa-web-court.jpg)
+
+Verification on 2026-11-26: Blender 4.3.2 reopened the source, confirming 29 structure/precinct groups and 578 scene meshes. The Meshopt web GLB is 2,806,892 bytes. Chromium was used to check rendered materials and four viewing positions. Separate GLB tests checked pagoda heights, west/east ordering, the two courtyard levels, fallback switching and reuse of the same canvas. Some large optional layers were absent from the local web proof; it is not a substitute for checking production after signing in with an approved account.
+
+## Second review: Removing overlapping courtyards and the bright grass rectangle
+
+The first version combined a DSM seam surface and four flat courtyard plates. Their elevations were so close that they caused striping in WebGL, and the bright ground material made the site stand out from the surrounding Tohamsan forest. We unified courtyards and slopes into one connected triangle mesh. Boundary triangles retain their original DSM heights and colors, fading inward to compacted soil and shaded grass. The central stone path has enough thickness to separate it from ground. The roofs use one underlying tile surface and continuous channels to avoid overlapping differently colored faces. Dabotap, Seokgatap, terrace levels and coordinates from official sources are unchanged.
+
+The standalone Blender source contains surrounding tree assets with CC0 leaf and branch meshes. The web does not load simplified crowns there again, relying on the city’s existing leaf-based vegetation. New checks verify that there is only one terrain surface including the courtyards, Blender vertex colors survive export instead of bright plates, and the temple GLB contains no temporary crowns.
+
+![Bulguksa Cycles overview with materials and boundary terrain joined again](renders/bulguksa-overview-v2.jpg)
+
+![New Cycles verification showing timber under tiles, compacted courtyard and both pagodas](renders/bulguksa-twin-pagodas-v2.jpg)
+
+![Second front render with the varying embankment levels fitted to one courtyard surface](renders/bulguksa-stone-gates-v2.jpg)
+
+Additional compression verification showed that baking large citywide coordinates into every vertex before quantization could collapse stone-path joints and roof tiles onto the same grid points. We left geographic coordinates and rotation in the GLB root transform and compressed vertices near a local temple origin with floating-point settings. The result reads at the same exact city coordinates. This revision compresses a 17,700,432-byte raw Blender GLB to 3,259,628 bytes (about 81.6% smaller). That reduction is relative to the raw export of the same geometry, not to the previous version.
