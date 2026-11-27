@@ -2,7 +2,7 @@
 
 [한국어](CONTRIBUTING.md) · [English](CONTRIBUTING.en.md) · 日本語 · [プロジェクト](README.ja.md)
 
-現在、ご意見や報告は [GitHub Issues](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose) でのみ受け付けています。既存の Issue はログインせずに閲覧できます。新規投稿には GitHub アカウントが必要です。韓国語フォームの項目は[日本語の記入ガイド](docs/ISSUE-FORMS.ja.md)を参照してください。募集に締め切りはありません。リクエストの採用や実装時期はお約束できません。
+現在、ご意見や報告は [GitHub Issues](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose) でのみ受け付けています。既存の Issue はログインせずに閲覧できます。新規投稿には GitHub アカウントが必要です。韓国語フォームの項目は[日本語の記入ガイド](docs/community/ISSUE-FORMS.ja.md)を参照してください。募集に締め切りはありません。リクエストの採用や実装時期はお約束できません。
 
 - **場所・施設の実装リクエスト**：実在する場所、建物の外観、自然、道路など、1件につき1つの対象を挙げてください。地図上で分かる位置、公開されている資料、希望する再現範囲を添えてください。
 - **不具合・画面表示・使い勝手に関するフィードバック**：実際に表示された状態と期待していた状態の違い、問題の場所、そこまでの操作手順を書いてください。昼・夜のどちらか、ブラウザ、画面サイズも、分かる範囲でお知らせください。
@@ -15,4 +15,4 @@
 2. 小規模なメンテナンス用 PR に、基準の Blender ファイルと GLB、変更履歴、実施したテスト、同一カメラでの比較レンダーを紐付けます。地形や道路との重なりが確認できない場合は、無理に配置しません。
 3. デプロイで確認した結果、または公開を見送った理由を Issue と開発記録に残します。自動割り当て、受付終了の予約、権限変更はこの仕組みには含まれません。
 
-現在、外部からのコードのプルリクエストは受け付けていません。メンテナーによる PR には[テンプレート](.github/PULL_REQUEST_TEMPLATE.md)を使用します。このガイドは一括で新たなライセンスを付与するものではありません。データや外部資料にはそれぞれの[出典と利用条件](docs/SOURCES.ja.md)が適用されます。[GitHub の Issue フォーム構文](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms)。
+現在、外部からのコードのプルリクエストは受け付けていません。メンテナーによる PR には[テンプレート](.github/PULL_REQUEST_TEMPLATE.md)を使用します。このガイドは一括で新たなライセンスを付与するものではありません。データや外部資料にはそれぞれの[出典と利用条件](docs/data/SOURCES.ja.md)が適用されます。[GitHub の Issue フォーム構文](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms)。

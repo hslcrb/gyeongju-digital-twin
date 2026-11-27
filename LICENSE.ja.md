@@ -11,7 +11,7 @@
 | 資料 | 条件の確認とこのプロジェクトでの使い方 |
 | --- | --- |
 | OpenStreetMap・Geofabrik | 道路や建物の輪郭などの抽出データ。© OpenStreetMap contributors。[出典表示と条件](https://www.openstreetmap.org/copyright)、[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。派生データベースと地図成果物を区別します。 |
-| Copernicus DEM GLO-30 | 地形の元資料。[提供元の原データ・改変データの表示条件](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)と[既存の出典表示](docs/DATA-PROVENANCE.ja.md)を保ちます。 |
+| Copernicus DEM GLO-30 | 地形の元資料。[提供元の原データ・改変データの表示条件](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)と[既存の出典表示](docs/data/DATA-PROVENANCE.ja.md)を保ちます。 |
 | ESA WorldCover 2021 | 土地被覆と植生配置の根拠。[提供元の引用指針](https://esa-worldcover.org/en/data-access)と[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。 |
 | Poly Haven・外部モデル | 空のHDRIは[Poly Haven CC0](https://polyhaven.com/license)。他の外部樹木、フォント、素材には、個別に確認した提供元またはファイルの条件が適用されます。 |
 | Basis Universal・恒星データ | [同梱のBasis条件](assets/forest-basis/LICENSE-APACHE)と[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html)。恒星座標は[同梱のd3-celestial BSD 3-Clause表示](assets/licenses/d3-celestial-stars.txt)。 |
@@ -23,4 +23,4 @@
 
 まずファイル別の出典を見て、自作物、外部資料、参照だけに使った資料を区別してください。地図データベースの再配布とレンダリングの共有は異なります。元のライセンス、出典表示、改変の表示を確認し、異なる資料を単一のライセンスに付け替えないでください。自作部分に別途許諾が必要なときは権利者に連絡してください。このファン企画やGitHubロゴの使用は、公式の連携・後援を示しません。
 
-[ファイル別の出典](docs/DATA-PROVENANCE.ja.md) · [モデルとデータの出典](docs/SOURCES.ja.md) · [静止画の撮影情報](data/photo-essay-provenance.json)
+[ファイル別の出典](docs/data/DATA-PROVENANCE.ja.md) · [モデルとデータの出典](docs/data/SOURCES.ja.md) · [静止画の撮影情報](data/photo-essay-provenance.json)

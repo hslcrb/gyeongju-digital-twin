@@ -10,6 +10,6 @@ Download the repository and run from its root:
 python scripts/restore-night-blend.py models/night08-full/manifest.json out/gyeongju-night-facilities-08.blend
 ```
 
-The script saves the result only after checking the size and SHA-256 of every part and the assembled file. It does not overwrite an existing file. Use the scene selector to choose among the four sites. To combine this with earlier rounds, follow the [procedure for the combined .blend of all overnight work](../../docs/NIGHT-BLENDER-MASTER.ko.md). It restores this Round 8 source automatically.
+The script saves the result only after checking the size and SHA-256 of every part and the assembled file. It does not overwrite an existing file. Use the scene selector to choose among the four sites. To combine this with earlier rounds, follow the [procedure for the combined .blend of all overnight work](../../docs/engineering/NIGHT-BLENDER-MASTER.ko.md). It restores this Round 8 source automatically.
 
-[Progress tracker and actual renders](../../docs/NIGHT-PROGRESS-20261127.ko.md).
+[Progress tracker and actual renders](../../docs/devlog/milestones/NIGHT-PROGRESS-20261127.ko.md).

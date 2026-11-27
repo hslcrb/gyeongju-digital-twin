@@ -1,6 +1,6 @@
 # 安康・川北・良洞と北部
 
-[한국어](north.ko.md) · [English](north.en.md) · 日本語 · [静止画アーカイブ](../STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
+[한국어](north.ko.md) · [English](north.en.md) · 日本語 · [静止画アーカイブ](STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
 
 ![代表カット](../renders/still-gallery/north.webp)
 

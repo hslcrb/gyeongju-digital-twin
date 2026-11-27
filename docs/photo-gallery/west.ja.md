@@ -1,6 +1,6 @@
 # 西川・西部の尾根
 
-[한국어](west.ko.md) · [English](west.en.md) · 日本語 · [静止画アーカイブ](../STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
+[한국어](west.ko.md) · [English](west.en.md) · 日本語 · [静止画アーカイブ](STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
 
 ![代表カット](../renders/still-gallery/west.webp)
 

@@ -15,4 +15,4 @@
 2. 작은 유지보수 PR에서 기준 Blender·GLB와 수정 이력, 실제 테스트, 같은 카메라 렌더를 연결합니다. 지형·도로 겹침이 불확실하면 무리하게 배치하지 않습니다.
 3. 배포 검증 또는 보류 이유를 Issue와 개발기에 남깁니다. 자동 배정·예약 종료·권한 변경은 이 체계에 포함하지 않습니다.
 
-현재 외부 풀 리퀘스트(PR)는 받지 않습니다. 저장소 유지보수 PR은 [템플릿](.github/PULL_REQUEST_TEMPLATE.md)을 따릅니다. 이 문서는 포괄 라이선스를 새로 부여하지 않습니다. 데이터와 외부 자료는 각각의 [출처 안내](docs/SOURCES.ko.md)가 적용됩니다. [GitHub 이슈 양식 문법](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms).
+현재 외부 풀 리퀘스트(PR)는 받지 않습니다. 저장소 유지보수 PR은 [템플릿](.github/PULL_REQUEST_TEMPLATE.md)을 따릅니다. 이 문서는 포괄 라이선스를 새로 부여하지 않습니다. 데이터와 외부 자료는 각각의 [출처 안내](docs/data/SOURCES.ko.md)가 적용됩니다. [GitHub 이슈 양식 문법](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms).

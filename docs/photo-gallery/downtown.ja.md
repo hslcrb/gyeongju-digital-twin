@@ -1,6 +1,6 @@
 # 旧市街・城東・隍城
 
-[한국어](downtown.ko.md) · [English](downtown.en.md) · 日本語 · [静止画アーカイブ](../STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
+[한국어](downtown.ko.md) · [English](downtown.en.md) · 日本語 · [静止画アーカイブ](STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
 
 ![代表カット](../renders/still-gallery/downtown.webp)
 

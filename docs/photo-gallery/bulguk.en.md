@@ -1,6 +1,6 @@
 # Bulguk, Tohamsan and Oedong
 
-[한국어](bulguk.ko.md) · English · [日本語](bulguk.ja.md) · [Stills archive](../STILL-PHOTO-GALLERY.en.md) · [127 models in 254 matched day and night frames](studio.en.md)
+[한국어](bulguk.ko.md) · English · [日本語](bulguk.ja.md) · [Stills archive](STILL-PHOTO-GALLERY.en.md) · [127 models in 254 matched day and night frames](studio.en.md)
 
 ![Selected views](../renders/still-gallery/bulguk.webp)
 

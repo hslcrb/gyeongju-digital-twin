@@ -1,6 +1,6 @@
 # Gyeongju Station, expressways and local roads
 
-[한국어](roads.ko.md) · English · [日本語](roads.ja.md) · [Stills archive](../STILL-PHOTO-GALLERY.en.md) · [127 models in 254 matched day and night frames](studio.en.md)
+[한국어](roads.ko.md) · English · [日本語](roads.ja.md) · [Stills archive](STILL-PHOTO-GALLERY.en.md) · [127 models in 254 matched day and night frames](studio.en.md)
 
 ![Selected views](../renders/still-gallery/roads.webp)
 

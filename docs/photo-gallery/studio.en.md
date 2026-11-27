@@ -1,6 +1,6 @@
 # Facilities · 254 frames by day and night
 
-[한국어](studio.ko.md) · English · [日本語](studio.ja.md) · [Stills archive](../STILL-PHOTO-GALLERY.en.md)
+[한국어](studio.ko.md) · English · [日本語](studio.ja.md) · [Stills archive](STILL-PHOTO-GALLERY.en.md)
 
 The same camera frames 127 real GLB models in daylight and darkness across 46 contact sheets.
 Place names are retained in Korean where helpful for matching the map and local signage.

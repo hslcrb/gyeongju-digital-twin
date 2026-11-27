@@ -1,6 +1,6 @@
 # 皇理団キル・皇南洞
 
-[한국어](hwangridan.ko.md) · [English](hwangridan.en.md) · 日本語 · [静止画アーカイブ](../STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
+[한국어](hwangridan.ko.md) · [English](hwangridan.en.md) · 日本語 · [静止画アーカイブ](STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
 
 ![代表カット](../renders/still-gallery/hwangridan.webp)
 

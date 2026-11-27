@@ -11,7 +11,7 @@
 | 자료 | 조건 확인 및 이 프로젝트의 사용 |
 | --- | --- |
 | OpenStreetMap·Geofabrik | 도로·건물 외곽 등 추출 데이터. © OpenStreetMap contributors, [출처·표시 조건](https://www.openstreetmap.org/copyright) 및 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). 파생 DB와 지도 결과물의 조건을 구분합니다. |
-| Copernicus DEM GLO-30 | 지형을 가공한 원천. [배포처의 원본·변형 고지](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) 및 [기존 출처 안내](docs/DATA-PROVENANCE.ko.md)를 유지합니다. |
+| Copernicus DEM GLO-30 | 지형을 가공한 원천. [배포처의 원본·변형 고지](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) 및 [기존 출처 안내](docs/data/DATA-PROVENANCE.ko.md)를 유지합니다. |
 | ESA WorldCover 2021 | 토지피복·식생 배치의 근거. [제공처 인용 지침](https://esa-worldcover.org/en/data-access)과 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
 | Poly Haven / 외부 모델 | 하늘 HDRI는 [Poly Haven CC0](https://polyhaven.com/license). 다른 외부 수목·폰트·에셋은 해당 제작 페이지 또는 파일에 확인된 조건만 적용합니다. |
 | Basis Universal / 별 데이터 | [Basis 동봉 조건](assets/forest-basis/LICENSE-APACHE)과 [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html); 별 좌표는 [d3-celestial 동봉 BSD 3-Clause 고지](assets/licenses/d3-celestial-stars.txt). |
@@ -23,4 +23,4 @@
 
 먼저 파일별 출처를 보고 자체 작업과 외부 자료, 참고만 한 자료를 나누세요. 지도 DB를 재배포하는 경우와 렌더를 공유하는 경우는 같지 않습니다. 원본 라이선스·저작자 표시·변경 사실을 확인하고, 서로 다른 라이선스를 하나로 바꾸지 마세요. 별도 허락이 필요한 자체 작업물에 대해서는 권리자에게 문의해 주세요. 팬 작업과 GitHub 로고는 공식 협력 또는 후원을 뜻하지 않습니다.
 
-[파일별 데이터 출처](docs/DATA-PROVENANCE.ko.md) · [모델과 자료 기록](docs/SOURCES.ko.md) · [정지 이미지 촬영 정보](data/photo-essay-provenance.json)
+[파일별 데이터 출처](docs/data/DATA-PROVENANCE.ko.md) · [모델과 자료 기록](docs/data/SOURCES.ko.md) · [정지 이미지 촬영 정보](data/photo-essay-provenance.json)

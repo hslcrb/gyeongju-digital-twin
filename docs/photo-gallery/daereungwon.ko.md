@@ -2,7 +2,7 @@
 
 한국어 · [English](daereungwon.en.md) · [日本語](daereungwon.ja.md)
 
-[사진첩 처음](../STILL-PHOTO-GALLERY.ko.md) · [낮·밤 254컷](studio.ko.md)
+[사진첩 처음](STILL-PHOTO-GALLERY.ko.md) · [낮·밤 254컷](studio.ko.md)
 
 ![대표 장면](../renders/still-gallery/daereungwon.webp)
 

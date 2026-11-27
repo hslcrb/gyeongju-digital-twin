@@ -1,6 +1,6 @@
 # City-wide views, sky and woodland
 
-[한국어](city-wide.ko.md) · English · [日本語](city-wide.ja.md) · [Stills archive](../STILL-PHOTO-GALLERY.en.md) · [127 models in 254 matched day and night frames](studio.en.md)
+[한국어](city-wide.ko.md) · English · [日本語](city-wide.ja.md) · [Stills archive](STILL-PHOTO-GALLERY.en.md) · [127 models in 254 matched day and night frames](studio.en.md)
 
 ![Selected views](../renders/still-gallery/city-wide.webp)
 
