@@ -1,1 +1,78 @@
-{"anchor": [25239.93499872683, -5507.716872547559], "yaw": -3.120609717936464, "facadeAnchorWgs84": [35.78243986545237, 129.4906630218029], "tourismSitePin": [35.7835746, 129.49077426], "osmWay": null, "campSiteWay": 1507441182, "shoreWay": 564995118, "outlineLocal": [[-0.0, 0.0], [5.762598667031926, 5.828670879282072e-16], [5.713785649054942, 4.596517040502612], [0.0701672384770558, 4.497272820737453]], "aerialPixelControl": [[370.3, 900.3], [346.5, 900.8], [347.1, 919.8], [370.4, 918.9]], "sourceTileOrigin": [450727, 206268], "baseLayer": "gampo-nature-coast.glb"}
+{
+  "anchor": [
+    25240.29491947869,
+    -5507.709319245018
+  ],
+  "yaw": -3.120609717936464,
+  "facadeAnchorWgs84": [
+    35.78243993341931,
+    129.4906670097896
+  ],
+  "tourismSitePin": [
+    35.7835746,
+    129.49077426
+  ],
+  "osmWay": null,
+  "campSiteWay": 1507441182,
+  "shoreWay": 564995118,
+  "outlineLocal": [
+    [
+      -0.0,
+      0.0
+    ],
+    [
+      5.762598667031926,
+      5.828670879282072e-16
+    ],
+    [
+      5.713785649054942,
+      4.596517040502612
+    ],
+    [
+      0.0701672384770558,
+      4.497272820737453
+    ]
+  ],
+  "aerialPixelControl": [
+    [
+      370.3,
+      900.3
+    ],
+    [
+      346.5,
+      900.8
+    ],
+    [
+      347.1,
+      919.8
+    ],
+    [
+      370.4,
+      918.9
+    ]
+  ],
+  "sourceTileOrigin": [
+    450727,
+    206268
+  ],
+  "baseLayer": "gampo-nature-coast.glb",
+  "registrationCorrection": {
+    "observedImageControlWgs84": [
+      35.78243986545237,
+      129.4906630218029
+    ],
+    "observedImageControlLocal": [
+      25239.93499872683,
+      -5507.716872547559
+    ],
+    "appliedLocalMetres": [
+      -0.36,
+      0
+    ],
+    "appliedEastNorthMetres": [
+      0.35992075186004513,
+      0.007553302541055018
+    ],
+    "scope": "Sub-metre georegistration correction near aerial curb. Existing roof and facade geometry unchanged; not surveyed."
+  }
+}

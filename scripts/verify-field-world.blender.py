@@ -10,7 +10,8 @@ def named(data,name):
     return matches[0]
 def layer(name):return named(scene.collection.children,'City · '+name)
 assert not layer('hwangnam-jjondeugi-sign').hide_render
-assert layer('najeong-camp-info-exterior-city').hide_render
+kiosk=layer('najeong-camp-info-exterior-city')
+assert kiosk.hide_render or kiosk.get('Certified road triangles',0)>0
 paint=layer('terminal-crossing-paint')
 if paint.get('Host match') not in {'City','Central'}:
     assert '--allow-withheld-paint' in sys.argv and paint.hide_render and paint.hide_viewport and 'exact road surface' in paint.get('Note','')

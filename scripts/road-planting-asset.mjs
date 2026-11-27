@@ -1,5 +1,5 @@
 import {readFileSync, existsSync} from 'node:fs';
-import {gunzipSync} from 'node:zlib';
+import {gunzipSync,gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 
 // This is deliberately the inner footprint, not a gridded safety buffer
@@ -99,17 +99,18 @@ export function createRoadPlantingAsset(repositoryRoot,log=console.info){
       if(ids.size!==p.ways.length||p.ways.some(([id])=>!ids.has(id)))throw Error('partial road mesh coverage');
       const packed=encodeRoadPlantingMask(p.ways);
       if(!packed.stats.marked||packed.stats.bytes>8_000_000)throw Error('road mask exceeds public asset budget or is empty');
-      data=packed.data;
+      data=gzipSync(packed.data,{level:9});
+      if(data.length>=packed.data.length)throw Error('road mask compression is not useful');
       revision=createHash('sha256').update(data).digest('hex').slice(0,12);
-      log('Road interior planting mask: active',JSON.stringify(packed.stats));
+      log('Road interior planting mask: active',JSON.stringify({...packed.stats,transferBytes:data.length,encoding:'gzip'}));
     }catch(e){log('Road interior planting mask: not exported — '+e.message);}
   }else log('Road interior planting mask: missing pinned source/complete road tiles; no mask emitted.');
   return {
     name:'road-interior-planting-mask',
     config(){return {define:{__ROAD_PLANTING_MASK_REV__:JSON.stringify(revision)}};},
-    generateBundle(){if(data)this.emitFile({type:'asset',fileName:'road-planting-mask.bin',source:data});},
-    configureServer(server){if(data)server.middlewares.use('/road-planting-mask.bin',(_req,res)=>{
-      res.setHeader('Content-Type','application/octet-stream');res.end(data);
+    generateBundle(){if(data)this.emitFile({type:'asset',fileName:'road-planting-mask.bin.gz',source:data});},
+    configureServer(server){if(data)server.middlewares.use('/road-planting-mask.bin.gz',(_req,res)=>{
+      res.setHeader('Content-Type','application/gzip');res.end(data);
     });}
   };
 }

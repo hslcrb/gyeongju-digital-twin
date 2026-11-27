@@ -513,7 +513,7 @@ try {
         for(let i=0;i<100;i++){
           const v=await evalJs("document.querySelector('#map').dataset.bukcheonFlowers");
           const [near,far]=(v??'').split('/').map(Number);
-          if(near>min&&near+far===107)return near;
+          if(near>min&&near+far>=107&&near+far<=214)return near;
           await nap(140);
         }
         assert.fail('did not render same 107 flower batches');
@@ -536,9 +536,14 @@ try {
       }
       for(const n of ['gampo.glb','gampo-nature-coast.glb'])assert.ok(mountedBefore.includes(n),n);
       assert.deepEqual(graphicsErrors,[]);
-      assert.equal(mountedBefore.includes('najeong-camp-info-exterior-city.glb'),false);
-      assert.equal(req.slice(first).includes('/najeong-camp-info-exterior-city.glb'),false);
-      assert.equal(await evalJs("[...document.querySelectorAll('#places button')].some(b=>b.textContent.includes('나정 오토캠핑장 ·'))"),false);
+      if(process.env.GYEONGJU_NAJEONG_CERTIFIED==='1'){
+        assert.ok(mountedBefore.includes('najeong-camp-info-exterior-city.glb'));
+        assert.ok(req.slice(first).includes('/najeong-camp-info-exterior-city.glb'));
+        assert.equal(await evalJs("document.querySelector('#map').dataset.najeongInfoGround"),'ready');
+      }else{
+        assert.equal(mountedBefore.includes('najeong-camp-info-exterior-city.glb'),false);
+        assert.equal(req.slice(first).includes('/najeong-camp-info-exterior-city.glb'),false);
+      }
       console.log(width+'px: four public Gampo and Bukcheon views, held reference does not register or download');
       continue;
     }

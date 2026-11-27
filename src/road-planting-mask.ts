@@ -22,3 +22,10 @@ export function readRoadPlantingMask(buffer:ArrayBuffer){
     return offset!==undefined&&!!(data.getUint16(offset+2*(iy&15),true)&(1<<(ix&15)));
   }};
 }
+
+/** GZip is transferred at rest, independently of the proxy response compression. */
+export async function decodeRoadPlantingMask(response:Response){
+  if(!response.body||typeof DecompressionStream==='undefined')throw new Error('Road mask transport is unavailable');
+  const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+  return readRoadPlantingMask(await new Response(stream).arrayBuffer());
+}

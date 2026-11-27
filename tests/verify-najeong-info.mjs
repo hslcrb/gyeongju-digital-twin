@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
 import {Vector3,Raycaster,Box3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {inspectCampRoads} from '../scripts/najeong-camp-road-projection.mjs';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const dir=process.env.WORLD_ASSETS??fileURLToPath(new URL('../assets/',import.meta.url));
 const [asset=new URL('../assets/najeong-camp-info-exterior-city.glb',import.meta.url),config=new URL('../data/najeong-camp-info-placement.json',import.meta.url),roadSrc]=process.argv.slice(2);
@@ -67,16 +68,14 @@ const publicPlaces=JSON.parse(await readFile(new URL('src/najeong-camp-info-plac
 const manifest=JSON.parse(await readFile(new URL('data/najeong-camp-publication.json',refs),'utf8'));
 const editorial=JSON.parse(await readFile(new URL('data/najeong-camp-info-preview-places.json',refs),'utf8'));
 assert.ok(Array.isArray(publicPlaces)&&editorial.length===2);
-assert.equal(publicPlaces.length>0,manifest.defaultCity==='active');
-const roadCoverageComplete=['central','northwest','northeast','southwest','southeast']
-  .every(tile=>roadFiles.includes('road-network-'+tile+'.glb'));
-if(publicPlaces.length){
- assert.ok(roadCoverageComplete&&roadHits===0,JSON.stringify({floorPairs,shoreHits,roadHits,roadCoverageComplete}));
-}else{
- assert.equal(manifest.defaultCity,'reference-only');
- assert.equal(manifest.revisedRoadOrGround,false);
- assert.equal(manifest.fullProductionRoadProjectionSamples,43);
-}
+assert.equal(publicPlaces.length,2);
+assert.equal(manifest.defaultCity,'certification-gated');
+assert.equal(manifest.revisedRoadOrGround,false);
+const roadProof=await inspectCampRoads(dir,M);
+const roadCoverageComplete=roadProof.missing.length===0;
+assert.equal(roadProof.overlaps,0,JSON.stringify(roadProof.reports.filter(r=>r.hits.length)));
+assert.equal(roadHits,0,JSON.stringify({floorPairs,shoreHits,roadHits,roadCoverageComplete}));
+if(roadCoverageComplete)assert.ok(roadProof.certified);
 const osm=JSON.parse(await readFile(roadSrc??new URL('../data/najeong-camp-public-osm-context.json',import.meta.url),'utf8'));
 const ring=[...M.outlineLocal,M.outlineLocal[0]];let roadProbes=0,osmMin=Infinity;
 for(const [id,pts] of Object.entries(osm)){

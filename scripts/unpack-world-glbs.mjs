@@ -3,6 +3,9 @@ import {readdir,readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {applyEditableFaceExclusion,decodeEditableGlb,uniteEditableFaceSpecs} from './world-editable-glb.mjs';
+import {inspectCampRoads} from './najeong-camp-road-projection.mjs';
+import {proveBirdparkRoadOwnership} from './birdpark-road-ownership.mjs';
+import {nativeBirdparkNetworkComplete,applyEditableBirdparkRoadOwnership} from './birdpark-road-blender-bridge.mjs';
 import {deriveHwangnamBreadCurrentProxy} from './derive-hwangnam-bread-current-proxy.mjs';
 import {deriveLifelongCurrentProxy} from './derive-lifelong-current-proxy.mjs';
 import {deriveHyanggyoCurrentProxy} from './derive-hyanggyo-current-proxy.mjs';
@@ -27,11 +30,26 @@ const includeHwangnamBread=files.includes('hwangnam-bread-main-exterior.glb');
 const wantedGampoOwners=[
   ['gampo-office',new URL('../src/gampo-office-proxy.json',import.meta.url)]
 ].filter(([name])=>files.includes(name+'.glb'));
+const birdparkRoadProof=files.includes('gampo-corridor.glb')&&nativeBirdparkNetworkComplete(files)
+  ?await proveBirdparkRoadOwnership(new URL('../',import.meta.url)):null;
 await mkdir(dest,{recursive:true});
+if(files.includes('najeong-camp-info-exterior-city.glb')){
+  const hasRoads=nativeBirdparkNetworkComplete(files)&&['gyeongju.glb','gampo-corridor.glb','road-detail.glb'].every(n=>files.includes(n));
+  let mark={certified:false};
+  if(hasRoads){
+    const plan=JSON.parse(await readFile(new URL('../data/najeong-camp-info-placement.json',import.meta.url),'utf8'));
+    const proof=await inspectCampRoads(source,plan);
+    mark={certified:proof.certified,triangles:proof.tested,overlap:proof.overlaps};
+  }
+  await writeFile(resolve(dest,'najeong-camp-road-proof.json'),JSON.stringify(mark));
+}
+
 for(const file of files){
   const binary=await readFile(resolve(source,file));
   let decoded;
-  if(file==='gampo.glb'&&wantedGampoOwners.length){
+  if(birdparkRoadProof&&file===birdparkRoadProof.route){
+    decoded=await applyEditableBirdparkRoadOwnership(binary,birdparkRoadProof);
+  }else if(file==='gampo.glb'&&wantedGampoOwners.length){
     try{
       const lookup=Object.fromEntries(await Promise.all(wantedGampoOwners.map(async([name,path])=>[name,JSON.parse(await readFile(path,'utf8'))])));
       const {spec,counts}=uniteEditableFaceSpecs(lookup);

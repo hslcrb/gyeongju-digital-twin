@@ -8,7 +8,7 @@ dst=Path(sys.argv[sys.argv.index('--')+1]).resolve()
 if dst.suffix.lower()!='.blend' or dst.exists():
     raise ValueError('Choose a fresh .blend output')
 sources=[
-    ('najeong-auto-campground.blend','나정 캠핑장 · 야영면과 편집용 안내실'),
+    ('najeong-auto-campground.blend','나정 캠핑장 · 야영면과 공개 안내실'),
     ('gyeongju-sipwonppang-frontage.blend','황리단길 · 포석로 1083 십원빵'),
     ('gampo-public-market-exterior-city.blend','감포공설시장 · 간판과 차양'),
 ]

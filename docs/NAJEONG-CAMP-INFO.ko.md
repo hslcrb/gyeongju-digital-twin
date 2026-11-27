@@ -1,27 +1,33 @@
 # 나정고운모래해변 오토캠핑장 · 캠핑장 안내실
 
-경주시 감포읍 **동해안로 1976** 나정고운모래해변 오토캠핑장에 놓인 작은 붉은 안내실의 외관이다. 해변 쪽 별동인 관리센터와 남쪽 큰 편의동은 모델에 포함하지 않았다. 붉은 챙과 세로 패널, 먹회색 외피, 청록색 창과 은회색 프레임, 공개 고정 글자만 담았다.
+경주시 감포읍 **동해안로 1976**의 오토캠핑장 입구에 놓인 작은 붉은 안내실이다. 실제 외관 사진에서 확인되는 붉은 챙·세로 패널, 먹회색 판넬, 청록색 창과 은회색 프레임을 편집 가능한 Blender 메시로 만들었다. 해변 쪽 별동인 관리센터나 남쪽 편의동은 이 모델이 아니다.
 
-## 근거
+![재배치한 안내실의 Blender Cycles 정면 렌더](renders/najeong-camp-info-facade.jpg)
+![붉은 챙과 알루미늄 창틀의 Blender Cycles 사선 렌더](renders/najeong-camp-info-corner.jpg)
 
-- [경주시 개장 공지](https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=416&parm_bod_uid=230561&step=258) 및 [한국관광공사 고캠핑 정보](https://www.gocamping.or.kr/bsite/camp/info/read.do?c_no=100274)의 주소로 대상 부지를 확인했다. [한국관광공사 안내실 외관 사진](https://gocamping.or.kr/upload/camp/100274/3077uVyqjb8O7uHzS7h4vrys.jpg)에서 붉은 챙·창 분할과 공개 현판을, [경주시 매거진 실제 사진](https://www.gyeongju.go.kr/webzine/GJstory/vol151/html/images/sub1-6_img03.jpg)에서 반대 각도의 안내실과 이름의 형식을 확인했다.
-- [운영기관 공식 배치도의 공개 시설 구분](https://njcamping.or.kr/camping_facility/facility_map.php), [항공에서 보이는 별도 붉은 지붕](https://www.google.com/maps/@35.78243986545237,129.4906630218029,20z/data=!3m1!1e3)과 OSM [캠핑장 1507441182](https://www.openstreetmap.org/way/1507441182), [해변 564995118](https://www.openstreetmap.org/way/564995118)을 대조했다. 배치도와 항공 경계는 안내동을 맞추는 근거로만 사용했다. 캠핑장 대표점과 안내실 지붕의 모델 원점은 다르다.
-- 지붕의 항공상 네 지점으로 약 5.76m × 4.60m의 작은 외곽을 잡았고, 도로·해변과의 관계 및 사진의 붉은 차양 위치를 기준으로 가시 방향을 정했다. 별도의 안내실 건물 OSM way는 확인되지 않았으므로 osmWay를 null로 남겼다. 표기된 치수와 방향은 매핑 근사이며 측량·현장 확인 값이 아니다.
+## 근거와 모델
 
-## 구현
+- [경주시 개장 공지](https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=416&parm_bod_uid=230561&step=258)와 [고캠핑 정보](https://www.gocamping.or.kr/bsite/camp/info/read.do?c_no=100274)에서 주소를, [공식 시설 배치도](https://njcamping.or.kr/camping_facility/facility_map.php)에서 안내실과 관리센터가 다른 시설인 것을 확인했다.
+- [고캠핑 외관 사진](https://gocamping.or.kr/upload/camp/100274/3077uVyqjb8O7uHzS7h4vrys.jpg), [경주시 매거진의 사선 사진](https://www.gyeongju.go.kr/webzine/GJstory/vol151/html/images/sub1-6_img03.jpg)에서 창과 챙, 입구 시설의 배치를 대조했다. [공개 항공 보기](https://www.google.com/maps/@35.78243986545237,129.4906630218029,20z/data=!3m1!1e3)에서 지붕의 네 점과 서쪽 도로의 관계를 맞췄다. [OSM 캠핑장 경계](https://www.openstreetmap.org/way/1507441182) 및 [진입로](https://www.openstreetmap.org/way/1505970033)는 부지와 도로의 보조 근거다.
+- 지붕 약 5.76 × 4.60m와 방향은 항공영상 기반 근사다. 운영번호·기관 로고·임시 안내판, 실내·차량·게이트는 재현하지 않았다. 사진과 원본 위성 이미지가 GLB에 포함되지 않는다. 두 렌더의 지형은 각도를 확인하기 위한 주변 자료로, 내보낸 안내실에는 들어가지 않는다.
 
-- 반투명으로 내부를 만드는 대신 유리처럼 보이는 불투명 외판, 분리된 은회색 외부 창틀과 단차, 실제 굽은 붉은 챙 메시를 사용했다. 공개 사진의 안내실 명칭을 글자 형상으로 변환했지만 운영번호·안내지도·기관 로고·임시 안내판은 넣지 않았다. 내부, 출입/예약, 주차 동선, 게이트·차단기·차량·캠핑 배치를 재현하지 않았다.
-- 기존 gampo-nature-coast.glb의 Terrain_GampoNature_남부를 직접 읽어, 원본 표면에 닿는 얇은 기초만 모델과 함께 추가했다. 기존 지형·해변·모래·나정 잔풀 경계·수관·도로를 자르거나 덮지 않았다. 바닥 높이는 프로젝트 안에서 접지를 계산한 값이지 실제 해발고도가 아니다.
-- 2개의 실제 Cycles 장면은 같은 외관 메시를 정면과 사선으로 확인한 것이며, 렌더 전용 주변 DSM 조각은 편집용 월드 및 배포 GLB에 없다. 셰이더 이미지와 원본 사진 픽셀은 배포물에 포함되지 않는다.
+## 도로와 겹친 이유, 고친 방법
 
-## 앞 후보를 보류한 이유
+처음에는 소수의 로컬 도로만 보고 안내실을 맞췄다. 전체 Pages 데이터로 검증하니 지붕·차양의 하향 표본 43개가 도로 위에 놓였고, 안내실은 편집용으로만 남겼다. 이후 전체 도로 투영 진단에서 서쪽 도로가 그리는 `road-network-southeast.glb`의 `Surface_Public_Asphalt_6_-2`에 한정해 삼각형 6321–6323의 간섭을 확인했다. 고정된 실제 지붕 형상과 챙은 줄이지 않고 항공 원점에서 동쪽으로 약 **0.36m**(지붕의 로컬 X 방향 -0.36m)만 옮겼다. 기존 노면·백사장·해안선·야영 구역은 수정하지 않았다. 이 이동은 공개 영상과 지도 메시를 맞추는 보정이며 실측 위치나 시공 이격 거리가 아니다.
 
-현 감포도서관은 경주시립도서관이 공개한 [동해안로 2151 감포읍복지회관](https://library.gyeongju.go.kr/?page_id=intro_08_04)에 있다. 위치와 공개 사진은 맞지만, 기존 감포 상세 DSM에 이 항공 외곽을 올리면 건물 주변에 약 23m의 기복이 생겨 공개 사진으로 근거 없는 큰 기초나 지형 평탄화를 가정해야 했다. 감포도서관의 기존 메시와 지형은 그대로 두고, 같은 감포읍에서 실제 외관과 접지가 확인되는 작은 시설로 대체했다.
+- [확인된 도로 삼각형](../data/najeong-camp-kiosk-road-control.json)을 재생한 검사에서 이전의 지붕·차양과 도로 삼각형 간 교차 5쌍이 **0쌍**으로 바뀌었다. 지붕·차양을 모두 덮는 보수적 검사 영역이 확인된 삼각형에서 약 **9.4cm** 떨어진다. 이 수치는 지도 메시의 투영 거리다. 전체 배포 도로를 다시 읽는 게시 조건과 구분한다.
+- [야영 구역](NAJEONG-CAMPGROUNDS.ko.md)의 실제 압축 GLB 삼각형 **8,510개**와 안내실·챙 영역의 최소 평면 이격은 약 **1.05m**였다. 안내실 다시 접지까지 포함한 기존 해안·백사장·잔풀 경계의 대조 표본 **1,287개**에서 겹침이 없다.
+- 접지 정점 **88개**는 기존 감포 DSM 아래 약 13.5cm를 보존한다. 지형은 건드리지 않았다. 불투명 외벽·창 9곳, 곡면 차양 10곳, 지붕 6곳을 바깥쪽에서 대조했다. OSM 도로·보행로 표본 1,438개와 충돌 없음, 안내실 윤곽까지 최소 2.128m(선형 기준)를 확인했다. 이 역시 지도 대조이지 실측 차로 폭이 아니다.
+- 원본 모델이 미완전한 도로 환경에서 활성화되지 않도록, 사용 가능한 전 도로를 읽고 겹침이 없을 때만 웹 장소 목록을 등록한다. 도로 파일 누락이나 검사 오류는 게시하지 않는 쪽으로 처리한다.
 
-최종 파일은 46,452바이트, 32메시, 3,432삼각형이다. 원본 지형 기복 0.172m 범위에서 실제 압축 GLB 기초 정점 88곳을 확인했고, 지표에 약 0.135m 들어간다. 불투명 바깥면 9점, 곡면 챙 10점, 지붕 6점과 지면 쌍 1,285곳을 확인했다. 기존 나정 건·습사와 모래 경계 보강·도로 표면 겹침은 0이다. OSM 도로·보행로 표본 1,438개도 겹치지 않았고 외곽까지 최소 1.772m였다. ESA 가상 수관 겹침은 0이었다.
+## 재현
 
-## 최종 공개 보류 · 기존 도로 우선
+```bash
+WORLD_ASSETS="$(pwd)/assets/" node scripts/sample-najeong-camp-context.mjs scripts/najeong-camp-plan.json /tmp/najeong-camp-info-context.json
+blender -b --python scripts/build-najeong-camp-info.py -- /tmp/najeong-camp-info-context.json /tmp/najeong-camp-info
+npx --no-install gltfpack -i /tmp/najeong-camp-info/najeong-camp-info-exterior-raw.glb -o /tmp/najeong-camp-info/najeong-camp-info-exterior-city.glb -cc -kn -ke -vpf -vn 12
+node scripts/verify-najeong-kiosk-registration.mjs
+node scripts/najeong-camp-road-projection.mjs "$(pwd)/assets" data/najeong-camp-info-placement.json
+```
 
-위 사진과 렌더는 별도로 편집하는 참고 후보의 결과다. 모든 도로 타일이 있는 Pages 검수에서 지붕·차양 윤곽을 내려다본 표본 중 43개가 기존 도로 표면의 투영과 겹쳤다. 이는 지면의 높이차나 현실 구조물의 충돌을 실측한 값은 아니다. 일부 도로 타일이 빠진 로컬 검사에서 겹침을 발견하지 못한 결과를 전체 도로에서의 무겹침으로 부르지 않는다.
-
-나정 안내실의 두 월드 진입점을 빼고, 새 GLB를 기본 월드에서 불러오지 않도록 했다. Blender 도시 조립본에서도 이 모델만 숨기고 기존 도로와 해변을 보존한다. 단독 Blender 원본과 이미지, 근거는 남긴다. 이후 기존 도로를 지우거나 임의로 옮기지 않고, 실제 전체 도로에서 서로의 범위를 다시 확인한 뒤에만 공개할 수 있다.
+최종 웹 자산은 46,420바이트, 32메시, 3,432삼각형이다. 기존 해안·도로·나무 자산에는 변경이 없다.
