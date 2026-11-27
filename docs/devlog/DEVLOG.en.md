@@ -947,3 +947,9 @@ Some paths are tool defaults rather than page links. The day-and-night gallery g
 - The README is the front door, the navigator is the complete contents list, topical pages explain and reproduce details, and the devlog preserves the sequence and the trial and error. Keep the three editions of new topical pages together and link them all in the navigator.
 - The [old-to-new path table](../community/document-paths.tsv) records what moved. Old `main` path URLs do not redirect themselves. The [tree immediately before the reorganization](https://github.com/hslcrb/gyeongju-digital-twin/tree/8b362a3507ca1403b97856d3ea9bbaa466536ea0/docs) still exposes the original paths and versions.
 - Verification checked that every original Markdown document had a destination, the navigator covered the existing detail pages, and rewritten links still led to the same files. No new scene or production viewer performance measurement was part of this change.
+
+### What we checked after merging
+
+After [PR #125](https://github.com/hslcrb/gyeongju-digital-twin/pull/125) [merged](https://github.com/hslcrb/gyeongju-digital-twin/commit/5c4926ee2b2b7cac35878e98c060ea43dd937241) into `main`, we read back the documentation entry point and the devlog directory from the remote repository. The number of files directly under `docs/` went from 676 to one: the navigator. We moved 654 Markdown files and 22 supporting files. Across the repository, we accounted for all 723 existing Markdown files and checked that 8,718 relative links still led to the same targets with the same query strings and fragments.
+
+If your bookmark still points to `docs/DEVLOG.en.md`, the new path is `docs/devlog/DEVLOG.en.md`. If an old link does not open, choose “Full devlog” near the top of the [documentation navigator](../README.md). For other pages, use the [old-to-new path table](../community/document-paths.tsv).
