@@ -1,0 +1,39 @@
+{
+  "authoring": {
+    "slabPieces": 450,
+    "ceramicPans": 5526,
+    "meshBatches": 28,
+    "origin": [
+      -95.0,
+      402.9,
+      79.34099874496907
+    ],
+    "triangles": 129571
+  },
+  "glb": {
+    "sha256": "47483ce2bff9f9504ee6ab1baeab9b072832bce6e90d2031018d6011396d7557",
+    "bytes": 1819452,
+    "triangles": 129567
+  },
+  "native": {
+    "sha256": "a9873f77ee5d3056ded3af33f3060a6900d4a401a840f1af096fe9722cd3e5ef",
+    "bytes": 3573497,
+    "meshes": 28,
+    "packedImages": 7,
+    "externalLibraries": 0
+  },
+  "ownedOldTriangles": 52,
+  "retainedNeighborWays": 22,
+  "exactProtectedProjection": {
+    "hostTriangles": 1339,
+    "narrowPhaseComparisons": 880,
+    "positiveAreaOverlaps": 0
+  },
+  "cyclesMatchedBeforeAfter": {
+    "dimensionsPx": [
+      1260,
+      810
+    ],
+    "changedPixelsAboveRgb12": 510465
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "skunkworks-hanok-cafe",
+    "name": "스컹크웍스 · 포석로 1058-3",
+    "group": "황리단길 · 카페 외관",
+    "lat": 35.83561642011302,
+    "lon": 129.20994461285943,
+    "xy": [
+      -95.25,
+      401.9
+    ],
+    "elevation": 40.32,
+    "zoom": 18.645,
+    "modelNode": "skunkworks-hanok-focus",
+    "detail": "경주시 사진과 현장 후기에서 확인한 3동 한옥 외관, 회색 마당 판석, 중심 수목과 처마의 암·수키와. 실내 제외.",
+    "eyeOffsetMetres": [
+      -4.45,
+      0.61,
+      18.1
+    ],
+    "frameDirection": [
+      -0.24,
+      0.14,
+      0.97
+    ],
+    "frameFovDegrees": 47,
+    "minHorizontalFovDegrees": 58,
+    "frameNearMetres": 0.13
+  }
+]
