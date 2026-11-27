@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: 이슈 작성 안내 / Issue guide / Issue 記入ガイド
+    url: https://github.com/hslcrb/gyeongju-digital-twin/blob/main/docs/community/ISSUE-FORMS.ko.md
+    about: 세 가지 양식과 스크린샷 첨부 방법을 확인합니다. This is a guide, not another reporting channel.

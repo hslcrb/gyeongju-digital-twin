@@ -2,7 +2,7 @@
 
 [Open the issue chooser](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose) · [Contribution guide](../../CONTRIBUTING.en.md) · [한국어](ISSUE-FORMS.ko.md) · [日本語](ISSUE-FORMS.ja.md)
 
-These are translations of the Korean labels in the two existing GitHub issue forms. They do not add a new submission channel or change the forms.
+Choose one of these three forms. The guide translates their labels. We accept external reports through GitHub Issues only and do not accept external pull requests.
 
 ## Request a place or facility (장소·시설 구현 요청)
 
@@ -28,4 +28,19 @@ Use this form for a scene that looks wrong, interaction problems, graphics quali
 | 재현 방법 · Steps to reproduce | If possible, include the place, approach direction, day or night, screen width, and browser. |
 | 참고 자료 · References | Include links to your sources and only references you are allowed to share. |
 
-The form prefixes the title with **[의견]** (“Feedback”). Blank issues are disabled; choose one of these forms.
+The form prefixes the title with **[의견]** (“Feedback”).
+
+## Performance report (성능 측정)
+
+Use this form for slow loading, first 3D scene, frame rate, or input delay. Choose a form rather than opening a blank issue. Numbers are optional; you can report steps alone.
+
+| Field in the form | What to enter |
+| --- | --- |
+| 측정값 / Measurements | TTFB, LCP, first 3D scene, FPS, or input latency, with units. Include the measurement tool, number of runs, and comparison conditions where known. LCP is not the time to the first 3D scene. |
+| 상황과 재현 방법 / Context and steps **(required)** | Public place name, device, browser, viewport, network, first or repeat visit, and what you did during the measurement. If you have no numbers, describe where it felt slow. |
+
+The form prefixes the title with **[성능]** (“Performance”). Example: “Android Chrome, Wi-Fi, first visit. On the Gyeongju overview, I dragged the map for five seconds. It stalled in two of three attempts.”
+
+## Screenshots and public visibility
+
+Issues are public. Screenshots are optional. Review the image, address bar, tabs and profile area, and remove share tokens, personal details and private URLs before **manually attaching** a screenshot. If you do not have permission to re-upload a photo, link to a useful public source instead. Review measurement text from any tool before posting it.
