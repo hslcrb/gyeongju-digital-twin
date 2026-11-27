@@ -1,0 +1,33 @@
+{
+  "center": [
+    -49.47199846378405,
+    707.9369764095381
+  ],
+  "yaw": -0.2909698492815046,
+  "visibleWidthEstimateM": 5.306582989481952,
+  "osmMound": 382249601,
+  "aerial": {
+    "source": "Esri World Imagery",
+    "tile": [
+      19,
+      206171,
+      450320
+    ],
+    "readPixels": [
+      [
+        81.5,
+        15.9
+      ],
+      [
+        102.5,
+        22.2
+      ]
+    ]
+  },
+  "references": [
+    "https://access.visitkorea.or.kr/ms/detail.do?cotId=4d4046c2-28ea-4b82-b110-0ca59fd327a9",
+    "https://www.gyeongju.go.kr/gyeongjuimage/page.do?cmd=2&con_uid=703&mnu_uid=2839",
+    "https://gyeongju.go.kr/mayor/page.do?mnu_uid=1393&pageNo=295&pageOrder=0&pagePrvNxt=1&pageRef=0&parm_bod_uid=136831&parm_mnu_uid=1334&srchBgpUid=-1&srchColumn=&srchEDate=9999-12-31&srchEnable=1&srchKeyword=&srchSDate=1960-01-01&srchVoteType=-1&step=258"
+  ],
+  "scope": "Visible modern public stone frontage only, no interior, no visitor routing, no measured dimensions."
+}

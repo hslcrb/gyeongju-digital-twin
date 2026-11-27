@@ -233,6 +233,12 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   set('city-detail',name=>{
     const cuts:Rect[]=[];
     if(has('bonghwangdae-exterior')&&/^mapped-tomb-relief[/_]?earth$/.test(name))cuts.push([-.07215,-1.07058,.00708,-.99149]);
+    // The city proxy can sit 0.8 m closer to the close-up than the validated stone front.
+    // The pinned city mesh has exactly one connected mound component in this rectangle.
+    // Replace that component, never a section of its dome, only with both detailed layers ready.
+    if(has('daereungwon-exterior')&&has('cheonmachong-portal')&&/^mapped-tomb-relief[/_]?earth$/.test(name)){
+      cuts.push([-.0718,-.7587,-.0179,-.7049]);
+    }
     if(cityBuildings.test(name)){
       if(has('hwangnamgwan'))cuts.push(hwangnam);
       if(has('hwangridan-center'))cuts.push(culture);
