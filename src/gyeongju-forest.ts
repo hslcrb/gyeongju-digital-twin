@@ -5,6 +5,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import woodland from '../data/gyerim-woodland.odbl.json';
 import {readForest,seed,treeSpecies,understoryCell,standAnchor,crownKey,crownProfile,type Species,type TreeSample} from './gyeongju-forest-data';
+import {partitionForestDetail} from './forest-refresh';
 import {regionalForestRanges} from './vegetation-distance';
 import {createForestInstanceBatches} from './forest-instance-batches';
 import {createForestClearance} from './forest-clearance';
@@ -312,20 +313,11 @@ export async function createGyeongjuForest({root,renderer,load,draw,initialWorld
     const t=standAnchor(field,i,j,2);
     return t&&!primaryKeys.has(crownKey(t))?[t]:[];
   };
-  // A root has a fixed proxy tier. Overlapping deterministic grids are
-  // resolved by world identity, never by look direction, altitude or order.
-  function isMediumRoot(tree:TreeSample){
-    if(primaryKeys.has(crownKey(tree)))return false;
-    const i=2*Math.floor((tree.x-field.x0)/field.cell/2);
-    const j=2*Math.floor((tree.y-field.y0)/field.cell/2);
-    const t=standAnchor(field,i,j,2);
-    return !!t&&crownKey(t)===crownKey(tree);
-  }
   function refresh(next:PerspectiveCamera,force=false){
     camera=next;
     const x=next.position.x*1000,y=-next.position.z*1000,h=next.position.y*1000;
-    const altitude=h-field.height(x,y);
     if(!force&&Math.hypot(lastX-x,lastY-y)<refreshMetres&&Math.abs(lastH-h)<refreshMetres)return;
+    const altitude=h-field.height(x,y);
     lastX=x;lastY=y;lastH=h;
     if(altitude<475&&!detailAttempted){
       detailAttempted=true;
@@ -355,17 +347,17 @@ export async function createGyeongjuForest({root,renderer,load,draw,initialWorld
     }
     if(altitude<ranges.under[1]+guardMetres){
       const active=localSamples(x,y,1,ranges.under[1]+guardMetres, (i,j)=>understoryCell(field,i,j));
-      const ground=active.filter(t=>!primaryKeys.has(crownKey(t))&&!isMediumRoot(t));
-      silhouettes(understory,ground.filter(t=>crownProfile(t).layer==='shrub'),underMat,'shrub');
-      silhouettes(understory,ground.filter(t=>crownProfile(t).layer!=='shrub'),underMat,'under');
-      stats.under=ground.length;
-      if(nearModels&&altitude<ranges.near[1]+guardMetres){
-        const picks=active.filter(t=>(t.x-x)**2+(t.y-y)**2<(ranges.near[1]+96)**2&&
-          crownProfile(t).layer==='canopy');
+      const closeModels=altitude<ranges.near[1]+guardMetres?nearModels:undefined;
+      const {shrub,under,near:picks}=partitionForestDetail(active,primaryKeys,field,x,y,
+        closeModels?ranges.near[1]+guardMetres:0);
+      silhouettes(understory,shrub,underMat,'shrub');
+      silhouettes(understory,under,underMat,'under');
+      stats.under=shrub.length+under.length;
+      if(closeModels){
         for(const species of treeSpecies){
           const selected=picks.filter(t=>t.species===species);
           if(!selected.length)continue;
-          const parts=species==='oak'?[...nearModels.oak,{geo:stock.closeOak,mat:oakLeafMat,local:new Matrix4()}]:nearModels[species];
+          const parts=species==='oak'?[...closeModels.oak,{geo:stock.closeOak,mat:oakLeafMat,local:new Matrix4()}]:closeModels[species];
           for(const [index,{geo,mat,local:geometryLocal}] of parts.entries()){
             for(const m of Array.isArray(mat)?mat:[mat])if(m!==oakLeafMat&&!fadedParts.has(m)){
               fadeDetail(m,ranges.near);fadedParts.add(m);
