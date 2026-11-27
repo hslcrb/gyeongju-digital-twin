@@ -1,0 +1,85 @@
+{
+  "hostSHA256": "160af6b9eb1894a47432bfa744ffccc2e9d21786cde2cd4cb50a09acc26a643d",
+  "terrainSHA256": "b2e79981c04bf62e4ec4c8206dc733eb985987b83d953fd7ea3ad4bec4c8b880",
+  "osmGzipSHA256": "50632d9cfaccffe288f8001798be8cae1b348ec536dc730650d796c0f040c69a",
+  "authorSHA256": "eac7985ed108ee5f49ed2f86eab6321a70629e1ffb0f492ec1291b1815715698",
+  "routes": {
+    "1": {
+      "ways_main": 29,
+      "ways_ramp": 32,
+      "ways_bridge": 28,
+      "runs_Bridge": 48,
+      "meters_Bridge": 3454.226189511588,
+      "anchorPoints": 616,
+      "ways_tunnel": 3,
+      "runs_Slope": 13,
+      "meters_Slope": 1102.471822041979
+    },
+    "20": {
+      "ways_main": 14,
+      "ways_bridge": 12,
+      "runs_Bridge": 20,
+      "meters_Bridge": 2063.198748920208,
+      "anchorPoints": 276,
+      "ways_tunnel": 2,
+      "runs_Slope": 2,
+      "meters_Slope": 102.90127401955056
+    },
+    "65": {
+      "ways_ramp": 25,
+      "runs_Ramp": 3,
+      "meters_Ramp": 234.20953267461175,
+      "anchorPoints": 1939,
+      "ways_main": 49,
+      "ways_tunnel": 17,
+      "ways_bridge": 46,
+      "runs_Bridge": 100,
+      "meters_Bridge": 13715.40218829157,
+      "runs_Slope": 12,
+      "meters_Slope": 1840.5315703418248
+    }
+  },
+  "paint": {
+    "Expressway_Marking_20_edge": {
+      "sourceFaces": 2288,
+      "oldNondegenerate": 1247,
+      "topFaces": 2288,
+      "sideFaces": 2392
+    },
+    "Expressway_Marking_20_lane": {
+      "sourceFaces": 1044,
+      "oldNondegenerate": 645,
+      "topFaces": 1044,
+      "sideFaces": 1728
+    },
+    "Expressway_Marking_1_edge": {
+      "sourceFaces": 23836,
+      "oldNondegenerate": 12193,
+      "topFaces": 23836,
+      "sideFaces": 24192
+    },
+    "Expressway_Marking_1_lane": {
+      "sourceFaces": 18962,
+      "oldNondegenerate": 10397,
+      "topFaces": 18962,
+      "sideFaces": 30532
+    },
+    "Expressway_Marking_65_edge": {
+      "sourceFaces": 16532,
+      "oldNondegenerate": 5864,
+      "topFaces": 16532,
+      "sideFaces": 17008
+    },
+    "Expressway_Marking_65_lane": {
+      "sourceFaces": 5728,
+      "oldNondegenerate": 2281,
+      "topFaces": 5728,
+      "sideFaces": 9194
+    }
+  },
+  "guardMounts": 2831,
+  "dataRights": "OpenStreetMap contributors ODbL 1.0",
+  "coverageNote": "Surface/paint inventory all 3 routes; estimated guardrails only on some confirmed shoulders. Tunnels intentionally no aftermarket surface geometry.",
+  "overlaySHA256": "ebed5d86be969dc4f64dcf6ca1a7ec66d7e0f39ff1b20196383bcdd709b71b95",
+  "overlayBytes": 5194328
+}

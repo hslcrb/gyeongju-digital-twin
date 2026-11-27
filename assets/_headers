@@ -116,3 +116,6 @@
 /silla-great-bell-city.glb
   Content-Type: model/gltf-binary
   Cache-Control: private, no-cache
+/gyeongju-expressway-furniture.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: private, no-cache

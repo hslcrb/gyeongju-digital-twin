@@ -1,3 +1,4 @@
+import {expresswayFurnitureFeature,expresswayFurnitureReady,expresswayHostMark,route65Furniture} from './expressway-furniture-binding';
 import {DONG_TOLL_ASSET,dongTollReady,dongObsoleteTollFace,dongRoadFeature,dongExpressRamp,dongRebasedFixture,type DongTollProof} from './dong-toll-approach';
 import bomunNorthShoreCutData from './bomun-north-shore-cut.json';
 import {BufferGeometry,Float32BufferAttribute,Mesh,MeshStandardMaterial,Vector4, type Group, type Material, type Vector3} from 'three';
@@ -95,7 +96,7 @@ const appliedRules=new WeakMap<Group,Map<string,RuleSnapshot>>();
  * Local ground data replaces only the matching square. Facade footprints
  * remove proxy walls/roofs without removing the rest of the road network.
  */
-export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:readonly Rect[] = [],dongProof:DongTollProof|null=null) {
+export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:readonly Rect[] = [],dongProof:DongTollProof|null=null, furnitureVerified=false) {
   const replacedMaterials=new Set<string>();
   let reads:Map<string,boolean>|undefined;
   const has=(f:string)=>{
@@ -125,7 +126,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
       for(const child of model.children)child.traverse(node=>{
         const mesh=node as Mesh;
         if(!mesh.isMesh)return;
-        const feature=asset==='gyeongju-expressways'?dongRoadFeature(node.name,node.parent?.name):node.name;
+        const feature=asset==='gyeongju-expressways'?dongRoadFeature(node.name,node.parent?.name):
+          asset==='gyeongju-expressway-furniture'?expresswayFurnitureFeature(node.name,node.parent?.name):node.name;
         const {visible,cuts}=rule(feature);
         mesh.visible=visible;
         const oldMaterial=mesh.material;
@@ -143,9 +145,16 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   set('gyeongju-dong-toll',name=>({
     visible:!(dongReady&&(dongObsoleteTollFace(name)||dongRebasedFixture(name))),cuts:[],
   }),roadVariant);
+  const furniture=layers.get('gyeongju-expressway-furniture.glb');
+  const furnitureReady=expresswayFurnitureReady(layers,furnitureVerified);
+  if(furniture)furniture.visible=furnitureReady;
+  const expresswayVariant=roadVariant+'|furniture='+furnitureReady;
   set('gyeongju-expressways',name=>({
-    visible:true,cuts:dongRect&&dongExpressRamp(name)?[dongRect]:[],
-  }),roadVariant);
+    visible:!(furnitureReady&&expresswayHostMark(name,undefined)),cuts:dongRect&&dongExpressRamp(name)?[dongRect]:[],
+  }),expresswayVariant);
+  set('gyeongju-expressway-furniture',name=>({
+    visible:true,cuts:dongRect&&route65Furniture.test(name)?[dongRect]:[],
+  }),expresswayVariant);
   set('road-detail',name=>({
     visible:true,cuts:dongRect&&/^(?:Surface|Marking|Guard|Kerb|Curb|Rail)/.test(name)?[dongRect]:[],
   }),roadVariant);
