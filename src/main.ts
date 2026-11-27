@@ -544,8 +544,9 @@ const world=createContinuousWorld(cityRoot,
         cityRoot.add(mesh);
         addedGround=flightTerrain.add(mesh);
       }
-      const groundSource={asset:spec.asset,active:spec.asset==='cheoksa-north-rock.glb'
-        ?()=>mounted.has('gampo.glb')&&model.visible:undefined};
+      const groundSource={asset:spec.asset,active:spec.asset==='geunhwa-continuous-grade.glb'
+        ?()=>model.visible&&mounted.has('geunhwa-middle-exterior.glb')&&plantedRoadTiles.every(name=>mounted.get(name)?.visible)
+        :spec.asset==='cheoksa-north-rock.glb'?()=>mounted.has('gampo.glb')&&model.visible:undefined};
       if(flightTerrain.add(model,groundSource)||addedGround){
         redrapeAdministrative();
         flight.sync();

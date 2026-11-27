@@ -22,6 +22,8 @@ const priorityFor=(name:string)=>{
 // Wonseong exports eight material primitives from one unnamed Meshopt node.
 // Match only its known grass surface; an ordinary green roof is not ground.
 function authoredGround(mesh:Mesh,asset?:string){
+  if(asset==='hwarang-village-hall-grade.glb'&&mesh.name.startsWith('Hwarang_Visible_EntryApron'))return 3;
+  if(asset==='geunhwa-continuous-grade.glb'&&mesh.name.startsWith('Geunhwa_DSM_ContinuousApproach'))return 2;
   if(asset==='wonseong-tomb.glb'&&!Array.isArray(mesh.material)&&mesh.material.name==='grass')return 5;
   if(asset==='cheoksa-north-rock.glb'&&/^CheoksaNorth_Exposed_Rock_/.test(mesh.name))return 5;
   if(asset==='jeonchon-outer-rock-exposure.glb'&&/^Jeonchon_Outer_Exposed_Rock_/.test(mesh.name))return 5;
