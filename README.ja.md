@@ -12,6 +12,20 @@
 
 *夕暮れの月精橋。デジタルツイン内で撮影した静止画です。* [写真集を見る](docs/photo-gallery/essay.ja.md)
 
+## Why · なぜ作ったのか
+
+1. **誕生日をお祝いしたかったから。** RESCENEのメンバーの一人へ、ファンとして、あとに残る小さな誕生日のお祝いを届けたいと思いました。
+2. **美しい慶州をもっと知ってほしかったから。** 低い瓦屋根と静かな路地、湖のほとり、海。ここから慶州を訪ねてみたくなったらうれしいです。
+3. **それから、作るのが楽しかったから。** 路地を一つ作ると、次の角の先も気になりませんか。 ^o^
+
+## What · 何が見られるのか
+
+慶州の路地や史跡、湖、海岸の一部を、ブラウザで歩いたり飛んだりして見て回れる非公式の3Dマップです。個人によるファンプロジェクトで、RESCENEや慶州市の公式企画ではありません。
+
+## How · どうやって作ったのか
+
+公開地図と標高データをもとにBlenderでシーンを作り、ブラウザで表示できる軽量なGLBに書き出しました。コードの作成、資料の整理、シーンの確認にはChatGPTのDotsを活用しました。[開発記録と検証](docs/DEVLOG.ja.md)
+
 ## 最初に訪ねたい場所
 
 [皇理団キルの路地](https://twin.gyeongju.rhee.life/?place=hwangridan) → [大陵苑の散策路](https://twin.gyeongju.rhee.life/?place=daereungwon) → [松臺末の岩礁](https://twin.gyeongju.rhee.life/?place=songdaemal-rock-shore)
@@ -23,6 +37,6 @@
 [場所の提案・不具合の報告](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose) · [投稿方法](CONTRIBUTING.ja.md)  
 外部からのプルリクエストは現在受け付けていません。
 
-RESCENE を応援する REMINE の皆さんもようこそ。公式ファン企画や慶州市のサービスではなく、個人のプロジェクトです。[プロジェクト概要と制作の経緯](docs/FAQ.ja.md)
+REMINEの皆さんもようこそ。[プロジェクト概要と制作の経緯](docs/FAQ.ja.md)
 
 [Blender 原本](docs/BLENDER-DOWNLOAD.ja.md) · [データの出典・建築物台帳の範囲](docs/DATA-PROVENANCE.ja.md) · [開発記録](docs/DEVLOG.ja.md)
