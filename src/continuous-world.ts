@@ -1,3 +1,4 @@
+import {DONG_TOLL_ASSET,dongTollReady,dongObsoleteTollFace,dongRoadFeature,dongExpressRamp,dongRebasedFixture,type DongTollProof} from './dong-toll-approach';
 import bomunNorthShoreCutData from './bomun-north-shore-cut.json';
 import {BufferGeometry,Float32BufferAttribute,Mesh,MeshStandardMaterial,Vector4, type Group, type Material, type Vector3} from 'three';
 import seocheonVisualInset from './seocheon-left-bank-cut.json';
@@ -94,7 +95,7 @@ const appliedRules=new WeakMap<Group,Map<string,RuleSnapshot>>();
  * Local ground data replaces only the matching square. Facade footprints
  * remove proxy walls/roofs without removing the rest of the road network.
  */
-export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:readonly Rect[] = []) {
+export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:readonly Rect[] = [],dongProof:DongTollProof|null=null) {
   const replacedMaterials=new Set<string>();
   let reads:Map<string,boolean>|undefined;
   const has=(f:string)=>{
@@ -124,7 +125,8 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
       for(const child of model.children)child.traverse(node=>{
         const mesh=node as Mesh;
         if(!mesh.isMesh)return;
-        const {visible,cuts}=rule(node.name);
+        const feature=asset==='gyeongju-expressways'?dongRoadFeature(node.name,node.parent?.name):node.name;
+        const {visible,cuts}=rule(feature);
         mesh.visible=visible;
         const oldMaterial=mesh.material;
         updateCuts(mesh,cuts);
@@ -133,7 +135,20 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
       states.set(asset,{variant,dependencies});
     }finally{reads=undefined;}
   };
-  const roadVariant=haveRoadNetwork?'all-road-tiles':'fallback-roads';
+  const dongApproach=layers.get(DONG_TOLL_ASSET);
+  const dongReady=haveRoadNetwork&&dongTollReady(layers,dongProof);
+  const dongRect=dongReady?dongProof?.rect:undefined;
+  if(dongApproach)dongApproach.visible=dongReady;
+  const roadVariant=(haveRoadNetwork?'all-road-tiles':'fallback-roads')+'|dong='+dongReady;
+  set('gyeongju-dong-toll',name=>({
+    visible:!(dongReady&&(dongObsoleteTollFace(name)||dongRebasedFixture(name))),cuts:[],
+  }),roadVariant);
+  set('gyeongju-expressways',name=>({
+    visible:true,cuts:dongRect&&dongExpressRamp(name)?[dongRect]:[],
+  }),roadVariant);
+  set('road-detail',name=>({
+    visible:true,cuts:dongRect&&/^(?:Surface|Marking|Guard|Kerb|Curb|Rail)/.test(name)?[dongRect]:[],
+  }),roadVariant);
   const continuousSchool=layers.get('geunhwa-continuous-grade.glb');
   if(continuousSchool)continuousSchool.visible=haveRoadNetwork&&layers.has('geunhwa-middle-exterior.glb');
   // The complete network is the sole road renderer at this modeled approach.
@@ -182,6 +197,7 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(has('woljeonggyo')&&terrain)cuts.push(bridgeJoin);
     if(has('bulguksa')&&terrain)cuts.push(bulguksa);
     if(has('gyeongju-museum-exterior')&&terrain)cuts.push(museum);
+    if(dongRect&&terrain)cuts.push(dongRect);
     const proxyToll=has('gyeongju-toll')&&/^(?:요금소|경주[ _]요금소)[ _]/.test(name);
     if(has('yangdong-gwangajeong')&&terrain)cuts.push(gwangajeong);
     if(terrain){
@@ -225,8 +241,11 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
   // Gampo's closed shoreline-fitted asphalt is authoritative for this local window.
   // Keep bridge edge/guard objects and other regional roads outside it.
   for(const tile of roadTiles)set(tile.slice(0,-4),name=>({
-    visible:true,cuts:has('gampo')&&/^Surface_/.test(name)?[gampo]:[]
-  }));
+    visible:true,cuts:[
+      ...(has('gampo')&&/^Surface_/.test(name)?[gampo]:[]),
+      ...(dongRect&&tile==='road-network-southeast.glb'&&/^(?:Surface|Marking|Guard|Kerb|Curb|Rail)/.test(name)?[dongRect]:[]),
+    ],
+  }),roadVariant);
   const munhwa=layers.get('munhwa-stationery-frontage.glb');
   if(munhwa)munhwa.visible=has('city-detail');
   const misil=layers.get('misil-cafe-frontage.glb');
@@ -286,11 +305,12 @@ export function applyWorldComposition(layers:ReadonlyMap<string,Group>,shopCuts:
     if(/표면_링크|접속_링크|교량_태그|^(?:국도4호선_포장|감포연결_포장|OSM_교량_데크)_메시$/.test(name)){
       if(has('city-detail'))cuts.push(city);
       if(has('gampo'))cuts.push(gampo);
+      if(dongRect&&name!=='OSM_교량_데크_메시'&&!/교량_태그/.test(name))cuts.push(dongRect);
     }
     // Old enlarged endpoints are diagram symbols, not physical structures.
     // At street scale they used to cover the sky above Poseok-ro.
     return {visible:!(/^(도심_연결축_시작|감포항_연결축_끝)/.test(name)||has('gampo')&&name==='감포읍'),cuts};
-  });
+  },roadVariant);
   return replacedMaterials;
 }
 

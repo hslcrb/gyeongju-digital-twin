@@ -1,3 +1,4 @@
+import {verifiedDongToll} from './scripts/dong-toll-approach-readiness.mjs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {deriveSkunkworksCurrentProxy} from './scripts/derive-skunkworks-current-proxy.mjs';
@@ -141,6 +142,11 @@ detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', 0,
 detail(['gampo'], 'gampo.glb', 1, '감포항 확대 · 공개 지도 해안·방파제 · 시설은 근사');
 detail(['bomun'],'bomun-water.glb',2,'보문호 · 공개 지도 호안 안에 재삼각화한 담수 수면 · 수심은 시각적 근사');
 if(geunhwaGrade.ready)detail([],'geunhwa-continuous-grade.glb',6,'근화여중 연속 지형 · 동북 도로 원본 검증');
+const dongTollData=bytes('./data/dong-toll-approach-proof.json');
+const dongTollProof=verifiedDongToll(dongTollData?JSON.parse(dongTollData.toString('utf8')):null,
+  name=>bytes('./assets/'+name));
+console.info('Donggyeongju approach:',dongTollProof?'CERTIFIED':'OLD SURFACE KEPT');
+if(dongTollProof)detail([],'dong-toll-approach.glb',6,'동경주 요금광장 진입부 · 경사와 차로 연결 보정 · 고도 근사');
 for(const place of expressPlaces)detail([place.id],place.asset,6,place.detail,place.id.endsWith('toll'),place.frameDirection);
 detail(['silla-great-bell'],'silla-great-bell-city.glb',5,
   '경주시 사진·OSM 기반 신라대종 종각과 공원 지면 · 단청과 부조는 근사',true,[.46,.40,1]);
@@ -789,6 +795,7 @@ export default defineConfig({
     __SHOP_CUTS__:JSON.stringify(storefronts.map(v=>v.cut)),
     __CITY_PROXY_OWNERS__:JSON.stringify(proxyOwners),
     __GAMPO_PROXY_OWNERS__:JSON.stringify(gampoProxyOwners),
+    __DONG_TOLL_PROOF__:JSON.stringify(dongTollProof),
     __NOGOK_PROOF__:JSON.stringify(nogokProof),
     __BIRDPARK_ROAD_PROOF__:JSON.stringify(birdparkRoadProof),
     __CHEONBUK_ROAD_HOSTS__:JSON.stringify(cheonbukPlaces.length?cheonbukHostShas:{}),

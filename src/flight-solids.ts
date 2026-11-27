@@ -11,6 +11,7 @@ const nonSolid=/(?:Copernicus|^(?:terrain|street|sea(?:_|$)|동해|수역|road[_
 export function isFlightSolid(node:Object3D){
   // These repeat over real raised structures and must not be discarded as
   // generic paving simply because their source material is asphalt.
+  if(/^DongToll_Fixture_\d+$/.test(node.name))return true;
   if(/^(?:DeckEdge_Bridge_|Expressway_Bridge_|OSM_교량_데크_메시)/.test(node.name))return true;
   if(nonSolid.test(node.name))return false;
   if(structure.test(node.name))return true;
