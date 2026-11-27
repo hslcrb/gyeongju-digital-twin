@@ -1,0 +1,111 @@
+{
+  "osmWay": 42435919,
+  "sourceHash": "d88f9a97ed31ab52e3ce846623b4695b4fc3c560307008a7ca7db3efc9b20003",
+  "refIDs": [
+    "529803132",
+    "529803134",
+    "3854432082",
+    "529803119"
+  ],
+  "shapes": [
+    [
+      -99.09586347982267,
+      732.1376160000783
+    ],
+    [
+      -25.261322576153415,
+      648.2662955998935
+    ],
+    [
+      57.03878480701163,
+      548.703136799529
+    ],
+    [
+      159.19416538122454,
+      437.54891039952827
+    ]
+  ],
+  "mapSource": "https://www.openstreetmap.org/way/42435919",
+  "photoSource": "https://xn--wk0bx2gp2g1p7a.kr/article/view.nm?article_id=385&bbsId=6",
+  "tourismSource": "https://search.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=349&mnu_uid=4715",
+  "scope": "Roadside western section only. Approximate widths and heights; no survey.",
+  "wallHalfWidthMaxM": 0.41,
+  "geomSetbackM": 1.35,
+  "uncertainTrimEndsM": 12,
+  "baselineStationMetres": 0.9,
+  "baselineSafetyM": 0.31,
+  "resolvedSpans": [
+    {
+      "sourceEdge": 0,
+      "start": [
+        -90.1533508333645,
+        724.0225702474078
+      ],
+      "end": [
+        -24.776640181472775,
+        649.7588045533965
+      ],
+      "lengthM": 98.94049318007355
+    },
+    {
+      "sourceEdge": 0,
+      "connector": true,
+      "start": [
+        -24.776640181472775,
+        649.7588045533965
+      ],
+      "end": [
+        -23.711094958823395,
+        648.5097998800761
+      ],
+      "lengthM": 1.6417671258394675
+    },
+    {
+      "sourceEdge": 1,
+      "start": [
+        -23.711094958823395,
+        648.5097998800761
+      ],
+      "end": [
+        57.5696172587063,
+        550.179861861356
+      ],
+      "lengthM": 127.57480507276598
+    },
+    {
+      "sourceEdge": 1,
+      "connector": true,
+      "start": [
+        57.5696172587063,
+        550.179861861356
+      ],
+      "end": [
+        58.574105577546014,
+        549.0276212083467
+      ],
+      "lengthM": 1.5286122154205304
+    },
+    {
+      "sourceEdge": 2,
+      "start": [
+        58.574105577546014,
+        549.0276212083467
+      ],
+      "end": [
+        152.06805456814868,
+        447.29781006460655
+      ],
+      "lengthM": 138.166830220565
+    }
+  ],
+  "roadOrTrailBoxesRejected": 0,
+  "geometryBlockers": {},
+  "checkedTriangles": 221369,
+  "revisions": {
+    "daereungwon-exterior.glb": "6536a77f37319938aaae6e5e570ad787edd4cd25",
+    "city-detail.glb": "688706980c4bb8c1ec4293488119ef26ca1d338d",
+    "road-network-central.glb": "b6ec2f373526b333817ebf23a9659b2982ac2945",
+    "road-streetscape.glb": "06b6cb6ae096da6765cb57a08e236dadaae7ce19"
+  },
+  "totalLengthM": 367.85250781466453
+}

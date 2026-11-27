@@ -1,0 +1,22 @@
+{
+  "stoneFaces": 5801,
+  "tileRepetitions": 984,
+  "wallIntervals": 305,
+  "safetyMarginM": 0.31,
+  "totalLengthM": 367.85250781466453,
+  "sourceM": [
+    -24.0,
+    650.0,
+    79.0616455078125
+  ],
+  "geom": {
+    "DaereungwonWall_IrregularCore": 5490,
+    "DaereungwonWall_IndividualFacingStones": 52209,
+    "DaereungwonWall_ContinuousRoof": 2440,
+    "DaereungwonWall_ShapedRoofTileCourses": 27552
+  },
+  "maxProfileWidthM": 0.818,
+  "layerHeightAboveGradeM": 1.666,
+  "fitSamples": 142715,
+  "noGroundAlteration": true
+}

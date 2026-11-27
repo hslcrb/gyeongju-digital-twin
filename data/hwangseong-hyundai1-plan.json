@@ -1,0 +1,109 @@
+{
+  "name": "황성현대1차아파트",
+  "address": "경주시 황성동 533 · 용담로92번길 27",
+  "altAddress": "경주시 황성로27번길 15 (K-apt 계열 등록)",
+  "publicComplex": "A78095509",
+  "siteNumbers": [
+    "101",
+    "102"
+  ],
+  "approved": "1991-12-14",
+  "dataDate": "2026-01-31",
+  "municipalRow": 71,
+  "municipalSheetSha256": "96188b43a3dfd9e1f4ef97cd32b36a0b2b37d735941df88f646dbb83f5af64a2",
+  "officialCity": "https://www.gyeongju.go.kr/open_content/ko/page.do?step=258&parm_bod_uid=318046&mnu_uid=1603",
+  "mainFootprintEvidence": "https://hyundaehousing.com/board/index.php?boardDataId=2014112000H&boardId=info01&boardMode=view&boardSeq=001OR&boardThread=&cpage=60&f_search_account=&f_search_string=&f_search_type=&mode=",
+  "roofEvidence": "https://www.google.com/maps/@35.8662400,129.2123,19z/data=!3m1!1e3",
+  "geofabrikSnapshot": "2026-11-24T21:21:23Z",
+  "source": "https://download.geofabrik.de/asia/south-korea.html",
+  "license": "ODbL 1.0",
+  "contributors": "© OpenStreetMap contributors",
+  "twoBlockIdentity": "101 south L-shaped, 102 north rectangular; north/south order cross-checked with dated site-maintenance notice and aerial view.",
+  "siteCompleteness": "only two verified main blocks; no ancillary facilities or unit windows",
+  "metersToCity": 0.001,
+  "origin": [
+    129.211,
+    35.832
+  ],
+  "regionTerrain": "gyeongju.glb",
+  "buildings": [
+    {
+      "osmWay": 1237482912,
+      "building": "101",
+      "rings": [
+        [
+          [
+            129.211891,
+            35.8659292
+          ],
+          [
+            129.2123731,
+            35.8656593
+          ],
+          [
+            129.2124035,
+            35.865695
+          ],
+          [
+            129.2125088,
+            35.865636
+          ],
+          [
+            129.2129036,
+            35.866099
+          ],
+          [
+            129.212797,
+            35.8661587
+          ],
+          [
+            129.2124512,
+            35.865753
+          ],
+          [
+            129.2119703,
+            35.8660222
+          ],
+          [
+            129.211891,
+            35.8659292
+          ]
+        ]
+      ],
+      "levels": 15,
+      "heightMeasuredM": null,
+      "approxStoreyHeightM": 2.68
+    },
+    {
+      "osmWay": 1238729751,
+      "building": "102",
+      "rings": [
+        [
+          [
+            129.2121768,
+            35.8664887
+          ],
+          [
+            129.2126594,
+            35.866228
+          ],
+          [
+            129.2127402,
+            35.8663263
+          ],
+          [
+            129.2122576,
+            35.866587
+          ],
+          [
+            129.2121768,
+            35.8664887
+          ]
+        ]
+      ],
+      "levels": 15,
+      "heightMeasuredM": null,
+      "approxStoreyHeightM": 2.68
+    }
+  ]
+}
