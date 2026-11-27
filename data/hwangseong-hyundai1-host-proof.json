@@ -1,0 +1,79 @@
+{
+  "sources": {
+    "gyeongju.glb": {
+      "gitBlob": "936fec0a7e2bb40502693912f4f647e30812f7dd",
+      "bytes": 1551732,
+      "nearbyMeshes": 4,
+      "trianglesChecked": 63835,
+      "names": [
+        "motorway",
+        "primary",
+        "trunk",
+        "secondary"
+      ],
+      "hits": {
+        "101": 0,
+        "102": 0
+      }
+    },
+    "city-detail.glb": {
+      "gitBlob": "688706980c4bb8c1ec4293488119ef26ca1d338d",
+      "bytes": 1078204,
+      "nearbyMeshes": 0,
+      "trianglesChecked": 0,
+      "names": [],
+      "hits": {
+        "101": 0,
+        "102": 0
+      }
+    },
+    "road-network-central.glb": {
+      "gitBlob": "b6ec2f373526b333817ebf23a9659b2982ac2945",
+      "bytes": 643420,
+      "nearbyMeshes": 3,
+      "trianglesChecked": 32694,
+      "names": [
+        "Surface_Public_Asphalt_0_0",
+        "Surface_Public_Gravel_0_0",
+        "Surface_Public_Pavers_0_0"
+      ],
+      "hits": {
+        "101": 0,
+        "102": 0
+      }
+    },
+    "road-streetscape.glb": {
+      "gitBlob": "06b6cb6ae096da6765cb57a08e236dadaae7ce19",
+      "bytes": 2088748,
+      "nearbyMeshes": 0,
+      "trianglesChecked": 0,
+      "names": [],
+      "hits": {
+        "101": 0,
+        "102": 0
+      }
+    }
+  },
+  "clear": true,
+  "footprints": [
+    {
+      "id": "101",
+      "boundsM": [
+        80.41385642900228,
+        171.80226385891226,
+        3738.035952000148,
+        3796.1246483998875
+      ]
+    },
+    {
+      "id": "102",
+      "boundsM": [
+        106.20766133084888,
+        157.05521095224415,
+        3803.8260959998684,
+        3843.7224840002136
+      ]
+    }
+  ],
+  "centerTile": true
+}

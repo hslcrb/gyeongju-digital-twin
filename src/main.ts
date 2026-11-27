@@ -1,3 +1,4 @@
+import {syncTaggedRoadFeatures,TAGGED_ROAD_FEATURE_ASSET,TAGGED_ROAD_CONTEXT} from './tagged-road-features';
 import {CENTRAL_MARKET_ASSET,createCentralMarketLighting} from './central-market-lighting';
 import {syncBirdparkRoadOwnership} from './birdpark-road-transition';
 import {decodeRoadPlantingMask} from './road-planting-mask';
@@ -736,6 +737,8 @@ const world=createContinuousWorld(cityRoot,
       cheonbuk.visible=exactCivicRoadsReady(__CHEONBUK_ROAD_HOSTS__,mounted);
       map.dataset.cheonbukRoad=cheonbuk.visible?'verified':'waiting';
     }
+    if(spec.asset===TAGGED_ROAD_FEATURE_ASSET||spec.asset==='road-detail.glb'||TAGGED_ROAD_CONTEXT.includes(spec.asset))
+      map.dataset.taggedRoads=syncTaggedRoadFeatures(mounted);
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
     const terminalPaint=mounted.get('terminal-crossing-paint.glb');

@@ -46,6 +46,68 @@
     "address": "경주시 중앙로29번길 4",
     "source": "https://www.youtube.com/channel/UCBatunD4YgAwzy8Xrd1ucOw"
   },
-  "exteriorPhotoVerified": false,
-  "scope": "Mapped building mass and schematic 2F occupancy layer. Unknown storefront, height, colors, sign and interior."
+  "exteriorPhotoVerified": true,
+  "scope": "Observed east-facing facade in dated 2024 imagery. Verified 2F occupant, façade elements and three above-grade storeys. Footprint from existing OSM. Heights, unobserved elevations, and 2026 appearance not surveyed. No interior or basement cut.",
+  "registrySummary": {
+    "lot": "노동동 104-2",
+    "publicRegisterSummary": "https://juso.zzxxccvv.com/a/%EA%B2%BD%EB%B6%81/%EA%B2%BD%EC%A3%BC%EC%8B%9C/%EC%A4%91%EC%95%99%EB%A1%9C29%EB%B2%88%EA%B8%B8/4",
+    "aboveGrade": 3,
+    "belowGrade": 1,
+    "structure": "철근콘크리트",
+    "approvedDate": "1994-11-18",
+    "totalHeightKnown": false
+  },
+  "exteriorPhotoDate": "2024-10-31",
+  "facadeOrientation": "east",
+  "eastEdge": [
+    0,
+    5
+  ],
+  "visibleFeatures": [
+    "second-floor light academy fascia with angular two-triangle emblem",
+    "academy glass doorway at the south end, Korean plaque and stacked English lettering",
+    "charcoal 1F–2F street cladding with separate WELLMADE panels and storefront",
+    "large upper street window with slim metal fence silhouettes",
+    "paler cladding, turquoise ribbon windows and brick-coloured roof edge"
+  ],
+  "roadview": [
+    {
+      "id": 1187221224,
+      "loc": [
+        35.8426316428715,
+        129.211658021082
+      ],
+      "url": "https://map.kakao.com/link/roadview/35.84263,129.211656",
+      "supports": "Academy sign, entry and upper band, true 2024 placement"
+    },
+    {
+      "id": 1187221220,
+      "loc": [
+        35.84272178275,
+        129.211656098111
+      ],
+      "url": "https://map.kakao.com/link/roadview/35.842681,129.21161",
+      "supports": "East façade adjacent WELLMADE sign and upper cladding"
+    }
+  ],
+  "actingGroundRetailSource": "https://www.114.co.kr/life/localBillStore/detail/522831",
+  "cameraDefault": {
+    "frameDirection": [
+      1,
+      0.23,
+      0.22
+    ]
+  },
+  "streetGroundAlignment": {
+    "sourceAsset": "road-network-central.glb",
+    "sourceGitBlob": "b6ec2f373526b333817ebf23a9659b2982ac2945",
+    "touchpointWorldMetres": {
+      "easting": 57,
+      "northing": 1180,
+      "sampledStreetElevation": 90.7854
+    },
+    "siteReferenceLevelMetres": 90.78,
+    "eastSillGradeAfterEntry": -0.055,
+    "scope": "Match the existing digital street for a flush doorway, not a real-world elevation survey. South-corner map asphalt overlaps the inherited cadastral envelope; no new road or terrain mesh is altered."
+  }
 }

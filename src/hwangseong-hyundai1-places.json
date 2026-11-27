@@ -1,0 +1,28 @@
+[
+  {
+    "id": "hwangseong-hyundai1-pilot",
+    "name": "황성현대1차 · 101·102동 주거 외곽",
+    "group": "경주 · 공동주택",
+    "lat": 35.86608109275456,
+    "lon": 129.21239831871014,
+    "xy": [
+      126.2,
+      3787.5
+    ],
+    "elevation": 44.05,
+    "zoom": 132.45,
+    "detail": "경주시 공동주택 현황과 OSM 외곽에 근거한 15층 2동. 전체 높이는 추정, 창·실내는 미재현.",
+    "frameDirection": [
+      -94.8,
+      44.3,
+      92.5
+    ],
+    "eyeOffsetMetres": [
+      -94.8,
+      44.3,
+      92.5
+    ],
+    "frameFovDegrees": 45,
+    "minHorizontalFovDegrees": 55
+  }
+]
