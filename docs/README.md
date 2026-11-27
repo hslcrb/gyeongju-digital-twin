@@ -102,7 +102,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 <a name="section-engineering"></a>
 
 <details>
-<summary>설계·렌더링·성능 · Engineering, rendering & performance · 設計・描画・性能 (32)</summary>
+<summary>설계·렌더링·성능 · Engineering, rendering & performance · 設計・描画・性能 (33)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
@@ -138,6 +138,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 | [경주 월드의 자료·메시·렌더·검수 연결](engineering/WORLD-ARCHITECTURE-AND-REVIEW.ko.md) | [How sources, meshes, rendering, and review fit together in the Gyeongju world](engineering/WORLD-ARCHITECTURE-AND-REVIEW.en.md) | [慶州ワールドの資料・メッシュ・描画・検証をつなぐ](engineering/WORLD-ARCHITECTURE-AND-REVIEW.ja.md) |
 | [시설이 늘어도 기존 지형을 매번 다시 순회하지 않기](engineering/WORLD-COMPOSITION-PERF.ko.md) | [Adding facilities without rescanning unchanged terrain](engineering/WORLD-COMPOSITION-PERF.en.md) | [施設を追加しても既存の地形を毎回巡回しない](engineering/WORLD-COMPOSITION-PERF.ja.md) |
 | [첫 화면 로딩: 선택한 장소의 원본부터 받는다](engineering/WORLD-STREAM-AND-RUST.ko.md) | [Initial loading: Fetch the selected place's source assets first](engineering/WORLD-STREAM-AND-RUST.en.md) | [初回表示：選んだ場所の原本から先に読み込む](engineering/WORLD-STREAM-AND-RUST.ja.md) |
+| [기존 시설 외관 검수](engineering/EXISTING-EXTERIOR-COVERAGE.ko.md) | [Existing exterior coverage](engineering/EXISTING-EXTERIOR-COVERAGE.en.md) | [既存外観の確認](engineering/EXISTING-EXTERIOR-COVERAGE.ja.md) |
 
 </details>
 
@@ -161,7 +162,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 <a name="section-transport"></a>
 
 <details>
-<summary>도로·철도·교통 · Roads, rail & transit · 道路・鉄道・交通 (21)</summary>
+<summary>도로·철도·교통 · Roads, rail & transit · 道路・鉄道・交通 (22)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
@@ -186,13 +187,14 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 | [동·남·서경주 요금소 외관 근거 점검(B22) · 신규 제작 보류](transport/TOLL-REFERENCE-CHECK.ko.md) | [Exterior reference check for the East, South and West Gyeongju toll plazas (B22): new work on hold](transport/TOLL-REFERENCE-CHECK.en.md) | [東・南・西慶州料金所の外観資料調査（B22）：新規制作は保留](transport/TOLL-REFERENCE-CHECK.ja.md) |
 | [원화로 도로 시설: 길로 기록된 횡단보도와 보행로 볼라드](transport/WONHWA-TAGGED-ROAD-FEATURES.ko.md) | [Wonhwa-ro: crossings mapped as ways and a footpath bollard](transport/WONHWA-TAGGED-ROAD-FEATURES.en.md) | [源花路の道路施設：way として登録された横断歩道と歩道ボラード](transport/WONHWA-TAGGED-ROAD-FEATURES.ja.md) |
 | [도로와 정면 전용 시설 재검수](transport/ROAD-AND-FACADE-EVIDENCE.ko.md) | [Road and front-only facility evidence](transport/ROAD-AND-FACADE-EVIDENCE.en.md) | [道路と正面のみの施設の根拠](transport/ROAD-AND-FACADE-EVIDENCE.ja.md) |
+| [동남 도로 가장자리 보강](transport/ROAD-GROUND-EDGES.ko.md) | [Grounded roadway edges](transport/ROAD-GROUND-EDGES.en.md) | [道路端部と地形](transport/ROAD-GROUND-EDGES.ja.md) |
 
 </details>
 
 <a name="section-places-downtown"></a>
 
 <details>
-<summary>구도심·황리단길·대릉원 · Old town, Hwangnidan-gil & Daereungwon · 旧市街・皇理団キル・大陵苑 (34)</summary>
+<summary>구도심·황리단길·대릉원 · Old town, Hwangnidan-gil & Daereungwon · 旧市街・皇理団キル・大陵苑 (35)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
@@ -230,6 +232,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 | [경주 성동시장: 북쪽 서편 아케이드 입구](places/downtown/SEONGDONG-MARKET-ENTRANCE.ko.md) | [Gyeongju Seongdong Market: northwest arcade entrance](places/downtown/SEONGDONG-MARKET-ENTRANCE.en.md) | [慶州・城東市場：西側アーケード北口](places/downtown/SEONGDONG-MARKET-ENTRANCE.ja.md) |
 | [황리단길 스컹크웍스 · 포석로 1058-3 외관과 한옥 마당](places/downtown/SKUNKWORKS-HANOK-CAFE.ko.md) | [Hwangnidan-gil Skunkworks · Exterior and hanok courtyard at 1058-3 Poseok-ro](places/downtown/SKUNKWORKS-HANOK-CAFE.en.md) | [皇理団キルのスカンクワークス · 布石路1058-3の外観と韓屋の中庭](places/downtown/SKUNKWORKS-HANOK-CAFE.ja.md) |
 | [월정교 외관](places/downtown/WOLJEONGGYO.ko.md) | [Woljeonggyo Bridge exterior](places/downtown/WOLJEONGGYO.en.md) | [月精橋の外観](places/downtown/WOLJEONGGYO.ja.md) |
+| [료미 북쪽 지붕과 양끝](places/downtown/RYOMI-ROOF-COMPLETION.ko.md) | [Ryomi roof completion](places/downtown/RYOMI-ROOF-COMPLETION.en.md) | [リョミ韓屋の屋根](places/downtown/RYOMI-ROOF-COMPLETION.ja.md) |
 
 </details>
 
