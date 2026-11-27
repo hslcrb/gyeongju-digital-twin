@@ -20,7 +20,10 @@ export function worldStreamOrder<T extends StreamLayer>(
   for(const p of locations){
     const layer=details[p.id];
     if(!layer||layer.focusOnly||!seen.has(layer.asset))continue;
-    const metres=Math.hypot(x-p.xy[0],y-p.xy[1]);
+    const dx=x-p.xy[0],dy=y-p.xy[1];
+    // Outside the bounding square it cannot be within the circular radius.
+    if(Math.abs(dx)>nearKmM||Math.abs(dy)>nearKmM)continue;
+    const metres=Math.hypot(dx,dy);
     if(metres<=nearKmM)close.set(layer.asset,Math.min(close.get(layer.asset)??Infinity,metres));
   }
   const essential=new Set<string>();
@@ -41,7 +44,11 @@ export function worldStreamOrder<T extends StreamLayer>(
     essential.add('gampo-corridor.glb');
     essential.add('dong-toll-approach.glb');
   }
-  const bucket=(asset:string)=>asset===target?0:essential.has(asset)?1:close.has(asset)?2:3;
-  return [...seen.values()].sort((a,b)=>bucket(a.asset)-bucket(b.asset)||
-    (bucket(a.asset)===2?(close.get(a.asset)!-close.get(b.asset)!):0)||a.priority-b.priority);
+  const ranked=Array.from(seen.values(),layer=>{
+    const asset=layer.asset,distance=close.get(asset)??Infinity;
+    const bucket=asset===target?0:essential.has(asset)?1:distance===Infinity?3:2;
+    return {layer,bucket,distance:bucket===2?distance:0};
+  });
+  ranked.sort((a,b)=>a.bucket-b.bucket||a.distance-b.distance||a.layer.priority-b.layer.priority);
+  return ranked.map(entry=>entry.layer);
 }
