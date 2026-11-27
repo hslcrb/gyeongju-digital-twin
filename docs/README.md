@@ -56,13 +56,14 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 <a name="section-devlog"></a>
 
 <details>
-<summary>개발기 · Development log · 開発記録 (5)</summary>
+<summary>개발기 · Development log · 開発記録 (6)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
 | [경주 접근 범위 전환 기록](devlog/deployments/2026-11-24-access-rollout.ko.md) | [Gyeongju access rollout record](devlog/deployments/2026-11-24-access-rollout.en.md) | [慶州のアクセス範囲切り替え記録](devlog/deployments/2026-11-24-access-rollout.ja.md) |
 | [경주 디지털 트윈 개발기](devlog/DEVLOG.ko.md) | [Gyeongju Digital Twin development log](devlog/DEVLOG.en.md) | [慶州デジタルツイン 開発記録](devlog/DEVLOG.ja.md) |
 | [황리단길 포장 개발기](devlog/milestones/POSEOK1068-PAVING.ko.md) | [Hwangnidan-gil paving development notes](devlog/milestones/POSEOK1068-PAVING.en.md) | [皇理団キルの舗装開発記録](devlog/milestones/POSEOK1068-PAVING.ja.md) |
+| [11월 27일★ 마감 개발기](devlog/milestones/CLOSEOUT-20261127.ko.md) | [November 27★ closeout devlog](devlog/milestones/CLOSEOUT-20261127.en.md) | [11月27日★の締めくくり](devlog/milestones/CLOSEOUT-20261127.ja.md) |
 | [11월 27일★ 경주 야간 작업 진행표](devlog/milestones/NIGHT-PROGRESS-20261127.ko.md) | [Gyeongju overnight work progress, November 27★](devlog/milestones/NIGHT-PROGRESS-20261127.en.md) | [11月27日★ 慶州の夜間作業進捗表](devlog/milestones/NIGHT-PROGRESS-20261127.ja.md) |
 | [경주 디지털 트윈 작업 계획](devlog/milestones/PLAN.ko.md) | [Gyeongju Digital Twin work plan](devlog/milestones/PLAN.en.md) | [慶州デジタルツインの作業計画](devlog/milestones/PLAN.ja.md) |
 

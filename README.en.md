@@ -14,6 +14,8 @@ An independent 3D Gyeongju built from public maps, elevation data and Blender mo
 
 **11.27★ · Special Day**
 
+[11.27★ closeout devlog](docs/devlog/milestones/CLOSEOUT-20261127.en.md)
+
 ## Why we made it
 
 1. **To say happy birthday.** As a fan of RESCENE, I wanted to make a small birthday gift that would last for one of its members.

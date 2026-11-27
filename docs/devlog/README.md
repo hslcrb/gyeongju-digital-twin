@@ -6,6 +6,7 @@
 | --- | --- |
 | 개발기 전체 · Full chronology · 開発記録全文 | [한국어](DEVLOG.ko.md) · [English](DEVLOG.en.md) · [日本語](DEVLOG.ja.md) |
 | [황리단길 포장 개발기](milestones/POSEOK1068-PAVING.ko.md) | [Hwangnidan-gil paving development notes](milestones/POSEOK1068-PAVING.en.md) | [皇理団キルの舗装開発記録](milestones/POSEOK1068-PAVING.ja.md) |
+| 11.27★ 마감 개발기 · Closeout · 一日の締めくくり | [한국어](milestones/CLOSEOUT-20261127.ko.md) · [English](milestones/CLOSEOUT-20261127.en.md) · [日本語](milestones/CLOSEOUT-20261127.ja.md) · [병합 장부 / Ledger](milestones/CLOSEOUT-20261127-LEDGER.md) |
 | 밤 장면 확장 기록 · Night scene progress · 夜景制作の記録 | [한국어](milestones/NIGHT-PROGRESS-20261127.ko.md) · [English](milestones/NIGHT-PROGRESS-20261127.en.md) · [日本語](milestones/NIGHT-PROGRESS-20261127.ja.md) |
 | 초기 작업 계획 · Original project plan · 当初の計画 | [한국어](milestones/PLAN.ko.md) · [English](milestones/PLAN.en.md) · [日本語](milestones/PLAN.ja.md) |
 | 초기 접근 정책의 배포 기록 · Initial Access rollout (historical) · 初期アクセス制限の導入記録 | [한국어](deployments/2026-11-24-access-rollout.ko.md) · [English](deployments/2026-11-24-access-rollout.en.md) · [日本語](deployments/2026-11-24-access-rollout.ja.md) |
