@@ -34,20 +34,23 @@ class Batch:
  def mesh(self,n,m,g=unit):return mesh(n,self.v,self.f,m,g) if self.f else None
 from mathutils.bvhtree import BVHTree
 from mathutils import Matrix
-matRail=mat('Pale anodized seam ribs',(.56,.64,.622),.25,.43)
+matRail=mat('Pale anodized seam ribs',(.63,.69,.65),.25,.43)
 matSoft=mat('Cool opaque panel curtains',(.113,.27,.24),.29,.32)
-glassy=[mat('Opaque glass-like green teal shade '+str(i),rgb,.29,.27) for i,rgb in enumerate([(.055,.19,.152),(.083,.263,.215),(.112,.32,.271),(.06,.205,.180),(.083,.286,.248),(.135,.337,.307)])]
+glassy=[mat('Opaque glass-like green teal shade '+str(i),rgb,.29,.27) for i,rgb in enumerate([(.027,.077,.082),(.116,.258,.229),(.143,.307,.243),(.131,.334,.315),(.094,.291,.272),(.24,.48,.408)])]
 glassyDoor=[mat('Closed blue-black entrance glass facing',(.039,.091,.092),.25,.28),mat('Opaque slate door glass with blue tint',(.054,.124,.138),.32,.24)]
 roofmat=[mat('Frosted pale opaque roof sheet '+str(i),rgb,.60,.12,(17,.14,.012)) for i,rgb in enumerate([(.44,.479,.409),(.50,.535,.47),(.545,.575,.493)])]
 roofA=mat('Soft teal opaque shoulder belt',(.131,.39,.353),.29,.21)
 roofB=mat('Soft teal blue opaque shoulder belt',(.207,.44,.396),.28,.20)
 white=mat('Sculptural fine warm chalk enamel',(.88,.908,.85),.38,.17)
-copper=mat('Vermilion lacquer visible entrance beam',(.51,.102,.030),.36,.32)
-copper2=mat('Wide enamel beam seam amber',(.755,.205,.075),.40,.23)
+copper=mat('Vermilion lacquer visible entrance beam',(.67,.067,.024),.37,.27)
+copper2=mat('Recessed seam on red enamel beam',(.56,.080,.034),.48,.23)
 dark=mat('Deep grey doorway and underside',(.063,.077,.077),.90)
 stone=mat('Pale grey rounded granite base',(.422,.423,.393),.83,0,(18,.22,.025))
-trim=mat('Neutral pewter canopy',(.367,.417,.414),.65,.16)
-label=mat('Neutral ice blue raised public name',(.43,.683,.69),.49,.14)
+trim=mat('Neutral silver pewter canopy',(.45,.486,.473),.59,.27)
+label=mat('Pale blue exterior lettering',(.394,.539,.657),.46,.15)
+letterBack=mat('Deep slate public lettering shadow',(.104,.168,.224),.49,.14)
+labelWarm=mat('Warm silver door direction lettering',(.64,.623,.548),.55,.16)
+mullionDark=mat('Dark charcoal closure seams',(.075,.090,.088),.64,.19)
 terra=[mat('Photo red stone paver '+str(i),rgb,.94,0,(24,.29,.025)) for i,rgb in enumerate([(.305,.142,.111),(.359,.172,.13),(.42,.225,.165),(.257,.118,.086)])]
 renderEarth=mat('Regional existing grass drawn only in render',(.169,.239,.128),.94,0,(1.4,.38,.16))
 renderRoad=mat('Regional existing road drawn only in render',(.112,.115,.114),.87)
@@ -101,30 +104,76 @@ for i,(a,c) in enumerate(zip(farc,farc[1:])):
   if -2.25<m<14.3 and j<3:continue
   p=a.lerp(c,.030);q=a.lerp(c,.970)
   Q=[wallPoint(p,z+.034),wallPoint(q,z+.034),wallPoint(q,t-.035),wallPoint(p,t-.035)]
-  k=(i*3+j)%len(glassy)
+  # Use bands and daylight variation rather than unphysical checkerboard flicker.
+  # Roof/sky colors do not disclose or imply modeled interior structure.
+  k=0 if j==0 else 1 if j==1 else 2+(1 if 0.2<sin((i+2*j)*.39) else 0) if j<5 else 4+(1 if j==6 or sin(.36*i)>.5 else 0)
   batch('PublicOpaqueExteriorCurtainwall_'+str(k),glassy[k]).add(Q,[(3,2,1,0)])
  for j,z in enumerate(zBands):
   if -2.22<m<14.4 and j<3:continue
   p,q=wallPoint(a,z,.002),wallPoint(c,z,.002)
-  if j in (0,6,7):r=.066
-  else:r=.044
+  if j in (0,6,7):r=.075
+  else:r=.052
   batch('SilverCurvedHorizontalSpandrelRibs',matRail).beam(p,q,r,r)
  z=6.0 if -2.38<a.x<14.4 else 0
- tube(batch('FinePaleExteriorVerticalMullions',matRail),[wallPoint(a,z+(walltop-z)*j/8,.0022) for j in range(9)],.067,7)
-# A shallow neutral angled canopy blocks visual passage. Neither transparent optics nor layout.
-for i in range(8):
- x=-2.41+2.12*i
- y=-4.50
- k=.42 if i in (0,7) else .31
- batch('RecessVisibleOpaqueEntryPanelling',trim,front).box(x,x+2.10,-4.34,-2.73,frontBase+3.29,frontBase+4.93)
- if i in (0,7):
-  batch('ClosedEntrySidePewterPanel',trim,front).box(x,x+2.10,-4.46,-2.09,frontBase,frontBase+3.34)
- else:
-  batch('ClosedPublicEntryOpaqueGlass_'+str(i%2),glassyDoor[i%2],front).box(x+.06,x+2.06,-4.49,-4.37,frontBase+.16,frontBase+3.32)
-  for v in (x+.06,x+1.06,x+2.08):
-   batch('PewterEntryExteriorMullions',matRail,front).box(v-.039,v+.038,-4.54,-4.33,frontBase+.13,frontBase+3.30)
-  batch('PewterEntryExteriorMullions',matRail,front).box(x+.056,x+2.07,-4.558,-4.32,frontBase+2.58,frontBase+2.68)
+ tube(batch('FinePaleExteriorVerticalMullions',matRail),[wallPoint(a,z+(walltop-z)*j/8,.0022) for j in range(9)],.078,7)
+
+# Complete the opaque shell along the mapped long flanks and rear cap, which
+# previously had only the roof. The aerial teal belt supports a homogeneous
+# exterior wrap; close the volume without inventing rear doors or windows.
+nonPublicArc=edgeCut(range(0,11))+[P[11]]
+secondary=[0,2.08,5.94,9.64,13.19]
+backFoot=[]
+for j,(p,q) in enumerate(zip(nonPublicArc,nonPublicArc[1:])):
+ for z,k in zip(secondary,secondary[1:]):
+  Q=[wallPoint(p,z),wallPoint(q,z),wallPoint(q,k),wallPoint(p,k)]
+  m=glassy[0 if z==0 else (2 if z<5 else 4)]
+  batch('OpaqueSecondaryExteriorClosure_'+str(z),m).add(Q,[(3,2,1,0)])
+ for z in secondary[1:-1]:
+  batch('SecondaryExteriorThinSeams',matRail).add([wallPoint(p,z-.032,.001),wallPoint(q,z-.032,.001),wallPoint(q,z+.032,.001),wallPoint(p,z+.032,.001)],[(3,2,1,0)])
+ if j%2==0:
+  for a,b in zip(secondary,secondary[1:]):
+   axis=(q-p).normalized()*.041;
+   batch('SecondaryExteriorSpacedPaleRibs',matRail).add([wallPoint(p-axis,a,.001),wallPoint(p+axis,a,.001),wallPoint(p+axis,b,.001),wallPoint(p-axis,b,.001)],[(3,2,1,0)])
+ z0=grade(*p)-.144; z1=grade(*q)-.144
+ batch('SecondaryExternalGroundFittedPlinth',stone,ground).add([(p.x,p.y,z0),(q.x,q.y,z1),(q.x,q.y,base(q)),(p.x,p.y,base(p))],[(3,2,1,0)])
+ if j%4==0:backFoot.append((p.x,p.y,z0))
+# Two publicly visible door banks. The photo labels describe the exterior sign
+# itself; no opening, collision bypass, or interior navigation is added.
+frontGlassY=-4.49
+batch('RecessVisibleOpaqueEntryPanelling',trim,front).box(-2.48,14.51,-4.34,-2.73,frontBase+3.38,frontBase+4.93)
+for xa,xb in [(-2.48,-.98),(5.26,6.28),(12.45,14.49)]:
+ batch('ClosedEntrySidePewterPanel',trim,front).box(xa,xb,-4.48,-2.09,frontBase,frontBase+3.40)
+ for v in (.35,1.24,2.18,3.10):
+  batch('ClosedEntryShadowJoint',mullionDark,front).box(xa+.04,xb-.04,-4.487,-4.478,frontBase+v,frontBase+v+.012)
+for zone,xa,xb,matWindow in [('Left',-.96,5.23,glassyDoor[0]),('Right',6.30,12.43,glassyDoor[1])]:
+ batch('ClosedPublicEntryOpaqueGlass_'+zone,matWindow,front).box(xa,xb,frontGlassY,-4.36,frontBase+.115,frontBase+2.68)
+ for j in range(5):
+  pos=xa+(xb-xa)*j/4
+  batch('PewterEntryExteriorMullions',matRail,front).box(pos-.048,pos+.048,frontGlassY-.069,-4.34,frontBase+.10,frontBase+2.73)
+ for h in (.13,2.52,2.67):
+  batch('PewterEntryExteriorMullions',matRail,front).box(xa-.04,xb+.04,frontGlassY-.075,-4.32,frontBase+h,frontBase+h+.072)
+ for f in (.452,.548):
+  x=xa+(xb-xa)*f
+  batch('VisibleExteriorDoorHandles',matRail,front).box(x-.018,x+.018,frontGlassY-.098,frontGlassY-.060,frontBase+1.02,frontBase+1.43)
+ # Flush exterior label fascia above the glass. No proprietary logo or posters.
+ batch('PublicDirectionPanelPaleAluminium',trim,front).box(xa-.02,xb+.02,-4.55,-4.32,frontBase+2.71,frontBase+3.36)
 batch('MainPhotographedGreyEntryCanopy',trim,front).box(-2.82,14.62,-5.01,-2.47,frontBase+4.15,frontBase+5.08)
+# Join the exterior canopy to the next curtain band. The flat gray green strip
+# seen through the unfinished opening in the old render is no longer exposed.
+batch('OpaqueDarkClosedEntryUpperSpandrel',glassy[2],front).box(-2.75,14.62,-3.20,-2.6,frontBase+4.98,6.45)
+for w0 in range(9):
+ x=-2.58+w0*2.06
+ batch('ClosedUpperSpandrelExtensionJoints',matRail,front).box(x-.025,x+.025,-3.224,-3.189,frontBase+5.03,6.43)
+threshold=batch('EntryGroundClippedStoneThresholdClosure',stone,ground)
+for j in range(38):
+ x=-2.75+j*17.26/38; x1=x+17.26/38
+ pts=[(x,-4.58),(x1,-4.58),(x1,-3.20),(x,-3.20)]
+ low=[(x,y,grade(x,y)-.15) for x,y in pts]
+ up=[(x,y,max(grade(x,y)+.025,frontBase+.118)) for x,y in pts]
+ threshold.add(low+up,[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
+batch('CanopyFoldedSilverDripEdge',matRail,front).box(-2.84,14.635,-5.036,-4.968,frontBase+4.18,frontBase+4.252)
+for x in [-1.1,1.21,3.49,5.74,8.04,10.31,12.63]:
+ batch('CanopyRecessedExteriorSoffitLights',labelWarm,front).box(x-.105,x+.105,-4.67,-4.48,frontBase+4.13,frontBase+4.158)
 batch('OpaqueEntranceBackingNoInterior',dark,front).box(-2.40,14.51,-4.09,-3.15,frontBase+.025,frontBase+4.17)
 for x in (-2.72,14.4):
  batch('VisibleEntranceGroundedGreyPiers',trim,front).box(x-.28,x+.29,-4.8,-3.18,grade(x,-4.4)-.16,frontBase+4.24)
@@ -180,25 +229,32 @@ photoFoot.append(tuple(PO[0]))
 def cubic(t):return (1-t)**3*PO[0]+3*t*(1-t)**2*PO[1]+3*t*t*(1-t)*PO[2]+t**3*PO[3]
 tube(batch('WhiteSculptureTaperedFeatherCentralShaft',white,front),[cubic(i/80) for i in range(81)],lambda t:.085+.141*(1-t)**.8,10)
 for side in (-1,1):
- for i in range(116):
-  t=.278+.708*(i/116);u=(t-.275)/.712;E=cubic(t);tangent=(cubic(t+.003)-cubic(t-.003)).normalized();ortho=Vector((tangent.z,0,-tangent.x))*side
+ for i in range(151):
+  t=.272+.708*(i/151);u=(t-.270)/.714;E=cubic(t);tangent=(cubic(t+.003)-cubic(t-.003)).normalized();ortho=Vector((tangent.z,0,-tangent.x))*side
   # This is the exterior decorative perforated artwork; no interior systems or animals are modeled.
-  spread=(sin(pi*u)**.78)*(4.38 if side==1 else 3.75)*(1-.37*u)
-  length=spread*(.87+.105*cos(i*.26))
+  spread=(sin(pi*u)**.78)*(4.42 if side==1 else 3.86)*(1-.32*u)
+  length=spread*(.936+.039*cos(i*.26))
   T=cubic(min(.998,t+.081*(sin(pi*u)**.6)))+ortho*length
-  M=(E+T)*.5+Vector((0,-.12*cos(t*2.6),.075))
+  M=(E+T)*.5+Vector((0,-.13*cos(t*2.6),.14))
   F=[E.lerp(M,j/3).lerp(M.lerp(T,j/3),j/3) for j in range(4)]
-  tube(batch('WhiteFeatherExteriorCurvedVanes_'+str(side),white,front),F,lambda u:.042*(1-u)+.014,4)
+  tube(batch('WhiteFeatherExteriorCurvedVanes_'+str(side),white,front),F,lambda u:.050*(1-u)+.021,4)
 # Only the official public name as neutral raised text; no logo, animal sculptures or interior signage.
-def glyph(n,letters,x,y,z,w,h,font):
+def glyph(n,letters,x,y,z,w,h,font,material=label):
  d=bpy.data.curves.new(n,'FONT');d.font=bpy.data.fonts.load(font,check_existing=True)
- d.body=letters;d.align_x='CENTER';d.align_y='CENTER';d.size=1;d.extrude=.011;d.resolution_u=5
- o=bpy.data.objects.new(n,d);front.objects.link(o);o.data.materials.append(label);bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.convert(target='MESH');o.select_set(False)
+ d.body=letters;d.align_x='CENTER';d.align_y='CENTER';d.size=1;d.extrude=.021;d.resolution_u=5
+ o=bpy.data.objects.new(n,d);front.objects.link(o);o.data.materials.append(material);bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.convert(target='MESH');o.select_set(False)
  mx,my,_=o.dimensions
  for v in o.data.vertices:
   U,V,dz=v.co;v.co=(x+U*w/mx,y-dz,z+V*h/my)
-glyph('BirdPark_PublicKoreanName','경주 버드파크',7.32,-4.99,frontBase+5.69,10.93,.80,os.getenv('BIRD_KO_FONT','/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'))
-glyph('BirdPark_PublicEnglishName','Gyeongju Bird Park',8.04,-5.019,frontBase+4.62,5.8,.38,os.getenv('BIRD_EN_FONT','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
+ko=os.getenv('BIRD_KO_FONT','/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc')
+en=os.getenv('BIRD_EN_FONT','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+glyph('BirdPark_PublicKoreanNameShadow','경주 버드파크',5.31,-5.022,frontBase+5.68,9.58,.867,ko,letterBack)
+glyph('BirdPark_PublicKoreanName','경주 버드파크',5.31,-5.081,frontBase+5.69,9.50,.82,ko)
+glyph('BirdPark_PublicEnglishName','Gyeongju Bird Park',7.36,-5.057,frontBase+4.62,5.84,.39,en,letterBack)
+glyph('BirdPark_PublicLeftExit','출 구',1.91,-4.583,frontBase+3.1,1.01,.28,ko,letterBack)
+glyph('BirdPark_PublicRightEntry','입 구',9.3,-4.583,frontBase+3.1,1.01,.28,ko,letterBack)
+glyph('BirdPark_PublicLeftExitEnglish','WAY OUT',3.19,-4.580,frontBase+3.089,1.13,.142,en,letterBack)
+glyph('BirdPark_PublicRightEntryEnglish','ENTRY',10.45,-4.580,frontBase+3.089,1.06,.142,en,letterBack)
 for f in list(bpy.data.fonts):
  if f.filepath.endswith(('.ttc','.ttf','.otf')):bpy.data.fonts.remove(f,do_unlink=True)
 # Compact brick veneer immediately outside the photographed facade; no access paths or other gardens.
@@ -206,7 +262,7 @@ PVR=[];PFR=[];pave=[]
 for j in range(19):
  y=-13.2+12.7*j/18
  for i in range(48):
-  x=-15.2+34.1*i/47;z=grade(x,y);delta=.045 if min(i,47-i,j,18-j)>0 else -.022
+  x=-15.2+34.1*i/47;z=grade(x,y);delta=(.040 if j==0 else .045) if 0<i<47 and j<18 else -.022
   PVR.append((x,y,z+delta));pave.append([x,y,z,delta])
 for j in range(18):
  for i in range(47):
@@ -219,6 +275,93 @@ for j in range(33):
   if x>18.4:continue
   k=R.choices([0,1,2,3],[20,49,19,12])[0];q=[(x,y),(x+.516,y),(x+.516,y+.325),(x,y+.325)]
   batch('PhotographedRedBrickSurfaceVariation_'+str(k),terra[k],ground).add([(x,y,grade(x,y)+.05+R.uniform(.001,.003)) for x,y in q],[(0,1,2,3)])
+# A small extension of the actual public red approach, staying on the court
+# between the front shell, its northwest green edge and southeast greenhouse
+# (read on the same z18 aerial; not a survey boundary). Terrain is not cut.
+# x_min converges northward to preserve the adjacent greenhouse footprint.
+ribbon_sections=[(-28.0,3.40,19.1),(-24.0,1.10,19.7),(-19.0,-2.6,20.05),(-15.1,-10.8,19.1),(-13.2,-15.2,18.9)]
+def span_at(y):
+ for (a,lo,hi),(b,lo2,hi2) in zip(ribbon_sections,ribbon_sections[1:]):
+  if a<=y<=b:
+   t=(y-a)/(b-a);return lo+(lo2-lo)*t,hi+(hi2-hi)*t
+ return None
+annex=Batch();approach_samples=[]
+rows=40;columns=40
+xys=[]
+for j in range(rows+1):
+ y=-28.0+(28-13.2)*j/rows
+ lo,hi=span_at(y)
+ for i in range(columns+1):
+  x=lo+(hi-lo)*i/columns; z=grade(x,y)
+  h=.040 if 0<i<columns and 0<j else (-.022 if j==rows else -.024)
+  xys.append((x,y,z+h))
+  if i%7==0 and j%7==0:approach_samples.append([x,y,z,h])
+faces=[]
+for j in range(rows):
+ for i in range(columns):
+  o=j*(columns+1)+i;faces.append((o,o+1,o+columns+2,o+columns+1))
+annex.add(xys,faces)
+annex.mesh('BirdPark_OfficialPhotoPublicApproachGroundFitted',terra[1],ground)
+# Subtle alternating paver facets are not drawn over vegetation or public road.
+for j in range(44):
+ y=-27.84+j*.329
+ lo,hi=span_at(y);lo2,hi2=span_at(y+.315);mn=max(lo,lo2)+.08;mx=min(hi,hi2)-.075
+ for i in range(70):
+  x=-14.91+.532*i+.265*(j%2)
+  if not(mn<x and x+.516<mx):continue
+  k=R.choices([0,1,2,3],[20,49,19,12])[0];q=[(x,y),(x+.516,y),(x+.516,y+.315),(x,y+.315)]
+  batch('PublicApproachRedPaverTop_'+str(k),terra[k],ground).add([(x,y,grade(x,y)+.044+R.uniform(.001,.003)) for x,y in q],[(0,1,2,3)])
+# Public KTO image shows a curved black-edged floral island to the left of
+# the pedestrian line and smaller containers next to the door. Colors are
+# seasonal illustrative approximations; always keep the direct aisle clear.
+soil=mat('Exterior bed mulch',(.076,.049,.027),.96)
+edge=mat('Dark scalloped outdoor planter edge',(.085,.084,.072),.83)
+wood=mat('Warm exterior photo container',(.385,.216,.079),.86)
+fol=[mat('Exterior sculpted foliage '+str(k),q,.91) for k,q in enumerate([(.065,.171,.039),(.112,.25,.072),(.179,.324,.085)])]
+flowers=[mat('Seasonal flower petals '+str(i),q,.79) for i,q in enumerate([(.85,.82,.68),(.81,.364,.068),(.67,.098,.255),(.89,.514,.115)])]
+def flowerball(B,P,w,s):
+ x,y,z=P;N=8
+ pts=[(x,y,z+w*.39)]
+ for f in range(N):
+  a=f*tau/N;w2=w*(.91+s*.095*cos(a*3))
+  pts.append((x+w2*cos(a),y+w2*sin(a),z-.20*w+.08*w*cos(a*2)))
+ pts.append((x,y,z-w*.46))
+ B.add(pts,[(0,1+f,1+(f+1)%N) for f in range(N)]+[(N+1,1+(f+1)%N,1+f) for f in range(N)])
+plant_points=[]
+def planter(x,y,ax,ay,h,family,n,raised=False):
+ # Ground fitted curb sections: no single tilted flat base.
+ C=28 if ax>1.1 else 12
+ RING=[]
+ for j in range(C):
+  t=j*tau/C;a=x+ax*cos(t);b=y+ay*sin(t);zg=grade(a,b)
+  RING.append((a,b,zg))
+    # Audit each bottom against the host DSM, not against a custom terrace.
+  plant_points.append([a,b,zg-.044])
+ boundary=batch('PublicDoorSidePlanterWood' if raised else 'PublicExteriorDarkPlanterEdging',wood if raised else edge,ground)
+ fill=batch('PublicPhotoPlanterSoilOnly',soil,ground)
+ c0=(x,y,grade(x,y)+h-.018)
+ for j,(a,b,g) in enumerate(RING):
+  u,v,G0=RING[(j+1)%C]
+  boundary.beam((a,b,g+h*.45),(u,v,G0+h*.45),.090,h+.10)
+  fill.add([c0,(a,b,g+h-.018),(u,v,G0+h-.018)],[(0,1,2)])
+ for j in range(n):
+  t=R.random()*tau;f=sqrt(R.uniform(.09,.89));u=x+ax*.93*f*cos(t);v=y+ay*.89*f*sin(t);z=grade(u,v)+h
+  # Grouped low-poly mesh leaves and thick little petal silhouettes preserve
+  # depth at a street camera, without billboard stacks or copied photos.
+  w=R.uniform(.12,.20) if not raised else R.uniform(.13,.19)
+  lf=batch('PublicPhotoLeafMass_'+str(j%3),fol[j%3],ground)
+  for k in range(2):
+   psi=t+k*2.21
+   q=Vector((cos(psi),sin(psi),0));nrm=Vector((-q.y,q.x,0));b=Vector((u,v,z))
+   lf.add([b,b+.15*q+.14*nrm+Vector((0,0,.08)),b+.30*q+Vector((0,0,.19+.035*k)),b+.15*q-.10*nrm+Vector((0,0,.09))],[(0,1,2,3)])
+  hue=family[(j+int(5*f))%len(family)]
+  flowerball(batch('PublicSeasonalFlowerPetalMass_'+str(hue),flowers[hue],ground),(u+.075*cos(t),v+.075*sin(t),z+R.uniform(.19,.33)),w,.83)
+# Narrow off-axis photo island. It stops far short of the road and leaves the
+# split entrance/exit front center free. Orchard, cages and annex not modeled.
+planters=[(-.45,-13.85,1.76,.94,.13,[0,0,0,1,2],54,False),(.30,-15.55,1.67,.77,.13,[0,0,1,2],40,False),(1.64,-17.16,1.41,.72,.13,[0,1,2,3],33,False)]
+for P in planters:planter(*P)
+for x,y,k in [(-3.65,-6.6,0),(-2.98,-6.41,3),(13.14,-6.22,2),(14.07,-6.22,1),(15.28,-6.64,0)]:
+ planter(x,y,.40,.33,.43,[k,k,0],12,True)
 for n,(BA,m,g) in B.items():BA.mesh('BirdPark_'+n,m,g)
 for s in D['stage']:
  mesh('ExistingContext_'+s['name'],s['v'],s['f'],renderEarth if s['kind']=='ground' else renderRoad,ctx,True)
@@ -245,4 +388,4 @@ bpy.context.view_layer.update()
 bpy.ops.wm.save_as_mainfile(filepath=str((out/'gyeongju-birdpark-exterior-city.blend').resolve()),compress=True)
 bpy.ops.export_scene.gltf(filepath=str((out/'gyeongju-birdpark-exterior-raw.glb').resolve()),export_format='GLB',export_cameras=False,export_lights=False)
 def W(x,y,z):return [(ANCHOR[0]+C0*x-S0*y)/1000,(Z+z)/1000,-(ANCHOR[1]+S0*x+C0*y)/1000]
-json.dump(dict(name='경주 버드파크 · 공개 정면 및 지붕',osmWay=D['targetOsm'],differentConservatoryOsm=D['existingPlantOsm'],anchorWgs84=D['facadeAnchorWgs84'],anchorWorld=W(0,0,0),anchorMeters=[*ANCHOR,Z],yaw=YAW,shots=[dict(id=n,camera=W(*p),target=W(*q)) for n,p,q,l in shots],foundationSamples=photoFoot,forecourtSamples=pave,existingHits=D['otherHits'],frontBase=frontBase,roofLocalRim=[tuple(v) for v in rim],groundCuts=[],routeAdded=False,animalModeled=False,interiorAdded=False),open(out/'gyeongju-birdpark-placement.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(name='경주 버드파크 · 공개 정면 및 지붕',osmWay=D['targetOsm'],differentConservatoryOsm=D['existingPlantOsm'],anchorWgs84=D['facadeAnchorWgs84'],anchorWorld=W(0,0,0),anchorMeters=[*ANCHOR,Z],yaw=YAW,shots=[dict(id=n,camera=W(*p),target=W(*q)) for n,p,q,l in shots],foundationSamples=photoFoot,forecourtSamples=pave,secondaryPlinthSamples=backFoot,publicApproachSamples=approach_samples,planterRootSamples=plant_points,publicApproachSections=ribbon_sections,existingHits=D['otherHits'],frontBase=frontBase,roofLocalRim=[tuple(v) for v in rim],groundCuts=[],routeAdded=False,animalModeled=False,interiorAdded=False),open(out/'gyeongju-birdpark-placement.json','w'),ensure_ascii=False,separators=(',',':'))
