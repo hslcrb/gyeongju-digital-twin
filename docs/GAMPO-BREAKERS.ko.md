@@ -17,7 +17,7 @@ Chromium의 오류고아라 데스크톱(960×660)과 나정 모바일 에뮬레
 동일 모델, 시각, 카메라를 사용한 실제 Chromium 1280×850 시험에서 경주시 전역과 문무대왕릉의 정지 PNG가 최적화 전후 각각 **바이트까지 같았다(다른 픽셀 0)**. 이는 멀리 있는 물에서 연산을 제거한 검수다. 휴대전화 프레임·시간·전력 소비율을 측정하지는 않았다. 확인할 때는 같은 GLB 목록으로 두 Vite 빌드를 만든 뒤 각자의 작업 폴더에서 다음을 실행한다. 캡처 폴더는 각각 미리 만들고 서로 다른 경로를 쓴다.
 
 ```sh
-CHROMIUM=/path/to/chromium GYEONGJU_SMOKE_WIDTH=1280 GYEONGJU_SEA_STILL_PROOF=1 SHOT_DIR=/path/to/frames node tests/browser-smoke.mjs
+CHROMIUM=/path/to/chromium GYEONGJU_SMOKE_WIDTH=1280 GYEONGJU_SEA_STILL_PROOF=1 SHOT_DIR=/path/to/frames node tests/browser-smoke.ts
 node scripts/compare-ocean-frames.mjs /path/to/before /path/to/after
 ```
 

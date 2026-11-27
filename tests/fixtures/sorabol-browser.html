@@ -3,39 +3,4 @@
 <style>html,body{margin:0;width:100%;height:100%;background:#cdd3ca;color:#efede1;font:13px system-ui} canvas{display:block}output{position:fixed;left:12px;bottom:12px;background:#202823;padding:7px 10px;pointer-events:none}</style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <output id="result" aria-live="polite">로딩 중</output>
-<script type="module">
-import {Color,Scene,WebGLRenderer,PerspectiveCamera,HemisphereLight,DirectionalLight,Vector3} from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-try{
- const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error(url+': HTTP '+r.status);return r;};
- const metrics=await (await get('/data/sorabol-cultural-hall-exterior-metrics.json')).json();
- const mask=await (await get('/data/sorabol-proxy-triangles.json')).json();
- const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- const src=await (await get('/assets/city-detail.glb')).arrayBuffer();
- const {scene:city}=await loader.parseAsync(src,'');
- const {scene:hall}=await loader.parseAsync(await(await get('/assets/sorabol-cultural-hall-exterior.glb')).arrayBuffer(),'');
- const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',src)),n=>n.toString(16).padStart(2,'0')).join('');
- if(sha!==mask.cityDetailSha256)throw Error('Wrong city-detail build');
- let drop=0;
- for(const [key,faces] of Object.entries(mask.trianglesByMesh)){
-   const item=city.getObjectByName(key),index=item.geometry.index;
-   const ff=new Set(faces),ret=Array.from(index.array).filter((_,i)=>!ff.has(Math.floor(i/3)));
-   item.geometry.setIndex(ret);drop+=faces.length;
- }
- const scene=new Scene();scene.background=new Color('#c9d4db');scene.add(city,hall);
- const sky=new HemisphereLight('#f3f7ff','#897565',2.05);scene.add(sky);
- const sun=new DirectionalLight('#fff0d3',2.0);sun.position.set(-.5,.47,.08);scene.add(sun);
- const gfx=new WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
- gfx.setPixelRatio(1);gfx.setSize(innerWidth,innerHeight);document.body.append(gfx.domElement);
- const [e,n]=metrics.centerXYM,[fx,fy]=metrics.frontWorldUnit;
- const t=new Vector3(e*.001,(metrics.visualBaseM+5.5)*.001,-n*.001);
- const w=innerWidth<600?126:67;
- const c=new PerspectiveCamera(innerWidth<600?60:43,innerWidth/innerHeight,.0002,4.0);
- c.position.copy(t).add(new Vector3(fx*w*.001+fy*.012,.020,-fy*w*.001+fx*.012));
- c.lookAt(t);gfx.render(scene,c);
- const f=hall.getObjectByName(metrics.focusNode);
- document.querySelector('#result').textContent='서라벌문화회관 정면';
- window.__sorabolQA={ok:!!f,drop,meshes:f.children.length,drawCalls:gfx.info.render.calls,width:gfx.domElement.width,height:gfx.domElement.height};
-}catch(ex){document.querySelector('#result').textContent=String(ex);window.__sorabolQA={error:String(ex)};}
-</script>
+<script type="module" src="./sorabol-browser.ts"></script>

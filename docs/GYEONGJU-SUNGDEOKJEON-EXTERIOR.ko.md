@@ -22,7 +22,7 @@ blender -b -t 8 --python-exit-code 1 --python scripts/build-sungdeokjeon.py -- b
 gltfpack -i build-sungdeokjeon/gyeongju-sungdeokjeon-exterior.glb -o assets/gyeongju-sungdeokjeon-exterior.glb -cc -vp 16 -vn 10 -km
 node --test tests/gyeongju-sungdeokjeon-exterior.test.mjs
 npm run build
-CHROMIUM=chromium SHOT_DIR=build-sungdeokjeon node tests/browser-gyeongju-sungdeokjeon-exterior.mjs
+CHROMIUM=chromium SHOT_DIR=build-sungdeokjeon node tests/browser-gyeongju-sungdeokjeon-exterior.ts
 ```
 
 Blender 생성기에서 필요하면 공개 Noto Serif CJK 폰트를 `--font`로 지정한다. 실제 앱 `?place=sungdeokjeon`과 기존 `?place=oreung-mounds`, 외관 전체와 단청·세 문 정면의 Cycles 두 각도를 검수했다. 범위와 색은 공개 사진 기반이며 현재의 출입을 안내하지 않는다.

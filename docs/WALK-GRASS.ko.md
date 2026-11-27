@@ -18,4 +18,4 @@ Chromium SwiftShader 4×MSAA의 고정 카메라 검수 컷이다. 테스트용�
 
     blender -b --python-exit-code 1 -P scripts/build-walk-grass-stock.py -- "$PWD"
     node --test tests/walk-grass.test.mjs
-    CHROMIUM=/path/to/chromium node tests/measure-walk-grass.mjs
+    CHROMIUM=/path/to/chromium node tests/measure-walk-grass.ts

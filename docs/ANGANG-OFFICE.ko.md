@@ -23,5 +23,5 @@ python scripts/prepare-angang-place.py out/angang/grade.json src/angang-office-p
 node_modules/.bin/gltfpack -i out/angang/angang-office.glb -o assets/angang-office.glb -cc -vp 16 -vn 10 -km
 node --test tests/angang-office.test.mjs
 npm run build
-CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-angang-office.mjs
+CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-angang-office.ts
 ```

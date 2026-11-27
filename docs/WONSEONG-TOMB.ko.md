@@ -24,5 +24,5 @@ python scripts/prepare-wonseong-place.py out/wonseong/grade.json src/wonseong-to
 node_modules/.bin/gltfpack -i out/wonseong/wonseong-tomb.glb -o assets/wonseong-tomb.glb -cc -vp 16 -vn 10 -km
 node --test tests/wonseong-{tomb,forest}.test.mjs
 npm run build
-CHROMIUM=/path/to/chromium GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY=1 node tests/browser-smoke.mjs
+CHROMIUM=/path/to/chromium GYEONGJU_NIGHT_WONSEONG_AND_CHEOKSA_ONLY=1 node tests/browser-smoke.ts
 ```

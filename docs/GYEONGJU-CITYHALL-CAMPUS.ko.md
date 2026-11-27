@@ -43,5 +43,5 @@
     node_modules/.bin/gltfpack -i /tmp/cityhall-after/gyeongju-cityhall-exterior.glb -o assets/gyeongju-cityhall-exterior.glb -cc -noq -kn -km
     node --test tests/gyeongju-cityhall-exterior.test.mjs
     npm run build
-    CITYHALL_ONLY=1 WIDTH=1280 CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/cityhall-web node tests/browser-gyeongju-cityhall-exterior.mjs
-    CITYHALL_ONLY=1 WIDTH=390 CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/cityhall-web node tests/browser-gyeongju-cityhall-exterior.mjs
+    CITYHALL_ONLY=1 WIDTH=1280 CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/cityhall-web node tests/browser-gyeongju-cityhall-exterior.ts
+    CITYHALL_ONLY=1 WIDTH=390 CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/cityhall-web node tests/browser-gyeongju-cityhall-exterior.ts

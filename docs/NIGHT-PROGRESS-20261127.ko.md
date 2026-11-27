@@ -37,7 +37,7 @@
 
 ### 두 번째 묶음 브라우저 검수
 
-`GYEONGJU_HERITAGE_ONLY=1 node tests/browser-smoke.mjs`를 Chromium 1280×850과 390×844에서 실행했다. 다섯 GLB가 같은 캔버스에 먼저 들어오고 각각 한 번만 내려오는 것을 확인했다. 모바일 기기 직접 성능 측정은 아니다. Node 전체 110개 중 100개가 통과했고, 10개는 로컬 검수본에 넣지 않은 기존 대용량 에셋·도로 데이터가 필요한 테스트다. 이 10개는 통과 처리하지 않았다. 새 모델 관련 37개와 TypeScript/Vite 빌드는 통과했다.
+`GYEONGJU_HERITAGE_ONLY=1 node tests/browser-smoke.ts`를 Chromium 1280×850과 390×844에서 실행했다. 다섯 GLB가 같은 캔버스에 먼저 들어오고 각각 한 번만 내려오는 것을 확인했다. 모바일 기기 직접 성능 측정은 아니다. Node 전체 110개 중 100개가 통과했고, 10개는 로컬 검수본에 넣지 않은 기존 대용량 에셋·도로 데이터가 필요한 테스트다. 이 10개는 통과 처리하지 않았다. 새 모델 관련 37개와 TypeScript/Vite 빌드는 통과했다.
 
 ![왼쪽 데스크톱 월지와 계림, 오른쪽 모바일 경주역과 중앙시장 실제 Chromium 검수](renders/night-heritage-browser.jpg)
 

@@ -22,7 +22,7 @@ blender -b -t 8 --python-exit-code 1 --python scripts/build-janghang-west-pagoda
 gltfpack -i build-janghang/janghang-west-pagoda.glb -o assets/janghang-west-pagoda.glb -cc -vp 16 -vn 10 -km
 node --test tests/janghang-west-pagoda.test.mjs
 npm run build
-CHROMIUM=chromium SHOT_DIR=build-janghang node tests/browser-janghang-west-pagoda.mjs
+CHROMIUM=chromium SHOT_DIR=build-janghang node tests/browser-janghang-west-pagoda.ts
 ```
 
 위치 지오리퍼런싱·기단 접점·높이·5층 실루엣·네 면 외부 부조 확인, 최종 Blender 재실행과 Cycles 전경·초층 외부 두 장, 실제 Chromium `?place=janghang-west-pagoda`로 검수했다. 배포를 따로 실행한 기록은 아니다.

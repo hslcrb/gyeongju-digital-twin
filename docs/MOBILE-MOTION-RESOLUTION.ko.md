@@ -27,7 +27,7 @@ CSS 레이아웃, 카메라 투영, 소재, 메시와 시야 범위는 그대로
 
 ```sh
 node --test tests/mobile-motion-resolution.test.mjs
-BEFORE_DIST=/path/to/base AFTER_DIST=/path/to/patched PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node tests/browser-mobile-motion-resolution.cjs
+BEFORE_DIST=/path/to/base AFTER_DIST=/path/to/patched PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node tests/browser-mobile-motion-resolution.ts
 ```
 
-실제 도시의 별도 렌더 비교를 반복할 때는 동일한 `city-detail.glb`를 Vite 검증 서버의 루트에서 제공하고, `PROOF_URL`을 설정하여 `tests/measure-mobile-motion-resolution.cjs`를 실행한다.
+실제 도시의 별도 렌더 비교를 반복할 때는 동일한 `city-detail.glb`를 Vite 검증 서버의 루트에서 제공하고, `PROOF_URL`을 설정하여 `tests/measure-mobile-motion-resolution.ts`를 실행한다.

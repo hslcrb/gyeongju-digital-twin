@@ -52,5 +52,5 @@ Chromium의 WebGL 2 / SwiftShader에서 저장한 색 버퍼를 직접 비교했
 
 ```sh
 node --test tests/spatial-aa.test.mjs
-CHROMIUM=/path/to/chromium SPATIAL_AA_CAPTURE_DIR=/tmp/spatial-aa node tests/measure-spatial-aa.mjs
+CHROMIUM=/path/to/chromium SPATIAL_AA_CAPTURE_DIR=/tmp/spatial-aa node tests/measure-spatial-aa.ts
 ```

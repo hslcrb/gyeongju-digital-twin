@@ -7,7 +7,7 @@
     "build": "npm run typecheck && vite build",
     "dev": "vite",
     "test": "node --test --test-reporter=spec tests/*.test.mjs tests/*.test.mts",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.proofs.json && tsc -p tsconfig.node.json && tsc -p tsconfig.build.json"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.proofs.json && tsc -p tsconfig.node.json && tsc -p tsconfig.build.json && tsc -p tsconfig.browser.json"
   },
   "dependencies": {
     "three": "0.180.0"

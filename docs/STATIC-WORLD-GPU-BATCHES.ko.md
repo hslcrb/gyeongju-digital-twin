@@ -27,5 +27,5 @@ Chromium이 설치된 환경에서 전체 원시 검증 결과를 재생성할 �
 
 ```sh
 node --test tests/static-world-batches.test.mjs
-CHROMIUM=/path/to/chromium node tests/measure-static-world-batches.mjs > static-world-batches-results.json
+CHROMIUM=/path/to/chromium node tests/measure-static-world-batches.ts > static-world-batches-results.json
 ```

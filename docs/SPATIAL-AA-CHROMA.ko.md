@@ -21,6 +21,6 @@
 
 ```sh
 node --test tests/spatial-aa.test.mjs
-CHROMIUM=chromium SPATIAL_AA_CAPTURE_DIR=/tmp/aa-proof node tests/measure-spatial-aa.mjs
-DEPLOY_DIST=dist PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node tests/browser-spatial-aa-modes.cjs
+CHROMIUM=chromium SPATIAL_AA_CAPTURE_DIR=/tmp/aa-proof node tests/measure-spatial-aa.ts
+DEPLOY_DIST=dist PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node tests/browser-spatial-aa-modes.ts
 ```

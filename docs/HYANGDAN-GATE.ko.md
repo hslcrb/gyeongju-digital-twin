@@ -27,7 +27,7 @@ python scripts/prepare-hyangdan-place.py out/hyangdan/grade.json src/hyangdan-ga
 node_modules/.bin/gltfpack -i out/hyangdan/hyangdan-gate.glb -o assets/hyangdan-gate.glb -cc -vp 16 -vn 10 -km
 node --test tests/hyangdan-gate.test.mjs
 npm run build
-CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-hyangdan-gate.mjs
+CHROMIUM=/path/to/chromium SHOT_DIR=docs/renders node tests/browser-hyangdan-gate.ts
 ```
 
 [19회차 Blender 편집 원본의 향단 장면](../models/gyeongju-night-facilities-19.blend) · [실제 Chromium](renders/hyangdan-gate-browser.jpg).

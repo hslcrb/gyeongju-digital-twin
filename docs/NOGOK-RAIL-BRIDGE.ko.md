@@ -46,6 +46,6 @@ node scripts/finalize-nogok-proof.mjs /tmp/nogok-model/nogok-rail-bridge-metrics
 NOGOK_FIXTURE_ASSETS=assets node --test tests/nogok-rail-bridge.test.mjs
 ```
 
-Blender Python에는 Shapely 2.1 이상이 필요하다. 브라우저 비교는 `scripts/nogok-web-proof`를 Vite로 실행하고 위 세 GLB와 검증 JSON, `src/nogok-rail-ownership.ts`를 같은 디렉터리에 둔다. `CHROMIUM_BIN=... PROOF_URL=http://localhost:5203/ node scripts/nogok-web-proof/run-browser.cjs`. Blender 비교는 `scripts/render-nogok-rail-proof.py`에 `before|after /tmp/nogok-rendered.json data/nogok-rail-bridge-metrics.json out.jpg`를 순서대로 넘긴다(수정 시 작성한 .blend를 먼저 열기).
+Blender Python에는 Shapely 2.1 이상이 필요하다. 브라우저 비교는 루트에서 `npm run dev` 후 `CHROMIUM_BIN=chromium node scripts/nogok-web-proof/run-browser.ts`로 실행한다. Blender 비교는 `scripts/render-nogok-rail-proof.py`에 `before|after /tmp/nogok-rendered.json data/nogok-rail-bridge-metrics.json out.jpg`를 순서대로 넘긴다(수정 시 작성한 .blend를 먼저 열기).
 
 입력 지도 © OpenStreetMap contributors, ODbL 1.0. [원 데이터](../data/nogok-rail-bridge.odbl.json) · [교량/원본 검증값](../data/nogok-rail-bridge-metrics.json) · [Blender 원본](../models/nogok-rail-bridge.blend)

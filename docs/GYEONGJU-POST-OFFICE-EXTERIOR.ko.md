@@ -22,7 +22,7 @@ blender -b -t 8 --python-exit-code 1 --python scripts/build-gyeongju-post-office
 gltfpack -i build-post-office/gyeongju-post-office-exterior.glb -o assets/gyeongju-post-office-exterior.glb -cc -noq -kn -km
 node --test tests/gyeongju-post-office-exterior.test.mjs
 npm run build
-CHROMIUM=chromium SHOT_DIR=build-post-office node tests/browser-gyeongju-post-office-exterior.mjs
+CHROMIUM=chromium SHOT_DIR=build-post-office node tests/browser-gyeongju-post-office-exterior.ts
 ```
 
 한글 글꼴은 Noto CJK 설치 또는 Blender 생성기 `--font`로 지정한다. Blender Cycles 전체와 정면 두 장, 실제 Chromium에서 연결한 한 장을 함께 검증했다.

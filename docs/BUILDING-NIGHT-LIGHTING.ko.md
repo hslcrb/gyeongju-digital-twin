@@ -13,7 +13,7 @@
 
 - Node **4/4**, TypeScript/Vite 빌드. 경주 전체, 중부 도심, 감포, 불국사, 박물관, 버드파크, 중앙시장, 십원빵, 황리단길 등 **9개 실제 Blender GLB**의 외장과 기존 발광 속성을 비교했다.
 - 같은 14:30/22:00 KST와 맑음 예보를 넣은 **Chromium SwiftShader 900×700px**에서 장소별 기존·새 빌드를 따로 렌더했다. 첫 구현은 낮에 가중치가 0이어도 새 셰이더 변형 때문에 십원빵 경계 1픽셀이 달랐다. 원본 재질을 그대로 쓰도록 고친 뒤 다시 비교해 세 장소 모두 낮 변경 **0픽셀**을 확인했다. 밤에는 RGB의 채널 최대 차이 3을 넘는 픽셀이 십원빵 **129,109**, 박물관 **33,146**, 불국사 **6,575**였다. 이 비교는 실제 기기 FPS나 모든 이름 없는 외장 메시의 완전성을 의미하지 않는다. 로컬 비교는 해당 프레임에 필요한 주요 GLB로 한정한다.
-- 재실행: `node --test tests/night-exteriors.test.mjs`; 두 빌드 비교는 `BASELINE_DIST=/path/to/before/dist CANDIDATE_DIST=dist CHROMIUM=/path/to/chromium PLAYWRIGHT_REQUIRE=/path/to/playwright-core node tests/browser-night-exteriors.cjs`.
+- 재실행: `node --test tests/night-exteriors.test.mjs`; 두 빌드 비교는 `BASELINE_DIST=/path/to/before/dist CANDIDATE_DIST=dist CHROMIUM=/path/to/chromium PLAYWRIGHT_REQUIRE=/path/to/playwright-core node tests/browser-night-exteriors.ts`.
 
 
 | 실제 장면 | 기존 밤 | 개선된 밤 |

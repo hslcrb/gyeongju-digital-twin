@@ -23,7 +23,7 @@ blender -b -t 8 --python-exit-code 1 --python scripts/build-jungdo-tower.py -- b
 gltfpack -i build-jungdo/gyeongju-jungdo-tower-exterior.glb -o assets/gyeongju-jungdo-tower-exterior.glb -cc -vp 16 -vn 10 -km
 node --test tests/gyeongju-jungdo-tower-exterior.test.mjs
 npm run build
-CHROMIUM=chromium SHOT_DIR=build-jungdo node tests/browser-gyeongju-jungdo-tower-exterior.mjs
+CHROMIUM=chromium SHOT_DIR=build-jungdo node tests/browser-gyeongju-jungdo-tower-exterior.ts
 ```
 
 실제 Chromium의 `?place=jungdo-tower`와 독립 Cycles 전체·높은 외관을 올려보는 공개 사진 각도의 두 결과를 확인했다. Blender 재개방 50개 편집 메시(미리보기 지형 1개 포함), 좌표·지형·GLB 2개 테스트 통과.

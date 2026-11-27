@@ -23,5 +23,5 @@ npx --no-install gltfpack -i /tmp/bomun/bomun-pavilion-exterior.glb \
   -o assets/bomun-pavilion-exterior.glb -cc -vp 16 -vn 10 -kn -km
 node --test tests/bomun-pavilion-exterior.test.mjs
 npm run build
-CHROMIUM=chromium SHOT_DIR=/tmp/bomun-web node tests/browser-bomun-pavilion-exterior.mjs
+CHROMIUM=chromium SHOT_DIR=/tmp/bomun-web node tests/browser-bomun-pavilion-exterior.ts
 ```

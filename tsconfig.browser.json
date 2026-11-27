@@ -1,0 +1,31 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ],
+    "strict": true,
+    "noEmit": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": [
+    "tests/browser-*.ts",
+    "tests/measure-*.ts",
+    "tests/browser-fixtures/*.ts",
+    "tests/fixtures/sorabol-browser.ts",
+    "tests/proof-windows.d.ts",
+    "tests/expressway-web-proof/run.ts",
+    "tests/flight-rear-web-proof/run.ts",
+    "tests/forest-render-proof/measure.ts",
+    "tests/forest-render-proof/vite.config.ts",
+    "scripts/bench-viewer-browser.ts",
+    "scripts/smoke-mobile-dock.ts",
+    "scripts/*-web-proof/run-browser.ts"
+  ]
+}

@@ -23,5 +23,5 @@ npx --no-install gltfpack -i /tmp/hwangnyong/hwangnyong-history-center.glb \
   -o assets/hwangnyong-history-center.glb -cc -vp 16 -vn 10 -kn -km
 node --test tests/hwangnyong-history-center.test.mjs
 npm run build
-CHROMIUM=chromium SHOT_DIR=/tmp/hwangnyong-web node tests/browser-hwangnyong-history-center.mjs
+CHROMIUM=chromium SHOT_DIR=/tmp/hwangnyong-web node tests/browser-hwangnyong-history-center.ts
 ```

@@ -27,5 +27,5 @@ blender -b --python-exit-code 1 --python scripts/build-gyeongju-hico-exterior.py
 npx --no-install gltfpack -i /tmp/hico/gyeongju-hico-exterior.glb -o assets/gyeongju-hico-exterior.glb -cc -noq -kn -km
 node --test tests/gyeongju-hico-exterior.test.mjs
 npm run build
-CHROMIUM=chromium SHOT_DIR=/tmp/hico-web node tests/browser-gyeongju-hico-exterior.mjs
+CHROMIUM=chromium SHOT_DIR=/tmp/hico-web node tests/browser-gyeongju-hico-exterior.ts
 ```

@@ -35,5 +35,5 @@ node scripts/derive-gyochon-proxy-triangles.ts assets/city-detail.glb /tmp/gyoch
 blender -b --python-exit-code 1 --python scripts/build-gyochon-choi-exterior.py -- /tmp/gyochon --render
 npx --no-install gltfpack -i /tmp/gyochon/gyochon-choi-exterior.glb -o assets/gyochon-choi-exterior.glb -cc -vp 16 -vn 10 -kn -km
 node --test tests/gyochon-choi-exterior.test.mjs
-CHROMIUM=chromium SHOT_DIR=/tmp/gyochon-web node tests/browser-gyochon-choi-exterior.mjs
+CHROMIUM=chromium SHOT_DIR=/tmp/gyochon-web node tests/browser-gyochon-choi-exterior.ts
 ```

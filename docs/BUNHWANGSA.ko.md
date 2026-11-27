@@ -24,5 +24,5 @@ blender -b --python-exit-code 1 --python scripts/bunhwangsa.blender.py -- /tmp/b
 node_modules/.bin/gltfpack -i /tmp/bunhwangsa/bunhwangsa.glb -o assets/bunhwangsa.glb -cc -noq -kn -km
 node --test tests/bunhwangsa.test.mjs
 npm run build
-CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/bunhwangsa node tests/browser-bunhwangsa.mjs
+CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/bunhwangsa node tests/browser-bunhwangsa.ts
 ```

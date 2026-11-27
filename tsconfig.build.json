@@ -1,5 +1,17 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": {"types":["node"],"erasableSyntaxOnly":true},
-  "include": ["vite.config.ts","scripts/*.ts"]
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    "erasableSyntaxOnly": true
+  },
+  "include": [
+    "vite.config.ts",
+    "scripts/*.ts"
+  ],
+  "exclude": [
+    "scripts/bench-viewer-browser.ts",
+    "scripts/smoke-mobile-dock.ts"
+  ]
 }

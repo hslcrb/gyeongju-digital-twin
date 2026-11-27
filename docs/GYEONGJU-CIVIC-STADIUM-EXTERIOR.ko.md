@@ -21,5 +21,5 @@ blender -b --python-exit-code 1 --python scripts/gyeongju-civic-stadium-exterior
 node_modules/.bin/gltfpack -i /tmp/gyeongju-stadium/gyeongju-civic-stadium-exterior.glb -o assets/gyeongju-civic-stadium-exterior.glb -cc -noq -kn -km
 node --test tests/gyeongju-civic-stadium-exterior.test.mjs
 npm run build
-CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/gyeongju-stadium node tests/browser-gyeongju-civic-stadium-exterior.mjs
+CHROMIUM=/path/to/chromium SHOT_DIR=/tmp/gyeongju-stadium node tests/browser-gyeongju-civic-stadium-exterior.ts
 ```
