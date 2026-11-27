@@ -32,6 +32,7 @@ import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-dat
 // Keep the boundary source in the application's current version, not a later CDN request.
 import {createAdminBoundary} from './admin-boundary';
 import {createEastSea} from './east-sea';
+import {BOMUN_WATER_ASSET,createBomunWater} from './bomun-water';
 import {exactCivicRoadsReady} from './civic-road-readiness';
 import {updateJjondeugiSignOwnership} from './jjondeugi-sign-ownership';
 import './style.css';
@@ -193,7 +194,7 @@ const flight=createFreeFlight({
     }
   },
 });
-const eastSea=createEastSea();
+const eastSea=createEastSea(),bomunWater=createBomunWater();
 const seaAssets=new Set(['gyeongju.glb','gampo.glb','gampo-nature-coast.glb','munmu-daewangam.glb','gampo-yonggul-exterior-city.glb']);
 const oreungPines=createOreungPineLod();
 const bomunNorthCanopy=createBomunNorthCanopyLod();
@@ -224,6 +225,8 @@ function draw(){
       }
       camera.updateMatrixWorld();
       const seaMoving=eastSea.frame(now,camera,document.hidden,reducedSeaMotion.matches);
+      const lakeMoving=bomunWater.frame(now,camera,document.hidden,reducedSeaMotion.matches);
+      if(map.dataset.bomunWaterMotion!==(lakeMoving?'moving':'still'))map.dataset.bomunWaterMotion=lakeMoving?'moving':'still';
       if(map.dataset.seaWaves!==(seaMoving?'moving':'still'))map.dataset.seaWaves=seaMoving?'moving':'still';
       const flowers=eastGarden.update(camera);
       if(flowers){
@@ -283,7 +286,7 @@ function draw(){
       }
       const aaMode=spatialAA.render(scene,camera);
       if(map.dataset.antialias!==aaMode)map.dataset.antialias=aaMode;
-      if(seaMoving)draw();});
+      if(seaMoving||lakeMoving)draw();});
 }
 function fit(){
   const w=map.clientWidth,h=map.clientHeight;
@@ -374,6 +377,7 @@ function setIllumination(){
   const cover=weather?weather.cover/100:preset.variant.cloud;
   canvas.dataset.nightExteriorWeight=exteriorNight.update(degree,cover).toFixed(3);
   eastSea.light((astro.day+.15*astro.afterglow)*(1-cover*.32));
+  bomunWater.light(Math.min(1,astro.day+.19*astro.afterglow),astro.warmth,cover,astro.direction);
   skyFog.color.set(night?0x152337:preset.family==='golden'?0xb49c87:0xa3aeb8);
   const presetHaze=preset.family==='fog'?.6+preset.variant.haze:
     preset.family==='rain'||preset.family==='snow'?.16+preset.variant.haze*.11:.008+preset.variant.haze*.033;
@@ -754,6 +758,8 @@ const world=createContinuousWorld(cityRoot,
     }
     if(spec.asset===TAGGED_ROAD_FEATURE_ASSET||spec.asset==='road-detail.glb'||TAGGED_ROAD_CONTEXT.includes(spec.asset))
       map.dataset.taggedRoads=syncTaggedRoadFeatures(mounted);
+    if(spec.asset===BOMUN_WATER_ASSET)
+      map.dataset.bomunWater=bomunWater.mount(mounted.get('gyeongju.glb'),model)?'verified':'fallback';
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
     const terminalPaint=mounted.get('terminal-crossing-paint.glb');
@@ -851,7 +857,8 @@ function show(p:Place){
     const model=world.get(spec);
     map.dataset.detail=model?spec.asset:failures.has(spec.asset)?'error':'loading';
     const paintWaiting=spec.asset==='terminal-crossing-paint.glb'&&model?.userData.terminalCrossingHost==='waiting';
-    status.textContent=paintWaiting?'일치하는 원 노면을 불러오지 못해 도색은 숨겼어요. 기존 도로는 그대로예요.':model?spec.note:failures.get(spec.asset) instanceof AccessExpired
+    const lakeFallback=spec.asset===BOMUN_WATER_ASSET&&map.dataset.bomunWater==='fallback';
+    status.textContent=paintWaiting?'일치하는 원 노면을 불러오지 못해 도색은 숨겼어요. 기존 도로는 그대로예요.':lakeFallback?'새 수면을 검증하지 못해 기존 보문호 수면을 표시 중이에요.':model?spec.note:failures.get(spec.asset) instanceof AccessExpired
       ?'인증이 만료되어 이 장소의 상세 모델을 읽지 못했어요. 현재 장면은 그대로예요.'
       :'상세 모델을 불러오는 중이에요. 현재 장면은 그대로예요.';
   };
