@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 510" role="img" aria-labelledby="title desc">
+  <title id="title">Poseok-ro and Poseok-ro 1068beon-gil, evidence and mesh section</title>
+  <desc id="desc">Main road asphalt is unchanged. A small photo-registered alley segment adds 890 relief units over the existing projected road surface. Not a survey.</desc>
+  <defs>
+    <pattern id="stones" width="29" height="20" patternUnits="userSpaceOnUse">
+      <path fill="#535e68" d="M1 1h13v8H1zm15 0h12v8H16zM1 11h7v8H1zm9 0h14v8H10zm16 0h3v8h-3z"/>
+    </pattern>
+    <pattern id="blocks" width="20" height="11" patternUnits="userSpaceOnUse">
+      <path stroke="#72665e" fill="#61564f" d="M0 0h20v11H0z M10 0v11"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="510" fill="#151d28" rx="24"/>
+  <g fill="#f2f0e9" font-family="system-ui, sans-serif">
+    <text x="47" y="54" font-weight="700" font-size="30">황리단길 포장 / Hwangnidan-gil paving</text>
+    <text x="47" y="82" fill="#b4c3d3" font-size="15">Two observed streets, two treatments. Diagram not to scale.</text>
+    <text x="48" y="126" font-weight="700" font-size="18">A · 포석로 본선 / Main road</text>
+    <path fill="#38404a" d="M48 143h385v105H48z"/>
+    <path fill="url(#blocks)" d="M48 143h385v23H48zM48 225h385v23H48z"/>
+    <path stroke="#b5afa2" stroke-width="3" d="M48 166h385m-385 59h385"/>
+    <path stroke="#ebb940" stroke-width="3.5" d="M48 175h385m-385 42h385"/>
+    <text x="70" y="201" fill="#e7e8eb" font-size="14">Asphalt / blacktop remains</text>
+    <text x="48" y="276" fill="#b4c3d3" font-size="14">2026 image: rectangular sidewalk blocks, curb, asphalt lane</text>
+
+    <text x="530" y="126" font-weight="700" font-size="18">B · 포석로1068번길 / Lane</text>
+    <path fill="#adb4b5" d="M530 143h405v105H530z"/>
+    <path fill="url(#stones)" d="M530 143h405v105H530z"/>
+    <path stroke="#ebb940" stroke-width="3.5" d="M530 162h405m-405 67h405"/>
+    <path fill="none" stroke="#d9e3da" stroke-width="2" stroke-dasharray="4 5" d="M532 145h401v101H532z"/>
+    <text x="530" y="276" fill="#b4c3d3" font-size="14">2022 city image: irregular dark pattern, light joints, yellow edges</text>
+
+    <text x="49" y="336" font-weight="700" font-size="18">B · 메시 단면 / Mesh section, exaggerated</text>
+    <path stroke="#6e7c8f" stroke-width="13" d="m50 419 475-24"/>
+    <path stroke="#c4bdb0" stroke-width="6" d="m50 408 475-24"/>
+    <path fill="#596a7c" stroke="#788c9e" stroke-width="1.5" d="m58 405 4-14 79-4 6 14zm97-4 6-14 82-4 5 13zm102-6 5-13 82-4 5 13zm101-5 5-13 68-4 5 14zm86-4 5-14 67-4 4 14z"/>
+    <path fill="none" stroke="#aaa89f" stroke-width="1.5" d="m366 375 67-14 132-3m-146 29 71-2 75 4m-137 12 80 14 57 2"/>
+    <text x="579" y="362" font-size="15">Beveled 3D paving blocks</text>
+    <text x="579" y="394" font-size="15">Light joint bed and view-only relief</text>
+    <text x="579" y="424" font-size="15">Original road retained for walking</text>
+    <text x="49" y="471" fill="#b4c3d3" font-size="15">18.0 × 3.99 model m · 890 pieces · 4 draw groups · no photo textures</text>
+  </g>
+</svg>
