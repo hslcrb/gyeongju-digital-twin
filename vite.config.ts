@@ -136,6 +136,7 @@ function detail(ids: string[], asset: string, priority: number, note: string, fr
 detail(['hwangridan','central-blocks','taejong-axis'], 'city-detail.glb', 0,
   '도심 확대 · 공개 지도 윤곽 · 건물 높이와 재질은 근사');
 detail(['gampo'], 'gampo.glb', 1, '감포항 확대 · 공개 지도 해안·방파제 · 시설은 근사');
+detail(['bomun'],'bomun-water.glb',2,'보문호 · 공개 지도 호안 안에 재삼각화한 담수 수면 · 수심은 시각적 근사');
 if(geunhwaGrade.ready)detail([],'geunhwa-continuous-grade.glb',6,'근화여중 연속 지형 · 동북 도로 원본 검증');
 for(const place of expressPlaces)detail([place.id],place.asset,6,place.detail,place.id.endsWith('toll'),place.frameDirection);
 detail(['silla-great-bell'],'silla-great-bell-city.glb',5,
