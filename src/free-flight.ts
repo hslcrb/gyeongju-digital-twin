@@ -1,6 +1,6 @@
 import {Vector3,type PerspectiveCamera} from 'three';
 import {sweepFlight,type createFlightTerrain} from './flight-terrain';
-import type {createFlightSolids} from './flight-solids';
+import {flightCameraNear,type createFlightSolids} from './flight-solids';
 const motion=new Set(['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','KeyC','Space','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
 const editable=(event:KeyboardEvent)=>event.target instanceof HTMLElement&&(/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)||event.target.isContentEditable);
 const left=(e:PointerEvent)=>e.pointerType==='touch'||e.button===0;
@@ -58,6 +58,10 @@ export function createFreeFlight({camera,canvas,map,button,hint,terrain,solids,d
     look();display(floor);draw();
     if(down.size)wake();else previous=0;
   }
+  function fitProjection(){
+    if(enabled)camera.near=flightCameraNear(camera.fov,camera.aspect,camera.zoom);
+    camera.updateProjectionMatrix();
+  }
   function set(next:boolean){
     if(next===enabled||next&&(locked||!terrain.ready))return;
     resetInput();
@@ -70,8 +74,7 @@ export function createFreeFlight({camera,canvas,map,button,hint,terrain,solids,d
       yaw=Math.atan2(heading.x,heading.z);
       pitch=Math.asin(Math.max(-.995,Math.min(.995,heading.y)));
       orbit(false);
-      camera.near=.00035;
-      camera.updateProjectionMatrix();
+      fitProjection();
       const floor=sweepFlight(camera.position,0,0,0,terrain.height,options);
       look();display(floor);canvas.focus({preventScroll:true});
     }else{
@@ -114,6 +117,7 @@ export function createFreeFlight({camera,canvas,map,button,hint,terrain,solids,d
   return {
     get active(){return enabled;},
     exit:()=>set(false),
+    fitProjection,
     sync(){
       button.disabled=locked||!terrain.ready;
       if(enabled)wake();

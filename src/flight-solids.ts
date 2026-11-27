@@ -6,17 +6,27 @@ const key=(x:number,z:number)=>x+':'+z;
 // 60 cm camera radius in displayed-world units, in addition to the terrain
 // clearance. No fat building bounding box or walls extending through the sky.
 export const flightBodyRadius=.00060;
+/** Include all four near-plane corners inside the swept sphere. */
+export function flightCameraNear(fov:number,aspect:number,zoom=1){
+  const vertical=Math.tan(fov*Math.PI/360)/Math.max(zoom,1e-3);
+  return Math.min(.00035,.97*flightBodyRadius/Math.hypot(1,vertical,vertical*aspect));
+}
 const structure=/(?:^shop_|wall|roof|building|facade|external|exterior|station|hall|pavilion|gate(?:house)?|pagoda|tower|deck|bridge|canopy|column|door|window|parapet|solid|masonry|pylon|plinth|boundarystones|벽|지붕|외벽|건물|목가구|기단|석축|방파제|교량|데크|누각|등대|석탑|첨성대|종각|승강장|역사)/i;
 const nonSolid=/(?:Copernicus|^(?:terrain|street|sea(?:_|$)|동해|수역|road[_-]?(?!(?:bridge|deck))|rail|motorway|residential|primary|secondary|tertiary|unclassified|service|footway|living_street)|_DSM|Terrain|^mapped-(?:green|trees|tomb-relief)|^garden|gravel|asphalt|pavers|paving|lawn|foliage|billboard|water|sand|beach|shadow|glasshighlight|glyph|GlassBackground|^sign|^label|Cable|TreeTrunk|Tree_)/i;
+// Exact opaque mesh families in shipped assets whose modeling names omit a
+// generic wall/roof label. Never classify a whole site, scenery or ground.
+const provenShell=/^(?:02_Enclosure_(?:CreamShadow|BrickWarm)|04_BrickPiers_Brick(?:Warm|Dark|Light)|05_WestBrickWing_(?:BrickWarm|Mortar)|06_ClockBay_(?:BrickWarm|Mortar)|07_TurquoiseBay_(?:CreamShadow|WarmIvory|GlassDeep|GlassTeal)|Museum_(?:Historic_recessed_(?:upper|lower)_body|Historic_stone_colonnade|Art_stone_upper_volume|Special_low_volume|Wolji_dark_brick_body)|Hwarang_StoneCourse_DressedBlocks|Nokgok_(?:steel_main_55m_2|PSC_outer_[0-4]|pier_stem|pier_cap))$/;
 export function isFlightSolid(node:Object3D){
   // These repeat over real raised structures and must not be discarded as
   // generic paving simply because their source material is asphalt.
   if(/^DongToll_Fixture_\d+$/.test(node.name))return true;
   if(/^(?:DeckEdge_Bridge_|Expressway_Bridge_|OSM_교량_데크_메시)/.test(node.name))return true;
+  if(provenShell.test(node.name))return true;
   if(nonSolid.test(node.name))return false;
   if(structure.test(node.name))return true;
   // Named grouped architectural assemblies have generated primitive names.
   for(let p=node.parent,depth=0;p&&p.parent&&depth<2;p=p.parent,depth++){
+    if(provenShell.test(p.name))return true;
     if(nonSolid.test(p.name))break;
     if(structure.test(p.name))return true;
   }
