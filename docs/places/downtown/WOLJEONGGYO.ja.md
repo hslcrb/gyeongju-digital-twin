@@ -18,7 +18,7 @@
 ```sh
 blender -b -t 8 --factory-startup --python-exit-code 1 --python scripts/woljeonggyo.py -- out-woljeonggyo --render
 npx --no-install gltfpack -i out-woljeonggyo/woljeonggyo-raw.glb -o assets/woljeonggyo.glb -cc -vpf -vn 12 -kn -km
-node --test tests/woljeonggyo-exterior.test.mjs
+node --test tests/woljeonggyo-exterior.test.mts
 ```
 
 ![南川の対岸から見た復元月精橋の外観のBlenderレンダー](../../renders/woljeonggyo-exterior.jpg)

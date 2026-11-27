@@ -21,4 +21,4 @@ Verification: 169,616-byte GLB, 47 editable meshes, 14,443 triangles. The base s
 
 [Front Cycles view](../../renders/songhwa-library-facade.jpg) · [Curved shell Cycles view](../../renders/songhwa-library-curve.jpg) · [Editable Blender](../../../models/songhwa-library-exterior-city.blend)
 
-Run `node tests/verify-songhwa.mjs` and `node tests/verify-songhwa-forest.mjs` to recheck bases, material boundaries, surrounding roads, and existing tree samples.
+Run `node tests/verify-songhwa.mjs` and `node tests/verify-songhwa-forest.mts` to recheck bases, material boundaries, surrounding roads, and existing tree samples.

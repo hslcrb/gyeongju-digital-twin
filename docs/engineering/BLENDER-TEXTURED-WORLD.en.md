@@ -14,6 +14,6 @@ To inspect selected models, specify file names after the directory, for example 
 
 Near-field flowers and distant silhouettes in the eastern historic park share the same roots. The web swaps them by distance. In the editable Blender city, the viewport and render visibility of the far flowers are disabled to avoid showing both layers at first. The farther data remains available for editing.
 
-`node --test tests/world-unpack.test.mjs` checks that every buffer, the document’s material and instancing data, and the embedded image from the real Gyerim GLB remain identical. Assembling the editable city is distinct from the [single-file procedure](NIGHT-BLENDER-MASTER.ko.md) that combines the original night authoring scenes without alteration.
+`node --test tests/world-unpack.test.mts` checks that every buffer, the document’s material and instancing data, and the embedded image from the real Gyerim GLB remain identical. Assembling the editable city is distinct from the [single-file procedure](NIGHT-BLENDER-MASTER.ko.md) that combines the original night authoring scenes without alteration.
 
 In Blender 4.3.2 we assembled, saved and reopened four selected layers: regional, urban, Gyerim and the eastern historic park. Gyerim’s embedded 512 × 384 leaf image remained intact. The 10,554 far flower placements and their eight source meshes did not render an extra copy. This was not a performance measurement of the entire production asset set.

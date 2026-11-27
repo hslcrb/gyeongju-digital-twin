@@ -1,13 +1,22 @@
+import type {ProxyFaceSpec} from '../src/proxy-triangles.ts';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {deepEqual,equal,ok,rejects} from 'node:assert/strict';
 import {decodeEditableGlb} from '../scripts/world-editable-glb.mts';
 import {deriveGyochonCurrentProxy} from '../scripts/derive-gyochon-proxy-triangles.ts';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-const read=asset=>readFile(new URL('../assets/'+asset+'.glb',import.meta.url));
-const json=b=>JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));
-const bin=b=>b.subarray(28+b.readUInt32LE(12));
-function view(binary,o){return binary.subarray(o.byteOffset??0,(o.byteOffset??0)+o.byteLength);}
+const read=(asset: string)=>readFile(new URL('../assets/'+asset+'.glb',import.meta.url));
+type Segment={byteOffset?:number;byteLength:number};
+type ProofDocument={
+ images:unknown[]; nodes:{name?:string;mesh:number}[]; materials:unknown[]; buffers:unknown[];
+ meshes:{primitives:{indices:number}[]}[];
+ accessors:{bufferView:number;count:number;componentType:number;byteOffset?:number}[];
+ bufferViews:(Segment & {byteOffset:number;buffer:number;extensions?:{EXT_meshopt_compression?:Segment & {count:number;byteStride:number;mode:string;filter:string}}})[];
+ extensionsUsed:string[];extensionsRequired?:string[];extras:Record<string,unknown>;
+};
+const json=(b:Buffer)=>JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12))) as ProofDocument;
+const bin=(b:Buffer)=>b.subarray(28+b.readUInt32LE(12));
+function view(binary:Buffer,o:Segment){return binary.subarray(o.byteOffset??0,(o.byteOffset??0)+o.byteLength);}
 test('native imports keep actual embedded pixels, instance transforms and every expanded mesh buffer',async()=>{
  const original=await read('gyerim-woodland'),decoded=await decodeEditableGlb(original);
  const j=json(original),d=json(decoded),binIn=bin(original),binOut=bin(decoded);
@@ -41,8 +50,9 @@ test('the Blender preparation applies only the 82 verified Gyochon faces while t
  const v=await applyEditableFaceExclusion(base,g);
  const a=json(u),b=json(v);
  equal(b.extras.gyochonExcludedFaceCount,82);
- const index=(doc,data,n)=>{
-   const node=doc.nodes.find(x=>x.name?.replaceAll('/','')===n),acc=doc.accessors[doc.meshes[node.mesh].primitives[0].indices];
+ const index=(doc:ProofDocument,data:Buffer,n:string)=>{
+   const node=doc.nodes.find(x=>x.name?.replaceAll('/','')===n);ok(node,n);
+   const acc=doc.accessors[doc.meshes[node.mesh].primitives[0].indices];
    const view=doc.bufferViews[acc.bufferView],idx=acc.componentType===5125?4:2,at=(view.byteOffset??0)+(acc.byteOffset??0);
    return Array.from({length:acc.count},(_,i)=>data.readUIntLE(at+i*idx,idx));
  };
@@ -148,10 +158,10 @@ test('the two Hwangnam Bread front wings add only their 20 faces to the previous
  ]);
  const names=['gyochon-choi-exterior','gyeongju-bus-terminals-exterior','gyeongju-eupseong-exterior','sorabol-cultural-hall-exterior',
    'hyanggyo-daeseongjeon-exterior','gyeongju-lifelong-family-exterior-city','hwangnam-bread-main-exterior'];
- const specs=await Promise.all([deriveGyochonCurrentProxy(data),deriveBusCurrentProxy(data),deriveEupseongCurrentProxy(data)]);
- const fns=['deriveSorabolCurrentProxy','deriveHyanggyoCurrentProxy','deriveLifelongCurrentProxy','deriveHwangnamBreadCurrentProxy'];
- for(const [i,mod] of extra.entries()){
-   const checked=await mod[fns[i]](data,specs);ok(checked,names[i+3]);specs.push(checked);
+ const specs:ProxyFaceSpec[]=await Promise.all([deriveGyochonCurrentProxy(data),deriveBusCurrentProxy(data),deriveEupseongCurrentProxy(data)]);
+ const fns=[extra[0].deriveSorabolCurrentProxy,extra[1].deriveHyanggyoCurrentProxy,extra[2].deriveLifelongCurrentProxy,extra[3].deriveHwangnamBreadCurrentProxy];
+ for(const [i,derive] of fns.entries()){
+   const checked=await derive(data,specs);ok(checked,names[i+3]);specs.push(checked);
  }
  const proof=uniteEditableFaceSpecs(Object.fromEntries(names.map((m,i)=>[m,specs[i]])));
  equal(Object.values(proof.spec.trianglesByMesh).flat().length,231);

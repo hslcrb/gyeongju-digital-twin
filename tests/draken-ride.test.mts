@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {loadSource} from './load-source.mjs';
-const {createCircuit,createRideClock,COUNTDOWN_MS}=await loadSource('../src/draken-ride.ts');
+import {loadSource} from './load-source.mts';
+const {createCircuit,createRideClock,COUNTDOWN_MS}=await loadSource<typeof import("../src/draken-ride.ts")>("../src/draken-ride.ts");
 const circuit={version:1,closed:true,stationIndex:1,points:[[0,0,0],[.03,0,0],[.03,.003,.04],[0,0,.04]]};
 test('closed track starts at the named station and samples the seam in both directions',()=>{
   const route=createCircuit(circuit);

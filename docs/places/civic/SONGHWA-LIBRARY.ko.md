@@ -19,4 +19,4 @@
 
 [정면 Cycles](../../renders/songhwa-library-facade.jpg) · [껍질 곡면 Cycles](../../renders/songhwa-library-curve.jpg) · [편집용 Blender](../../../models/songhwa-library-exterior-city.blend)
 
-`node tests/verify-songhwa.mjs`와 `node tests/verify-songhwa-forest.mjs`로 물체의 기단과 재질 경계·주변 도로·기존 나무 표본을 다시 검사할 수 있다.
+`node tests/verify-songhwa.mjs`와 `node tests/verify-songhwa-forest.mts`로 물체의 기단과 재질 경계·주변 도로·기존 나무 표본을 다시 검사할 수 있다.

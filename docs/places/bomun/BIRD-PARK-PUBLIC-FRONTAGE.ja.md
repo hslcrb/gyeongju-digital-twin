@@ -56,6 +56,6 @@
     blender -b --python scripts/build-birdpark.py -- /tmp/birdpark-context.json out/birdpark --mesh-only
     node_modules/.bin/gltfpack -i out/birdpark/gyeongju-birdpark-exterior-raw.glb -o assets/gyeongju-birdpark-exterior-city.glb -c -kn -km -ke -vpf -vp 20
     blender -b --python scripts/verify-birdpark.blender.py -- out/birdpark/gyeongju-birdpark-exterior-city.blend
-    BIRDPARK_REQUIRE_PHYSICAL=1 node --test tests/birdpark-exterior.test.mjs tests/birdpark-public-frontage.test.mjs
+    BIRDPARK_REQUIRE_PHYSICAL=1 node --test tests/birdpark-exterior.test.mts tests/birdpark-public-frontage.test.mjs
 
 同一カメラの比較には、基準コミット7ffe391のスクリプトによるメートル単位のレンダー原稿と新原稿を render-birdpark-matched.py に渡します。都市座標の Blender 原稿と、比較カメラを含むメートル単位のファイルは別です。参照の元写真はプロジェクトに含めません。

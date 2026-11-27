@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Box3, Vector3 } from 'three';
+import {Mesh, Box3, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
@@ -13,7 +13,7 @@ test('the original Korail rolling stock exports two pose roots and four solid na
   assert.equal(json.images, undefined, 'body badges must not be textures');
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
     .parseAsync(Uint8Array.from(data).buffer, '');
-  for (const [id, low, high] of [['DrakenLocomotive', 19.7, 20], ['DrakenCoach', 23.4, 23.8]]) {
+  for (const [id, low, high] of [['DrakenLocomotive', 19.7, 20], ['DrakenCoach', 23.4, 23.8]] as const) {
     const vehicle = gltf.scene.getObjectByName(id);
     assert.ok(vehicle?.isObject3D, id);
     assert.deepEqual(vehicle.position.toArray(), [0, 0, 0]);
@@ -22,9 +22,9 @@ test('the original Korail rolling stock exports two pose roots and four solid na
     assert.ok(size.z >= low && size.z <= high, 'length remains in original source metres');
     assert.ok(box.min.y > .19 && box.min.y < .21);
     assert.ok(box.min.x < -1.4 && box.max.x > 1.4);
-    const signs = [];
+    const signs: number[] = [];
     vehicle.traverse(node => {
-      if (!node.isMesh || !node.name.startsWith('KorailNavyBadge')) return;
+      if (!(node instanceof Mesh) || !node.name.startsWith('KorailNavyBadge')) return;
       const m = node.material;
       assert.equal(m.color.getHexString(), '102849');
       assert.equal(m.map, null);

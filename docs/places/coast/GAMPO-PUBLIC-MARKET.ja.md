@@ -21,4 +21,4 @@
 
 ![外皮と屋根、2枚目のCyclesレンダー](../../renders/gampo-public-market-roof.jpg)
 
-現在のビューアーは配信用の甘浦詳細DSMを読み込んだとき、市場を同じ場所に合成する。再現時は`node scripts/sample-gampo-public-market.ts out/gampo-market-terrain.json`で実際の地表を確認し、`scripts/build-gampo-public-market.py`への入力にする。`node --test tests/gampo-public-market.test.mjs`で、現地の標高ではなく実際のGLB地表と舗装面との非接触をあらためて確認する。
+現在のビューアーは配信用の甘浦詳細DSMを読み込んだとき、市場を同じ場所に合成する。再現時は`node scripts/sample-gampo-public-market.ts out/gampo-market-terrain.json`で実際の地表を確認し、`scripts/build-gampo-public-market.py`への入力にする。`node --test tests/gampo-public-market.test.mts`で、現地の標高ではなく実際のGLB地表と舗装面との非接触をあらためて確認する。

@@ -38,7 +38,7 @@
 ```sh
 blender -b --python-exit-code 1 --python scripts/build-premium-dance-building.py -- /tmp/premium-dance --render
 npx --no-install gltfpack -i /tmp/premium-dance/premium-dance-building.raw.glb -o /tmp/premium-dance/premium-dance-building.glb -cc -kn -ke -vpf -vn 12
-node --test tests/premium-dance-building.test.mjs
+node --test tests/premium-dance-building.test.mts
 ```
 
 旧版東面も比較する場合は生成スクリプトに `--before /path/to/prior/premium-dance-building.blend` を追加する。5シーン版の学院だけを替える場合は既存ファイルを先に開き、新しい学院ファイルと別の出力先を指定する。

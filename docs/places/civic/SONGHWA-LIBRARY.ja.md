@@ -21,4 +21,4 @@
 
 [正面のCycles](../../renders/songhwa-library-facade.jpg) · [曲面外殻のCycles](../../renders/songhwa-library-curve.jpg) · [編集用Blender](../../../models/songhwa-library-exterior-city.blend)
 
-`node tests/verify-songhwa.mjs`と`node tests/verify-songhwa-forest.mjs`で、基壇・材質境界・周辺道路・既存樹木のサンプルを再検証できる。
+`node tests/verify-songhwa.mjs`と`node tests/verify-songhwa-forest.mts`で、基壇・材質境界・周辺道路・既存樹木のサンプルを再検証できる。

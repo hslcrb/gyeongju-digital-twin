@@ -20,7 +20,7 @@
     node scripts/inspect-gampo-office.ts
     blender -b --python-exit-code 1 --python scripts/build-gampo-office.py -- out/gampo-office --render
     node_modules/.bin/gltfpack -i out/gampo-office/gampo-office.glb -o assets/gampo-office.glb -cc -vp 16 -vn 10 -km
-    node --test tests/gampo-office.test.mjs
+    node --test tests/gampo-office.test.mts
     npm run build
     CHROMIUM=/path/to/chromium node tests/browser-gampo-office.ts
     CHECK_PROXY_FALLBACK=1 CHROMIUM=/path/to/chromium node tests/browser-gampo-office.ts

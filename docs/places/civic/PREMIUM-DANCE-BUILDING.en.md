@@ -38,7 +38,7 @@ The existing OSM footprint and the academy's confirmed second-floor location at 
 ```sh
 blender -b --python-exit-code 1 --python scripts/build-premium-dance-building.py -- /tmp/premium-dance --render
 npx --no-install gltfpack -i /tmp/premium-dance/premium-dance-building.raw.glb -o /tmp/premium-dance/premium-dance-building.glb -cc -kn -ke -vpf -vn 12
-node --test tests/premium-dance-building.test.mjs
+node --test tests/premium-dance-building.test.mts
 ```
 
 To render the previous east façade too, add `--before /path/to/prior/premium-dance-building.blend`. To replace just the academy in the five-scene file, open the old file first and give it the new academy file and a separate output path.

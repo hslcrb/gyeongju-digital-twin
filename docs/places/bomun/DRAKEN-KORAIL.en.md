@@ -31,7 +31,7 @@ npx --no-install gltfpack -i out/draken/draken-mugunghwaho-raw.glb \
   -o assets/draken-mugunghwaho.glb -cc -vpf -vn 12 -kn -km
 blender -b -t 4 --python-exit-code 1 --python scripts/render-draken-train.py -- \
   --stock out/draken/draken-mugunghwaho.blend --out docs/renders/draken-korail-train.jpg
-node --test tests/draken-train-asset.test.mjs
+node --test tests/draken-train-asset.test.mts
 ```
 
 We reopened the actual distribution GLB using the same Three.js Meshopt decoder as the browser. We checked both vehicle roots were at the origin, original meter dimensions, one logo mesh per side of each vehicle, and the exact opaque navy material. The Blender render below uses the same stock and logo meshes. Rails and studio lights are for placement review only and are not in the GLB.

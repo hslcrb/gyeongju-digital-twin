@@ -21,4 +21,4 @@ We distinguished **Gampo Public Market** at 115 Gampo-ro, Gampo-eup, Gyeongju fr
 
 ![Envelope and roof, second Cycles render](../../renders/gampo-public-market-roof.jpg)
 
-The current viewer joins the market at the same location once the deployed Gampo detail DSM is loaded. To reproduce, inspect actual ground with `node scripts/sample-gampo-public-market.ts out/gampo-market-terrain.json` and use that output as input to `scripts/build-gampo-public-market.py`. Run `node --test tests/gampo-public-market.test.mjs` to recheck against the actual GLB ground rather than surveyed elevations, including noncontact with the pavement surfaces.
+The current viewer joins the market at the same location once the deployed Gampo detail DSM is loaded. To reproduce, inspect actual ground with `node scripts/sample-gampo-public-market.ts out/gampo-market-terrain.json` and use that output as input to `scripts/build-gampo-public-market.py`. Run `node --test tests/gampo-public-market.test.mts` to recheck against the actual GLB ground rather than surveyed elevations, including noncontact with the pavement surfaces.

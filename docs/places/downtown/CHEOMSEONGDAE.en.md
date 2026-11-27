@@ -21,7 +21,7 @@ Run from the repository root. The build used Blender 4.3.2 and the repository-pi
 ```sh
 blender -b --factory-startup -t 4 --python-exit-code 1 --python scripts/cheomseongdae.py -- .
 npx --no-install gltfpack -i assets/cheomseongdae.raw.glb -o assets/cheomseongdae.glb -cc -vpf -vn 12 -km
-node --test tests/cheomseongdae-exterior.test.mjs
+node --test tests/cheomseongdae-exterior.test.mts
 ```
 
 We decoded the GLB with Three.js GLTFLoader and MeshoptDecoder and checked file size, position, and the dimensions of the platform and the complete structure. A ray through the middle of the square opening should pass the first surface and hit the back wall; a ray beside it should hit the front stones first. That asset check is separate from regional viewer integration or production deployment.
