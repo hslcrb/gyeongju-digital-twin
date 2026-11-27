@@ -52,6 +52,7 @@ import {dateInKorea,koreanMinutes,naturalFrame,startOfKoreanDay,sunsetInGyeongju
 import {dressStreetfront,setStreetDampness} from './street-material';
 import {chooseWeatherPreset,sampleForecast,readForecast} from './street-weather';
 import {nightWeatherOptics} from './night-weather-optics';
+import {createNightExteriors} from './night-exteriors';
 import {createDrakenScene} from './draken-scene';
 import type {CircuitSource} from './draken-ride';
 import {applyWorldComposition,bomunPavilion,nawonClearing,muyeolSteleClearing,createContinuousWorld,detailCameraNear,makeTerrainJoin,presentationFor,type WorldLayer,type Rect} from './continuous-world';
@@ -132,6 +133,7 @@ scene.fog=skyFog;
 const cityRoot=new Group();
 cityRoot.name='Gyeongju continuous coordinate scene';
 scene.add(cityRoot);
+const exteriorNight=createNightExteriors();
 const updateCentralMarketLighting=createCentralMarketLighting(cityRoot);
 const ambient=new AmbientLight(0xecf3ff,1.55);
 scene.add(ambient);
@@ -364,6 +366,7 @@ function setIllumination(){
   canvas.dataset.nightStarTransmission=optics.starTransmission.toFixed(3);
   canvas.dataset.skyPreset=preset.variant.id;
   const cover=weather?weather.cover/100:preset.variant.cloud;
+  canvas.dataset.nightExteriorWeight=exteriorNight.update(degree,cover).toFixed(3);
   eastSea.light((astro.day+.15*astro.afterglow)*(1-cover*.32));
   skyFog.color.set(night?0x152337:preset.family==='golden'?0xb49c87:0xa3aeb8);
   const presetHaze=preset.family==='fog'?.6+preset.variant.haze:
@@ -697,6 +700,7 @@ const world=createContinuousWorld(cityRoot,
       // Walls and roofs use exact visible layer triangles, never building-height columns.
       if(flightSolids.add(model))flight.sync();
       batchStaticWorldMeshRepeats(spec.asset,model);
+      for(const name of shading)exteriorNight.install(name,mounted.get(name)!);
       if(plantedRoadTiles.includes(spec.asset))syncRoadPlanting();
     }else{
       if(spec.asset==='wonseong-tomb.glb'){
@@ -900,6 +904,7 @@ async function openModel(){
     mounted.set('gyeongju.glb',regionalModel);
     applyWorldComposition(mounted,__SHOP_CUTS__);
     eastSea.install(regionalModel);
+    exteriorNight.install('gyeongju.glb',regionalModel);
     flightTerrain.add(regionalModel);
     flightSolids.add(regionalModel);
     flight.sync();
