@@ -1,0 +1,25 @@
+name: 성능 측정 · Performance report
+description: 접속 시간, LCP, 프레임이나 조작 지연을 제보합니다 / Report load time or frame cadence
+title: "[성능] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        이슈와 측정값은 공개됩니다. 공유 토큰, 이메일, 성명, 사적인 URL은 넣지 마세요.
+        The report is public. Do not add share tokens, email, names, or private URLs.
+  - type: textarea
+    id: measurement
+    attributes:
+      label: 측정값 / Measurements
+      description: 시작부터 첫 응답(TTFB), 화면 표시(LCP), 3D FPS 등을 적어 주세요. Values below are examples, not targets.
+      placeholder: |
+        예: TTFB 280 ms / LCP 1,880 ms / 첫 지역 씬 2,600 ms / 3D 41.8 FPS
+        Example: desktop Chrome, 1920 × 1080, DPR 1; second visit; 5 s pan
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 상황과 재현 방법 / Context and steps
+      description: 기기·브라우저, 장소, 로드 상태(첫 방문/재방문), 측정 중 한 동작을 적어 주세요.
+      placeholder: 예) 경주시 전역 기본 보기 → 카메라를 5초간 드래그. 첫 접속이 늦고 회전 중 잠깐 멈추는 느낌이었습니다.
+    validations:
+      required: true
