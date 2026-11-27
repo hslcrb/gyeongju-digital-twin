@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {Group,Box3,Vector3,BoxGeometry,PlaneGeometry,Mesh,MeshBasicMaterial,Matrix4,InstancedMesh} from 'three';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {loadSource} from './load-source.mts';
+const {createForestClearance,diskTouchesTriangle}=await loadSource<typeof import('../src/forest-clearance.ts')>('../src/forest-clearance.ts');
+import {createForestInstanceBatches} from '../src/forest-instance-batches.ts';
+test('triangle disk contact uses real geometry, including projected vertical edges',()=>{
+ assert.equal(diskTouchesTriangle(.004,.005,.001,0,0,0,.01,0,.01),false);
+ assert.equal(diskTouchesTriangle(.0008,.005,.001,0,0,0,.01,0,.01),true);
+ assert.equal(diskTouchesTriangle(.006,.006,.0005,0,0,.01,0,0,.01),false);
+ assert.equal(diskTouchesTriangle(.003,.004,.0005,0,0,.01,0,0,.01),true);
+});
+test('protects real wall, roof and translated instance; ignores terrain, cuts and hidden proxies',()=>{
+ const root=new Group();const mask=createForestClearance();const material=new MeshBasicMaterial();
+ const roof=new Mesh(new PlaneGeometry(.02,.02),material);roof.name='roof';roof.rotation.x=-Math.PI/2;roof.position.y=.013;root.add(roof);
+ const wall=new Mesh(new BoxGeometry(.001,.009,.02),new MeshBasicMaterial());wall.name='building_wall';wall.position.set(.014,.005,0);root.add(wall);
+ const ground=new Mesh(new PlaneGeometry(.2,.2),new MeshBasicMaterial());ground.name='Copernicus DSM';ground.rotation.x=-Math.PI/2;ground.position.y=.002;root.add(ground);
+ const other=new InstancedMesh(new BoxGeometry(.008,.01,.008),new MeshBasicMaterial(),2);other.name='WorldDrawBatch:wall:0';
+ other.position.y=.006;other.setMatrixAt(0,new Matrix4().makeTranslation(.067,0,-.064));other.setMatrixAt(1,new Matrix4().makeTranslation(-.04,0,.04));root.add(other);
+ const dirty=new Box3();assert.equal(mask.add(root,dirty),true);
+ assert.ok(dirty.containsPoint(new Vector3(.067,.006,-.064)));
+ assert.ok(dirty.max.x<.08);
+ assert.equal(mask.add(root),false);
+ assert.equal(mask.blocked(0,0,0,.02,.002),true);
+ assert.equal(mask.blocked(0,0,0,.008,.002),false);
+ assert.equal(mask.blocked(.019,0,0,.008,.005),true);
+ assert.equal(mask.blocked(.025,0,0,.008,.002),false);
+ assert.equal(mask.blocked(.071,-.064,0,.012,.002),true);
+ roof.material=material.clone();roof.material.userData.cityCutWindows=[[-.01,-.01,.01,.01]];assert.equal(mask.blocked(0,0,0,.02,.002),false);
+ wall.visible=false;assert.equal(mask.blocked(.019,0,0,.008,.005),false);
+});
+test('pooled matrix buffers reused across camera traversal; only larger populations reallocate',()=>{
+ const pool=createForestInstanceBatches(),g=new Group(),box=new BoxGeometry(),m=new MeshBasicMaterial();
+ const a=pool.get('far:oak',g,box,m,15);a.setMatrixAt(14,new Matrix4().makeTranslation(99,0,0));pool.commit(a);
+ pool.hide(g);assert.equal(a.visible,false);
+ const b=pool.get('far:oak',g,box,m,4);assert.equal(a,b);pool.commit(b);assert.equal(b.instanceMatrix.updateRanges[0].count,64);
+ const c=pool.get('far:oak',g,box,m,18);assert.notEqual(c,a);assert.deepEqual(pool.stats,{allocated:2,resized:1});assert.equal(g.children.length,1);
+});
+test('actual compressed Wolji pavilion roof reserves its rendered space',async()=>{
+ const b=await readFile(new URL('../assets/donggung-wolji.glb',import.meta.url));
+ const {scene}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
+ const roof=scene.getObjectByName('Wolji_Middle_HippedRoof');
+ assert.ok(roof instanceof Mesh);
+ const bbox=new Box3().setFromObject(roof),c=bbox.getCenter(new Vector3());
+ const mask=createForestClearance();assert.equal(mask.add(scene),true);
+ assert.equal(mask.blocked(c.x,c.z,bbox.min.y-.002,.019,.001),true);
+ assert.equal(mask.blocked(c.x,c.z,bbox.max.y+.004,.005,.001),false);
+});

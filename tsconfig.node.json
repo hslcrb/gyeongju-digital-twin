@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "erasableSyntaxOnly": true
+  },
+  "include": [
+    "tests/**/*.mts", "tests/**/*.cts", "tests/**/*.d.ts",
+    "scripts/**/*.mts", "scripts/**/*.cts"
+  ]
+}
