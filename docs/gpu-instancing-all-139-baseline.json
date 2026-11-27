@@ -1,0 +1,2814 @@
+{
+  "scanned": 139,
+  "totals": {
+    "meshNodes": 6383,
+    "templatePrimitives": 7527,
+    "existingInstances": 875,
+    "existingInstanceCopies": 42102,
+    "sharedGroups": 76,
+    "sharedNodes": 319
+  },
+  "uninspected": [],
+  "inventory": [
+    {
+      "name": "angang-office.glb",
+      "gitBlob": "f58ec36f6c86bbe8db134a62c08ac10dcdc36efe",
+      "sha256": "08dcde6eac4a7e0af51b240ff86823d6b78d7a3427652f2d48ed6baee72e08dd",
+      "meshNodes": 1,
+      "templatePrimitives": 14,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "bomun-donggungwon-exterior.glb",
+      "gitBlob": "cacadc67526f5db19d4a7751707ad482c55cdf2f",
+      "sha256": "3c67b71c95029601a133a3e152edcee3ccec8f58f833813e78d835b2c98032b3",
+      "meshNodes": 32,
+      "templatePrimitives": 32,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 32,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "bomun-mulneoul.glb",
+      "gitBlob": "8c33c94d4a9b4d01b94d7bb395a7e3b6fb205ff8",
+      "sha256": "96e602b3903b3e92138cb6ffd7820cac89da239983cbc9d0b39138242f6f9dad",
+      "meshNodes": 9,
+      "templatePrimitives": 19,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 9,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "bomun-north-shore.glb",
+      "gitBlob": "a606c70de7b8689dc518a194a77723f3b7f8ee03",
+      "sha256": "9286adf2d0704e0384753bd64125e14717ebe8a84c9e3067ba57cd49dfdbf274",
+      "meshNodes": 1,
+      "templatePrimitives": 1,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "bomun-north-verge.glb",
+      "gitBlob": "34ade7ac51d2148ac09631474b657779f90a5436",
+      "sha256": "650138d74b9225d144a1a449a7948b2010ab53b1fad27b1f6521083de131fbac",
+      "meshNodes": 14,
+      "templatePrimitives": 14,
+      "existingInstances": 6,
+      "existingInstanceCopies": 24,
+      "animations": 0,
+      "distinctMeshDefs": 8,
+      "sharedGroups": 1,
+      "sharedNodes": 2,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 4,
+          "names": [
+            "GardenFarPrototype_pine_0",
+            "BomunNorthCanopyFar_single_0_12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bomun-pavilion-exterior.glb",
+      "gitBlob": "89a0b0044b6dbaf223efcc683446e283fce61a3e",
+      "sha256": "02013ed11a18fdb88c4ddea38ae6d83eeb71a43ffa3b562f83472095987f8124",
+      "meshNodes": 70,
+      "templatePrimitives": 122,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 70,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "bomun-stage-exterior.glb",
+      "gitBlob": "db48aa5646314fe375f6f67357ea4f118f8aef80",
+      "sha256": "adcf26dd2628764ce4d9caa38b08a7f1fd5d1d14b0373f06b18c87b1bb7911de",
+      "meshNodes": 12,
+      "templatePrimitives": 31,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 12,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "bomun-woodland.glb",
+      "gitBlob": "cd698916bea02ab020b509e3739cbf0752ef2ac1",
+      "sha256": "85ae91d9fca9927cbd80648a78caa189e2d132f638a7a1f31c32cfdea0bc3457",
+      "meshNodes": 35,
+      "templatePrimitives": 35,
+      "existingInstances": 12,
+      "existingInstanceCopies": 24,
+      "animations": 0,
+      "distinctMeshDefs": 5,
+      "sharedGroups": 4,
+      "sharedNodes": 22,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 1,
+          "names": [
+            "GardenFarPrototype_pine_0",
+            "BomunWoodlandPineFar_single_0_0",
+            "BomunWoodlandPineFar_single_0_9",
+            "BomunWoodlandPineFar_single_0_11",
+            "BomunWoodlandPineFar_single_0_17"
+          ]
+        },
+        {
+          "mesh": 2,
+          "names": [
+            "GardenFarPrototype_pine_1",
+            "BomunWoodlandPineFar_single_1_1",
+            "BomunWoodlandPineFar_single_1_8",
+            "BomunWoodlandPineFar_single_1_10",
+            "BomunWoodlandPineFar_single_1_13",
+            "BomunWoodlandPineFar_single_1_20",
+            "BomunWoodlandPineFar_single_1_21"
+          ]
+        },
+        {
+          "mesh": 3,
+          "names": [
+            "BomunWoodlandPineNear_single_0_0",
+            "BomunWoodlandPineNear_single_0_9",
+            "BomunWoodlandPineNear_single_0_11",
+            "BomunWoodlandPineNear_single_0_17"
+          ]
+        },
+        {
+          "mesh": 4,
+          "names": [
+            "BomunWoodlandPineNear_single_1_1",
+            "BomunWoodlandPineNear_single_1_8",
+            "BomunWoodlandPineNear_single_1_10",
+            "BomunWoodlandPineNear_single_1_13",
+            "BomunWoodlandPineNear_single_1_20",
+            "BomunWoodlandPineNear_single_1_21"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bonggil-landward-sandscape.glb",
+      "gitBlob": "7343e1151567dcac2a0e39b14762644ee3673e21",
+      "sha256": "673ced8b21a6bb047e0309377275a07473962bca5933e48f2749f6d23e173e2c",
+      "meshNodes": 4,
+      "templatePrimitives": 4,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 4,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "bonghwangdae-exterior.glb",
+      "gitBlob": "e070dd2cc14d8151ee9ff44d0ba72e56e0a27f01",
+      "sha256": "23ab3b08e5dbe091e0b7228da830d8929d98346cd2a35c4b770cdc0ede402cee",
+      "meshNodes": 12,
+      "templatePrimitives": 13,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 12,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "bukcheon-flower-verge.glb",
+      "gitBlob": "2588ee34a9e17dc69356462d59562be13e9bcf3b",
+      "sha256": "6db88064ea2339c901d6d0b44fb0ebaca4472cf2b4fffc475fefaeee41d46eb7",
+      "meshNodes": 218,
+      "templatePrimitives": 218,
+      "existingInstances": 204,
+      "existingInstanceCopies": 9760,
+      "animations": 0,
+      "distinctMeshDefs": 8,
+      "sharedGroups": 5,
+      "sharedNodes": 11,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 0,
+          "names": [
+            "BukFarPrototype_0",
+            "BukFlowerFar_single_0_2650"
+          ]
+        },
+        {
+          "mesh": 1,
+          "names": [
+            "BukFarPrototype_1",
+            "BukFlowerFar_single_1_745"
+          ]
+        },
+        {
+          "mesh": 2,
+          "names": [
+            "BukFarPrototype_2",
+            "BukFlowerFar_single_2_2629"
+          ]
+        },
+        {
+          "mesh": 3,
+          "names": [
+            "BukFarPrototype_3",
+            "BukFlowerFar_single_3_1615",
+            "BukFlowerFar_single_3_3558"
+          ]
+        },
+        {
+          "mesh": 7,
+          "names": [
+            "BukFlowerNear_single_3_1615",
+            "BukFlowerNear_single_3_3558"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bulguk-kindergarten-exterior.glb",
+      "gitBlob": "3a191f026ce32e40ee9bc16285fd00b60d923d03",
+      "sha256": "b87715b87b7221c842abe9fd15f66b21a18dd2850da0d7a15317fb1055a7da48",
+      "meshNodes": 19,
+      "templatePrimitives": 19,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 19,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "bulguksa.glb",
+      "gitBlob": "bb140ee923be41fe3b13f0ee90e7102fd582a9b1",
+      "sha256": "d7aecdb6cf5845d6426c3dfda72babfc6525e2e59a0ebc708f9491b5e84f1943",
+      "meshNodes": 529,
+      "templatePrimitives": 529,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 529,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "bunhwangsa.glb",
+      "gitBlob": "6a00676b69c65bace668d2bb26d5cdee77fbff88",
+      "sha256": "4b870d875f075796a26cf66320b9f90c9b058821f2b35884e60a65234b6158c2",
+      "meshNodes": 64,
+      "templatePrimitives": 64,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 64,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "cheoksa-north-rock.glb",
+      "gitBlob": "0327dc029b7488aaf7cd036e0275660948ab5de2",
+      "sha256": "5d7560f54fa62149a0e0dc4f669a13dbe57bbab263c79438d1c92c5acf8c8e42",
+      "meshNodes": 4,
+      "templatePrimitives": 4,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 4,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "cheomseongdae.glb",
+      "gitBlob": "5f299992e7d00121884ca1771faee8834fbe3288",
+      "sha256": "4b238178701b330a674e3c62884ee0182ed5e4f76984bd11b2a620b83d5d4aa0",
+      "meshNodes": 33,
+      "templatePrimitives": 42,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 14,
+      "sharedGroups": 5,
+      "sharedNodes": 24,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 1,
+          "names": [
+            "Crown layer 1 beam 1",
+            "Crown layer 2 beam 4"
+          ]
+        },
+        {
+          "mesh": 2,
+          "names": [
+            "Crown layer 1 beam 2",
+            "Crown layer 2 beam 1"
+          ]
+        },
+        {
+          "mesh": 3,
+          "names": [
+            "Crown layer 1 beam 3",
+            "Crown layer 2 beam 2"
+          ]
+        },
+        {
+          "mesh": 4,
+          "names": [
+            "Crown layer 1 beam 4",
+            "Crown layer 2 beam 3"
+          ]
+        },
+        {
+          "mesh": 13,
+          "names": [
+            "Tie tip C19",
+            "Tie tip C19.001",
+            "Tie tip C19.002",
+            "Tie tip C19.003",
+            "Tie tip C20",
+            "Tie tip C20.001",
+            "Tie tip C20.002",
+            "Tie tip C20.003",
+            "Tie tip C25",
+            "Tie tip C25.001",
+            "Tie tip C25.002",
+            "Tie tip C25.003",
+            "Tie tip C26",
+            "Tie tip C26.001",
+            "Tie tip C26.002",
+            "Tie tip C26.003"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cheonbuk-community-exterior-city.glb",
+      "gitBlob": "f0b434db9c1fe143a2cce35789cf2587dda65fc7",
+      "sha256": "208fe1d2cc3d9ff700e56452b37a8a8d032548f757288c12c1151aecd3a79d54",
+      "meshNodes": 28,
+      "templatePrimitives": 28,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 28,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "cheongun-pagodas.glb",
+      "gitBlob": "2c2ded5922d56445a6a672340edfac8b5fced4a9",
+      "sha256": "857b334a34942fa7c71cec16320eef92c8d93c2bca1c4c21630a7be9d1d88504",
+      "meshNodes": 1,
+      "templatePrimitives": 7,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "city-detail.glb",
+      "gitBlob": "1d50f7195d1567a09bb3d84bac4e7da82c0cc2b2",
+      "sha256": "73be9a6e635b24e4f1acc643f2f7c348ba4ee74e0863056dfe1132e6f09f6867",
+      "meshNodes": 27,
+      "templatePrimitives": 27,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 27,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "daereungwon-exterior.glb",
+      "gitBlob": "6536a77f37319938aaae6e5e570ad787edd4cd25",
+      "sha256": "8b60ca80642b3949edb7813a75b2811806127b95e1126bf51aed283970734e38",
+      "meshNodes": 34,
+      "templatePrimitives": 64,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 34,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "danseok-hill-wood-edge.glb",
+      "gitBlob": "fb917c6d93d8a52c898fb5302aaeb2f520f7b036",
+      "sha256": "c90aa1e466e35336c7acd7e7eac49db631ec8173a9b87bc231f6bc1b913043ae",
+      "meshNodes": 54,
+      "templatePrimitives": 54,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 15,
+      "sharedGroups": 10,
+      "sharedNodes": 49,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 5,
+          "names": [
+            "GardenFarPrototype_pine_0",
+            "DanseokRidgeFar_single_0_11",
+            "DanseokRidgeFar_single_0_3",
+            "DanseokRidgeFar_single_0_5",
+            "DanseokRidgeFar_single_0_7"
+          ]
+        },
+        {
+          "mesh": 6,
+          "names": [
+            "GardenFarPrototype_pine_1",
+            "DanseokRidgeFar_single_1_18",
+            "DanseokRidgeFar_single_1_6"
+          ]
+        },
+        {
+          "mesh": 7,
+          "names": [
+            "GardenFarPrototype_pine_2",
+            "DanseokRidgeFar_single_2_10",
+            "DanseokRidgeFar_single_2_16",
+            "DanseokRidgeFar_single_2_2",
+            "DanseokRidgeFar_single_2_20",
+            "DanseokRidgeFar_single_2_21",
+            "DanseokRidgeFar_single_2_8"
+          ]
+        },
+        {
+          "mesh": 8,
+          "names": [
+            "GardenFarPrototype_pine_3",
+            "DanseokRidgeFar_single_3_1",
+            "DanseokRidgeFar_single_3_12",
+            "DanseokRidgeFar_single_3_13",
+            "DanseokRidgeFar_single_3_14",
+            "DanseokRidgeFar_single_3_15",
+            "DanseokRidgeFar_single_3_17",
+            "DanseokRidgeFar_single_3_19"
+          ]
+        },
+        {
+          "mesh": 9,
+          "names": [
+            "GardenFarPrototype_pine_4",
+            "DanseokRidgeFar_single_4_0",
+            "DanseokRidgeFar_single_4_4",
+            "DanseokRidgeFar_single_4_9"
+          ]
+        },
+        {
+          "mesh": 10,
+          "names": [
+            "DanseokRidgeNear_single_0_11",
+            "DanseokRidgeNear_single_0_3",
+            "DanseokRidgeNear_single_0_5",
+            "DanseokRidgeNear_single_0_7"
+          ]
+        },
+        {
+          "mesh": 11,
+          "names": [
+            "DanseokRidgeNear_single_1_18",
+            "DanseokRidgeNear_single_1_6"
+          ]
+        },
+        {
+          "mesh": 12,
+          "names": [
+            "DanseokRidgeNear_single_2_10",
+            "DanseokRidgeNear_single_2_16",
+            "DanseokRidgeNear_single_2_2",
+            "DanseokRidgeNear_single_2_20",
+            "DanseokRidgeNear_single_2_21",
+            "DanseokRidgeNear_single_2_8"
+          ]
+        },
+        {
+          "mesh": 13,
+          "names": [
+            "DanseokRidgeNear_single_3_1",
+            "DanseokRidgeNear_single_3_12",
+            "DanseokRidgeNear_single_3_13",
+            "DanseokRidgeNear_single_3_14",
+            "DanseokRidgeNear_single_3_15",
+            "DanseokRidgeNear_single_3_17",
+            "DanseokRidgeNear_single_3_19"
+          ]
+        },
+        {
+          "mesh": 14,
+          "names": [
+            "DanseokRidgeNear_single_4_0",
+            "DanseokRidgeNear_single_4_4",
+            "DanseokRidgeNear_single_4_9"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "donggung-wolji.glb",
+      "gitBlob": "8d8a4634e664d78635363a7595eecc8cfde3b976",
+      "sha256": "a6166ff8927028cff8a02fe0fc52bd949d455a874acdf1dab242c047efee9775",
+      "meshNodes": 21,
+      "templatePrimitives": 47,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 21,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "draken-mugunghwaho.glb",
+      "gitBlob": "ad0a678739ae6e56bbb7baedc100ab06a545dbe7",
+      "sha256": "a3d24a2c9ae92d310c6ca5405cdec41f14b299d1ac943e295a7fda33e29ef782",
+      "meshNodes": 117,
+      "templatePrimitives": 125,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 92,
+      "sharedGroups": 15,
+      "sharedNodes": 36,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 0,
+          "names": [
+            "8209",
+            "8209.001"
+          ]
+        },
+        {
+          "mesh": 3,
+          "names": [
+            "Locomotive_Door_L_F_Enamel · warm stainless white",
+            "Locomotive_Door_L_R_Enamel · warm stainless white",
+            "Locomotive_Door_R_F_Enamel · warm stainless white",
+            "Locomotive_Door_R_R_Enamel · warm stainless white"
+          ]
+        },
+        {
+          "mesh": 4,
+          "names": [
+            "Locomotive_Door_L_F_Glazing black gasket",
+            "Locomotive_Door_L_R_Glazing black gasket"
+          ]
+        },
+        {
+          "mesh": 5,
+          "names": [
+            "Locomotive_Door_L_F_Handles and silver trims",
+            "Locomotive_Door_L_R_Handles and silver trims"
+          ]
+        },
+        {
+          "mesh": 6,
+          "names": [
+            "Locomotive_Door_L_F_Korail saturated blue",
+            "Locomotive_Door_L_R_Korail saturated blue",
+            "Locomotive_Door_R_F_Korail saturated blue",
+            "Locomotive_Door_R_R_Korail saturated blue"
+          ]
+        },
+        {
+          "mesh": 8,
+          "names": [
+            "Locomotive_Door_R_F_Glazing black gasket",
+            "Locomotive_Door_R_R_Glazing black gasket"
+          ]
+        },
+        {
+          "mesh": 9,
+          "names": [
+            "Locomotive_Door_R_F_Handles and silver trims",
+            "Locomotive_Door_R_R_Handles and silver trims"
+          ]
+        },
+        {
+          "mesh": 40,
+          "names": [
+            "72-37",
+            "72-37.001"
+          ]
+        },
+        {
+          "mesh": 81,
+          "names": [
+            "Coach_Door_L_F_Glazing black gasket",
+            "Coach_Door_L_R_Glazing black gasket"
+          ]
+        },
+        {
+          "mesh": 82,
+          "names": [
+            "Coach_Door_L_F_Handles and silver trims",
+            "Coach_Door_L_R_Handles and silver trims"
+          ]
+        },
+        {
+          "mesh": 83,
+          "names": [
+            "Coach_Door_L_F_Korail saturated blue",
+            "Coach_Door_L_R_Korail saturated blue"
+          ]
+        },
+        {
+          "mesh": 84,
+          "names": [
+            "Coach_Door_L_F_Saloon wall warm gray",
+            "Coach_Door_L_R_Saloon wall warm gray",
+            "Coach_Door_R_F_Saloon wall warm gray",
+            "Coach_Door_R_R_Saloon wall warm gray"
+          ]
+        },
+        {
+          "mesh": 86,
+          "names": [
+            "Coach_Door_R_F_Glazing black gasket",
+            "Coach_Door_R_R_Glazing black gasket"
+          ]
+        },
+        {
+          "mesh": 87,
+          "names": [
+            "Coach_Door_R_F_Handles and silver trims",
+            "Coach_Door_R_R_Handles and silver trims"
+          ]
+        },
+        {
+          "mesh": 88,
+          "names": [
+            "Coach_Door_R_F_Korail saturated blue",
+            "Coach_Door_R_R_Korail saturated blue"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "east-historic-garden.glb",
+      "gitBlob": "c00a5c075d5822e1955aa6e38d75e0813741bfcc",
+      "sha256": "1dfab74de804528a5e527e7e0d57020b0e5739f75df7383b8e990054a8cd8aaf",
+      "meshNodes": 206,
+      "templatePrimitives": 206,
+      "existingInstances": 162,
+      "existingInstanceCopies": 21108,
+      "animations": 0,
+      "distinctMeshDefs": 49,
+      "sharedGroups": 1,
+      "sharedNodes": 2,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 43,
+          "names": [
+            "green_0_00897",
+            "green_0_01210"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "education-exteriors.glb",
+      "gitBlob": "35a0c7a36e06bb3688442d153805d1769d0767d0",
+      "sha256": "67803bdd00d61f4f1e860a017e2e52a069663a820c25768ed80b236f94642c16",
+      "meshNodes": 20,
+      "templatePrimitives": 20,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 20,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "forest-cherry.glb",
+      "gitBlob": "cda3221c9486284ef56af80f02879efdede43a36",
+      "sha256": "76c6ce16b2cd483df97a9a5b6ca56d4af45e83f2d5bdbca9ffb435f0a6c02e7f",
+      "meshNodes": 3,
+      "templatePrimitives": 3,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 3,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "forest-ginkgo.glb",
+      "gitBlob": "a06e8d4dd62b5282bee6ddb9fd20bf89a1b43707",
+      "sha256": "fb6e114612190062add7cb7c4fb8fd3ae6826acfc1693a7d5e520e412944a024",
+      "meshNodes": 4,
+      "templatePrimitives": 5,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 4,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "forest-leaf-lod.glb",
+      "gitBlob": "ad4902bd5d2d127d9456b7ace5db8cc1a6fc8e7c",
+      "sha256": "68ddea9451654d787ae63c30dc1b258c4a8516f13f2b2b3f059028ac65eb430d",
+      "meshNodes": 17,
+      "templatePrimitives": 17,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 17,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "forest-oak.glb",
+      "gitBlob": "bbb76e65082e7b8ebc1d1daf8abaf4cfe7407004",
+      "sha256": "a71d177fe879f76c2df1035a5b2df26177d99a057d39e90bdfc90b82906eef70",
+      "meshNodes": 2,
+      "templatePrimitives": 2,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 2,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "forest-pine.glb",
+      "gitBlob": "7cefff5c6a3a9b2faf2e64646d02d3ca6cd8b235",
+      "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b",
+      "meshNodes": 3,
+      "templatePrimitives": 3,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 3,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gameunsa-pagodas.glb",
+      "gitBlob": "a788d64d06757d068c5b198f8e3ecd377bb19541",
+      "sha256": "970a585a03aa9cab690cf4fb1ee67168735c34a46331c91e6430b46c62b53515",
+      "meshNodes": 12,
+      "templatePrimitives": 40,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 12,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gampo-barada-frontage.glb",
+      "gitBlob": "2543cf7591dc66bd4f8ca026983e4778a9d69b1c",
+      "sha256": "b452481b13502052ae513f3e26a0cb1d33925c5d1701d8a9de5627036faa63d0",
+      "meshNodes": 19,
+      "templatePrimitives": 37,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 19,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gampo-corridor.glb",
+      "gitBlob": "c5426f78f4578ee98b219a68bc1c3f13d67984a5",
+      "sha256": "bdbe57eaeae1900c96415166ce3097cd197b91556e6aaaef8e03fa97e6a74131",
+      "meshNodes": 15,
+      "templatePrimitives": 15,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 15,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gampo-nature-coast.glb",
+      "gitBlob": "17f163a56cc97bba7db2dcccd29b9a55e263f725",
+      "sha256": "134b8194591bb40cd8a83a8a28d3b047713b8b46ee1161a40d9a3d829b5cff60",
+      "meshNodes": 15,
+      "templatePrimitives": 15,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 15,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gampo-office.glb",
+      "gitBlob": "0aa969499cda2cfa9fd2ebf07dd320b30ff4dbbe",
+      "sha256": "37268c4dd89d7beeaaa608e8a5170488d11eb06a4061eaa8fd45b8894e9793fc",
+      "meshNodes": 1,
+      "templatePrimitives": 13,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gampo-public-market-exterior-city.glb",
+      "gitBlob": "fa2531f3930ef88b1317b3c36ca1fd45ef56fd20",
+      "sha256": "7c175cfc6084bf1c8f0c17bc34b9d38dbf0a205a888501df30fcb0bbf3c75125",
+      "meshNodes": 31,
+      "templatePrimitives": 31,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 31,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gampo-south-breakwater-lighthouse-city.glb",
+      "gitBlob": "5c9629ceb65de2b1d13b1f2ff757e2a0b7bfafc6",
+      "sha256": "51aa4f2c82653ccb7448c8c82e2e451a2692d108a3e0c765468c51d0d394db18",
+      "meshNodes": 30,
+      "templatePrimitives": 30,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 30,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gampo-yonggul-exterior-city.glb",
+      "gitBlob": "8a91d4109c251a0251f2102ab1b826fdc5c31fc3",
+      "sha256": "d08fd46d66f225bf4a52926e1ebc33335726b6338e9f85c887354d14fb01636d",
+      "meshNodes": 10,
+      "templatePrimitives": 10,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 10,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gampo-yongoreum-plaza.glb",
+      "gitBlob": "f01bc4b43d750628fccd72a7f0219ac2dab3b4fc",
+      "sha256": "f2975c30e44c6260d2e4e296a7c7ac3260a71fdb03fea604bd86d2fb1d408335",
+      "meshNodes": 6,
+      "templatePrimitives": 6,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 6,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gampo.glb",
+      "gitBlob": "1caaa25126985f1cd417d6427d67c86032983f56",
+      "sha256": "b629580951fd27e6f53b6b5b71df00e354e7f5f2272655dc3fc74e1e55f75226",
+      "meshNodes": 17,
+      "templatePrimitives": 17,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 17,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "geumjangdae-pavilion-exterior-city.glb",
+      "gitBlob": "8aa35a2d3a0e1b2a7340cb5225db5027dece7786",
+      "sha256": "503a2c482737f6200d19f5e9a608691d17acefe3c5645a5b3ee62e31c845e6a6",
+      "meshNodes": 29,
+      "templatePrimitives": 29,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 29,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "geunhwa-middle-exterior.glb",
+      "gitBlob": "75eb0c7f1c552c7a22d8675f9070345e4a5377ca",
+      "sha256": "98ad6512bd706f925306086591b9c3d350e2ec1d7eff5c3202ddcca2c2291c27",
+      "meshNodes": 70,
+      "templatePrimitives": 70,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 70,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gwanseong-pine-edge.glb",
+      "gitBlob": "ad6556b4d817d5a89b2178ffd3d6a21659419308",
+      "sha256": "0486a0d1e01e05bd482efb4fa0a3ddb5e44e65788d32ce4bb45cdd71d920c342",
+      "meshNodes": 36,
+      "templatePrimitives": 36,
+      "existingInstances": 22,
+      "existingInstanceCopies": 60,
+      "animations": 0,
+      "distinctMeshDefs": 6,
+      "sharedGroups": 3,
+      "sharedNodes": 11,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 0,
+          "names": [
+            "GardenFarPrototype_pine_0",
+            "GwanseongPineFar_single_0_1",
+            "GwanseongPineFar_single_0_3",
+            "GwanseongPineFar_single_0_0",
+            "GwanseongPineFar_single_0_29"
+          ]
+        },
+        {
+          "mesh": 1,
+          "names": [
+            "GardenFarPrototype_pine_1",
+            "GwanseongPineFar_single_1_30"
+          ]
+        },
+        {
+          "mesh": 4,
+          "names": [
+            "GwanseongPineNear_single_0_1",
+            "GwanseongPineNear_single_0_3",
+            "GwanseongPineNear_single_0_0",
+            "GwanseongPineNear_single_0_29"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gyeongju-arts-center-exterior.glb",
+      "gitBlob": "2fe92ccb84acb8c27fdbd698c12add8862b0c8b9",
+      "sha256": "4205800540bd69d79625f2f3ffe514b1137866820b76b2ab721a3da21d8cc962",
+      "meshNodes": 31,
+      "templatePrimitives": 31,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 31,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-birdpark-exterior-city.glb",
+      "gitBlob": "ebd268e52467ca5357579f7067faf47903b705ff",
+      "sha256": "c7ac1cdb8fc088c674ee322bc0cddf9620865379b41a431efc3401212e97ade2",
+      "meshNodes": 37,
+      "templatePrimitives": 37,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 37,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-bus-terminals-exterior.glb",
+      "gitBlob": "74e04c54366b02c88c695d0287be38a8308a93bb",
+      "sha256": "447647296063f435a30c826d48359cd60fd8d0db83c9426b741c771b5abb0f8c",
+      "meshNodes": 28,
+      "templatePrimitives": 44,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 28,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-central-market-city.glb",
+      "gitBlob": "b6fa886621eabb23485e690f66ea6c080ee0fda1",
+      "sha256": "576e67488c9bb26c24c1de0df8700d1370c1c94ee89318310eedac5fe4ae5d83",
+      "meshNodes": 60,
+      "templatePrimitives": 60,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 60,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-city-library-exterior.glb",
+      "gitBlob": "c9d7ceca63a849f5100d70dbf69cf5ef45574d8a",
+      "sha256": "59084b5698e24dfa7a8b9ba1e4d6af74366a9f627e82d4131f7396c472353d53",
+      "meshNodes": 28,
+      "templatePrimitives": 54,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 28,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-cityhall-exterior.glb",
+      "gitBlob": "a679505463df5359ca7a63062aedae9ef284f4d3",
+      "sha256": "e8f0942ddbd181851136d3f3abfa4d810a4c7d8d081d320b09e1e904f64e4969",
+      "meshNodes": 45,
+      "templatePrimitives": 45,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 45,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-civic-stadium-exterior.glb",
+      "gitBlob": "48429df08b957f45d2cd5d44e57305e6d3c6f0c5",
+      "sha256": "2e2479841cd74b4186657bc974569c227facd19e3c35fe34c122e1d1d67bf47b",
+      "meshNodes": 23,
+      "templatePrimitives": 23,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 23,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-dong-toll.glb",
+      "gitBlob": "2f02f80d92eaf5189d2c7a5aa1c3942cc789a092",
+      "sha256": "f7cd3fd7d423fefdb77b90a57cc6dac83dd637bfa4213fd11700b85f403a71c6",
+      "meshNodes": 16,
+      "templatePrimitives": 16,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 16,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-eupseong-exterior.glb",
+      "gitBlob": "28ec06faa736cb0d88d48e799a97146e4991ee40",
+      "sha256": "a4d20ae09bef15c82618248603da10735dce531e862c786f6bce0691856b52e8",
+      "meshNodes": 16,
+      "templatePrimitives": 55,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 16,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-expressways.glb",
+      "gitBlob": "595809a8557b99db9bc6225f62d9d0607ac1c455",
+      "sha256": "160af6b9eb1894a47432bfa744ffccc2e9d21786cde2cd4cb50a09acc26a643d",
+      "meshNodes": 11,
+      "templatePrimitives": 30,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 11,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-hico-exterior.glb",
+      "gitBlob": "6b24495906e2e007af2e967556eed418ccddc820",
+      "sha256": "bebcef8e047520ac0ca625c3378f803daa7a539be9e9d373a7df6cde24d7c9da",
+      "meshNodes": 20,
+      "templatePrimitives": 52,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 20,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-jungdo-tower-exterior.glb",
+      "gitBlob": "126192a77b4ee2005b74a6d815f8962ff377d3b0",
+      "sha256": "dcd1910b0cf6a2d5b4e9c525ad97d61ef8aaee9a9406ade685c5f4c4dfb3efb7",
+      "meshNodes": 1,
+      "templatePrimitives": 24,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-lifelong-family-exterior-city.glb",
+      "gitBlob": "a54e29f679eaca00b308d323d12191f1ffb22d8d",
+      "sha256": "4de382d8be26946d703aa5383eb35f399d65851520cf605de93376c7e41ff3a9",
+      "meshNodes": 64,
+      "templatePrimitives": 64,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 64,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-museum-exterior.glb",
+      "gitBlob": "d8b91a687832a4637c8ec1612b9bc8bb1d3c91ee",
+      "sha256": "166627ff3ec614e5ceb484a9a7591b1e20c584deaf39e148f8b54bf49303bd72",
+      "meshNodes": 77,
+      "templatePrimitives": 77,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 77,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-nam-toll.glb",
+      "gitBlob": "483f1b2f02b554a3cd12ba75c749816456ab358b",
+      "sha256": "092ff247f4191fe9ca238f38398647199be06fcad4ec77c558eea9feb77860c2",
+      "meshNodes": 16,
+      "templatePrimitives": 16,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 16,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-oksan-seowon-exterior.glb",
+      "gitBlob": "5438ad40de868aee5da76d2bf128450e2b7e1565",
+      "sha256": "d3f1ac1c37c01bb04cce893176d1746e07266110575f581260591820d1d08a7d",
+      "meshNodes": 1,
+      "templatePrimitives": 32,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-post-office-exterior.glb",
+      "gitBlob": "ba1f395d63d1dbcca23d2bc03245dde4af321dbb",
+      "sha256": "adda9b63efbf8e24f33795968ba9055e9df597fe6ed49330692be690fc65cb7f",
+      "meshNodes": 24,
+      "templatePrimitives": 45,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 24,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-seo-toll.glb",
+      "gitBlob": "2cbb2b9a42f26a4a00220723bd66e2c1923083c6",
+      "sha256": "3f37d24e6c7e04d1adb73dda077cd9e9bba7e7166b39c8b501d0b9912a0932b4",
+      "meshNodes": 16,
+      "templatePrimitives": 16,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 16,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-sipwonppang-frontage.glb",
+      "gitBlob": "0570544699f0699e3badab5cd077fd7c78ca3b8a",
+      "sha256": "91366ac0b9e1036d0cf18ceec8f3d075422c0571bd262e01eb139470d23d1618",
+      "meshNodes": 20,
+      "templatePrimitives": 54,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 20,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-sports-center-exterior-city.glb",
+      "gitBlob": "e0e237e8492e9914936b163190af8bcc162347ce",
+      "sha256": "b921c8cf9cad9f0dd190dae091334d8997590604ee091658c914cd8b195aa2d6",
+      "meshNodes": 48,
+      "templatePrimitives": 48,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 48,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-station-exterior.glb",
+      "gitBlob": "043c33ac48b38b5083081b14de1f533b5dd27921",
+      "sha256": "b581b4090375c691b0268a8e1b7dbb02375d32ea02131c7ade8690aef95bd47c",
+      "meshNodes": 28,
+      "templatePrimitives": 28,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 28,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-sungdeokjeon-exterior.glb",
+      "gitBlob": "788631437d17389550b2990db04dcbf3ca39f1ab",
+      "sha256": "72507498942e0313bf7fba0ddf1ad0950fd5325881750cdea9c2e5a989194ef3",
+      "meshNodes": 1,
+      "templatePrimitives": 23,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-toll.glb",
+      "gitBlob": "b8af91e5fb526d59b166b118635dc2028151517f",
+      "sha256": "bde9efbd4ea330b1f819992087490fe1486b2e2883420d20667dee757a032d77",
+      "meshNodes": 29,
+      "templatePrimitives": 29,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 29,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-tower-city.glb",
+      "gitBlob": "7b646be7e87cbf5863f14af1ca6fa78cebcf0763",
+      "sha256": "4d35f0dd844c52a30d34a996b75e276b6f2edda160ae8ed7bf7508dcb4c0585a",
+      "meshNodes": 44,
+      "templatePrimitives": 44,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 44,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju-world-park.glb",
+      "gitBlob": "b7399725367e3b95488f6a5fee83e2b0d7ce4dd3",
+      "sha256": "a54582f09ef14c6b887f285d2bd2bafa1c796f63f445544e417d0beb6087fbb6",
+      "meshNodes": 119,
+      "templatePrimitives": 119,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 119,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyeongju.glb",
+      "gitBlob": "936fec0a7e2bb40502693912f4f647e30812f7dd",
+      "sha256": "b2e79981c04bf62e4ec4c8206dc733eb985987b83d953fd7ea3ad4bec4c8b880",
+      "meshNodes": 48,
+      "templatePrimitives": 48,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 48,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyerim-woodland.glb",
+      "gitBlob": "1362ff58c0834b064b86310bfc75122cbcd3c14f",
+      "sha256": "4647e27ef6c24392402cd9a7de421081100b2f3ecc7bff4a3344451e3b5d0e35",
+      "meshNodes": 7,
+      "templatePrimitives": 11,
+      "existingInstances": 5,
+      "existingInstanceCopies": 182,
+      "animations": 0,
+      "distinctMeshDefs": 7,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "gyochon-choi-exterior.glb",
+      "gitBlob": "e0c0361ae26f2ed01fe214467d12ad81ceec26e0",
+      "sha256": "8cff88f60b9e6b333cd052498c9d0b131279840c7daf11ff60d175be638d3bc8",
+      "meshNodes": 126,
+      "templatePrimitives": 189,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 126,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "haseo-jinri-shingle.glb",
+      "gitBlob": "f69451c4b3f57dad61bb2a8eb8f4141c3f92dce3",
+      "sha256": "dfee66e6854b4ab3698cda9365efb1b51ab70b8fb85cd7e4a65555a31cb18f5e",
+      "meshNodes": 3,
+      "templatePrimitives": 3,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 3,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hwangnam-bread-main-exterior.glb",
+      "gitBlob": "41fccfb474d7e4d7f94984bb3191dd51d62b31d6",
+      "sha256": "8c1457247aaf8daf78636e1fd2d0b3622843f44cdb65e8c58a5c16f77638c637",
+      "meshNodes": 28,
+      "templatePrimitives": 52,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 28,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hwangnam-civic-exterior-city.glb",
+      "gitBlob": "b779eaeb7c6c47f99d821bacbcbc7325b551298f",
+      "sha256": "3ac5450eb249fac8bc2b064a4f465b8983d3ca82f4dc027744ac438ad221edbc",
+      "meshNodes": 48,
+      "templatePrimitives": 48,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 48,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hwangnam-jjondeugi-sign.glb",
+      "gitBlob": "7f071453bec26664cdb4001b53e881cf974c4f27",
+      "sha256": "800c8aa0f1ee13714d890cf00e417cb227f33fe56212ea5abff66aeb26495f30",
+      "meshNodes": 13,
+      "templatePrimitives": 17,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 13,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hwangnam-sand-storefront.glb",
+      "gitBlob": "8ef9e303e2463e932dc52c71cce4f9371075e5f7",
+      "sha256": "a857b5b2932c67e4c2717f8f69f6ed5c6f641565d2bc489f1bc91d9308e64547",
+      "meshNodes": 15,
+      "templatePrimitives": 32,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 13,
+      "sharedGroups": 1,
+      "sharedNodes": 3,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 11,
+          "names": [
+            "HwangnamSand_Window_Lettering_1",
+            "HwangnamSand_Window_Lettering_3",
+            "HwangnamSand_Window_Lettering_4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hwangnamgwan.glb",
+      "gitBlob": "a0b5eda88819ddfc7794bfd43277390997a5bb67",
+      "sha256": "41ca458bf2ec987b73fcdef9f0412895763286118e99845fb4e9b17d62739dde",
+      "meshNodes": 67,
+      "templatePrimitives": 67,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 67,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hwangnyong-history-center.glb",
+      "gitBlob": "ec33606b9327b5aa26fccef2939d44c3c0115c02",
+      "sha256": "092702043f9948c3c9189a3219fc909547f76ed83a434ac0ca3809c5d7aefdf3",
+      "meshNodes": 77,
+      "templatePrimitives": 138,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 77,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hwangnyong-ruins-exterior.glb",
+      "gitBlob": "4e6cf7bd952e35e0c7f9c99d9d97b8d6ab76a862",
+      "sha256": "22a22fd0fcfb33110a502c651ff533d9c58b590b33484db431c6761088b07f97",
+      "meshNodes": 9,
+      "templatePrimitives": 40,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 9,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hwangridan-center.glb",
+      "gitBlob": "1cdae90096907b21aac75375c4a8080d849b6593",
+      "sha256": "b6ec8758715c981ba96ace0502da86c3a4cf39db181ff3e20ec8eaa1914ec645",
+      "meshNodes": 42,
+      "templatePrimitives": 42,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 42,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hwangridan-streetfronts.glb",
+      "gitBlob": "4380b07cc8b7e7de24c4f4dceba3e4311db0bdde",
+      "sha256": "4b5856d7d8d491efa4d19da7d1cb08867726421c2cd8afec313b501ff69bc2b8",
+      "meshNodes": 270,
+      "templatePrimitives": 270,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 269,
+      "sharedGroups": 1,
+      "sharedNodes": 2,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 32,
+          "names": [
+            "CoinSign0",
+            "CoinSign1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hwangseong-elementary-exterior.glb",
+      "gitBlob": "89412b73eaaa8b9b7b1bd53054cc7998ed39b64c",
+      "sha256": "a9eb74c461535d3b8a74b1fb2fd58dfff6e70e21725eb9b8931d9e05e3181238",
+      "meshNodes": 28,
+      "templatePrimitives": 28,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 28,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hwangseong-park-woodland.glb",
+      "gitBlob": "4309fabd2adb5cd206bdd5dd89bc3de984bbaf72",
+      "sha256": "c5ecbf5724a4100df2ba87d70687411527f74fc1fe5212dbc807154341c8bfdc",
+      "meshNodes": 165,
+      "templatePrimitives": 165,
+      "existingInstances": 116,
+      "existingInstanceCopies": 1700,
+      "animations": 0,
+      "distinctMeshDefs": 23,
+      "sharedGroups": 7,
+      "sharedNodes": 35,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 0,
+          "names": [
+            "GardenFarPrototype_broad_0",
+            "HwangseongFar_single_broad_0_330"
+          ]
+        },
+        {
+          "mesh": 1,
+          "names": [
+            "GardenFarPrototype_broad_1",
+            "HwangseongFar_single_broad_1_324",
+            "HwangseongFar_single_broad_1_328",
+            "HwangseongFar_single_broad_1_317"
+          ]
+        },
+        {
+          "mesh": 2,
+          "names": [
+            "GardenFarPrototype_pine_0",
+            "HwangseongFar_single_pine_0_354",
+            "HwangseongFar_single_pine_0_326",
+            "HwangseongFar_single_pine_0_76",
+            "HwangseongFar_single_pine_0_1",
+            "HwangseongFar_single_pine_0_305",
+            "HwangseongFar_single_pine_0_52"
+          ]
+        },
+        {
+          "mesh": 3,
+          "names": [
+            "GardenFarPrototype_pine_1",
+            "HwangseongFar_single_pine_1_333",
+            "HwangseongFar_single_pine_1_315",
+            "HwangseongFar_single_pine_1_69",
+            "HwangseongFar_single_pine_1_335",
+            "HwangseongFar_single_pine_1_352",
+            "HwangseongFar_single_pine_1_53"
+          ]
+        },
+        {
+          "mesh": 18,
+          "names": [
+            "HwangseongNear_single_broad_1_324",
+            "HwangseongNear_single_broad_1_328",
+            "HwangseongNear_single_broad_1_317"
+          ]
+        },
+        {
+          "mesh": 19,
+          "names": [
+            "HwangseongNear_single_pine_0_354",
+            "HwangseongNear_single_pine_0_326",
+            "HwangseongNear_single_pine_0_76",
+            "HwangseongNear_single_pine_0_1",
+            "HwangseongNear_single_pine_0_305",
+            "HwangseongNear_single_pine_0_52"
+          ]
+        },
+        {
+          "mesh": 20,
+          "names": [
+            "HwangseongNear_single_pine_1_333",
+            "HwangseongNear_single_pine_1_315",
+            "HwangseongNear_single_pine_1_69",
+            "HwangseongNear_single_pine_1_335",
+            "HwangseongNear_single_pine_1_352",
+            "HwangseongNear_single_pine_1_53"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hwarang-village-hall.glb",
+      "gitBlob": "9ce9d1912ab9c6e09871cd5cb7b415510d08adfc",
+      "sha256": "39b91ea0bf5ee89542049c6de3a2b5289d9c1394d460668747896a6f1212cd3d",
+      "meshNodes": 26,
+      "templatePrimitives": 41,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 26,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hyangdan-gate.glb",
+      "gitBlob": "5e07e809dc3aa0b802e4b972014d3f977bdd1b0a",
+      "sha256": "e2d826c23eab68d8ac943ad60a71049c9e824344b2ea241eaad0ea81ec3a4b97",
+      "meshNodes": 1,
+      "templatePrimitives": 16,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "hyanggyo-daeseongjeon-exterior.glb",
+      "gitBlob": "911b103f7a8633df252fd5242a977fa6f52e0839",
+      "sha256": "6ef10c3a312ba7b544a8c874cb2528b3981097a3810003e3c1d9834980d7280d",
+      "meshNodes": 8,
+      "templatePrimitives": 28,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 8,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "igyeondae-pavilion-exterior-city.glb",
+      "gitBlob": "392379f97da52f5a9728a38880b261ff9a752d3d",
+      "sha256": "f2c7083a1388af87ddb3357053f3aed6d6d895746dcf5e5e0958f9fbf9522e2f",
+      "meshNodes": 27,
+      "templatePrimitives": 27,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 27,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "janghang-west-pagoda.glb",
+      "gitBlob": "f6c37d4352a68c5d588dba03acf8a436e906f602",
+      "sha256": "dd4daa0a9d49407b866d7590b9586ee225907d86a81a29383edf7c51f0197b0f",
+      "meshNodes": 1,
+      "templatePrimitives": 9,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "jeonchon-outer-rock-exposure.glb",
+      "gitBlob": "739cf4b96aa56558d095159b8ef838c04faa4b5e",
+      "sha256": "d9e4e34d2c0394946bc9558f0c05eed23a01f72ebcff381f855b13f8b7778dd1",
+      "meshNodes": 4,
+      "templatePrimitives": 4,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 4,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "jeonchon-pine-grove-city.glb",
+      "gitBlob": "259e0500026592514fce8e183e420b82c17880ba",
+      "sha256": "0bbf04e82c5c92f815786d84b5c804306d3230cf0327314f5373f3502e603f89",
+      "meshNodes": 78,
+      "templatePrimitives": 78,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 78,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "kim-yusin-tomb-exterior.glb",
+      "gitBlob": "39b2fe3e4e5b4cd2b2eb132339b66f5c152a6f2e",
+      "sha256": "d2fd17b2be4a9a836ee1b4e42472a6ff2ff763217b6565bc8d9f392726cee0a7",
+      "meshNodes": 19,
+      "templatePrimitives": 21,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 19,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "ktx-sancheon-coach.glb",
+      "gitBlob": "a96dbffa00dfaea251ad8cc03f460f3dc5903922",
+      "sha256": "6ee08ec503aa445611bb6bc6372b74aae9e040efdbdc7cfc360a8bcc1617e5aa",
+      "meshNodes": 157,
+      "templatePrimitives": 161,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 157,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "ktx-sancheon-power.glb",
+      "gitBlob": "509e57e59a96368452cc982b1e3a15d3b1a5ab08",
+      "sha256": "f6bf5a0a6b585376f5b0dc4585760ea29a8541f5010304ac3d89799c4f48ef2d",
+      "meshNodes": 153,
+      "templatePrimitives": 158,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 153,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "misil-cafe-frontage.glb",
+      "gitBlob": "8e8ecbbbd30cff0ef37d4b48106b82bd237c9765",
+      "sha256": "7ec33a6e23549cfe617264dcd442149bf053fdf7adb9e2f59e48b815371bd2d8",
+      "meshNodes": 14,
+      "templatePrimitives": 45,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 14,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "munhwa-stationery-frontage.glb",
+      "gitBlob": "2d4481cb8e80f0cc59110a657bdadc6dfe46ff45",
+      "sha256": "95d304a6d59324ba2ad172351f7db5e5ecaa3e73a567f00c848a1b363206a119",
+      "meshNodes": 21,
+      "templatePrimitives": 53,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 21,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "munmu-daewangam.glb",
+      "gitBlob": "57db58c525b9e1cb365c49436a9f683ce1045bd9",
+      "sha256": "c256e32f23b1ffe42a336e74e7c9dee7595a59005773903617fb1c33a762b5ba",
+      "meshNodes": 8,
+      "templatePrimitives": 8,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 8,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "muyeol-royal-tomb-exterior.glb",
+      "gitBlob": "1715807a6e15113a66f342ad4200db97cd0e565b",
+      "sha256": "520e1dac2164d49b4d9365d37c0859b972270d84775dd9b680090388fc118c4c",
+      "meshNodes": 10,
+      "templatePrimitives": 18,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 10,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "najeong-camp-info-exterior-city.glb",
+      "gitBlob": "12830c75034d9e52aa6420477899b4d4ddf58fdc",
+      "sha256": "766ce75483a81bcb0c0352a76a19f8ae86aa89f7bc6094dda10ad854b991a893",
+      "meshNodes": 32,
+      "templatePrimitives": 32,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 32,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "najeong-campgrounds-city.glb",
+      "gitBlob": "b200dcce548eefb060a49b4355668a2147348b90",
+      "sha256": "39ee5cd3ceb37a08b45f0023d837ddffbee38492ed0098514c16850d26fa03df",
+      "meshNodes": 15,
+      "templatePrimitives": 19,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 15,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "najeong-sand-fringe-city.glb",
+      "gitBlob": "7da1a6c8e82da153f7d55aaeb68ba7c25e465374",
+      "sha256": "b566988ac1a44a61a7116ee1d947c4e1283cce1bb00b070265f12f060c1e315a",
+      "meshNodes": 2,
+      "templatePrimitives": 2,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 2,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "nawon-five-story-pagoda.glb",
+      "gitBlob": "30d82878d7cc767fabefe846810ad27fd9da61e8",
+      "sha256": "5cac6bdc0b1a793b253c65a6387c95a8d8844d2c4749306e5d86cbf4612ddecb",
+      "meshNodes": 14,
+      "templatePrimitives": 19,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 14,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "oedong-market-exterior-city.glb",
+      "gitBlob": "c4d1199d8a7e31324f529472ee2600282dec5f2d",
+      "sha256": "f719f4c6aed76cff65258b5280c6052c26928736186493ba57abc7bb428c06df",
+      "meshNodes": 11,
+      "templatePrimitives": 11,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 11,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "old-gyeongju-station-exterior.glb",
+      "gitBlob": "35f319c87ae206ee50bfb48b04971181310231b2",
+      "sha256": "8d5466f561981837e08fa14d73bcc7a3fb3eff14a5c3219d953ce095456cbbb6",
+      "meshNodes": 52,
+      "templatePrimitives": 52,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 52,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "oreung-exterior.glb",
+      "gitBlob": "4b17319b681688ee829d6990e58ccf87a32b7866",
+      "sha256": "d24f49148c9f267fd3da928c2544cb52208967e90049c6a7a133a37bf619ba5f",
+      "meshNodes": 171,
+      "templatePrimitives": 171,
+      "existingInstances": 140,
+      "existingInstanceCopies": 652,
+      "animations": 0,
+      "distinctMeshDefs": 13,
+      "sharedGroups": 4,
+      "sharedNodes": 22,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 0,
+          "names": [
+            "GardenFarPrototype_pine_0",
+            "OreungPineFar_single_0_335",
+            "OreungPineFar_single_0_313",
+            "OreungPineFar_single_0_269",
+            "OreungPineFar_single_0_6"
+          ]
+        },
+        {
+          "mesh": 1,
+          "names": [
+            "GardenFarPrototype_pine_1",
+            "OreungPineFar_single_1_330",
+            "OreungPineFar_single_1_321",
+            "OreungPineFar_single_1_249",
+            "OreungPineFar_single_1_187",
+            "OreungPineFar_single_1_175",
+            "OreungPineFar_single_1_5"
+          ]
+        },
+        {
+          "mesh": 11,
+          "names": [
+            "OreungPineNear_single_0_335",
+            "OreungPineNear_single_0_313",
+            "OreungPineNear_single_0_269",
+            "OreungPineNear_single_0_6"
+          ]
+        },
+        {
+          "mesh": 12,
+          "names": [
+            "OreungPineNear_single_1_330",
+            "OreungPineNear_single_1_321",
+            "OreungPineNear_single_1_249",
+            "OreungPineNear_single_1_187",
+            "OreungPineNear_single_1_175",
+            "OreungPineNear_single_1_5"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "oryu-pine-strips-city.glb",
+      "gitBlob": "205d19c834807bae510ebb5dcb2cab51a819322a",
+      "sha256": "3752fa0d0103fcc33a7c94573b4089f487a26bd217c9fe944ad7632730208da8",
+      "meshNodes": 86,
+      "templatePrimitives": 86,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 86,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "poseok-lane-markings.glb",
+      "gitBlob": "6e31868173c4b8e5e3de109e3ea502685427397c",
+      "sha256": "ef7fd89868b991564569c9065dd86c2b7e7bbac5260ec9f450ab6957147ac821",
+      "meshNodes": 11,
+      "templatePrimitives": 11,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 11,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "premium-dance-building.glb",
+      "gitBlob": "3e94744ded534ee08ec46fa0d7ac5369468776a1",
+      "sha256": "0fe85f13d8de0920384b8a74779d06796011544b7bec46494ee41b43e19c4012",
+      "meshNodes": 15,
+      "templatePrimitives": 15,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 15,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "road-below-grade.glb",
+      "gitBlob": "7fe3b875040208d2bd12e8a263994641b0808caf",
+      "sha256": "e59145002f2f180ec110fce538b0094b198520cf4850e2cae72ce72f36e5f77d",
+      "meshNodes": 104,
+      "templatePrimitives": 104,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 104,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "road-detail.glb",
+      "gitBlob": "5f6bb68e217e9092906ccd7deebfd15afaa5a65e",
+      "sha256": "8fdae5341143d419696f0a46d41aa7ffc053bbaa84e1e074db1bc0f711362416",
+      "meshNodes": 108,
+      "templatePrimitives": 108,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 108,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "road-network-central.glb",
+      "gitBlob": "b6ec2f373526b333817ebf23a9659b2982ac2945",
+      "sha256": "7f6e98440fdeb6695ec8efd99f39da890936935a577ddef39116c8ea410aec4c",
+      "meshNodes": 35,
+      "templatePrimitives": 35,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 35,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "road-network-northeast.glb",
+      "gitBlob": "af62a8815646c45190eaf9b4d9ba340e48c6d905",
+      "sha256": "9663e1fa14e3753f79ddcd7f87b9f9ad77d6d199f97d0bf2f627c9e0e8e5830a",
+      "meshNodes": 115,
+      "templatePrimitives": 115,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 115,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "road-network-northwest.glb",
+      "gitBlob": "6891995414e75f253ecb1888558d715799707b20",
+      "sha256": "3cd573ce4a6ab4f3aa864ec26357db07af9dd1d7b13ed54ac5a19d4ca2bdf59a",
+      "meshNodes": 106,
+      "templatePrimitives": 106,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 106,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "road-network-southeast.glb",
+      "gitBlob": "c2b25b84cbbd39ed035c57f5cb33c2c5c96ac697",
+      "sha256": "8759aef6d9aa4c092e5a9d71ec902ac8451dec4aa68960de4320d128a56c88c7",
+      "meshNodes": 168,
+      "templatePrimitives": 168,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 168,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "road-network-southwest.glb",
+      "gitBlob": "3e88836750740705fd57839de54f3e9ba3688224",
+      "sha256": "47c35cc9b3b24dcf89bb84571958c2d53b73c96aa1bac095f204713a86b685c3",
+      "meshNodes": 105,
+      "templatePrimitives": 105,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 105,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "road-streetscape.glb",
+      "gitBlob": "06b6cb6ae096da6765cb57a08e236dadaae7ce19",
+      "sha256": "b6dc1c1effafd5e413a681c0eb2d61416b99d59f5ee3a8bba1d3f55e439392dd",
+      "meshNodes": 81,
+      "templatePrimitives": 186,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 44,
+      "sharedGroups": 4,
+      "sharedNodes": 11,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 2,
+          "names": [
+            "Glyph mesh · 태종로",
+            "Glyph mesh · 태종로.001"
+          ]
+        },
+        {
+          "mesh": 6,
+          "names": [
+            "Glyph mesh · 첨성로",
+            "Glyph mesh · 첨성로.001",
+            "Glyph mesh · 첨성로.002"
+          ]
+        },
+        {
+          "mesh": 11,
+          "names": [
+            "Glyph mesh · 원화로",
+            "Glyph mesh · 원화로.001"
+          ]
+        },
+        {
+          "mesh": 14,
+          "names": [
+            "Glyph mesh · 화랑로",
+            "Glyph mesh · 화랑로.001",
+            "Glyph mesh · 화랑로.002",
+            "Glyph mesh · 화랑로.003"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ryomi-hanok-front.glb",
+      "gitBlob": "56d8d41cc55ac09a6a70c53fd78693eb6a989f12",
+      "sha256": "c10577b05a9732732b36da80c50f7cab05dbc1e4a3b6b303eeba592f3b8cd433",
+      "meshNodes": 11,
+      "templatePrimitives": 42,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 11,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "samneung-exterior.glb",
+      "gitBlob": "f76e1f29dba43eef6143c79aae95329c9f26c860",
+      "sha256": "e2df2521676b99c5e397778808977ea708483a74da35a10cf7774145e4522ec6",
+      "meshNodes": 75,
+      "templatePrimitives": 75,
+      "existingInstances": 30,
+      "existingInstanceCopies": 72,
+      "animations": 0,
+      "distinctMeshDefs": 11,
+      "sharedGroups": 4,
+      "sharedNodes": 38,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 0,
+          "names": [
+            "GardenFarPrototype_pine_0",
+            "SamneungPineFar_single_0_25",
+            "SamneungPineFar_single_0_16",
+            "SamneungPineFar_single_0_10",
+            "SamneungPineFar_single_0_3",
+            "SamneungPineFar_single_0_53",
+            "SamneungPineFar_single_0_51",
+            "SamneungPineFar_single_0_41",
+            "SamneungPineFar_single_0_37",
+            "SamneungPineFar_single_0_32"
+          ]
+        },
+        {
+          "mesh": 1,
+          "names": [
+            "GardenFarPrototype_pine_1",
+            "SamneungPineFar_single_1_23",
+            "SamneungPineFar_single_1_27",
+            "SamneungPineFar_single_1_26",
+            "SamneungPineFar_single_1_17",
+            "SamneungPineFar_single_1_11",
+            "SamneungPineFar_single_1_52",
+            "SamneungPineFar_single_1_44",
+            "SamneungPineFar_single_1_33",
+            "SamneungPineFar_single_1_30"
+          ]
+        },
+        {
+          "mesh": 9,
+          "names": [
+            "SamneungPineNear_single_0_25",
+            "SamneungPineNear_single_0_16",
+            "SamneungPineNear_single_0_10",
+            "SamneungPineNear_single_0_3",
+            "SamneungPineNear_single_0_53",
+            "SamneungPineNear_single_0_51",
+            "SamneungPineNear_single_0_41",
+            "SamneungPineNear_single_0_37",
+            "SamneungPineNear_single_0_32"
+          ]
+        },
+        {
+          "mesh": 10,
+          "names": [
+            "SamneungPineNear_single_1_23",
+            "SamneungPineNear_single_1_27",
+            "SamneungPineNear_single_1_26",
+            "SamneungPineNear_single_1_17",
+            "SamneungPineNear_single_1_11",
+            "SamneungPineNear_single_1_52",
+            "SamneungPineNear_single_1_44",
+            "SamneungPineNear_single_1_33",
+            "SamneungPineNear_single_1_30"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sannae-office.glb",
+      "gitBlob": "5a87d64d17bafaeb2203dcac54fa243a89d0948d",
+      "sha256": "3552ee48b9e3cc52fbc652dffb7274c067689836816cd698956a297b3ef7f0d5",
+      "meshNodes": 1,
+      "templatePrimitives": 18,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "seocheon-left-bank.glb",
+      "gitBlob": "87cc112e4ef59c8e2d20374b5783b69f86cfafdd",
+      "sha256": "31c7557180489881e397b5366e0a579bda89c9359a117cd629d645069116ccc9",
+      "meshNodes": 139,
+      "templatePrimitives": 139,
+      "existingInstances": 116,
+      "existingInstanceCopies": 3824,
+      "animations": 0,
+      "distinctMeshDefs": 17,
+      "sharedGroups": 4,
+      "sharedNodes": 12,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 2,
+          "names": [
+            "GardenFarPrototype_willow_0",
+            "SeocheonPlantFar_single_willow_0_1914",
+            "SeocheonPlantFar_single_willow_0_1912",
+            "SeocheonPlantFar_single_willow_0_1916"
+          ]
+        },
+        {
+          "mesh": 3,
+          "names": [
+            "GardenFarPrototype_willow_1",
+            "SeocheonPlantFar_single_willow_1_1915",
+            "SeocheonPlantFar_single_willow_1_1913"
+          ]
+        },
+        {
+          "mesh": 15,
+          "names": [
+            "SeocheonPlantNear_single_willow_0_1914",
+            "SeocheonPlantNear_single_willow_0_1912",
+            "SeocheonPlantNear_single_willow_0_1916"
+          ]
+        },
+        {
+          "mesh": 16,
+          "names": [
+            "SeocheonPlantNear_single_willow_1_1915",
+            "SeocheonPlantNear_single_willow_1_1913"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "seokguram-exterior.glb",
+      "gitBlob": "c4027bf49c127ec750becc1387ed19e50e1bb041",
+      "sha256": "4870a682fb4b0fbdfa660ff6c82aa8d962cc5eb6c19bcae7d8dc1186b0f1aa9c",
+      "meshNodes": 45,
+      "templatePrimitives": 45,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 45,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "seongdong-market-entrance.glb",
+      "gitBlob": "e1a980b765f61213bd0063930675ac32c233ef30",
+      "sha256": "cd555274be8a6870f4a41e464bb83133e82335159f8a7df4cd1ae94465815dc7",
+      "meshNodes": 30,
+      "templatePrimitives": 58,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 30,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "silla-great-bell-city.glb",
+      "gitBlob": "20abf20f896729caf406962f8c8778b2ef05604a",
+      "sha256": "ca48e23811a4713c71865467f65411f70e565f9e4c692c874fa3bb452e4b97cf",
+      "meshNodes": 75,
+      "templatePrimitives": 77,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 75,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "silla-science-museum-exterior-city.glb",
+      "gitBlob": "3498726cd7f3c079ecf7e0eac1c7214514fa9e6b",
+      "sha256": "934415dce1d2cae2b218ad65660756369f0d89c8a33e74d8c4efdafbcff700ae",
+      "meshNodes": 39,
+      "templatePrimitives": 39,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 39,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "solgeo-museum-exterior.glb",
+      "gitBlob": "50233407294f3209b10c1e21c8cb575b2eebdd69",
+      "sha256": "686b30b20530429f56ecd947fcf1c79d7242b9897f2053e1491118671a387604",
+      "meshNodes": 35,
+      "templatePrimitives": 35,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 35,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "songdaemal-lighthouse-exterior.glb",
+      "gitBlob": "48ed53f2cc6535c3179c3b373e68a4870ff532f8",
+      "sha256": "1d4f030a9c503d46b89dafbc180687b7e76a09ff3cafeb55d35276f6ffeef46f",
+      "meshNodes": 55,
+      "templatePrimitives": 55,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 55,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "songhwa-library-exterior-city.glb",
+      "gitBlob": "79d21ffd2120e24502e0302b445e9ace0b968fe9",
+      "sha256": "abb2962c3eb16b0449e18d44b701a884b5297120c806e52a8a7369b73ad9f402",
+      "meshNodes": 47,
+      "templatePrimitives": 47,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 47,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "sorabol-cultural-hall-exterior.glb",
+      "gitBlob": "4990ac3a49a4008bcd66ba79afcc8fa8d68335a0",
+      "sha256": "4bdd3a1ca36816341183c76a045d4757ec9d4076952bc0446672b3a21b41e6a8",
+      "meshNodes": 10,
+      "templatePrimitives": 29,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 10,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "terminal-crossing-paint.glb",
+      "gitBlob": "fe14efa281e4026a87b4cd5a54a113526e847d0d",
+      "sha256": "d53241066bc4f97f4ce7daa5032457765e76d57771bd3519c26c80898bf39747",
+      "meshNodes": 32,
+      "templatePrimitives": 32,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 32,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "toham-woody-slope.glb",
+      "gitBlob": "f2d6e82cbe55e9e79d95634b5526dab78bd0ee0d",
+      "sha256": "824cab2118d1199e0ab56527ad8328a2fefa26b9ecac6c121636b276085af7f5",
+      "meshNodes": 102,
+      "templatePrimitives": 102,
+      "existingInstances": 62,
+      "existingInstanceCopies": 4696,
+      "animations": 0,
+      "distinctMeshDefs": 8,
+      "sharedGroups": 7,
+      "sharedNodes": 39,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": [
+        {
+          "mesh": 0,
+          "names": [
+            "TohamFarPrototype_0",
+            "TohamCoverFar_single_0_3",
+            "TohamCoverFar_single_0_26",
+            "TohamCoverFar_single_0_0",
+            "TohamCoverFar_single_0_16",
+            "TohamCoverFar_single_0_7",
+            "TohamCoverFar_single_0_25",
+            "TohamCoverFar_single_0_36"
+          ]
+        },
+        {
+          "mesh": 1,
+          "names": [
+            "TohamFarPrototype_1",
+            "TohamCoverFar_single_1_11",
+            "TohamCoverFar_single_1_17",
+            "TohamCoverFar_single_1_8",
+            "TohamCoverFar_single_1_39",
+            "TohamCoverFar_single_1_34",
+            "TohamCoverFar_single_1_33",
+            "TohamCoverFar_single_1_37"
+          ]
+        },
+        {
+          "mesh": 2,
+          "names": [
+            "TohamFarPrototype_2",
+            "TohamCoverFar_single_2_4",
+            "TohamCoverFar_single_2_19",
+            "TohamCoverFar_single_2_24"
+          ]
+        },
+        {
+          "mesh": 3,
+          "names": [
+            "TohamFarPrototype_3",
+            "TohamCoverFar_single_3_41"
+          ]
+        },
+        {
+          "mesh": 4,
+          "names": [
+            "TohamCoverNear_single_0_3",
+            "TohamCoverNear_single_0_26",
+            "TohamCoverNear_single_0_0",
+            "TohamCoverNear_single_0_16",
+            "TohamCoverNear_single_0_7",
+            "TohamCoverNear_single_0_25",
+            "TohamCoverNear_single_0_36"
+          ]
+        },
+        {
+          "mesh": 5,
+          "names": [
+            "TohamCoverNear_single_1_11",
+            "TohamCoverNear_single_1_17",
+            "TohamCoverNear_single_1_8",
+            "TohamCoverNear_single_1_39",
+            "TohamCoverNear_single_1_34",
+            "TohamCoverNear_single_1_33",
+            "TohamCoverNear_single_1_37"
+          ]
+        },
+        {
+          "mesh": 6,
+          "names": [
+            "TohamCoverNear_single_2_4",
+            "TohamCoverNear_single_2_19",
+            "TohamCoverNear_single_2_24"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tongiljeon-exterior.glb",
+      "gitBlob": "daafc37c7e129405ee55b2a555143b34a39749b1",
+      "sha256": "a843aaf0cb06f8ddab33485e7339c63181475bca3509fef4fd34c2e64cef5c7f",
+      "meshNodes": 23,
+      "templatePrimitives": 63,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 23,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "wise-centennial-exterior-city.glb",
+      "gitBlob": "9d6b21dd4eb3d8937b068e81d0793176744bfbea",
+      "sha256": "ffee5e08ded19459c9873bebc15aefc27019ac58fdb2352b76b3fac17284be8b",
+      "meshNodes": 57,
+      "templatePrimitives": 57,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 57,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "woljeonggyo.glb",
+      "gitBlob": "1bea5710a4691801c33ae639c274cc33ba1b8ecf",
+      "sha256": "1d9d67ed9afab8d25607154f25736ed347da7fb3f9ed35dd9bd6e171edd8b6a9",
+      "meshNodes": 95,
+      "templatePrimitives": 95,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 95,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "wolseong-seokbinggo-exterior-city.glb",
+      "gitBlob": "d68fe634aa46acf78ad4267d0b4a4343420d8ac6",
+      "sha256": "a4c831ffeeefaad153c8405b7af280e190f9a5a3b2f349c0c5501212c01b542c",
+      "meshNodes": 20,
+      "templatePrimitives": 20,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 20,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "wonseong-tomb.glb",
+      "gitBlob": "b2e41527b4f2a397094f0d5e6feac3446f3539b5",
+      "sha256": "765255f07444f7b2d72fae6958ccbef87112e6d0a48545bff28ebfba0523ce45",
+      "meshNodes": 1,
+      "templatePrimitives": 8,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "wooyang-museum-exterior.glb",
+      "gitBlob": "83f695c2420e12c10b75bd2b2f93160b05fdef99",
+      "sha256": "8af90e2427f4ba34eecf9edcdacba5cddf46384c88f40e3d645eff4c71fc5d5c",
+      "meshNodes": 10,
+      "templatePrimitives": 46,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 10,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "yangdong-gwangajeong.glb",
+      "gitBlob": "4dc7141385a7f2c557bc7e04a54d657b5c645c9b",
+      "sha256": "3245b05d64ad0b1ae51920cafc1f929adee7880b94ccb9424d60c09be2285ca3",
+      "meshNodes": 17,
+      "templatePrimitives": 17,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 17,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "yangnam-columnar-fan-city.glb",
+      "gitBlob": "6bea2341ea5a50cb5378ff8de457276cce6f8d03",
+      "sha256": "0f0f312aaa06034c888cfdeb8de96d60d0b8553d6106760807c7d5cf987ba688",
+      "meshNodes": 10,
+      "templatePrimitives": 10,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 10,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "yangnam-residents-hall-exterior-city.glb",
+      "gitBlob": "e05264d5a38d70ec68a52ff0a53c1026713238c5",
+      "sha256": "aac6d557447bac066e0c5c4d6904ab35b1f7848f86db2df67cc8159b11ed7a33",
+      "meshNodes": 61,
+      "templatePrimitives": 61,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 61,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    },
+    {
+      "name": "yongjang-pagoda.glb",
+      "gitBlob": "d7069bdf8ebdcdfd0dcc0eaf90d0b41ec00dbf76",
+      "sha256": "3a13bd30391bb9e5dfadbdbf75eca05a816e18cec8ac6580adf600105720eae6",
+      "meshNodes": 1,
+      "templatePrimitives": 11,
+      "existingInstances": 0,
+      "existingInstanceCopies": 0,
+      "animations": 0,
+      "distinctMeshDefs": 1,
+      "sharedGroups": 0,
+      "sharedNodes": 0,
+      "separateMeshDefinitionsWithIdenticalBindings": [],
+      "families": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 경주 디지털 트윈 | 시설 낮·밤 장면집
 
-2026.11.27 촬영분. **122개 모델·구간의 낮/밤 244컷**, 분야별 판 43장을 묶었다.
+2026.11.27 촬영분. **127개 모델·구간의 낮/밤 254컷**, 분야별 판 46장을 묶었다.
 
 저장소의 GLB를 실제 Chromium·Three.js에서 열어 같은 카메라로 밝은 환경과 야간 환경을 각각 그렸다. 배경과 조명은 형태 비교를 위한 고정 스튜디오다. 실제 사진, 현장 측량, 운영 페이지의 실제 날씨·광원·개장 시간은 아니다. 시설에서 모아 보여주는 별동은 한 판에 포함될 수 있다.
 
@@ -22,6 +22,12 @@
 | 화랑전시관 | [개별 컷](renders/facility-portraits/hwarang-village-hall-day.jpg) | [개별 컷](renders/facility-portraits/hwarang-village-hall-night.jpg) |
 | 대릉원 서쪽 돌담 | [개별 컷](renders/facility-portraits/daereungwon-stonewall-city-day.jpg) | [개별 컷](renders/facility-portraits/daereungwon-stonewall-city-night.jpg) |
 | 첨성대 | [개별 컷](renders/facility-portraits/cheomseongdae-day.jpg) | [개별 컷](renders/facility-portraits/cheomseongdae-night.jpg) |
+| 경주타워 | [개별 컷](renders/facility-portraits/gyeongju-tower-city-day.jpg) | [개별 컷](renders/facility-portraits/gyeongju-tower-city-night.jpg) |
+| 황룡원 중도타워 | [개별 컷](renders/facility-portraits/gyeongju-jungdo-tower-exterior-day.jpg) | [개별 컷](renders/facility-portraits/gyeongju-jungdo-tower-exterior-night.jpg) |
+| 월정교 | [개별 컷](renders/facility-portraits/woljeonggyo-day.jpg) | [개별 컷](renders/facility-portraits/woljeonggyo-night.jpg) |
+| 경주시청 | [개별 컷](renders/facility-portraits/gyeongju-cityhall-exterior-day.jpg) | [개별 컷](renders/facility-portraits/gyeongju-cityhall-exterior-night.jpg) |
+| 황성현대1차 아파트 | [개별 컷](renders/facility-portraits/hwangseong-hyundai1-exterior-day.jpg) | [개별 컷](renders/facility-portraits/hwangseong-hyundai1-exterior-night.jpg) |
+| 프리미엄댄스학원 | [개별 컷](renders/facility-portraits/premium-dance-building-day.jpg) | [개별 컷](renders/facility-portraits/premium-dance-building-night.jpg) |
 
 전체 장소는 합본 판에 모두 포함되며, 아래 명령으로 모든 개별 JPEG를 다시 만들 수 있다.
 
@@ -44,6 +50,7 @@
 | 도시와 생활 시설 | [civic-11](renders/facility-atlas/civic-11.webp) | 우양미술관 · 서경주 톨게이트 · 동경주 톨게이트 |
 | 도시와 생활 시설 | [civic-12](renders/facility-atlas/civic-12.webp) | 남경주 톨게이트 · 경주 톨게이트 · 국립경주박물관 · 미술관 |
 | 도시와 생활 시설 | [civic-13](renders/facility-atlas/civic-13.webp) | 국립경주박물관 · 신라역사관 · 국립경주박물관 · 특별전시관 · 국립경주박물관 · 월지관 |
+| 도시와 생활 시설 | [civic-14](renders/facility-atlas/civic-14.webp) | 황성현대1차 · 아파트 외관 |
 | 문화유산과 유적 | [heritage-01](renders/facility-atlas/heritage-01.webp) | 첨성대 · 신라대종 종각 · 동궁과 월지 |
 | 문화유산과 유적 | [heritage-02](renders/facility-atlas/heritage-02.webp) | 분황사 · 대릉원 · 석굴암 목조 보호각 |
 | 문화유산과 유적 | [heritage-03](renders/facility-atlas/heritage-03.webp) | 양동마을 관가정 · 감은사지 동·서 탑 · 노동리 봉황대 |
@@ -54,13 +61,14 @@
 | 문화유산과 유적 | [heritage-08](renders/facility-atlas/heritage-08.webp) | 경주향교 대성전 · 옥산서원 역락문·무변루 · 장항리사지 서 오층석탑 |
 | 문화유산과 유적 | [heritage-09](renders/facility-atlas/heritage-09.webp) | 김유신묘 · 천군동 동·서 탑 · 용장사곡 삼층석탑 |
 | 문화유산과 유적 | [heritage-10](renders/facility-atlas/heritage-10.webp) | 양동 향단 외측 대문 · 외동 원성왕릉 · 불국사 |
-| 문화유산과 유적 | [heritage-11](renders/facility-atlas/heritage-11.webp) | 대릉원 서쪽 돌담 |
+| 문화유산과 유적 | [heritage-11](renders/facility-atlas/heritage-11.webp) | 대릉원 서쪽 돌담 · 월정교 |
 | 시장과 골목 | [street-01](renders/facility-atlas/street-01.webp) | 경주 중앙시장 · 감포공설시장 · 성동시장 서편 입구 |
 | 시장과 골목 | [street-02](renders/facility-atlas/street-02.webp) | 황남빵 본점 · 황남샌드 · 황리단길 료미 |
 | 시장과 골목 | [street-03](renders/facility-atlas/street-03.webp) | 외동공설시장 · 카페 미실 · 문화문구 |
 | 시장과 골목 | [street-04](renders/facility-atlas/street-04.webp) | 감포항 바라다 · 경주 황금십원빵 · 황남쫀드기 외부 간판 |
 | 시장과 골목 | [street-05](renders/facility-atlas/street-05.webp) | 가배향주 · 올리브 · 노워즈 |
-| 시장과 골목 | [street-06](renders/facility-atlas/street-06.webp) | 황남주택 · 황남 두꺼비식당 |
+| 시장과 골목 | [street-06](renders/facility-atlas/street-06.webp) | 황남주택 · 황남 두꺼비식당 · 황남관 |
+| 시장과 골목 | [street-07](renders/facility-atlas/street-07.webp) | 황리단길 생활문화센터 |
 | 동해안과 항구 | [coast-01](renders/facility-atlas/coast-01.webp) | 감포항 남방파제등대 · 문무대왕릉 대왕암 · 전촌 용굴 |
 | 동해안과 항구 | [coast-02](renders/facility-atlas/coast-02.webp) | 양남 부채꼴 주상절리 · 송대말 구·신등대 · 오류고아라해변 해송 |
 | 동해안과 항구 | [coast-03](renders/facility-atlas/coast-03.webp) | 나정고운모래해변 · 전촌솔밭해변 해송 · 봉길대왕암해변 모래와 잔풀 |
@@ -72,13 +80,15 @@
 | 숲·호반·하천 | [landscape-03](renders/facility-atlas/landscape-03.webp) | 보문호 서쪽 호반길 · 보문호 북안 수관과 잔풀 · 보문호 북안 수면 연결 |
 | 숲·호반·하천 | [landscape-04](renders/facility-atlas/landscape-04.webp) | 화랑의 언덕 남쪽 초지 · 북천 알천북로 꽃 비탈 · 조항산 수목경관숲 |
 | 놀이공원과 차량 모델 | [rides-01](renders/facility-atlas/rides-01.webp) | 드라켄용 무궁화호 · KTX-산천 동력차 · KTX-산천 객차 |
+| 놀이공원과 차량 모델 | [rides-02](renders/facility-atlas/rides-02.webp) | 경주월드 · 공원 배치 모델 |
+
+## 보완 촬영
+
+앞서 입력 파일이 없어 빠졌던 **월정교, 황남관, 황리단길 생활문화센터, 경주월드 공원 배치 모델**을 저장소의 실제 GLB로 촬영했다. 황성현대1차 외관을 추가했고, 경주시청·프리미엄댄스학원·경주타워·황룡원 중도타워·버드파크는 최신 작업본의 해시와 함께 다시 찍었다. 총 10개 모델의 동일 카메라 낮·밤 20장이다. 기존 컷은 원래 촬영본의 해시를 유지했다. 버드파크는 폭을 줄인 외부 포장 수정본으로 촬영했다.
 
 ## 촬영 제한
 
-- **월정교**: 현재 촬영본 입력에 GLB가 없음.
-- **황남관**: 현재 촬영본 입력에 GLB가 없음.
-- **황리단길 생활문화센터**: 현재 촬영본 입력에 GLB가 없음.
-- **경주월드**: 현재 촬영본 입력에 GLB가 없음.
+선정한 입력 GLB는 모두 실제로 열었다. 모든 시내 시설의 현황을 담은 전수 조사는 아니다.
 
 - 장애물·도로·해안·시장 내부 같은 런타임 합성은 장소별 실제 뷰어 검수 문서를 따로 참조한다. 단독 렌더에서 보인다는 사실만으로 사이트에 등록되었다거나 특정 운영 게이트를 통과했다고 판단하지 않는다.
 - 식생, 수면, 해안선은 각 GLB의 정적 상태다. 보기 용도의 앞뒷면과 범위는 실제 측량과 다를 수 있다.

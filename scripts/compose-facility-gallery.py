@@ -25,6 +25,7 @@ family={
     'landscape':('숲·호반·하천','LANDSCAPE'),
     'rides':('놀이공원과 차량 모델','RIDES & VEHICLES')}
 groups=defaultdict(list)
+fixed_number={s['id']:s['atlasNumber'] for s in specs if 'atlasNumber' in s}
 for s in specs:
     row=by_id.get(s['id'],dict(id=s['id'],title=s['title'],asset=s['asset'],family=s['family'],status='not-rendered',error='No render run'))
     if row['status']=='rendered' and all((A.frames/row['views'][k]['file']).is_file() for k in ('day','night')):
@@ -68,14 +69,16 @@ for group,(kor,english) in family.items():
         for j,r in enumerate(chunk):
             y=ystart+j*(TILE_H+CAPTION+14)
             label(d,(H_MARGIN,y+2),r['title'],f_sub,ink)
-            label(d,(W-H_MARGIN-108,y+10),f'GJ #{num+j+1:03d}',f_small,muted)
+            if r['id'] not in fixed_number:num+=1
+            serial=fixed_number.get(r['id'],num)
+            label(d,(W-H_MARGIN-108,y+10),f'GJ #{serial:03d}',f_small,muted)
             for side,mode in enumerate(('day','night')):
                 x=H_MARGIN+side*(TILE_W+GAP);ty=y+CAPTION
                 im=photo(A.frames/r['views'][mode]['file'],TILE_W,TILE_H)
                 canvas.paste(im,(x+(TILE_W-im.width)//2,ty+(TILE_H-im.height)//2))
                 badge(d,(x+14,ty+13),'01  주간' if mode=='day' else '02  야간',day if mode=='day' else night,dayInk if mode=='day' else nightInk)
                 d.rectangle((x,ty,x+TILE_W-1,ty+TILE_H-1),outline=(217,224,218),width=1)
-        num+=len(chunk)
+
         d.line((H_MARGIN,H-61,W-H_MARGIN,H-61),fill=line,width=2)
         label(d,(H_MARGIN,H-49),'작업용 모델 렌더 · 고정 스튜디오 조명 · 실제 사진과 운영 화면 아님',f_foot,muted)
         label(d,(W-H_MARGIN-118,H-49),A.date,f_latin,muted)

@@ -12,6 +12,7 @@ test('day/night editorial gallery accounts for every scoped asset and links real
  const done=rows.filter(x=>x.status==='rendered');
  assert.equal(done.length,report.confirmed);
  assert.ok(done.length>=100);
+ for(const id of ["woljeonggyo","hwangnamgwan","hwangridan-center","gyeongju-world-park","hwangseong-hyundai1-exterior"])assert.ok(done.some(x=>x.id===id),"uncovered model "+id);
  for(const row of done){
   assert.match(row.sha256,/^[a-f0-9]{64}$/);
   assert.notEqual(row.views.day.sha256,row.views.night.sha256);
