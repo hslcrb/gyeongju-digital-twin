@@ -1,0 +1,144 @@
+{
+  "base": {
+    "browser": "158.0.8127.0",
+    "rows": [
+      {
+        "id": "gyeongju-tower-city",
+        "asset": "gyeongju-tower-city.glb",
+        "title": "경주타워",
+        "family": "civic",
+        "sha256": "4d35f0dd844c52a30d34a996b75e276b6f2edda160ae8ed7bf7508dcb4c0585a",
+        "geometry": {
+          "dimensions": [
+            0.0680000033999999,
+            0.0878105665205281,
+            0.06800000340000001
+          ],
+          "triangles": 53684,
+          "meshes": 44
+        },
+        "views": {
+          "day": {
+            "file": "docs/renders/bomun-gyeongju-tower-city-base-day.jpg",
+            "sha256": "e24ba34061187df23167a4f2310ebad717099ead32c0cccb3c1636cd31d067e8",
+            "calls": 46,
+            "triangles": 54750,
+            "bytes": 27340
+          },
+          "night": {
+            "file": "docs/renders/bomun-gyeongju-tower-city-base-night.jpg",
+            "sha256": "f5002196fc638fef68ab5e50adb142dd63f7813cfc4f55bec60a0cdb576ad327",
+            "calls": 46,
+            "triangles": 54750,
+            "bytes": 25014
+          }
+        },
+        "status": "rendered"
+      },
+      {
+        "id": "gyeongju-jungdo-tower-exterior",
+        "asset": "gyeongju-jungdo-tower-exterior.glb",
+        "title": "황룡원 중도타워",
+        "family": "civic",
+        "sha256": "dcd1910b0cf6a2d5b4e9c525ad97d61ef8aaee9a9406ade685c5f4c4dfb3efb7",
+        "geometry": {
+          "dimensions": [
+            0.0429587036613599,
+            0.0867099496257,
+            0.04296267298841999
+          ],
+          "triangles": 265842,
+          "meshes": 24
+        },
+        "views": {
+          "day": {
+            "file": "docs/renders/bomun-gyeongju-jungdo-tower-exterior-base-day.jpg",
+            "sha256": "d96dd729d033a33c0b9cd448ba29d51b45068e214be1acb87f6f55342a91874b",
+            "calls": 26,
+            "triangles": 266908,
+            "bytes": 25166
+          },
+          "night": {
+            "file": "docs/renders/bomun-gyeongju-jungdo-tower-exterior-base-night.jpg",
+            "sha256": "0ce9f940dafdddc3ed10094d2cb9225bb67682c76160472c0d0894500d4e137c",
+            "calls": 26,
+            "triangles": 266908,
+            "bytes": 22501
+          }
+        },
+        "status": "rendered"
+      }
+    ]
+  },
+  "revised": {
+    "browser": "158.0.8127.0",
+    "rows": [
+      {
+        "id": "gyeongju-tower-city",
+        "asset": "gyeongju-tower-city.glb",
+        "title": "경주타워",
+        "family": "civic",
+        "sha256": "b78a32c2835c6b71d3c3138f30dff5335d52922d49e00932d8af357457975c96",
+        "geometry": {
+          "dimensions": [
+            0.0680000033999999,
+            0.0878105665205281,
+            0.06800000340000001
+          ],
+          "triangles": 55060,
+          "meshes": 49
+        },
+        "views": {
+          "day": {
+            "file": "docs/renders/bomun-gyeongju-tower-city-revised-day.jpg",
+            "sha256": "9129e6587226295b43b283fd3b09725bffe9558d6571f736e09ac5a6d8b92302",
+            "calls": 51,
+            "triangles": 56126,
+            "bytes": 27743
+          },
+          "night": {
+            "file": "docs/renders/bomun-gyeongju-tower-city-revised-night.jpg",
+            "sha256": "96e740e3fa1c829c0f63e8dc313e280e2a709734941e882449479d38ee735666",
+            "calls": 51,
+            "triangles": 56126,
+            "bytes": 24025
+          }
+        },
+        "status": "rendered"
+      },
+      {
+        "id": "gyeongju-jungdo-tower-exterior",
+        "asset": "gyeongju-jungdo-tower-exterior.glb",
+        "title": "황룡원 중도타워",
+        "family": "civic",
+        "sha256": "371cc30850fd9edcc1fe89a910be34a19be26b9540479bfa7b9d5d262404d171",
+        "geometry": {
+          "dimensions": [
+            0.0429587036613599,
+            0.0867099496257,
+            0.04296267298841999
+          ],
+          "triangles": 265842,
+          "meshes": 24
+        },
+        "views": {
+          "day": {
+            "file": "docs/renders/bomun-gyeongju-jungdo-tower-exterior-revised-day.jpg",
+            "sha256": "3c9dee2b4cf261159a2925b146f2e3207da3db68ea8a04f2b7fc743e6b728b09",
+            "calls": 26,
+            "triangles": 266908,
+            "bytes": 25672
+          },
+          "night": {
+            "file": "docs/renders/bomun-gyeongju-jungdo-tower-exterior-revised-night.jpg",
+            "sha256": "37817f411323aa36715d4746a8d709ba06bd84f941ba3e0e9e44d7573ee0182e",
+            "calls": 26,
+            "triangles": 266908,
+            "bytes": 22735
+          }
+        },
+        "status": "rendered"
+      }
+    ]
+  }
+}
