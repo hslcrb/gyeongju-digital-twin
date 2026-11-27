@@ -2,7 +2,7 @@
 
 ## 1. 무엇이 사실이고 무엇이 근사인가
 
-[국토교통부 GIS건물통합정보](https://www.data.go.kr/data/15083092/fileData.do)는 건축물 외곽과 건축물대장 속성을 결합한 SHP다. [브이월드 제품 페이지](https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?svcCde=NA&dsId=18)와 경상북도 공급 항목을 확인했다. 2026-11-27, 공급 항목의 바이트 범위 읽기는 HTTP 503으로 실패해 공식 SHP는 확보하지 않았다. [건축HUB](https://www.hub.go.kr/portal/psg/idx-arch-data-sub.do)는 등록 속성을 추가로 대조할 원천이지만 서로 다른 건물 키나 같은 필지의 복수 동을 주소만 보고 합치면 안 된다.
+[국토교통부 GIS건물통합정보](https://www.data.go.kr/data/15083092/fileData.do)는 건축물 외곽과 건축물대장 속성을 결합한 SHP다. [브이월드 제품 페이지](https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?svcCde=NA&dsId=18)와 경상북도 공급 항목을 확인했다. 2026-11-27★, 공급 항목의 바이트 범위 읽기는 HTTP 503으로 실패해 공식 SHP는 확보하지 않았다. [건축HUB](https://www.hub.go.kr/portal/psg/idx-arch-data-sub.do)는 등록 속성을 추가로 대조할 원천이지만 서로 다른 건물 키나 같은 필지의 복수 동을 주소만 보고 합치면 안 된다.
 
 현재 대조 입력은 기존 세 베이스의 건물 원형과 OSM 외곽 7,814건이다. [구역별 검토표](building-review-by-district.json)는 같은 ID 4,020건, 윤곽 검토 38건, 세 베이스에서 대응이 없는 후보 3,756건을 22개 읍·면·동으로 나눈다. 두 경계에 동시에 들어가거나 어느 쪽에도 들어가지 않는 점은 별도 집계한다. 읍·면의 주택형 태그 후보는 71건, 전체 보류 후보 중 높이 또는 층수 힌트가 있는 것은 541건이다. 이 수치는 기존 정밀 시설 GLB에 없다는 판정도 아니고 실제 건축물의 총수도 아니다.
 

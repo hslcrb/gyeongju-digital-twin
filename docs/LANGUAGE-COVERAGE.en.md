@@ -2,9 +2,9 @@
 
 [한국어](LANGUAGE-COVERAGE.ko.md) · English · [日本語](LANGUAGE-COVERAGE.ja.md)
 
-Of 233 baseline topics, 232 have both English and Japanese editions. The devlog has companion editions while the full chronology is verified separately.
+All 233 baseline topics now have both English and Japanese editions. The complete Korean devlog was also matched section by section (77, including the introduction).
 
-The table tracks every baseline Markdown source, even when no translation is available. The English and Japanese development logs are shorter companions, not full translations of the Korean history. Individual place names in the stills index retain Korean where it helps map search.
+This inventory tracks every Markdown document from the baseline branch. Each row links to the original and the language editions. In the stills archive, some local place names retain Korean spelling for map search.
 
 `2333e8376558f46a7569b86ce5be0a4da04e6691` · Korean sources and existing Markdown names
 
@@ -69,7 +69,7 @@ The table tracks every baseline Markdown source, even when no translation is ava
 | [`docs/DALDONGNAE-EXTERIOR.ko.md`](DALDONGNAE-EXTERIOR.ko.md) | [Read](DALDONGNAE-EXTERIOR.en.md) | [Read](DALDONGNAE-EXTERIOR.ja.md) |
 | [`docs/DANSEOK-HILL-WOOD.ko.md`](DANSEOK-HILL-WOOD.ko.md) | [Read](DANSEOK-HILL-WOOD.en.md) | [Read](DANSEOK-HILL-WOOD.ja.md) |
 | [`docs/DATA-PROVENANCE.ko.md`](DATA-PROVENANCE.ko.md) | [Read](DATA-PROVENANCE.en.md) | [Read](DATA-PROVENANCE.ja.md) |
-| [`docs/DEVLOG.ko.md`](DEVLOG.ko.md) | [Companion edition](DEVLOG.en.md) | [Companion edition](DEVLOG.ja.md) |
+| [`docs/DEVLOG.ko.md`](DEVLOG.ko.md) | [Full history](DEVLOG.en.md) | [Full history](DEVLOG.ja.md) |
 | [`docs/DONGGUNG-WOLJI.ko.md`](DONGGUNG-WOLJI.ko.md) | [Read](DONGGUNG-WOLJI.en.md) | [Read](DONGGUNG-WOLJI.ja.md) |
 | [`docs/DONGGYEONGJU-TOLL-APPROACH.ko.md`](DONGGYEONGJU-TOLL-APPROACH.ko.md) | [Read](DONGGYEONGJU-TOLL-APPROACH.en.md) | [Read](DONGGYEONGJU-TOLL-APPROACH.ja.md) |
 | [`docs/DRAKEN-EXTERIOR.ko.md`](DRAKEN-EXTERIOR.ko.md) | [Read](DRAKEN-EXTERIOR.en.md) | [Read](DRAKEN-EXTERIOR.ja.md) |

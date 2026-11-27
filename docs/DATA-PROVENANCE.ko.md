@@ -17,11 +17,11 @@ produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defenc
 
 ## 공식 건축물대장은 어디까지 확인했나요?
 
-2026-11-27 공개 카탈로그의 제품·제공기관·자료 종류만 다시 확인했다. 열람 신청·인증키 발급·대량 내려받기·개별 등본 발급은 하지 않았다.
+2026-11-27★ 공개 카탈로그의 제품·제공기관·자료 종류만 다시 확인했다. 열람 신청·인증키 발급·대량 내려받기·개별 등본 발급은 하지 않았다.
 
 | 공식 출처 | 무엇인지 | 이번 확인 결과 |
 | --- | --- | --- |
-| [국토교통부 GIS건물통합정보](https://www.data.go.kr/data/15083092/fileData.do) · [VWorld 공급 페이지](https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?svcCde=NA&dsId=18) | 건물 공간정보와 건축물대장 속성을 결합한 **SHP**, 카탈로그의 이용조건은 공공누리 제1유형. | 카탈로그 설명만 확인했다. 먼저 [구축 기록](WORLD-ARCHITECTURE-AND-REVIEW.ko.md)에 남은 2026-11-27 범위 읽기는 503이었고, 새로 대량 재시도하지 않았다. 경주시 공식 건물 SHP의 바이트·레코드·렌더 반영은 확인되지 않았다. |
+| [국토교통부 GIS건물통합정보](https://www.data.go.kr/data/15083092/fileData.do) · [VWorld 공급 페이지](https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?svcCde=NA&dsId=18) | 건물 공간정보와 건축물대장 속성을 결합한 **SHP**, 카탈로그의 이용조건은 공공누리 제1유형. | 카탈로그 설명만 확인했다. 먼저 [구축 기록](WORLD-ARCHITECTURE-AND-REVIEW.ko.md)에 남은 2026-11-27★ 범위 읽기는 503이었고, 새로 대량 재시도하지 않았다. 경주시 공식 건물 SHP의 바이트·레코드·렌더 반영은 확인되지 않았다. |
 | [국토교통부 건축물대장 표제부 파일](https://www.data.go.kr/data/15044720/fileData.do) | 주소·동 명칭, 주/부속 구분, 구조·용도·높이·층수·사용승인일 등 행정 속성의 파일 안내. | 공식 카탈로그만 확인했다. 이 저장소에 원본 파일이나 개별 동의 공식 원 레코드가 들어갔다는 증거는 없다. |
 | [건축HUB 건축물대장정보 API](https://www.data.go.kr/data/15134735/openapi.do) · [건축HUB 자료 안내](https://www.hub.go.kr/portal/psg/idx-arch-data-sub.do) | 기본개요·표제부·총괄표제부·층별개요 등이 다른 조회 기능이다. 표제부 API는 서비스키와 시군구/법정동 코드를 요구한다. | 인증키나 개인 계정 없이 문서만 확인했다. 공식 실시간 경주시 등록 속성 대조는 하지 않았다. |
 | [정부24 건축물대장 발급·열람 안내](https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=15000000098) | 한 주소의 증명서가 필요할 때 확인할 공식 서비스다. | 신청이나 열람은 별도 절차다. 이 문서는 증명서를 대체하지 않는다. |

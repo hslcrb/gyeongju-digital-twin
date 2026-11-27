@@ -2,9 +2,9 @@
 
 한국어 · [English](LANGUAGE-COVERAGE.en.md) · [日本語](LANGUAGE-COVERAGE.ja.md)
 
-기준 233종 중 영어·일본어판을 모두 갖춘 일반 문서는 232종입니다. 개발기 1종은 동반판에서 전체 이력 번역을 따로 대조하는 중입니다.
+기준 문서 233종 모두 영어·일본어판을 갖췄습니다. 한국어 개발기 전체 이력도 서문 포함 77구간을 대조했습니다.
 
-이 표는 기준 브랜치의 파일을 빠짐없이 추적합니다. 미번역 항목은 원문을 읽을 수 있지만 번역을 완료했다고 보지 않습니다. 일본어·영어 개발기는 한국어 전체 기록이 아닌 짧은 동반판입니다. 기존 사진 목록의 일부 개별 지명은 지도 검색을 위해 한글로 남겼습니다.
+이 표는 기준 브랜치의 Markdown 문서를 모두 추적합니다. 해당 원문 및 각 번역판을 직접 열 수 있습니다. 사진첩의 일부 장소 이름은 지도 검색을 위해 한글 표기를 함께 사용합니다.
 
 `2333e8376558f46a7569b86ce5be0a4da04e6691` · 한국어 원문과 기존 이름의 Markdown 문서
 
@@ -69,7 +69,7 @@
 | [`docs/DALDONGNAE-EXTERIOR.ko.md`](DALDONGNAE-EXTERIOR.ko.md) | [읽기](DALDONGNAE-EXTERIOR.en.md) | [읽기](DALDONGNAE-EXTERIOR.ja.md) |
 | [`docs/DANSEOK-HILL-WOOD.ko.md`](DANSEOK-HILL-WOOD.ko.md) | [읽기](DANSEOK-HILL-WOOD.en.md) | [읽기](DANSEOK-HILL-WOOD.ja.md) |
 | [`docs/DATA-PROVENANCE.ko.md`](DATA-PROVENANCE.ko.md) | [읽기](DATA-PROVENANCE.en.md) | [읽기](DATA-PROVENANCE.ja.md) |
-| [`docs/DEVLOG.ko.md`](DEVLOG.ko.md) | [별도 요약판](DEVLOG.en.md) | [별도 요약판](DEVLOG.ja.md) |
+| [`docs/DEVLOG.ko.md`](DEVLOG.ko.md) | [전체 기록](DEVLOG.en.md) | [전체 기록](DEVLOG.ja.md) |
 | [`docs/DONGGUNG-WOLJI.ko.md`](DONGGUNG-WOLJI.ko.md) | [읽기](DONGGUNG-WOLJI.en.md) | [읽기](DONGGUNG-WOLJI.ja.md) |
 | [`docs/DONGGYEONGJU-TOLL-APPROACH.ko.md`](DONGGYEONGJU-TOLL-APPROACH.ko.md) | [읽기](DONGGYEONGJU-TOLL-APPROACH.en.md) | [읽기](DONGGYEONGJU-TOLL-APPROACH.ja.md) |
 | [`docs/DRAKEN-EXTERIOR.ko.md`](DRAKEN-EXTERIOR.ko.md) | [읽기](DRAKEN-EXTERIOR.en.md) | [읽기](DRAKEN-EXTERIOR.ja.md) |

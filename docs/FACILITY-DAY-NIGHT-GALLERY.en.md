@@ -2,7 +2,7 @@
 
 [한국어](FACILITY-DAY-NIGHT-GALLERY.ko.md) · [日本語](FACILITY-DAY-NIGHT-GALLERY.ja.md)
 
-Captured November 27, 2026. **254 day and night images of 127 models or areas**, collected on 46 themed boards.
+Captured November 27★, 2026. **254 day and night images of 127 models or areas**, collected on 46 themed boards.
 
 We opened the repository’s GLBs in Chromium and Three.js, then used the same camera to render each subject in bright and nighttime settings. The backdrop and lighting are fixed studio conditions for comparing form. These are not photographs or surveys, nor do they represent live weather, lighting, or opening hours in the deployed viewer. A board may group several buildings from the same facility.
 
