@@ -1,11 +1,15 @@
 {
   "source": {
     "way": 1138401440,
+    "annexWay": 1333352590,
     "url": "https://www.openstreetmap.org/way/1138401440",
     "revision": "2025-02-05T07:48:33Z",
+    "annexRevision": "2024-11-12T23:49:48Z",
     "licence": "ODbL-1.0",
     "officialAerial": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=1584",
-    "coverage": "Public main facade and visible west wing only; divide aggregate OSM outline by official campus aerial, not a survey."
+    "officialMain": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=1582",
+    "officialNewWing": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=1583",
+    "coverage": "Public exterior masses, main and west frontages, eastern new wing, rear extension and detached annex; photographic divisions and all heights are approximations."
   },
   "main": {
     "center": [
@@ -69,5 +73,96 @@
       ]
     ],
     "forecourt": "photo-informed public paved strip; approximate limits only"
+  },
+  "campus": {
+    "eastWingAndExtension": [
+      [
+        26.7899,
+        -3.0896
+      ],
+      [
+        43.2167,
+        -3.0911
+      ],
+      [
+        43.2128,
+        -51.0033
+      ],
+      [
+        40.8931,
+        -50.9964
+      ],
+      [
+        40.8893,
+        -55.4087
+      ],
+      [
+        38.4523,
+        -55.4032
+      ],
+      [
+        38.4191,
+        -72.2745
+      ],
+      [
+        65.8578,
+        -72.3171
+      ],
+      [
+        66.058,
+        38.291
+      ],
+      [
+        30.6674,
+        38.354
+      ],
+      [
+        30.6318,
+        16.1591
+      ],
+      [
+        38.8093,
+        16.1412
+      ],
+      [
+        38.7886,
+        2.1374
+      ],
+      [
+        24.7895,
+        2.1556
+      ]
+    ],
+    "detachedRearAnnex": [
+      [
+        -38.6279,
+        28.5055
+      ],
+      [
+        18.5584,
+        27.7687
+      ],
+      [
+        18.4575,
+        36.6143
+      ],
+      [
+        -39.0748,
+        36.8248
+      ]
+    ],
+    "visualSectionsLocalY": {
+      "blueCrownLimit": -54,
+      "arcRoofLimit": -31,
+      "rearExtensionBegin": 16
+    },
+    "reconstruction": "Overlap of official exterior aerial silhouettes and the connected OSM way; divisions and height are visually estimated. Rendered surfaces are opaque, no floorplans or interiors.",
+    "publicRoadFit": {
+      "nearestCenterlineGapMetres": 4.538,
+      "osmWay": 42474571,
+      "roadName": "동천로93번길",
+      "nearbyWaysCheckedWithin25m": 12,
+      "notCurbClearance": true
+    }
   }
 }

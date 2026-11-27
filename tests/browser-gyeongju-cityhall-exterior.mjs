@@ -7,6 +7,8 @@ import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
 const root=resolve('dist'),requestPaths=[],errors=[];
 const shot=process.env.SHOT_DIR;
+const width=Number(process.env.WIDTH)||1280;
+const relevant=new Set(['/gyeongju.glb','/gyeongju-cityhall-exterior.glb','/city-detail.glb','/road-network-central.glb']);
 if(shot)mkdirSync(resolve(shot),{recursive:true});
 const types={js:'text/javascript',css:'text/css',json:'application/json',html:'text/html',
   glb:'model/gltf-binary',wasm:'application/wasm',bin:'application/octet-stream'};
@@ -14,6 +16,10 @@ const server=createServer((request,res)=>{
   try{
     const pathname=new URL(request.url,'http://localhost').pathname;
     requestPaths.push(pathname);
+    if(process.env.CITYHALL_ONLY==='1'&&
+      (pathname.endsWith('.glb')&&!relevant.has(pathname)||pathname==='/gyeongju-forest.bin')){
+      res.writeHead(404).end();return;
+    }
     const f=resolve(root,'.'+(pathname==='/'?'/index.html':pathname));
     if(!f.startsWith(root+sep)){res.writeHead(404).end();return;}
     const bytes=readFileSync(f);
@@ -54,14 +60,14 @@ try{
   const panel=key=>js(`document.querySelector('#map')?.dataset.${key}`);
   const until=async(test,label,n=170)=>{
     for(let i=0;i<n;i++){if(await test())return;await wait(140);}
-    assert.fail('School state missing '+label+' '+JSON.stringify({detail:await panel('detail'),layers:await panel('worldLayers'),errors}));
+    assert.fail('City Hall state missing '+label+' '+JSON.stringify({detail:await panel('detail'),layers:await panel('worldLayers'),errors}));
   };
   const grab=async name=>{
     if(!shot)return;
     const {data}=await send('Page.captureScreenshot',{format:'jpeg',quality:90});
     writeFileSync(resolve(shot,name+'.jpg'),Buffer.from(data,'base64'));
   };
-  await send('Emulation.setDeviceMetricsOverride',{width:1280,height:850,deviceScaleFactor:1,mobile:false});
+  await send('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:width<500});
   await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/?date=2026-11-26&light=day&place=cityhall'});
   await until(async()=>await panel('detail')==='gyeongju-cityhall-exterior.glb','City Hall public exterior ready');
   const chosen=await js("document.querySelector('#places [aria-current=true]')?.textContent");
@@ -70,7 +76,7 @@ try{
   assert.equal(await panel('worldLayers').then(x=>x.includes('gyeongju-cityhall-exterior.glb')),true);
   await js(`(()=>{const s=document.querySelector('#street-minute');if(s){s.value='850';s.dispatchEvent(new Event('input',{bubbles:true}));}})()`);
   await wait(900);
-  await grab('gyeongju-cityhall-exterior-browser');
+  await grab('gyeongju-cityhall-campus-'+width+'-browser');
   assert.deepEqual(errors,[]);
   console.log('actual Chromium: City Hall deep link requested and mounted its dedicated external GLB');
 
