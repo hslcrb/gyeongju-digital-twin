@@ -39,7 +39,7 @@ Geofabrik 韓国 OSM 抽出の複製番号 **4503**、**2026-11-24 21:21:23 UTC*
 ```sh
 # Python: osmium と shapely が必要。元 PBF のヘッダー順序番号と SHA-256 を検証。
 python scripts/prepare-road-detail.py south-korea.osm.pbf data/gyeongju-scene.json.gz data/road-detail.osm.odbl.json.gz
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 
 blender -b --python-exit-code 1 --python scripts/road-detail.py -- \
   --input data/road-detail.osm.odbl.json.gz --region data/gyeongju-scene.json.gz \
@@ -79,7 +79,7 @@ blender out/road-detail.blend
 検討レンダーだけが地下路面を浮かせた平面図です。実原本・運用ビューアーにはこの補正はありません。圧縮後に変わった地上タイルは中央と南東だけで、車線・街灯 GLB と他の3タイルはバイト一致です。道路原本の6ブロックは SHA-256 `9941874110fe104da33265067aa07cc06d7ecddffe02c050c8bd214fd0484e5c` に復元されます。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 --python scripts/assemble-world.blender.py -- out/world-editable out/gyeongju-world.blend
 blender -b --python-exit-code 1 --python scripts/render-road-coverage.py -- out/roads/road-detail.blend docs/renders/gyeongju-road-coverage.jpg
 ```
@@ -91,12 +91,12 @@ blender -b --python-exit-code 1 --python scripts/render-road-coverage.py -- out/
 新しい書き出しはウェブ GLB の実地形三角形と、月精橋・学校の接合部を参照します。車道の両端、広い道の中央を別々に地表へ沿わせ、地形を横切る部分だけ細分します。三角形の中心と辺中点も検査し、必要なら同じ断面の高さを補正します。車線は新路面の三角形に従い、橋に薄い側面を付けます。地下は別レイヤーで、水面上に地下道を表示しません。Blender 統合版でもウェブ同様、中心街、甘浦、2か所の接合部を広域地形から切り重複を除きます。実測の車道標高でなく可視化用です。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 --python scripts/road-detail.py -- \
   --input data/road-detail.osm.odbl.json.gz --region data/gyeongju-scene.json.gz \
   --gampo data/gampo-dsm.json.gz --terrain-assets out/world-editable --out out/roads
 # 上記 gltfpack コマンドで新 GLB を作り、その後統合版も再生成します。
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 --python scripts/assemble-world.blender.py -- out/world-editable out/gyeongju-world.blend
 blender -b --python-exit-code 1 --python scripts/check-road-ground-fit.py -- out/gyeongju-world.blend
 ```

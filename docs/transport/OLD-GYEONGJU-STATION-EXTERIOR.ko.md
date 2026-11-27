@@ -19,7 +19,7 @@
 공개 지도 좌표·태그에는 © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). 스냅샷 해시와 참고 링크는 `data/old-gyeongju-station-exterior.json`에 기록한다.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-old-gyeongju-station-exterior.py -- \
   --repo . --source data/old-gyeongju-station-exterior.json --terrain out/world-editable/city-detail.glb \
   --out out --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc

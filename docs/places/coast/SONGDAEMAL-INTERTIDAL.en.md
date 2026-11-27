@@ -21,7 +21,7 @@ The replacement runs only when the Gampo terrain, old Songdaemal asset and new r
 ## Reproduction
 
 ```bash
-node scripts/unpack-world-glbs.mjs out/songdaemal-reference gampo.glb songdaemal-lighthouse-exterior.glb
+node scripts/unpack-world-glbs.mts out/songdaemal-reference gampo.glb songdaemal-lighthouse-exterior.glb
 BLENDER_VENDOR=/path/to/Blender-Python-compatible-Shapely blender -b -t 4 --python-exit-code 1 \
   --python scripts/build-songdaemal-rock-shore.blender.py -- \
   data/songdaemal-lighthouse-exterior.json out/songdaemal-reference/gampo.glb out/songdaemal

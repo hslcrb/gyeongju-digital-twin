@@ -18,7 +18,7 @@ To include the city in the app's world coordinates, first assemble that city, th
 
 ```sh
 npm ci
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/assemble-world.blender.py -- out/world-editable out/gyeongju-editable.blend
 blender -b --python-exit-code 1 -P scripts/assemble-night-packages.blender.py -- out/gyeongju-everything.blend --world out/gyeongju-editable.blend
 ```
@@ -83,7 +83,7 @@ Blender 4.3.2 and the project's Node.js dependencies are required. Run from the 
 
 ```sh
 npm ci
-node scripts/rebuild-verified-blender.mjs out/gyeongju-everything.blend
+node scripts/rebuild-verified-blender.mts out/gyeongju-everything.blend
 ```
 
 If Blender is absent from PATH, set executable path in `BLENDER`. This loads selected city layers in meters, validates even the large split Blender originals from Batches 1–25, and combines them. The named output is saved only after reopening and checking the structure. Existing paths are not overwritten. The full road-detail bundle is used only with all originals; without the appropriate road SHA, Gangbyeon-ro markings remain a hidden editable collection. The Cheonbuk edit scene is not automatically enabled as if all web roads were validated.

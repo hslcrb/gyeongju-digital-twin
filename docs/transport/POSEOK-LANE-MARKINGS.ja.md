@@ -13,7 +13,7 @@
 
 ## 再現手順
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b -P scripts/build-poseok-lanes.py -- \
   --survey data/road-streetscape.osm.odbl.json.gz \
   --base out/world-editable/road-network-central.glb \

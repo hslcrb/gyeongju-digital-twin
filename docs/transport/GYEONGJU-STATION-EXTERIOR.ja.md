@@ -19,7 +19,7 @@
 駅の中心は既存の「station」地点と一致し、ウェブ詳細アセットには独立した基準ノード `gyeongju-station-exterior-focus` を設けました。詳細モデルのロード成功時だけ従来の駅舎・屋根の概念表示を隠すため、失敗しても駅は消えません。Blender編集ファイル上の配置と、Three.jsローダーで読み込んだGLBの座標・メッシュを比較しました。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-gyeongju-station-exterior.py -- \
   --repo . --source data/gyeongju-station-exterior.json \
   --terrain out/world-editable/gyeongju.glb --out out \

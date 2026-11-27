@@ -27,7 +27,7 @@ Blender에서는 도심 3D 지형에 맞춰 공간 배치를 렌더링했다. Th
 OSM 좌표·태그 © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). 스냅샷 bbox, 원본 해시, 지명별 way, 참조 고도를 `data/daereungwon-exterior.json`에 담았다.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-daereungwon-exterior.py -- \
   --repo . --source data/daereungwon-exterior.json --terrain out/world-editable/city-detail.glb --out out
 npx --no-install gltfpack -i out/daereungwon-exterior.glb -o assets/daereungwon-exterior.glb -c -kn -km -ke -vpf -vp 20

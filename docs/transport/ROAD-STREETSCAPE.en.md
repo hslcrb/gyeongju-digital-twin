@@ -36,7 +36,7 @@ Choose **Poseok-ro / Cheomseong-ro junction** for signals and signs, or **Poseok
 Install Vite dependencies at repository root; Blender 4.3 or later, unpacked source GLBs and a Hangul font are required. Adjust local paths to your system.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 --python scripts/build-road-streetscape.py -- \
   --repo . --terrain out/world-editable --snapshot data/road-streetscape.osm.odbl.json.gz \
   --font /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc \

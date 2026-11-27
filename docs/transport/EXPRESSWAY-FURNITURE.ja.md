@@ -46,7 +46,7 @@
 node scripts/extract-expressway-surface-proof.mjs assets/gyeongju-expressways.glb assets/gyeongju.glb author.glb /tmp/expressways-surface.json
 blender -b --python-exit-code 1 --python scripts/build-expressway-furniture.py -- /tmp/expressways-surface.json data/gyeongju-expressways.odbl.json.gz /tmp/expressways-furniture
 npx gltfpack -i /tmp/expressways-furniture/gyeongju-expressway-furniture-raw.glb -o assets/gyeongju-expressway-furniture.glb -cc -vpf -vp 16 -vn 9 -kn -km -ke
-node scripts/finalize-expressway-furniture-proof.mjs /tmp/expressways-furniture/gyeongju-expressway-furniture-proof.json assets/gyeongju-expressway-furniture.glb data/gyeongju-expressway-furniture-proof.json
+node scripts/finalize-expressway-furniture-proof.mts /tmp/expressways-furniture/gyeongju-expressway-furniture-proof.json assets/gyeongju-expressway-furniture.glb data/gyeongju-expressway-furniture-proof.json
 EXPRESSWAY_FIXTURE_ASSETS=assets node --test tests/expressway-furniture.test.mjs
 ```
 

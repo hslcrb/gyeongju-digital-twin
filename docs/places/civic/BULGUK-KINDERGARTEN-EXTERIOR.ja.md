@@ -17,7 +17,7 @@
 単独アセットの基準ノード `bulguk-kindergarten-exterior-focus` は既存ワールド座標を維持します。GLB があるビルドだけ詳細を登録し、なければ旧マーカーを使います。地形に合わせたモデルは慶州全体の Blender 原稿に統合できます。Blender レンダーと Three.js で GLB 解凍、位置、部材分割、画像依存がないことを検証しました。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable gyeongju.glb
+node scripts/unpack-world-glbs.mts out/world-editable gyeongju.glb
 blender -b --python-exit-code 1 -P scripts/build-bulguk-kindergarten-exterior.py -- \
   --repo . --source data/bulguk-kindergarten-exterior.json \
   --terrain out/world-editable/gyeongju.glb --out out

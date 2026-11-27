@@ -21,7 +21,7 @@
 美術品、内部、屋外彫刻の複製、非公開施設、実際の運営情報は含めていない。元写真や地図タイルをテクスチャとして再公開していない。OSM座標とタグ © OpenStreetMap contributors、[ODbL 1.0](https://www.openstreetmap.org/copyright)。資料のハッシュとトレース範囲は `data/solgeo-museum-exterior.json` に記録した。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-solgeo-museum-exterior.py -- \
   --repo . --source data/solgeo-museum-exterior.json --terrain out/world-editable/gyeongju.glb --out out
 npx --no-install gltfpack -i out/solgeo-museum-exterior.glb -o assets/solgeo-museum-exterior.glb -c -kn -km -ke -vpf -vp 20

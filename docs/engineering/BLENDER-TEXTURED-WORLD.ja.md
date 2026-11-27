@@ -5,7 +5,7 @@
 鶏林GLBのように葉の材質へ画像を内蔵したモデルがあると、旧ツールは実ファイルをデコードする前に止まりました。現在はウェブGLBをThree.jsへ取り込んで再出力するのではなく、[KhronosのMeshoptバッファ仕様](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md)に従って圧縮されたバッファビューだけを展開します。元のPNGバイト列、材質・ノード・変換・インスタンス情報はそのままです。配布GLBを変更したり外部から新たなテクスチャを取得したりしません。
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/assemble-world.blender.py -- \
   out/world-editable out/gyeongju-editable.blend
 ```

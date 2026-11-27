@@ -17,7 +17,7 @@ The existing pin at 379-25 Dabul-ro now has a three-dimensional exterior. The [E
 The asset reference node `bulguk-kindergarten-exterior-focus` retains existing world coordinates. Builds register the detail only when the GLB is present; otherwise they use the original marker. The fitted exterior can join the full editable Gyeongju Blender scene. Blender rendering and Three.js verified GLB decoding, position, explicit mesh separation, and absence of image dependencies.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable gyeongju.glb
+node scripts/unpack-world-glbs.mts out/world-editable gyeongju.glb
 blender -b --python-exit-code 1 -P scripts/build-bulguk-kindergarten-exterior.py -- \
   --repo . --source data/bulguk-kindergarten-exterior.json \
   --terrain out/world-editable/gyeongju.glb --out out

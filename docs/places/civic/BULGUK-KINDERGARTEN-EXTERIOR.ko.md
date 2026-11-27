@@ -15,7 +15,7 @@
 단독 에셋의 기준 노드 `bulguk-kindergarten-exterior-focus`는 기존 세계 좌표계를 유지한다. GLB가 있는 빌드에서만 상세 모델을 등록하고 없으면 이전 위치 표식을 사용한다. 지형과 맞춘 외부 모델은 경주 전체 Blender 원본에 통합할 수 있다. Blender 렌더 및 Three.js에서 GLB 디코딩, 위치, 명시적 메시 분리, 이미지 의존성 없음까지 검증했다.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable gyeongju.glb
+node scripts/unpack-world-glbs.mts out/world-editable gyeongju.glb
 blender -b --python-exit-code 1 -P scripts/build-bulguk-kindergarten-exterior.py -- \
   --repo . --source data/bulguk-kindergarten-exterior.json \
   --terrain out/world-editable/gyeongju.glb --out out

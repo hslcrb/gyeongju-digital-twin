@@ -24,7 +24,7 @@ Cycles에서 등대 및 해안 메시를 렌더링했고, Three.js에서 실제 
 OSM 좌표·해안선 © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). 원본 범위와 해시는 `data/songdaemal-lighthouse-exterior.json`에 적었다.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-songdaemal-lighthouse-exterior.py -- \
   --repo . --source data/songdaemal-lighthouse-exterior.json --terrain out/world-editable/gampo.glb --out out
 npx --no-install gltfpack -i out/songdaemal-lighthouse-exterior.glb -o assets/songdaemal-lighthouse-exterior.glb -c -kn -km -ke -vpf -vp 20

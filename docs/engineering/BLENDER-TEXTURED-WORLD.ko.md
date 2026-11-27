@@ -3,7 +3,7 @@
 계림 GLB처럼 잎 재질에 이미지가 내장된 곳이 들어오면, 예전 도구는 실제 파일을 디코딩하기 전에 작업을 중단했다. 이제 웹 GLB를 Three.js 씬으로 올렸다가 다시 내보내지 않고, [Khronos의 Meshopt 버퍼 규칙](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md)에 따라 압축된 버퍼 뷰만 풀어 준다. PNG 원본 바이트, 재질·노드·변환, 인스턴스 데이터는 그대로 남는다. 웹 배포 GLB 자체를 바꾸거나 새로운 텍스처를 외부에서 받아오지 않는다.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/assemble-world.blender.py -- \
   out/world-editable out/gyeongju-editable.blend
 ```

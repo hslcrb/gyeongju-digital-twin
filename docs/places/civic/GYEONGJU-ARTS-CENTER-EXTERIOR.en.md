@@ -23,7 +23,7 @@ Roof height and curvature, curtain-wall divisions, white curve, rear form and pa
 - OSM coordinates © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). Source bounds and hashes are in `data/gyeongju-arts-center-exterior.json`.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-gyeongju-arts-center-exterior.py -- \
   --repo . --source data/gyeongju-arts-center-exterior.json --terrain out/world-editable/gyeongju.glb --out out
 npx --no-install gltfpack -i out/gyeongju-arts-center-exterior.glb -o assets/gyeongju-arts-center-exterior.glb -c -kn -km -ke -vpf -vp 20

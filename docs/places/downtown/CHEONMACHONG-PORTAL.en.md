@@ -18,7 +18,7 @@ The existing Daereungwon GLB showed only the Cheonmachong mound and the nearby w
 ## Reproduction
 
     python scripts/derive-cheonmachong-portal.py data/cheonmachong-portal.json
-    node scripts/unpack-world-glbs.mjs out/portal city-detail.glb daereungwon-exterior.glb
+    node scripts/unpack-world-glbs.mts out/portal city-detail.glb daereungwon-exterior.glb
     blender -b --python-exit-code 1 -P scripts/build-cheonmachong-portal.py -- \
       data/cheonmachong-portal.json out/portal/city-detail.glb out/portal/daereungwon-exterior.glb out/portal \
       /usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc

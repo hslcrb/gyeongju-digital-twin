@@ -27,7 +27,7 @@ We rendered the layout against the city’s 3D terrain in Blender. We decoded th
 OSM coordinates and tags © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). The snapshot bounding box, source hash, site way IDs and reference elevations are recorded in `data/daereungwon-exterior.json`.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-daereungwon-exterior.py -- \
   --repo . --source data/daereungwon-exterior.json --terrain out/world-editable/city-detail.glb --out out
 npx --no-install gltfpack -i out/daereungwon-exterior.glb -o assets/daereungwon-exterior.glb -c -kn -km -ke -vpf -vp 20

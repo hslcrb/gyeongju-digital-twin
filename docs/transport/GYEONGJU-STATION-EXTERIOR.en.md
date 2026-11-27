@@ -19,7 +19,7 @@ Photos establish shape, not design drawings or current surveyed measurements. Ge
 The station center matches the existing ‘station’ location, and the detail asset has a separate anchor node, `gyeongju-station-exterior-focus`. The old building and roof proxies are hidden only after the detail loads, so the station stays visible on failure. We compared placement in the editable Blender scene with GLB coordinates and meshes opened in Three.js.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-gyeongju-station-exterior.py -- \
   --repo . --source data/gyeongju-station-exterior.json \
   --terrain out/world-editable/gyeongju.glb --out out \

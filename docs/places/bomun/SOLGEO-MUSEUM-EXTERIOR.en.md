@@ -21,7 +21,7 @@ The exterior anchor node is `solgeo-museum-focus`, longitude/latitude `[129.2891
 There are no artworks, interiors, outdoor sculpture replicas, non-public spaces or operational details. Source photos and map tiles are not republished as textures. OSM coordinates and tags © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). Source hashes and trace extents are in `data/solgeo-museum-exterior.json`.
 
 ```sh
-node scripts/unpack-world-glbs.mjs out/world-editable
+node scripts/unpack-world-glbs.mts out/world-editable
 blender -b --python-exit-code 1 -P scripts/build-solgeo-museum-exterior.py -- \
   --repo . --source data/solgeo-museum-exterior.json --terrain out/world-editable/gyeongju.glb --out out
 npx --no-install gltfpack -i out/solgeo-museum-exterior.glb -o assets/solgeo-museum-exterior.glb -c -kn -km -ke -vpf -vp 20
