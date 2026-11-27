@@ -1,0 +1,12 @@
+# 경주 디지털 트윈 문서 지도
+
+[프로젝트 소개](../README.md) · [이슈 첫 제출](../CONTRIBUTING.md) · [English issue guide](../CONTRIBUTING.en.md)
+
+| 무엇을 찾나요? | 문서 |
+| --- | --- |
+| 조작과 첫 산책 | [보행·비행](WALK-AND-FLIGHT.ko.md) · [장면·렌더 모음](TOUR-AND-RENDERS.ko.md) |
+| 자연, 물, 화면 품질 | [기술 기법](TECHNIQUES.ko.md) · [감포](GAMPO-NATURE.ko.md) · [보문호](BOMUN-WATER.ko.md) · [공간 AA 설계·실측](SPATIAL-AA.ko.md) |
+| 대릉원과 시설 | [대릉원 봉분](DAEREUNGWON-EXTERIOR.ko.md) · [대릉원 돌담](DAEREUNGWON-STONEWALL.ko.md) · [근화여중 외관](GEUNHWA-MIDDLE-EXTERIOR.ko.md) · [학교 부지 지형](GEUNHWA-GRADE.ko.md) |
+| Blender를 내려받거나 편집 | [다운로드와 원본 종류](BLENDER-DOWNLOAD.ko.md) · [연속 장면 조립](CONTINUOUS-WORLD.ko.md) |
+| 기술 설계·검수 기록 | [월드 구조](WORLD-ARCHITECTURE-AND-REVIEW.ko.md) · [구역별 건물 데이터](GYEONGJU-BUILDINGS-COVERAGE.ko.md) · [시설 낮·밤 갤러리](FACILITY-DAY-NIGHT-GALLERY.ko.md) |
+| 변경 날짜·시행착오·출처 | [한국어 개발기](DEVLOG.ko.md) · [English devlog](DEVLOG.en.md) · [공개 데이터 및 출처](SOURCES.ko.md) |
