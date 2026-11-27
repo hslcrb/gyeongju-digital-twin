@@ -18,7 +18,7 @@ Native GLB 메쉬 12개(31개 머티리얼 프리미티브), 76,637 삼각형, �
 ## 재현
 
 ```sh
-node scripts/extract-bomun-stage-terrain.mjs /path/to/gyeongju.glb raw/base.json
+node scripts/extract-bomun-stage-terrain.ts /path/to/gyeongju.glb raw/base.json
 PYTHONPATH=/path/to/shapely python scripts/extract-bomun-stage.py /path/to/site.osm raw/base.json data/bomun-stage-exterior.odbl.json
 BLENDER_VENDOR=/path/to/blender-compatible-shapely blender -b -t 14 --python-exit-code 1 --python scripts/build-bomun-stage-exterior.py -- data/bomun-stage-exterior.odbl.json raw/base.json models --render
 node_modules/.bin/gltfpack -i models/bomun-stage-exterior.raw.glb -o assets/bomun-stage-exterior.glb -kn -ke -cc

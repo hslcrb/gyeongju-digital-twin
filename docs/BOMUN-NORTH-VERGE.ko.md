@@ -27,7 +27,7 @@
 
 ```sh
 python scripts/extract-bomun-north.py path/to/osm.xml data/bomun-north.odbl.json
-node scripts/extract-bomun-north-terrain.mjs assets/gyeongju.glb data/terrain.json
+node scripts/extract-bomun-north-terrain.ts assets/gyeongju.glb data/terrain.json
 blender -b -t 4 --python scripts/build-bomun-north.py -- data/bomun-north.odbl.json data/terrain.json models --render
 node scripts/pack-bomun-north.mjs models/bomun-north-verge.raw.glb assets/bomun-north-verge.glb
 BOMUN_REGIONAL_GLB="$PWD/assets/gyeongju.glb" BOMUN_ASSETS_DIR="$PWD/assets" node --test tests/bomun-north.test.mjs

@@ -13,7 +13,7 @@
 
 - 지리 배치: `yangnam-columnar-fan-city.blend` / `yangnam-columnar-fan-city.glb`. 월드 거리 1=1km, x=동·y=높이·−z=북. 기준점 `[23.8182403429,.001,16.2302603792]`, 상세 숫자는 `yangnam-columnar-fan-placement.json`. 로컬 편집 원본 `yangnam-columnar-fan.blend`에는 내보내지 않은 Cycles 용 정지 포말·시각용 물·조명이 별도 컬렉션으로 있다.
 - 기존 `gyeongju.glb`의 거친 DSM은 공개 사진상 물과 노출암이 있는 곳을 높이 약 8.5m의 매끈한 사면으로 덮는다. 새 GLB가 로딩된 경우에만 해당 노출 구역에 한해 `경주시_전역_·_Copernicus_DSM`에 `[23.6812403429,16.0665603792,24.0452403429,16.3585603792]`를 적용한다. 바깥 경계는 배포된 기존 지역 GLB의 삼각형들을 읽어 그대로 맞췄고, 육지 깊숙한 지형은 그대로 유지한다. 기존 바다·도로에 대한 컷은 없다. 조형 아래에서 기존 수면이 보이는 것은 시각적 절개일 뿐, 수심 데이터가 아니다.
-- 재생성: `python extract-yangnam-yard.py public-osm.xml outcrop.json`, `node extract-yangnam-regional-dsm.mjs assets/gyeongju.glb packed-terrain.json`, `blender -b --python-exit-code 1 --python build-yangnam-fan.py -- outcrop.json packed-terrain.json out`, `gltfpack -i out/yangnam-columnar-fan-city-raw.glb -o out/yangnam-columnar-fan-city.glb -cc -kn -ke -noq`. 필요하면 Node 스크립트에서 `YANGNAM_REPO`로 Three.js가 설치된 프로젝트 디렉토리를 지정한다.
+- 재생성: `python extract-yangnam-yard.py public-osm.xml outcrop.json`, `node extract-yangnam-regional-dsm.ts assets/gyeongju.glb packed-terrain.json`, `blender -b --python-exit-code 1 --python build-yangnam-fan.py -- outcrop.json packed-terrain.json out`, `gltfpack -i out/yangnam-columnar-fan-city-raw.glb -o out/yangnam-columnar-fan-city.glb -cc -kn -ke -noq`. 필요하면 Node 스크립트에서 `YANGNAM_REPO`로 Three.js가 설치된 프로젝트 디렉토리를 지정한다.
 - QA는 Blender 네이티브의 닫힌 단면, 실제 방사 방향·기울기, 육지 보존과 해면 아래 시각적 절개를 검사한다. Three.js GLTFLoader + MeshoptDecoder로 최종 에셋 및 기존 베이스를 열어 이음 높이와 수면·지형의 관계를 다시 검사한다. 메시 이음 오차는 현장 형상 오차가 아니다.
 
 [편집용 Blender 묶음의 양남 장면](../models/gyeongju-night-facilities-05.blend)

@@ -21,7 +21,7 @@
 
 ## 재현 및 검수
 
-`extract-bomun-woodland.py`(지도와 좁은 경관 GeoJSON) → `extract-bomun-woodland-terrain.mjs`(원본 GLB에서 실제 DSM/비배포용 수면 추출) → `build-bomun-woodland.py`(Blender 및 Cycles) → `pack-bomun-woodland.mjs`(원근 GPU 인스턴스 별칭과 Meshopt 웹 GLB). Blender에서 보이는 원본 DSM·수면은 비배포 검수 컬렉션이다.
+`extract-bomun-woodland.py`(지도와 좁은 경관 GeoJSON) → `extract-bomun-woodland-terrain.ts`(원본 GLB에서 실제 DSM/비배포용 수면 추출) → `build-bomun-woodland.py`(Blender 및 Cycles) → `pack-bomun-woodland.mjs`(원근 GPU 인스턴스 별칭과 Meshopt 웹 GLB). Blender에서 보이는 원본 DSM·수면은 비배포 검수 컬렉션이다.
 
 `BOMUN_REGIONAL_GLB=assets/gyeongju.glb node --test tests/bomun-woodland.test.mjs`로 원본과 새 GLB의 광선을 쏴 접지, 기존 보행선/수역 중복 0, 좁은 폭, 원근 뿌리·행렬 일치, 스코프를 검사했다. 실제 Cycles와 Chromium 캡처를 별도로 남긴다.
 

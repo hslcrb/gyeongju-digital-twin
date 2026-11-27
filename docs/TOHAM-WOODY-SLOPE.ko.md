@@ -24,5 +24,5 @@
 
 - `assets/toham-woody-slope.glb`: 905,604바이트, Meshopt + GPU 인스턴스. `models/toham-woody-slope.blend`: 수관·풀 개별 편집, 원형의 원거리 변형, 원 DSM과 두 QA 카메라. 검수용 DSM에는 원색과 형상만 참조했으며 GLB에 내보내지 않았다.
 - 실제 Blender Cycles 1120×720 `docs/renders/toham-woody-{slope,leaves}.jpg`. 실제 로컬 생산 Chromium WebGL `docs/renders/toham-woody-web-{desktop,mobile,close}.jpg`. 이 이미지는 사진 자체나 합성 미리보기가 아니다.
-- 생성 도구: `scripts/extract-toham-ridge.py`(OSM 방어 경계·항공 판독), `scripts/extract-toham-terrain.mjs`(원 GLB), Blender `scripts/build-toham-wood.py`(Python Shapely는 `BLENDER_VENDOR` 경로), `scripts/pack-toham-wood.mjs`, `scripts/meta-toham-wood.py`, 선택적 `scripts/prepare-toham-wood.py` 통합 패치. 시험은 `tests/toham-woody-slope.test.mjs`와 공용 `tests/browser-smoke.mjs`.
+- 생성 도구: `scripts/extract-toham-ridge.py`(OSM 방어 경계·항공 판독), `scripts/extract-toham-terrain.ts`(원 GLB), Blender `scripts/build-toham-wood.py`(Python Shapely는 `BLENDER_VENDOR` 경로), `scripts/pack-toham-wood.mjs`, `scripts/meta-toham-wood.py`, 선택적 `scripts/prepare-toham-wood.py` 통합 패치. 시험은 `tests/toham-woody-slope.test.mjs`와 공용 `tests/browser-smoke.mjs`.
 - 생산 TypeScript 및 Vite 빌드, Node 3/3. Chromium 7/7: 770px·390px 원경 16/33, 낱잎 근경 44/5, 휠로 멀어졌을 때 같은 49개 쌍이 0/49로 남음, 전역 복귀, 2개 기존 정상과 불국사 원래 장면 유지, 새 GLB 실패 시 원래 지역/숲 유지.

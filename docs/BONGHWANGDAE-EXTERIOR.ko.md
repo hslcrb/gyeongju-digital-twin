@@ -18,7 +18,7 @@
 ## 재현
 
 ```sh
-node scripts/extract-bonghwangdae-city-terrain.mjs /path/to/city-detail.glb raw/city-terrain-part.json
+node scripts/extract-bonghwangdae-city-terrain.ts /path/to/city-detail.glb raw/city-terrain-part.json
 PYTHONPATH=/path/to/shapely python scripts/extract-bonghwangdae.py /path/to/osm.xml /path/to/daereungwon-exterior.json data/bonghwangdae-exterior.odbl.json
 BLENDER_VENDOR=/path/to/blender-compatible-shapely blender -b -t 14 --python-exit-code 1 --python scripts/build-bonghwangdae-exterior.py -- /path/to/repo data/bonghwangdae-exterior.odbl.json models --render
 node_modules/.bin/gltfpack -i models/bonghwangdae-exterior.raw.glb -o assets/bonghwangdae-exterior.glb -kn -ke -cc

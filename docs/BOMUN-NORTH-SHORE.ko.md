@@ -27,7 +27,7 @@
 ## 재생성
 
 ```sh
-node scripts/extract-bomun-shore-terrain.mjs assets/gyeongju.glb data/bomun-north-shore-terrain.json
+node scripts/extract-bomun-shore-terrain.ts assets/gyeongju.glb data/bomun-north-shore-terrain.json
 python scripts/analyze-bomun-shore.py path/to/osm.xml path/to/bomun-north.odbl.json
 blender -b -t 4 --python scripts/build-bomun-shore.py -- --render
 node scripts/pack-bomun-shore.mjs models/bomun-north-shore.raw.glb assets/bomun-north-shore.glb
