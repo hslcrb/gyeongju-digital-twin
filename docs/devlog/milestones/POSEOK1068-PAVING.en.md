@@ -23,3 +23,7 @@ flowchart LR
 ```
 
 The main-road curbs and sidewalk blocks need their own model. Gutter alignment, painted text, stone construction method, and pavement beyond this bay require different viewing angles or survey evidence.
+
+## Follow-up: the main-road sidewalk
+
+We kept the main asphalt and added an 11 m bay of 744 rectangular pavers and 18 curb units on the western sidewalk near number 1089. The photo, address, and public alignment were checked separately from the two original asphalt triangles and 4,551 contact probes. A decoded GLB test exposed the unnamed child under the support node, so we registered only the named substrate for walking and kept the lane height unchanged. [Evidence, section diagram and matched renders](../../transport/POSEOK-MAIN-SIDEWALK.en.md)

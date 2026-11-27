@@ -1,0 +1,29 @@
+[
+  {
+    "id": "poseok-main-sidewalk",
+    "name": "포석로 본선 · 연석과 보도 블록",
+    "group": "황리단길 · 거리 설비",
+    "xy": [
+      -111.69744069539921,
+      700.845210966389
+    ],
+    "lat": 35.8383064212915,
+    "lon": 129.20976237225676,
+    "elevation": 39.62,
+    "zoom": 10,
+    "detail": "포석로 1089 일대 · 직사각형 보도 블록, 석재 연석과 배수 띠 · 아스팔트 차도 유지, 치수 근사",
+    "frameDirection": [
+      1.55,
+      1.55,
+      -6.0
+    ],
+    "eyeOffsetMetres": [
+      1.55,
+      1.55,
+      -6.0
+    ],
+    "frameFovDegrees": 61,
+    "minHorizontalFovDegrees": 67,
+    "frameNearMetres": 0.1
+  }
+]
