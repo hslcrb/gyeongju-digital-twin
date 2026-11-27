@@ -1,0 +1,52 @@
+{
+  "count": 682,
+  "before": 293,
+  "after": 0,
+  "neCount": 682,
+  "neDominates": 567,
+  "neDiffMin": -4.2493375042896275,
+  "neDiffMax": 7.518544548618536,
+  "seam": 0.0007445703016060179,
+  "productionReady": false,
+  "inputHashes": {
+    "gyeongju": "b2e79981c04bf62e4ec4c8206dc733eb985987b83d953fd7ea3ad4bec4c8b880",
+    "gyeongju-expressways": "160af6b9eb1894a47432bfa744ffccc2e9d21786cde2cd4cb50a09acc26a643d",
+    "road-network-northeast": "9663e1fa14e3753f79ddcd7f87b9f9ad77d6d199f97d0bf2f627c9e0e8e5830a",
+    "road-network-northwest": "3cd573ce4a6ab4f3aa864ec26357db07af9dd1d7b13ed54ac5a19d4ca2bdf59a",
+    "road-network-central": "7f6e98440fdeb6695ec8efd99f39da890936935a577ddef39116c8ea410aec4c",
+    "road-network-southeast": "8759aef6d9aa4c092e5a9d71ec902ac8451dec4aa68960de4320d128a56c88c7",
+    "road-network-southwest": "47c35cc9b3b24dcf89bb84571958c2d53b73c96aa1bac095f204713a86b685c3"
+  },
+  "geometryCount": {
+    "gyeongju": {
+      "경주시_전역_·_Copernicus_DSM": 12
+    },
+    "gyeongju-expressways": {
+      "Expressway_Main_20": 224,
+      "Expressway_Bridge_20": 196
+    },
+    "road-network-northeast": {
+      "Surface_Public_Asphalt_1_6": 344
+    },
+    "road-network-northwest": {},
+    "road-network-central": {},
+    "road-network-southeast": {},
+    "road-network-southwest": {}
+  },
+  "candidateSHA256": "e023ba07980f2e66b31919583aab24b3c31061114b17979b669ce23f28965d50",
+  "scope": "Research fixture ONLY, never enable in full or fallback production.",
+  "verifiedSourceWays": [
+    [
+      1000658310,
+      1000658311
+    ],
+    [
+      1000658312,
+      1000658313
+    ]
+  ],
+  "sharedOsmNodes": [
+    9236627249,
+    9236627251
+  ]
+}
