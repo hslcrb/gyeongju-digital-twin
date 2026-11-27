@@ -80,3 +80,9 @@ The grass effect uses a reusable GPU instance pool of a Blender-authored nine-bl
 One Route 20 bridge-to-mainline join was tested separately and was **not enabled**. The experimental local terrain exposed all 293 samples previously hidden by the regional DSM, but the exact northeast road tile still overlaid the dedicated expressway at 567 of the 682 tested points. Removing the whole material group would also remove neighboring roads. The needed next step is source-way ownership for paving, edge and marking faces, followed by testing both route directions with every production tile present. [Route 20 evidence and research-only Blender model](ROUTE20-JOIN-REVIEW.ko.md).
 
 The combined local build passed TypeScript/Vite and all **528 tests**. The browser check showed the three-route furniture and the existing Donggyeongju fix together. A separate 390-pixel check entered the City Hall public parking view and started walking. Deployment verification is tracked separately from these local checks.
+
+## 2026-11-27 · Start with the walk, then find the evidence
+
+The project home now points visitors to a first walk, browser controls, Blender sources, and a [documentation index](README.md). Prior descriptions and actual Blender renders were retained in the [scene archive](TOUR-AND-RENDERS.ko.md). A welcome for REMINE identifies this as an unofficial fan-made project and does not change viewer or repository access.
+
+Both contribution guides explain how to file place requests and feedback without writing code, and explicitly say we do not accept external pull requests for now. Mermaid diagrams trace the mesh-to-frame pipeline, issue intake, the freshwater/coast split, and optional current-frame edge pass. The download guide distinguishes the baseline Blender world, subsequent place-level source files, research-only candidates, and the assembled browser view.
