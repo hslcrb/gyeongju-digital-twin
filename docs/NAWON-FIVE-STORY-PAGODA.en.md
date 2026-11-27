@@ -1,0 +1,22 @@
+# Five-story Stone Pagoda in Nawon-ri, Gyeongju: surviving exterior
+
+[Source](NAWON-FIVE-STORY-PAGODA.ko.md) · English · [日本語](NAWON-FIVE-STORY-PAGODA.ja.md)
+
+The model depicts only the National Treasure in Hyeongok-myeon, also called the Nawon White Pagoda. It is not either of the three-story pagodas at Gameunsa or Goseonsa, or the five-story pagoda in Janghang-ri. The surviving two-tier base, five stories and roof stones, and the low finial base stone and short traces at the top can be edited separately. Each side has three intermediate pillar shapes on the lower tier and two on the upper. Each roof stone has five stepped corbels and slightly upturned corners. The first story is taller than those above it; both width and story height diminish upward. Granite brightness and weathering use materials and vertex color. Interiors, lost finial parts, the former temple, burial structures, and visitor routes were not implemented.
+
+## Sources and limits
+
+- [Korea Heritage Service digital entry](https://digital.khs.go.kr/heri/heriDetail.do?ctptUid=13898859666068200034), [National Heritage Portal](https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700390000), and [NRICH Knowledge Link](https://portal.nrich.go.kr/kor/stoneUserView.do?menuIdx=738&stone_idx=10) substantiate white granite, two base tiers and five story stones, stepped corbel count, roof corners, and the finial base. We visually compared vertical proportions against the institute’s public frontal photo and consulted the stone divisions in [the Academy of Korean Studies entry](https://encykorea.aks.ac.kr/Article/E0041006).
+- The digital service dimensions table lists a height of 10000 and a vertical dimension of 5500, taken as approximately 10 m and 5.5 m for design. Those differ from 13.4 m on [NRICH’s public conservation page](https://portal.nrich.go.kr/kor/stoneUserView.do?menuIdx=738&stone_idx=10) and 8.8 m in [the National Institute of Korean Language terminology entry](https://kli.korean.go.kr/term/trgtWord/indexTrgtWord.do?trgtWordNo=2085861). The discrepancy is unexplained, so these are not presented as surveyed measurements. Individual story dimensions, orientation, and stone color are working estimates.
+- [OSM node 10690523546](https://www.openstreetmap.org/node/10690523546) verifies naming. The center is about 6.9 m away, using latitude 35.893608 and longitude 129.212255 from [a location that credits the Korea Heritage Service Open API](https://www.treasuremap.co.kr/treasures/NK-0039/n-39). We checked for agreement with the bright base trace in [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9) at z18. Image errors, viewing angle, and acquisition dates may differ. © OpenStreetMap contributors. Source photos and aerial imagery are not included in the model or repository.
+
+## Terrain, editing, and tests
+
+- The anchor lies 113.1380 m east and 6850.4970 m north of the project origin. Visual elevation in the regional DSM is 157.8191 m; the Places elevation is 78.9095 m because visual terrain uses a 2× scale. These are not actual site elevations.
+- The regional DSM slopes under the base. The `Nawon_DSM_PhysicalInset` repair mesh approximates the small courtyard visible in photos, reduces the slope beneath the base, and merges with original DSM elevations on all four sides. Only when the GLB is loaded does the viewer mask regional terrain within `terrainCutKm` to avoid overlap. Flight ground checks prioritize the repair mesh. Village, road, and forest terrain were not rebuilt.
+- Place key `nawon-five-story-pagoda`, focus `nawon-five-story-pagoda-focus`, browser asset `assets/nawon-five-story-pagoda.glb`, editable source `out/native/nawon-five-story-pagoda.blend`. Both renders use the project DSM as a review backdrop; the GLB contains only the immediate courtyard.
+- `node --test tests/nawon-five-story-pagoda.test.mts` checks Three.js/Meshopt loading, both base tiers, five roof stones and their width progression, the surviving finial base, contact with the deployed DSM on four sides, and four base samples. In a separate directory, point `NAWON_PROJECT_TERRAIN` at the deployed `gyeongju.glb`.
+
+| Oblique frontal view | Nearby ground and foothills |
+|---|---|
+| ![Working render of the surviving Nawon-ri pagoda](renders/nawon-five-story-pagoda-face.jpg) | ![Working terrain render at the Nawon-ri pagoda](renders/nawon-five-story-pagoda-slope.jpg) |

@@ -1,0 +1,24 @@
+# Yangnam-myeon Residents' Hall · public frontage in Haseo-ri
+
+[Source](YANGNAM-RESIDENTS-HALL.ko.md) · English · [日本語](YANGNAM-RESIDENTS-HALL.ja.md)
+
+The residents’ hall at **347-29 Yangnam-ro, Yangnam-myeon**, Gyeongju (Haseo-ri 560-2). It is distinct from the Yangnam-myeon Administrative Welfare Center on Darae-gil, the Yangnam Culture and Welfare Hall, and the coastal columnar-joint observatory. We modeled the visible gray masonry, warm wood-colored vertical fins spanning one floor, low exterior stone stairs, upper blue railing and fixed sign in Chinese characters.
+
+## Evidence and interpretation
+
+- [Gyeongju City's 2022 opening photos and report](https://gyeongju.go.kr/village/yangnam/page.do?mnu_uid=491&new=1&parm_bod_uid=243516&parm_mnu_uid=1341&step=258) verified the façade, two floors, 869.4m² total floor area and Haseo-ri 560-2. The [public exterior photos from the same year](https://gyeongju.go.kr/village/yangnam/page.do?mnu_uid=491&parm_bod_uid=248725&parm_mnu_uid=1341&step=258) helped check the relationship between the large glazing and warm wood-colored fins. Event decorations, people, vehicles and organization logos in the photographs were not copied.
+- The [city's public 2025 address list](https://www.gyeongju.go.kr/design/ko2022/popup/popup_250502.pdf) gives 347-29 Yangnam-ro. A [2026 city notice](https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=423&parm_bod_uid=319956&step=258) still uses the same name. These sources were used only to verify the building name and address.
+- The address point and aerial roof position were not assumed to coincide. We read the forecourt and long roof outline on the [Esri World Imagery z18 aerial tile](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/103230/225342), aligning the façade with the short southeastern side facing the forecourt. This is an inference from photos and aerial imagery, not a survey. No dedicated OSM way establishing the facility's roof boundary was found, so osmWay remains null. [Donghaean-ro](https://www.openstreetmap.org/way/207272846), [Yangnam-ro](https://www.openstreetmap.org/way/1444395062), and public service roads [550288134](https://www.openstreetmap.org/way/550288134) and [1515184184](https://www.openstreetmap.org/way/1515184184) were used only to compute duplicate and road interference checks.
+- Estimated exterior details include outer roof height, the plain rear shell, fin spacing and material, and the small contact patch with the existing regional DSM. We did not model the internal structure, views through windows, floor layouts, equipment, access procedures, parking or movement routes. A closed shell sits behind the glazing, and the upper exterior railing is an opaque light-blue panel. The public Chinese characters on the fixed sign were converted from an existing font to meshes; no photographs were used as textures.
+
+## Production and ground contact
+
+We directly raycast the regional Copernicus DSM triangles in the existing gyeongju.glb and inset the building envelope and stair supports about 0.16m into the ground. Since the actual site and regional DSM differ in resolution and slope, only the four lowest exterior steps were gradually adjusted to the side slope of the original DSM; the last step stayed level. No new ground, surrounding grading or approach was added. Existing roads, canopy, coastline and facility proxies were not changed. Regional DSM Z-values and opening dimensions are not field measurements or architectural drawings.
+
+The submitted world Blender file contains only the residents' hall meshes and an origin. Existing terrain in the studio Blender scene is a limited surface for reviewing the two actual Cycles images and is not included in the runtime GLB. The GLB uses materials and small angular fin meshes instead of photo UVs or textures, with Meshopt compression.
+
+## Verification
+
+Reopened the GLB and verified the original DSM and actual building/stair support vertices, 35 stair faces, 6 roof faces, opaque front blocking and actual fin relief. Compared separate OSM alignment samples and existing road meshes and checked existing ESA canopy instances against source data. Native Blender checks verify the editable meshes and origin transform and that render-only terrain and lights are absent.
+
+The final GLB is 232,412 bytes with 61 meshes and 20,654 triangles. Its 429 actual base support vertices are about 0.15936–0.16015m under the existing DSM. We checked 326 fin surfaces and 11 opaque front faces. No contact was found between 1,146 road-centerline samples and the roof or steps, with at least 5.268m clearance. There was no face overlap with the regional road and available tiles or with existing GLBs of the Haseo Jinri Coast or Yangnam Fan-shaped Columnar Joints. No virtual canopy correction was added.
