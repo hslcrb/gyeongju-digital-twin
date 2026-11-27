@@ -1,6 +1,6 @@
 # 慶州駅・高速道路・接続道路
 
-[한국어](roads.ko.md) · [English](roads.en.md) · 日本語 · [静止画アーカイブ](../STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
+[한국어](roads.ko.md) · [English](roads.en.md) · 日本語 · [静止画アーカイブ](STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
 
 ![代表カット](../renders/still-gallery/roads.webp)
 

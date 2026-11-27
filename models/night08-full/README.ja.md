@@ -10,6 +10,6 @@
 python scripts/restore-night-blend.py models/night08-full/manifest.json out/gyeongju-night-facilities-08.blend
 ```
 
-各パーツと復元ファイルのサイズおよび SHA-256 をすべて照合した後に保存します。同名のファイルは上書きしません。シーンメニューから4か所を選択できます。以前の回とまとめるには、[夜間作業全体を .blend に統合する手順](../../docs/NIGHT-BLENDER-MASTER.ko.md)に従います。統合時にはこの第8回の原本も自動で復元されます。
+各パーツと復元ファイルのサイズおよび SHA-256 をすべて照合した後に保存します。同名のファイルは上書きしません。シーンメニューから4か所を選択できます。以前の回とまとめるには、[夜間作業全体を .blend に統合する手順](../../docs/engineering/NIGHT-BLENDER-MASTER.ko.md)に従います。統合時にはこの第8回の原本も自動で復元されます。
 
-[進捗表と実際のレンダー](../../docs/NIGHT-PROGRESS-20261127.ko.md)。
+[進捗表と実際のレンダー](../../docs/devlog/milestones/NIGHT-PROGRESS-20261127.ko.md)。

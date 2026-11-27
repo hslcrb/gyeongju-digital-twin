@@ -1,6 +1,6 @@
 # 施設の昼と夜 · 254枚
 
-[한국어](studio.ko.md) · [English](studio.en.md) · 日本語 · [静止画アーカイブ](../STILL-PHOTO-GALLERY.ja.md)
+[한국어](studio.ko.md) · [English](studio.en.md) · 日本語 · [静止画アーカイブ](STILL-PHOTO-GALLERY.ja.md)
 
 実際のGLBモデル127点を、同じカメラで昼夜に撮影しました。比較シートは46枚です。
 地図や現地の表記と照合できるよう、個別の地名は韓国語表記も残しています。

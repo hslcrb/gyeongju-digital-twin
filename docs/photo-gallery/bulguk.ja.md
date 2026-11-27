@@ -1,6 +1,6 @@
 # 仏国・吐含山・外東
 
-[한국어](bulguk.ko.md) · [English](bulguk.en.md) · 日本語 · [静止画アーカイブ](../STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
+[한국어](bulguk.ko.md) · [English](bulguk.en.md) · 日本語 · [静止画アーカイブ](STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
 
 ![代表カット](../renders/still-gallery/bulguk.webp)
 

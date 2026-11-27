@@ -1,6 +1,6 @@
 # 慶州全域・空と森
 
-[한국어](city-wide.ko.md) · [English](city-wide.en.md) · 日本語 · [静止画アーカイブ](../STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
+[한국어](city-wide.ko.md) · [English](city-wide.en.md) · 日本語 · [静止画アーカイブ](STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
 
 ![代表カット](../renders/still-gallery/city-wide.webp)
 

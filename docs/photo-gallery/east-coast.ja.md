@@ -1,6 +1,6 @@
 # 奉吉・文武大王面・陽南
 
-[한국어](east-coast.ko.md) · [English](east-coast.en.md) · 日本語 · [静止画アーカイブ](../STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
+[한국어](east-coast.ko.md) · [English](east-coast.en.md) · 日本語 · [静止画アーカイブ](STILL-PHOTO-GALLERY.ja.md) · [127モデルの昼夜254枚](studio.ja.md)
 
 ![代表カット](../renders/still-gallery/east-coast.webp)
 

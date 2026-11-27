@@ -2,7 +2,7 @@
 
 한국어 · [English](studio.en.md) · [日本語](studio.ja.md)
 
-[사진첩 처음](../STILL-PHOTO-GALLERY.ko.md) · 실제 GLB를 같은 카메라로 찍은 모델 127개, 편집판 46장.
+[사진첩 처음](STILL-PHOTO-GALLERY.ko.md) · 실제 GLB를 같은 카메라로 찍은 모델 127개, 편집판 46장.
 
 ## 전체 편집판
 

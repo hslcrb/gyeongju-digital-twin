@@ -1,0 +1,11 @@
+# 개발기 · Development log · 開発記録
+
+[문서 내비게이터 · Documentation navigator · ドキュメント案内](../README.md)
+
+| 기록 · Record · 記録 | 한국어 · English · 日本語 |
+| --- | --- |
+| 개발기 전체 · Full chronology · 開発記録全文 | [한국어](DEVLOG.ko.md) · [English](DEVLOG.en.md) · [日本語](DEVLOG.ja.md) |
+| 밤 장면 확장 기록 · Night scene progress · 夜景制作の記録 | [한국어](milestones/NIGHT-PROGRESS-20261127.ko.md) · [English](milestones/NIGHT-PROGRESS-20261127.en.md) · [日本語](milestones/NIGHT-PROGRESS-20261127.ja.md) |
+| 초기 작업 계획 · Original project plan · 当初の計画 | [한국어](milestones/PLAN.ko.md) · [English](milestones/PLAN.en.md) · [日本語](milestones/PLAN.ja.md) |
+| 초기 접근 정책의 배포 기록 · Initial Access rollout (historical) · 初期アクセス制限の導入記録 | [한국어](deployments/2026-11-24-access-rollout.ko.md) · [English](deployments/2026-11-24-access-rollout.en.md) · [日本語](deployments/2026-11-24-access-rollout.ja.md) |
+| 77구간 번역 검수 당시의 고정 기록 · Pinned audit of the 77 translated sections · 翻訳77区間の固定監査記録 | [JSON](audits/devlog-full-translation-audit.json) |

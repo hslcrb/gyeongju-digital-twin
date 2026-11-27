@@ -11,7 +11,7 @@ This repository is publicly readable on GitHub. As checked on **November 27★, 
 | Material | Terms and use in this project |
 | --- | --- |
 | OpenStreetMap / Geofabrik | Road and footprint extracts. © OpenStreetMap contributors; [attribution and terms](https://www.openstreetmap.org/copyright) and [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Separate derived databases from produced maps. |
-| Copernicus DEM GLO-30 | Source terrain. Retain the [provider’s notices for original and adapted data](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) and the [existing provenance acknowledgement](docs/DATA-PROVENANCE.en.md). |
+| Copernicus DEM GLO-30 | Source terrain. Retain the [provider’s notices for original and adapted data](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) and the [existing provenance acknowledgement](docs/data/DATA-PROVENANCE.en.md). |
 | ESA WorldCover 2021 | Land-cover and vegetation evidence. Follow the [provider’s citation guidance](https://esa-worldcover.org/en/data-access) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
 | Poly Haven / external models | The sky HDRI follows [Poly Haven CC0](https://polyhaven.com/license). Other external trees, fonts and assets follow their own verified creator or file terms. |
 | Basis Universal / star catalogue | [Bundled Basis terms](assets/forest-basis/LICENSE-APACHE) and [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html); star coordinates carry the [bundled d3-celestial BSD 3-Clause notice](assets/licenses/d3-celestial-stars.txt). |
@@ -23,4 +23,4 @@ This repository is publicly readable on GitHub. As checked on **November 27★, 
 
 Start with the file-by-file provenance. Separate project-authored material, third-party data and references not included in the output. Redistribution of a map database and sharing a render are not the same use. Check original terms, attribution and modification notices; do not relabel different materials under one license. Ask the applicable rights holder if separate permission is needed for project-authored material. This fan project and use of the GitHub logo do not imply partnership or endorsement.
 
-[File-level provenance](docs/DATA-PROVENANCE.en.md) · [Model and data sources](docs/SOURCES.en.md) · [Still capture metadata](data/photo-essay-provenance.json)
+[File-level provenance](docs/data/DATA-PROVENANCE.en.md) · [Model and data sources](docs/data/SOURCES.en.md) · [Still capture metadata](data/photo-essay-provenance.json)

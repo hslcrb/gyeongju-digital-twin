@@ -10,4 +10,4 @@ We currently accept place suggestions, bug reports and feedback through **GitHub
 
 **Example:** “Gampo coast, daytime. On Android Chrome the white edge appears to flicker when I fly east. I noticed this from the beach side. Screenshot attached.”
 
-Maintainers record the source and its limits, verification and render comparisons, and link changes from the issue and [development log](docs/DEVLOG.en.md). See the [source and licensing notes](docs/SOURCES.en.md). This guide creates no new license or access rights.
+Maintainers record the source and its limits, verification and render comparisons, and link changes from the issue and [development log](docs/devlog/DEVLOG.en.md). See the [source and licensing notes](docs/data/SOURCES.en.md). This guide creates no new license or access rights.
