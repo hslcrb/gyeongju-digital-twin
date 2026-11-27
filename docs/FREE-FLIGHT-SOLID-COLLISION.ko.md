@@ -12,7 +12,7 @@
 ## 검증과 실패 기록
 
 - TypeScript / Vite 빌드, 비행 Node 회귀 **22/22**. 고속 100m 스텝에서 20cm 벽, 지붕 위·아래, 교량 아래, 회전한 음수 좌표의 모서리, 숨겨진 모델과 동적 면 교체, 4m 미만 능선을 확인했다. 감포, 도심, 불국사, 버드파크의 실제 GLB 정점으로도 확인했다.
-- Chromium SwiftShader 390px에서 포석로 1083 상세씬을 열어 기존 자유비행 키 입력 핸들러로 검증했다. 첫 1280px 전체 키 자동 주행은 제한 시간에 벽 접촉을 관측하지 못했다. 검증을 위치 기록 기반으로 바꾸고 390px에서 W를 유지했을 때 **−119.85m, 82.29m, −651.11m**에 멈췄다. 뒤로 이동 후 상승하고 W를 다시 눌러 **−123.35m, 104.61m, −650.81m**에 도달했다. Esc 종료도 확인했다. 화면 위치 단위는 모델의 환산 표시 기준이다.
+- Chromium SwiftShader 390px에서 포석로 1083 상세씬을 열어 기존 자유비행 키 입력 핸들러로 검증했다. 첫 1280px 전체 키 자동 주행은 제한 시간에 벽 접촉을 관측하지 못했다. 검증을 위치 기록 기반으로 바꾸고 390px에서 W를 유지했을 때 **−119.85m, 82.29m, −651.11m**에 멈췄다. 뒤로 이동 후 상승하고 W를 다시 눌러 **−123.35m, 104.61m, −650.81m**에 도달했다. 후속 재현에서 정지 면은 실제 십원빵 GLB의 닫힌 외피로 확인했다. 같은 캔버스에서 토함산의 DSM 1,319.24m(표시 기준)에 하강해 1,322.44m에 정지했고, 입력을 유지해도 **3.20m 여유**가 유지됐다. Esc 종료도 확인했다. 화면 위치 단위는 모델의 환산 표시 기준이다.
 - 실제 GLB 6종을 등록한 Node의 동일 구간 1,399회 웜업 이후 솔버 미시 측정에서 벽 근처 p50/p95 **0.055/0.114ms**(맨 마지막 조회 16메시·60삼각형), 고도 2km 테스트 p50/p95 **0.012/0.016ms**(실제 삼각형 조회 0)였다. 64m 공간 버킷으로 가까운 셀만 검사하고, 삼각형 인덱스는 해당 구조물 가까이 갔을 때 만든다. 첫 접근 시간, 렌더 비용 및 실기기 FPS 개선을 뜻하지 않는다.
 - 데이터는 프로젝트에서 현재 보이는 외피와 표시 DSM에 한정한다. 원본 GLB에 없는 건물이나 비행 중 추가된 개별 동적 장치에 가상의 건물을 만들지 않는다. 내비게이터가 선택한 모든 시작점을 향후 외피와 자동 재대조하는 실내 해석이나 측량용 충돌은 범위 밖이다.
 
@@ -20,5 +20,7 @@
 |---|---|
 | ![포석로 1083 외피 앞 자유 비행 정지](renders/free-flight-front-block-390.jpg) | ![포석로 1083 위에서 이어지는 자유 비행](renders/free-flight-over-roof-390.jpg) |
 
+![토함산 DSM과 3.20m 여유를 확인한 자유 비행](renders/free-flight-tohamsan-floor-390.jpg)
+
 재실행: `node --test tests/flight-{solids,terrain,controls,authored-coast-and-mound}.test.mjs`.
-브라우저는 `npm run build` 후 `WIDTH=390 CHROMIUM=/path/to/chromium PLAYWRIGHT_REQUIRE=/path/to/playwright-core SHOT_DIR=/path/to/output node tests/browser-flight-solid.cjs`.
+브라우저는 `npm run build` 후 `WIDTH=390 MOUNTAIN=1 CHROMIUM=/path/to/chromium PLAYWRIGHT_REQUIRE=/path/to/playwright-core SHOT_DIR=/path/to/output node tests/browser-flight-solid.cjs`.

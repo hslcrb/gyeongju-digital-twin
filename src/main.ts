@@ -26,6 +26,8 @@ import hwangseongParkWoodland from './hwangseong-park-forest-footprints.json';
 import {createOreungPineLod} from './oreung-pine-lod';
 import oreungForestFootprints from './oreung-forest-footprints.json';
 import {createBoundaryVisibility,type BoundaryStatus} from './admin-boundary-data';
+// Keep the boundary source in the application's current version, not a later CDN request.
+import {createAdminBoundary} from './admin-boundary';
 import {createEastSea} from './east-sea';
 import {exactCivicRoadsReady} from './civic-road-readiness';
 import {updateJjondeugiSignOwnership} from './jjondeugi-sign-ownership';
@@ -296,7 +298,7 @@ const queue=[...new Map([...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAY
   .sort((a,b)=>a.priority-b.priority);
 let selected:Place|undefined;
 let selectionVersion=0;
-type AdminLayer=ReturnType<typeof import('./admin-boundary').createAdminBoundary>;
+type AdminLayer=ReturnType<typeof createAdminBoundary>;
 let adminLayer:AdminLayer|undefined,adminReframe=0;
 function reportAdministrative(state:BoundaryStatus){
   const on=state==='loading'||state==='ready';
@@ -309,7 +311,6 @@ function reportAdministrative(state:BoundaryStatus){
     : state==='error'?'경계를 불러오지 못했습니다. 다시 눌러 시도하세요.':'';
 }
 const administrative=createBoundaryVisibility(async()=>{
-  const {createAdminBoundary}=await import('./admin-boundary');
   const admin=createAdminBoundary(flightTerrain.height);
   adminLayer=admin;cityRoot.add(admin.root);
   map.dataset.administrativeUnits=String(admin.unitCount);
