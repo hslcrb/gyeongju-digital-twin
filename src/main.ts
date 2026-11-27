@@ -3,6 +3,7 @@ import {installExpresswayAsphalt} from './expressway-furniture-materials';
 import {createWalkSurfaces} from './walk-surfaces';
 import {createWalkGrass} from './walk-grass';
 import {worldStreamOrder} from './world-stream-priority';
+import {createLocalWorldQueue,localWorldAnchor,localWorldMode,localWorldStreamOrder,localWorldWindowKey} from './local-world-stream';
 import {DONG_TOLL_ASSET,type DongTollProof} from './dong-toll-approach';
 import {setNogokRailReplacement,type NogokProof} from './nogok-rail-ownership';
 import {createMobileMotionResolution} from './mobile-motion-resolution';
@@ -250,6 +251,7 @@ const eastGarden=createPairedModelLod(name=>{
 function draw(){
   if(pending)return;
   pending=requestAnimationFrame((now)=>{pending=0;
+      checkLocalWorld();
       const pixelMode=renderResolution.frame(camera,now);
       if(map.dataset.renderPixels!==pixelMode)map.dataset.renderPixels=pixelMode;
       sky.update(renderer.getPixelRatio());forest?.update(camera);
@@ -357,6 +359,21 @@ const verifiedRoadFurniture=()=>!!__EXPRESSWAY_FURNITURE__&&Object.entries(__EXP
 
 const failures=new Map<string,unknown>();
 const streamLayers=[...Object.values(__DETAIL_LAYERS__),...__BACKGROUND_LAYERS__];
+const streamHints=navigator as Navigator&{deviceMemory?:number;connection?:{saveData?:boolean}};
+const useLocalWorld=localWorldMode({memory:streamHints.deviceMemory,cores:navigator.hardwareConcurrency,
+  coarse:coarsePointer.matches,saveData:streamHints.connection?.saveData,override:entry.get('stream')});
+map.dataset.streamMode=useLocalWorld?'local':'full';
+let localStream:ReturnType<typeof createLocalWorldQueue<WorldLayer>>|undefined;
+let localWindow='';
+function checkLocalWorld(){
+  if(!localStream)return;
+  const e=camera.position,t=controls.target;
+  const anchor=localWorldAnchor([e.x,e.y,e.z],[t.x,t.y,t.z],flight.active,selected);
+  const key=localWorldWindowKey(anchor);
+  if(key===localWindow)return;
+  localWindow=key;
+  localStream.update(anchor?localWorldStreamOrder(streamLayers,__DETAIL_LAYERS__,places,anchor):[]);
+}
 let selected:Place|undefined;
 let selectionVersion=0;
 type AdminLayer=ReturnType<typeof createAdminBoundary>;
@@ -1127,8 +1144,13 @@ async function openModel(){
         draw();
       }catch{map.dataset.forest='unavailable';}
     }));
-    // Start the whole city after the first visible frame, not only on place clicks.
+    // A constrained device streams the current window, not every district.
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(useLocalWorld){
+        localStream=createLocalWorldQueue(spec=>world.ensure(spec),busy=>{map.dataset.worldStream=busy?'loading':'settled';});
+        checkLocalWorld();
+        return;
+      }
       const queue=worldStreamOrder(streamLayers,__DETAIL_LAYERS__,places,selected);
       let i=0;
       async function stream(){
