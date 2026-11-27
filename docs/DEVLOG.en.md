@@ -123,3 +123,7 @@ The wording now says that feedback is accepted through GitHub Issues only. The [
 ## November 27, 15:30 KST: 53 more English and Japanese editions
 
 These editions preserve the baseline paragraphs, tables, dates, measurements and reproduction commands while translating the place, terrain, rendering and operations notes. Readers can switch between editions and the source. Executable code is unchanged; only explanatory comments and diagram wording may be translated. The [language inventory](LANGUAGE-COVERAGE.en.md) lists 94 paired editions, one companion-only devlog, and 138 pending baseline topics. The app, models and hosting settings did not change.
+
+## November 27, 15:34 KST: 39 more English and Japanese editions
+
+These editions preserve the baseline paragraphs, tables, dates, measurements and reproduction commands while translating the place, terrain, rendering and operations notes. Readers can switch between editions and the source. Executable code is unchanged; only explanatory comments and diagram wording may be translated. The [language inventory](LANGUAGE-COVERAGE.en.md) lists 133 paired editions, one companion-only devlog, and 99 pending baseline topics. The app, models and hosting settings did not change.

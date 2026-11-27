@@ -1,0 +1,20 @@
+# Gampo Port South Breakwater Lighthouse: public exterior
+
+[Source](GAMPO-SOUTH-BREAKWATER.ko.md) · English · [日本語](GAMPO-SOUTH-BREAKWATER.ja.md)
+
+We reconstructed the white light tower at the tip of Gampo Port’s south breakwater. It is not Songdaemal Lighthouse. Instead of painting a dark stepped silhouette of Gameunsa’s three-story pagoda, two exterior walls have true three-dimensional openings through which the background is visible. The circular base, external stairs and railings visible in photos, relatively slender rectangular columns, wedge-shaped shaft, square top deck, cylindrical teal reflective glazing, and white dome can be edited separately. The relief-like outlines on the other two elevations, floor proportions, and panel sections are visual approximations.
+
+## Sources
+
+- [Ministry of Oceans and Fisheries, Lighthouse of the Month, December 2021](https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=17&docSeq=43849&menuSeq=381) describes the lighthouse on the south breakwater, the three-story pagoda motif cut into the exterior, and the surrounding marine park.
+- [Korea Policy Briefing, lighthouse passport travel guide](https://www.korea.kr/briefing/policyBriefingView.do?newsId=148901392) provides photos of the breakwater tip and white tower and gives a height of 16 m. That is the tower exterior model’s height reference, independent of ground elevation. The installation years are phrased differently in the two official sources; construction chronology was not used.
+- [Gyeongju Tourism, Songdaemal Lighthouse](https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=266&mnu_uid=4715) explicitly distinguishes the two lighthouses. [Public photos of Gampo Marine Park](https://www.gampoya.co.kr/tour/%EA%B0%90%ED%8F%AC%ED%95%AD-%EA%B0%90%ED%8F%AC%ED%95%B4%EC%83%81%EA%B3%B5%EC%9B%90/) provided additional visual evidence for the cylindrical lantern and full openings. Light source, brightness, and real flash sequence are not implemented. Reference photos are not distributed as textures or materials.
+- Coordinates: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [lighthouse node 13739109729](https://www.openstreetmap.org/node/13739109729), [breakwater area 1500640502](https://www.openstreetmap.org/way/1500640502), and [access way 1500640503](https://www.openstreetmap.org/way/1500640503). Lighthouse node: 35.8040522°N, 129.5092362°E. The existing Gampo asset only contains a conceptual model of the separate Songdaemal Lighthouse, node 13729267611. Orientation comes from the access way and public photos, not a survey.
+
+## Integration and verification
+
+- The breakwater surface, mountains, sea, and shoreline in `gampo.glb` were neither edited nor masked. The fixed glTF position is `[26.9161873949, 0.0032, 3.1058949096]`. The base embeds 4.5 cm into the existing Blender breakwater at world elevation +3.2 m to eliminate a small gap. One world unit is 1 km.
+- Edit the local meter-scale original, `gampo-south-breakwater-lighthouse.blend`. The georeferenced editable `gampo-south-breakwater-lighthouse-city.blend` and web `gampo-south-breakwater-lighthouse-city.glb` contain only the public exterior. The breakwater, wave-dissipating blocks, and sea used for renders are separate collections in the local file and not in the deployed model.
+- `cameraWorldExample` / `glTFWorldFocus` can be used to start a close Gampo view. There is no cutout. This landscape simulation is based on photos; it does not replace navigation charts, access information, lighthouse controls, interior equipment, or safety/engineering simulation.
+- Generate using `blender -b --python-exit-code 1 --python build-gampo-south-breakwater.py -- models/gampo.blend out`. Compress with `gltfpack -i out/gampo-south-breakwater-lighthouse-city-raw.glb -o out/gampo-south-breakwater-lighthouse-city.glb -cc -kn -ke -noq` to preserve world-coordinate precision.
+- Verify in Blender at seven projected base points on the original breakwater, the tower’s top and bottom, exterior openings, and walls. Reload the GLB with the viewer’s Three.js GLTFLoader/MeshoptDecoder and check materials and extent.
