@@ -29,7 +29,7 @@
       -0.09338324980701543
     ]
   ],
-  "meshCount": 14,
+  "meshCount": 19,
   "terrainCut": null,
   "cityProxyCut": null,
   "foundationGroundProbesM": [
@@ -65,5 +65,20 @@
     ]
   ],
   "tilePanCount": 378,
-  "hostWay": 1480372764
+  "hostWay": 1480372764,
+  "northWing": {
+    "localOriginEastNorth": [
+      -163.9915742866,
+      689.8088469321
+    ],
+    "localEastNorthAxis": [
+      0.995827257,
+      0.091258301
+    ],
+    "meshPrefix": "MisilNorth_",
+    "meshCount": 5,
+    "sourceImage": "https://gyeongju.go.kr/hwangridan/images/monthly/20250430031231115.jpg",
+    "photoPublished": "2025-04",
+    "hiddenSideUnverified": true
+  }
 }

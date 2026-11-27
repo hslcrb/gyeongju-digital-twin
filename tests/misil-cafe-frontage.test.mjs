@@ -31,7 +31,7 @@ test('Same-address exterior only: brass frame, visible Korean letters, diamond t
  glass.traverse(o=>{if(o.isMesh)assert.equal(o.material.transparent,false);});
  const tile=root.getObjectByName('MisilCafe_Overlapping_Roof_Tiles');
  assert.equal(tile.userData.pan_tiles,m.tilePanCount);assert.equal(tile.userData.rows,14);
- assert.ok(!root.children.some(c=>/interior|table|road|courtyard|furniture|otherwing/i.test(c.name)));
+ assert.ok(!root.children.some(c=>/interior|table|road|furniture|hiddenwing/i.test(c.name)));
 });
 test('Preserve original L-shaped host, east pavement-side façade hides generic wall without removing it',()=>{
  for(const u of [-3.1,-2.15,-1.2,0,1.4,2.04,3.17]){
@@ -108,4 +108,52 @@ test('Exact 2D triangle projection confirms no asphalt under the eave',async()=>
   }));
   assert.equal(contact,false,e.name+' overlaps '+f.name);
  }
+});
+test('Photo-evidenced north wing: opaque wall and roof above the exact retained host only',()=>{
+ const add=root.children.filter(o=>o.name.startsWith('MisilNorth_'));
+ assert.equal(add.length,5);
+ const [e0,n0]=m.northWing.localOriginEastNorth,[eu,nu]=m.northWing.localEastNorthAxis;
+ const point=(u,v,h)=>new Vector3((e0+eu*u-nu*v)*.001,h*.001,-(n0+nu*u+eu*v)*.001);
+ const roof=root.getObjectByName('MisilNorth_Courtyard_Roof_Slope');
+ const frame=root.getObjectByName('MisilNorth_Visible_Frame');
+ const opaque=root.getObjectByName('MisilNorth_Opaque_Glazing');
+ opaque.traverse(c=>{if(c.isMesh)assert.equal(c.material.transparent,false);});
+ let lo=Infinity,hi=-Infinity,count=0;
+ for(const u of [.55,1.27,2.22,3.46,4.79,5.61,6.56])
+  for(const v of [-.20,.19,.76,1.56,2.36]){
+  const r=new Raycaster(point(u,v,105),new Vector3(0,-1,0),0,.05);
+  const old=r.intersectObject(city,true).find(q=>q.object.name.startsWith('flat-roofs'));
+  const cut=r.intersectObject(roof,true)[0];
+  assert.ok(old&&cut,JSON.stringify([u,v]));
+  const dz=(cut.point.y-old.point.y)*1000;
+  lo=Math.min(lo,dz);hi=Math.max(hi,dz);count++;
+ }
+ const fronts=[];
+ for(const u of [.9,1.85,3.3,4.84,6.1]){
+  const rr=new Raycaster(point(u,-3.5,m.visualBaseM+1.29),new Vector3(-nu,0,-eu),0,.006);
+  const original=rr.intersectObject(city,true).find(q=>q.object.name.startsWith('building-facades'));
+  const detail=rr.intersectObjects([frame,opaque],true)[0];
+  assert.ok(original&&detail,JSON.stringify([u,!!original,!!detail]));
+  fronts.push((original.distance-detail.distance)*1000);
+ }
+ for(const [u,v] of [[3.7,2.9],[7.2,1.5],[3,-1.08]]){
+  const rr=new Raycaster(point(u,v,105),new Vector3(0,-1,0),0,.05);
+  assert.equal(rr.intersectObjects(add,true).length,0);
+ }
+ assert.ok(lo>.17&&hi<1.8&&Math.min(...fronts)>.20);
+ console.log(JSON.stringify({northRoofRays:count,minRoofClearanceM:lo,maxRoofClearanceM:hi,minWallClearanceM:Math.min(...fronts)}));
+});
+test('The existing east-facing portion has identical samples and origin',{skip:!process.env.MISIL_OLD_GLB},async()=>{
+ const old=await parse(await readFile(process.env.MISIL_OLD_GLB));
+ assert.deepEqual(old.getObjectByName(root.name).position.toArray(),root.position.toArray());
+ let max=0,rays=0;
+ for(const u of [-3.1,-2.4,-1.45,-.8,.8,1.55,2.4,3.1])
+  for(const v of [-.25,.05,.31,.63,1.3,1.8,2.05,2.58]){
+   const r=ray(...en(u,v)),q0=r.intersectObject(old,true)[0],q1=r.intersectObject(a,true)[0];
+   assert.equal(!!q0,!!q1,JSON.stringify([u,v]));
+   if(!q0||!q1)continue; rays++;
+   max=Math.max(max,Math.abs(q0.point.y-q1.point.y)*1000);
+  }
+ console.log(JSON.stringify({originalRays:rays,maxDifferenceM:max}));
+ assert.ok(rays>=55&&max<.001);
 });
