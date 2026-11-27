@@ -55,3 +55,7 @@ node --test tests/data-provenance-manifest.test.mts
 ```
 
 For a review folder without Git objects, pass a verified `path<TAB>blob SHA<TAB>bytes` list and exact files from that commit via `--tree-tsv <list> --files <review-folder>`. The script produces no output if size or contents do not match. References are in a [separate index](../scripts/data-provenance-evidence.json) for this fixed commit; do not reuse earlier evidence when switching to a new commit merely because filenames match.
+
+## Read the rights alongside each source
+
+The [licensing and reuse notice](../LICENSE.en.md) adds no blanket grant for project-authored work. It separates OSM, Copernicus DEM, WorldCover, Poly Haven, the bundled transcoder and star catalogue. The [file-level evidence](gyeongju-data-provenance-7184082.json) pins the content of 253 files at the baseline snapshot. The additional WebGL stills have a [separate capture record](../data/photo-essay-provenance.json). The official Gyeongju building-register originals have still not been obtained.

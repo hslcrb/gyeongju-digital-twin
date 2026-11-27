@@ -39,4 +39,4 @@ External pull requests are not accepted at this time.
 
 To fellow REMINE: glad you’re here. [About the project and how it was made](docs/FAQ.en.md)
 
-[Blender sources](docs/BLENDER-DOWNLOAD.en.md) · [Data sources and building register coverage](docs/DATA-PROVENANCE.en.md) · [Development log](docs/DEVLOG.en.md)
+[Blender sources](docs/BLENDER-DOWNLOAD.en.md) · [Data sources and building register coverage](docs/DATA-PROVENANCE.en.md) · [Development log](docs/DEVLOG.en.md) · [Licensing and reuse](LICENSE.en.md)

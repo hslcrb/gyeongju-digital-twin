@@ -55,3 +55,7 @@ node --test tests/data-provenance-manifest.test.mts
 ```
 
 Git 객체가 없는 검수 폴더에서는 확인된 `경로<TAB>blob SHA<TAB>바이트` 목록과 그 커밋의 정확한 파일을 `--tree-tsv <목록> --files <검수 폴더>`로 공급할 수 있다. 둘 중 하나의 크기나 내용이 다르면 출력하지 않는다. 참조 목록은 고정 커밋용 [별도 인덱스](../scripts/data-provenance-evidence.json)이며, 새 커밋으로 옮겨갈 때 파일 이름만 같다고 기존 근거를 그대로 적용하지 않는다.
+
+## 소스와 이용조건을 함께 확인하기
+
+[프로젝트 라이선스·재사용 안내](../LICENSE.md)는 자체 제작에 대한 포괄 재사용 허락을 새로 부여하지 않으며, OSM·Copernicus DEM·WorldCover·Poly Haven·동봉 트랜스코더·별 데이터의 조건을 나눠 보여 줍니다. [파일별 근거](gyeongju-data-provenance-7184082.json)는 기준 시점 253개 파일의 내용을 고정해 확인하는 도구입니다. 신규 WebGL 스틸컷은 [별도 촬영 기록](../data/photo-essay-provenance.json)으로 구분했습니다. 공식 건축물대장은 여전히 원자료가 확보되지 않았습니다.
