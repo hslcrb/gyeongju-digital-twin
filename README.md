@@ -12,7 +12,7 @@
 - [월드 아키텍처·알고리즘·건물 후보 검수](docs/WORLD-ARCHITECTURE-AND-REVIEW.ko.md) · [구역별 건물 대조 목록](docs/building-review-by-district.json)
 - 최신 전후 렌더와 Blender: [동궁과 월지 기와](docs/DONGGUNG-WOLJI.ko.md) · [추억의 달동네](docs/DALDONGNAE-EXTERIOR.ko.md) · [현 경주역·경주요금소](docs/GYEONGJU-TRANSPORT-PUBLIC-FRONTAGE.ko.md) · [동해선 노곡교](docs/NOGOK-RAIL-BRIDGE.ko.md) · [보문호 수면·카메라](docs/BOMUN-WATER.ko.md)
 - 황리단길·외동 새 외관: [스컹크웍스](docs/SKUNKWORKS-HANOK-CAFE.ko.md) · [카페 능·황남탕](docs/CAFE-NEUNG-FRONTAGE.ko.md) · [외동 데이터 기반 건물 외곽](docs/OEDONG-SEONGU-ENVELOPE.ko.md)
-- [장소 구현 요청·의견 남기기](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose) · [참여 및 유지보수 방법](CONTRIBUTING.md)
+- [장소 구현 요청·의견 / Issues](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose) · 기여 안내: [한국어](CONTRIBUTING.md) / [English](CONTRIBUTING.en.md) · 개발기: [한국어](docs/DEVLOG.ko.md) / [English](docs/DEVLOG.en.md)
 
 [![경주 버드파크 외관의 야간 모델 렌더](docs/renders/facility-portraits/gyeongju-birdpark-exterior-city-night.jpg)](docs/FACILITY-DAY-NIGHT-GALLERY.ko.md)
 
