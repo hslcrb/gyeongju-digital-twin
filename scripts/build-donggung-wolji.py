@@ -143,42 +143,89 @@ def pavilion(p):
   cube(paint,(s*U*.78,0),.46,W*.88,.11,4.73,'green')
   for j in range(4):
    cube(stone,(s*(U*.918+j*.25),0),.28,2.8,.15,.68-j*.167,'rock2')
- # roof tiles run down distinctive concave hips with upturned corners.
- def pp(edge,u,t):
-  if edge in (0,2):
-   s=-1 if edge==0 else 1
-   x=(u*2-1)*U*(1-.30*t);y=s*V*(1-t)
-  else:
-   s=1 if edge==1 else -1
-   x=s*U*(1-.30*t);y=(u*2-1)*V*(1-t)
-  corner=(abs(2*u-1)**6)*.68*(1-t)**3
-  elev=4.95+2.52*t**1.48+corner
-  return (x,y,elev)
+ # Four roof fields share exact hip coordinates at each contour level.
+ # End courses hold one Y pitch and terminate under the diagonal hip, rather
+ # than squeezing into the ridge endpoints (the visible "comb fan" defect).
+ RR=13
+ def xp(t):return U*(1-.30*t)
+ def height(t,u):
+  return 4.95+2.52*t**1.48+abs(u)**6*.68*(1-t)**3
+ def pp(e,u,t):
+  if e in (0,2):return (u*xp(t),(-1 if e==0 else 1)*V*(1-t),height(t,u))
+  return ((1 if e==1 else -1)*xp(t),u*V*(1-t),height(t,u))
+ def ordered(b,pts,faces,m):
+  a,v,c=(Vector(pts[i]) for i in faces[0][:3])
+  b.add(pts,faces if (v-a).cross(c-a).z>0 else [q[::-1] for q in faces],m)
  for e in range(4):
-  n=math.ceil((L if e in (0,2) else W)/.39)
-  rr=11
+  front=e in (0,2);n=math.ceil((L if front else W)/.39)
+  # The end field has one shared tip and no zero-area quads.
+  full=RR+int(front)
+  n=max(8,math.ceil((L if front else W)/.58))
+  skin=[pp(e,2*i/n-1,j/RR) for j in range(full) for i in range(n+1)]
+  faces=[]
+  for j in range(full-1):
+   for i in range(n):
+    a=j*(n+1)+i
+    faces.append((a,a+1,a+n+2,a+n+1))
+  if not front:
+   tip=len(skin);skin.append(pp(e,0,1))
+   faces.extend(((RR-1)*(n+1)+i,(RR-1)*(n+1)+i+1,tip) for i in range(n))
+  ordered(roof,skin,faces,'roof')
+  n=math.ceil((L if front else W)/.39)
   for i in range(n):
-   u,v=i/n,(i+1)/n
-   for j in range(rr):
-    a,b=j/rr,(j+1)/rr
-    quad=[pp(e,u,a),pp(e,v,a),pp(e,v,b),pp(e,u,b)]
-    norm=(Vector(quad[1])-Vector(quad[0])).cross(Vector(quad[2])-Vector(quad[0]))
-    roof.add(quad,[(0,1,2,3) if norm.z>=0 else (3,2,1,0)],'roof')
-   # Ceramic half-round ridge ribbons, continuously raising above the roof surface.
-   q=(i+.5)/n
-   for j in range(rr):
-    a,b=j/rr,(j+1)/rr; du=.19/n
-    q0=pp(e,q-du,a);q1=pp(e,q,a);q2=pp(e,q+du,a);q3=pp(e,q-du,b);q4=pp(e,q,b);q5=pp(e,q+du,b)
-    quad=[tuple((*v[:2],v[2]+z)) for v,z in zip([q0,q1,q2,q3,q4,q5],[.04,.10,.04,.04,.10,.04])]
-    f=[(0,1,4,3),(1,2,5,4)]
-    if (Vector(quad[1])-Vector(quad[0])).cross(Vector(quad[4])-Vector(quad[0])).z<0:f=[q[::-1] for q in f]
-    tiles.add(quad,f,'tile')
- for i in range(math.ceil(L*.70/.3)):
-  x=-U*.70+.3*i;cube(tiles,(x,0),.34,.41,.25,7.46+(.12*(abs(x)/(U*.70))**4),'ridge')
+   q=2*(i+.5)/n-1;du=.34/n
+   # Short courses finish a narrow distance from the hips. The 3-column
+   # profile remains the same width in plan; no rays converge on the ridge.
+   us=(q-du,q,q+du)
+   end=.985 if front else max(0.,.982-max(map(abs,us)))
+   if end<.025:continue
+   tt=sorted({j/RR for j in range(RR) if j/RR<end}|{end}|({end-.028} if end>.028 else set()))
+   pts=[]
+   for t in tt:
+    for k,u in enumerate(us):
+     loc=pp(e,u if front else u/(1-t),t)
+     pts.append((*loc[:2],loc[2]+(.025 if k!=1 else .080)*min(1.,.45+(end-t)*60)))
+   faces=[(3*j+k,3*j+k+1,3*j+k+4,3*j+k+3) for j in range(len(tt)-1) for k in range(2)]
+   ordered(tiles,pts,faces,'tile')
+ # A continuous ceramic cap covers each hip, one actual mesh following the
+ # common boundary (rather than relying on intersecting roof panels).
+ def cap(path,r,m,z=.04,ends=False):
+  pts=[]
+  for i,p0 in enumerate(path):
+   a=Vector(path[max(i-1,0)]);b=Vector(path[min(i+1,len(path)-1)])
+   d=b-a; lateral=Vector((-d.y,d.x,0)).normalized()
+   for j in range(7):
+    v=math.pi*j/6
+    p1=Vector(p0)+lateral*r*math.cos(v)
+    pts.append((p1.x,p1.y,p1.z+z+r*math.sin(v)))
+  f=[(7*i+j,7*i+j+1,7*i+j+8,7*i+j+7) for i in range(len(path)-1) for j in range(6)]
+  ordered(tiles,pts,f,m)
+  if ends:
+   for k,j in [(0,0),(-1,7*(len(path)-1))]:
+    arc=pts[j:j+7];normal=(Vector(arc[1])-Vector(arc[0])).cross(Vector(arc[2])-Vector(arc[0]))
+    outward=Vector(path[k])-Vector(path[1 if k==0 else -2])
+    tiles.add(arc,[tuple(range(7)) if normal.dot(outward)>0 else tuple(reversed(range(7)))],m)
+ for e in (0,2):
+  for u in (-1,1):
+   cap([pp(e,u,i/RR) for i in range(RR+1)],.116,'ridge')
+ # Continuous low weathering course plus subtle transverse rise at ends.
+ def crown(x):
+  return (x,0,height(1,0)+.04+.10*(abs(x)/(U*.70))**6)
+ cap([crown(U*.70*(2*i/32-1)) for i in range(33)],.195,'ridge',ends=True)
+ for i in range(1,math.ceil(L*.70/.37)):
+  x=-U*.70+.37*i
+  if x+.024<U*.70:cap([crown(x-.024),crown(x+.024)],.206,'ridge',.043)
  def X(q):return(cx+q[0]*ca-q[1]*sa,cy+q[0]*sa+q[1]*ca,Zb+q[2])
  for n,b in [('StonePlinth',stone),('Timber',frame),('Dancheong',paint),('HippedRoof',roof),('CeramicCourses',tiles)]:
-  b.v=[X(q) for q in b.v]
+  compact=n in ('HippedRoof','CeramicCourses')
+  if not compact:b.v=[X(q) for q in b.v]
   ob=b.render('Wolji_'+p['key']+'_'+n,houses[p['key']])
+  if compact:
+   # Keeping positions local until rendering also stops 14-bit float GLB
+   # packing from eating centimeter-sized detail at far world coordinates.
+   ob.location=(cx/1000,cy/1000,Zb/1000)
+   ob.rotation_euler.z=p['angle']
+   ob['roof_revision']='four aligned fields; constant-pitch end courses stopped at hips'
   ob['osm_geometry']=p['osmId'];ob['exterior_scope']='Authored approximation, not a measured reconstruction'
 for p in D['pavilions']:pavilion(p)
 
