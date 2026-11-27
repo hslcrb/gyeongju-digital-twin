@@ -698,7 +698,7 @@ for(const place of visibleStorefronts){
 if(sipwonReady)detail([],'gyeongju-sipwonppang-frontage.glb',5,'포석로 1083 외관 · 확인한 간판과 벽면, 치수 근사');
 
 detail(['premium-dance-studio'],'premium-dance-building.glb',4,
-  '공식 주소와 2층 확인 · 건물 윤곽 OSM · 창호와 간판은 도식, 실사진 미확인',true,[.27,.22,1]);
+  '중앙로29번길 4 · 2층 학원 · 2024-10-31 로드뷰 대조 동쪽 외관 · 높이·치수 근사',true,[1,.23,.22]);
 
 export default defineConfig({
   base:'./', publicDir:'assets', server:{fs:{strict:true}},
