@@ -1,3 +1,4 @@
+import {createSpatialAA,requestedSpatialAA} from './spatial-aa';
 import {syncTaggedRoadFeatures,TAGGED_ROAD_FEATURE_ASSET,TAGGED_ROAD_CONTEXT} from './tagged-road-features';
 import {CENTRAL_MARKET_ASSET,createCentralMarketLighting} from './central-market-lighting';
 import {syncBirdparkRoadOwnership} from './birdpark-road-transition';
@@ -166,6 +167,7 @@ catch{
   throw new Error('WebGL 2 unavailable');
 }
 
+const spatialAA=createSpatialAA(renderer,requestedSpatialAA(location.search));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=PCFShadowMap;
 renderer.shadowMap.autoUpdate=false;
@@ -277,7 +279,8 @@ function draw(){
         const key=lakeside.join('/');
         if(map.dataset.bomunWoodlandPines!==key)map.dataset.bomunWoodlandPines=key;
       }
-      renderer.render(scene,camera);
+      const aaMode=spatialAA.render(scene,camera);
+      if(map.dataset.antialias!==aaMode)map.dataset.antialias=aaMode;
       if(seaMoving)draw();});
 }
 function fit(){
