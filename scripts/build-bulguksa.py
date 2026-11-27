@@ -10,7 +10,7 @@ from mathutils import Vector, Matrix
 args=argparse.ArgumentParser()
 args.add_argument('out',type=Path)
 args.add_argument('--render',action='store_true')
-args.add_argument('--stock',type=Path,help='Stock directory from prepare-forest-blender-stock.mjs; packed in Blender only')
+args.add_argument('--stock',type=Path,help='Stock directory from prepare-forest-blender-stock.mts; packed in Blender only')
 cfg=args.parse_args(sys.argv[sys.argv.index('--')+1:])
 out=cfg.out.resolve();out.mkdir(parents=True,exist_ok=True)
 repo=Path(__file__).resolve().parent.parent

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {decode,names,seamRect} from '../scripts/bulguk-seam-geometry.mjs';
+import {decode,names,seamRect} from '../scripts/bulguk-seam-geometry.mts';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const meta=JSON.parse(read('data/bulguksa-terrain-seam.json'));
