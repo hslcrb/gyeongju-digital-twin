@@ -161,7 +161,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 <a name="section-transport"></a>
 
 <details>
-<summary>도로·철도·교통 · Roads, rail & transit · 道路・鉄道・交通 (20)</summary>
+<summary>도로·철도·교통 · Roads, rail & transit · 道路・鉄道・交通 (21)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
@@ -185,6 +185,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 | [시외터미널 남쪽 강변로: 기존 노면에 붙는 흰색 도색](transport/TERMINAL-GANGBYEON-CROSSING.ko.md) | [Gangbyeon-ro south of the intercity terminal: white paint fitted to existing pavement](transport/TERMINAL-GANGBYEON-CROSSING.en.md) | [市外バスターミナル南の江辺路：既存路面に沿う白線](transport/TERMINAL-GANGBYEON-CROSSING.ja.md) |
 | [동·남·서경주 요금소 외관 근거 점검(B22) · 신규 제작 보류](transport/TOLL-REFERENCE-CHECK.ko.md) | [Exterior reference check for the East, South and West Gyeongju toll plazas (B22): new work on hold](transport/TOLL-REFERENCE-CHECK.en.md) | [東・南・西慶州料金所の外観資料調査（B22）：新規制作は保留](transport/TOLL-REFERENCE-CHECK.ja.md) |
 | [원화로 도로 시설: 길로 기록된 횡단보도와 보행로 볼라드](transport/WONHWA-TAGGED-ROAD-FEATURES.ko.md) | [Wonhwa-ro: crossings mapped as ways and a footpath bollard](transport/WONHWA-TAGGED-ROAD-FEATURES.en.md) | [源花路の道路施設：way として登録された横断歩道と歩道ボラード](transport/WONHWA-TAGGED-ROAD-FEATURES.ja.md) |
+| [도로와 정면 전용 시설 재검수](transport/ROAD-AND-FACADE-EVIDENCE.ko.md) | [Road and front-only facility evidence](transport/ROAD-AND-FACADE-EVIDENCE.en.md) | [道路と正面のみの施設の根拠](transport/ROAD-AND-FACADE-EVIDENCE.ja.md) |
 
 </details>
 
