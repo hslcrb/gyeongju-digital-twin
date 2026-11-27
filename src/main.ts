@@ -4,6 +4,7 @@ import {createWalkGrass} from './walk-grass';
 import {worldStreamOrder} from './world-stream-priority';
 import {DONG_TOLL_ASSET,type DongTollProof} from './dong-toll-approach';
 import {setNogokRailReplacement,type NogokProof} from './nogok-rail-ownership';
+import {createMobileMotionResolution} from './mobile-motion-resolution';
 import {createSpatialAA,requestedSpatialAA} from './spatial-aa';
 import {syncTaggedRoadFeatures,TAGGED_ROAD_FEATURE_ASSET,TAGGED_ROAD_CONTEXT} from './tagged-road-features';
 import {CENTRAL_MARKET_ASSET,createCentralMarketLighting} from './central-market-lighting';
@@ -178,6 +179,10 @@ catch{
 }
 
 const spatialAA=createSpatialAA(renderer,requestedSpatialAA(location.search));
+const coarsePointer=matchMedia('(pointer: coarse)');
+const renderResolution=createMobileMotionResolution(renderer,{coarse:()=>coarsePointer.matches,
+  deviceRatio:()=>window.devicePixelRatio,draw});
+coarsePointer.addEventListener('change',draw);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=PCFShadowMap;
 renderer.shadowMap.autoUpdate=false;
@@ -235,7 +240,10 @@ const eastGarden=createPairedModelLod(name=>{
 },()=>({near:.056,variation:34,band:.010,far:.65}));
 function draw(){
   if(pending)return;
-  pending=requestAnimationFrame((now)=>{pending=0;sky.update(renderer.getPixelRatio());forest?.update(camera);
+  pending=requestAnimationFrame((now)=>{pending=0;
+      const pixelMode=renderResolution.frame(camera,now);
+      if(map.dataset.renderPixels!==pixelMode)map.dataset.renderPixels=pixelMode;
+      sky.update(renderer.getPixelRatio());forest?.update(camera);
       if(forest){
         const detail=[forest.stats.far,forest.stats.mid,forest.stats.near].join('/');
         if(map.dataset.forestTrees!==detail)map.dataset.forestTrees=detail;
@@ -316,7 +324,7 @@ function fit(){
   if(!flight.active&&selected?.facadeFrame)camera.fov=streetFov(selected.facadeFrame[0],selected.facadeFrame[2]);
   if(!flight.active&&selected?.minHorizontalFovDegrees)camera.fov=authoredFov(selected);
   flight.fitProjection();
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));
+  renderResolution.sync();
   renderer.setSize(w,h,false);
   draw();
 }

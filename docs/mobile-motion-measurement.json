@@ -1,0 +1,205 @@
+{
+  "actualViewer": [
+    {
+      "aa": "native",
+      "baseline": {
+        "start": {
+          "aa": "native",
+          "coarse": true,
+          "width": 643,
+          "height": 862,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        },
+        "moving": {
+          "aa": "native",
+          "coarse": true,
+          "width": 643,
+          "height": 862,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        },
+        "settled": {
+          "aa": "native",
+          "coarse": true,
+          "width": 643,
+          "height": 862,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        }
+      },
+      "patched": {
+        "start": {
+          "mode": "idle-quality",
+          "aa": "native",
+          "coarse": true,
+          "width": 643,
+          "height": 862,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        },
+        "moving": {
+          "mode": "mobile-motion",
+          "aa": "native",
+          "coarse": true,
+          "width": 468,
+          "height": 627,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        },
+        "settled": {
+          "mode": "idle-quality",
+          "aa": "native",
+          "coarse": true,
+          "width": 643,
+          "height": 862,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        }
+      },
+      "movingPixelReduction": 0.47058632497753783
+    },
+    {
+      "aa": "edge",
+      "baseline": {
+        "start": {
+          "aa": "edge",
+          "coarse": true,
+          "width": 643,
+          "height": 862,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        },
+        "moving": {
+          "aa": "edge",
+          "coarse": true,
+          "width": 643,
+          "height": 862,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        },
+        "settled": {
+          "aa": "edge",
+          "coarse": true,
+          "width": 643,
+          "height": 862,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        }
+      },
+      "patched": {
+        "start": {
+          "mode": "idle-quality",
+          "aa": "edge",
+          "coarse": true,
+          "width": 643,
+          "height": 862,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        },
+        "moving": {
+          "mode": "mobile-motion",
+          "aa": "edge",
+          "coarse": true,
+          "width": 468,
+          "height": 627,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        },
+        "settled": {
+          "mode": "idle-quality",
+          "aa": "edge",
+          "coarse": true,
+          "width": 643,
+          "height": 862,
+          "cssWidth": 390,
+          "cssHeight": 523.265625,
+          "samples": 4,
+          "detail": "city-detail.glb"
+        }
+      },
+      "movingPixelReduction": 0.47058632497753783
+    }
+  ],
+  "isolatedActualCityGLB": [
+    {
+      "enabled": false,
+      "samples": {
+        "fixed": {
+          "mode": "idle-quality",
+          "time": 0.3999999985098839,
+          "aaMode": "native",
+          "width": 643,
+          "height": 1105,
+          "pixels": 710515,
+          "samples": 4,
+          "triangles": 125500,
+          "median": 0.10000000149011612
+        },
+        "motion": {
+          "mode": "mobile-motion",
+          "time": 0.09999999403953552,
+          "aaMode": "native",
+          "width": 468,
+          "height": 804,
+          "pixels": 376272,
+          "samples": 4,
+          "triangles": 125500,
+          "median": 0.10000000149011612
+        }
+      },
+      "pixelReduction": 0.47042356600494006
+    },
+    {
+      "enabled": true,
+      "samples": {
+        "fixed": {
+          "mode": "idle-quality",
+          "time": 0.10000000149011612,
+          "aaMode": "edge",
+          "width": 643,
+          "height": 1105,
+          "pixels": 710515,
+          "samples": 4,
+          "triangles": 125501,
+          "median": 0.3999999985098839
+        },
+        "motion": {
+          "mode": "mobile-motion",
+          "time": 0.19999999552965164,
+          "aaMode": "edge",
+          "width": 468,
+          "height": 804,
+          "pixels": 376272,
+          "samples": 4,
+          "triangles": 125501,
+          "median": 0.4000000059604645
+        }
+      },
+      "pixelReduction": 0.47042356600494006
+    }
+  ],
+  "qualification": "Headless Chromium, SwiftShader, mobile emulation. Not battery, hardware GPU or FPS claims."
+}
