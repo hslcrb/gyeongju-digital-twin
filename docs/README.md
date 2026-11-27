@@ -162,7 +162,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 <a name="section-transport"></a>
 
 <details>
-<summary>도로·철도·교통 · Roads, rail & transit · 道路・鉄道・交通 (22)</summary>
+<summary>도로·철도·교통 · Roads, rail & transit · 道路・鉄道・交通 (24)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
@@ -188,13 +188,15 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 | [원화로 도로 시설: 길로 기록된 횡단보도와 보행로 볼라드](transport/WONHWA-TAGGED-ROAD-FEATURES.ko.md) | [Wonhwa-ro: crossings mapped as ways and a footpath bollard](transport/WONHWA-TAGGED-ROAD-FEATURES.en.md) | [源花路の道路施設：way として登録された横断歩道と歩道ボラード](transport/WONHWA-TAGGED-ROAD-FEATURES.ja.md) |
 | [도로와 정면 전용 시설 재검수](transport/ROAD-AND-FACADE-EVIDENCE.ko.md) | [Road and front-only facility evidence](transport/ROAD-AND-FACADE-EVIDENCE.en.md) | [道路と正面のみの施設の根拠](transport/ROAD-AND-FACADE-EVIDENCE.ja.md) |
 | [동남 도로 가장자리 보강](transport/ROAD-GROUND-EDGES.ko.md) | [Grounded roadway edges](transport/ROAD-GROUND-EDGES.en.md) | [道路端部と地形](transport/ROAD-GROUND-EDGES.ja.md) |
+| [감포 중앙도로 준공 자료 대조](transport/GAMPO-CENTRAL-ROAD-EVIDENCE.ko.md) | [Gampo road source timeline](transport/GAMPO-CENTRAL-ROAD-EVIDENCE.en.md) | [甘浦道路の資料年表](transport/GAMPO-CENTRAL-ROAD-EVIDENCE.ja.md) |
+| [감포 중앙도로 측면 메시 검수](transport/GAMPO-CENTRAL-EDGE.ko.md) | [Gampo edge correction](transport/GAMPO-CENTRAL-EDGE.en.md) | [甘浦の道路側面](transport/GAMPO-CENTRAL-EDGE.ja.md) |
 
 </details>
 
 <a name="section-places-downtown"></a>
 
 <details>
-<summary>구도심·황리단길·대릉원 · Old town, Hwangnidan-gil & Daereungwon · 旧市街・皇理団キル・大陵苑 (35)</summary>
+<summary>구도심·황리단길·대릉원 · Old town, Hwangnidan-gil & Daereungwon · 旧市街・皇理団キル・大陵苑 (36)</summary>
 
 | 한국어 제목 / 파일 · Title / file · 題名 / ファイル | English | 日本語 |
 | --- | --- | --- |
@@ -233,6 +235,7 @@ Start here to explore Gyeongju, build a scene, or read how the project evolved.
 | [황리단길 스컹크웍스 · 포석로 1058-3 외관과 한옥 마당](places/downtown/SKUNKWORKS-HANOK-CAFE.ko.md) | [Hwangnidan-gil Skunkworks · Exterior and hanok courtyard at 1058-3 Poseok-ro](places/downtown/SKUNKWORKS-HANOK-CAFE.en.md) | [皇理団キルのスカンクワークス · 布石路1058-3の外観と韓屋の中庭](places/downtown/SKUNKWORKS-HANOK-CAFE.ja.md) |
 | [월정교 외관](places/downtown/WOLJEONGGYO.ko.md) | [Woljeonggyo Bridge exterior](places/downtown/WOLJEONGGYO.en.md) | [月精橋の外観](places/downtown/WOLJEONGGYO.ja.md) |
 | [료미 북쪽 지붕과 양끝](places/downtown/RYOMI-ROOF-COMPLETION.ko.md) | [Ryomi roof completion](places/downtown/RYOMI-ROOF-COMPLETION.en.md) | [リョミ韓屋の屋根](places/downtown/RYOMI-ROOF-COMPLETION.ja.md) |
+| [미실 북쪽 한옥 날개](places/downtown/MISIL-NORTH-WING.ko.md) | [Misil north wing](places/downtown/MISIL-NORTH-WING.en.md) | [ミシル北棟](places/downtown/MISIL-NORTH-WING.ja.md) |
 
 </details>
 

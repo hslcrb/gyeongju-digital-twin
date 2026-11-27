@@ -1,3 +1,4 @@
+import {syncGampoCentralEdge,type GampoCentralEdgeProof} from './gampo-central-edge';
 import {installExpresswayAsphalt} from './expressway-furniture-materials';
 import {createWalkSurfaces} from './walk-surfaces';
 import {createWalkGrass} from './walk-grass';
@@ -75,6 +76,7 @@ declare const __ROAD_GROUND_EDGE_HASHES__:Record<string,string>|null;
 declare const __EXPRESSWAY_FURNITURE__:Record<string,string>|null;
 declare const __DONG_TOLL_PROOF__:DongTollProof|null;
 declare const __NOGOK_PROOF__:NogokProof|null;
+declare const __GAMPO_CENTRAL_EDGE_PROOF__:GampoCentralEdgeProof|null;
 declare const __BIRDPARK_ROAD_PROOF__:Parameters<typeof syncBirdparkRoadOwnership>[0];
 declare const __ROAD_PLANTING_MASK_REV__:string;
 declare const __BACKGROUND_LAYERS__:WorldLayer[];
@@ -581,7 +583,8 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
   const wantDongToll=!!__DONG_TOLL_PROOF__&&Object.hasOwn(__DONG_TOLL_PROOF__.assets,asset);
   const wantFurniture=!!__EXPRESSWAY_FURNITURE__&&Object.hasOwn(__EXPRESSWAY_FURNITURE__,asset);
   const wantRoadGroundEdges=!!__ROAD_GROUND_EDGE_HASHES__&&Object.hasOwn(__ROAD_GROUND_EDGE_HASHES__,asset);
-  if((wantRoadGroundEdges||wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark||wantDongToll||wantFurniture)&&globalThis.crypto?.subtle){
+  const wantGampoCentralEdge=asset===__GAMPO_CENTRAL_EDGE_PROOF__?.owner||asset===__GAMPO_CENTRAL_EDGE_PROOF__?.regional;
+  if((wantGampoCentralEdge||wantRoadGroundEdges||wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark||wantDongToll||wantFurniture)&&globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
     const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
     if(wantPaintHost&&sha)scene.userData.terminalPaintHostSha256=sha;
@@ -589,6 +592,7 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
     if(wantRoadGroundEdges&&sha)scene.userData.verifiedRoadGroundEdgeSHA=sha;
     if(wantFurniture&&sha)scene.userData.expresswayFurnitureSha=sha;
     if(wantDongToll&&sha)scene.userData.dongTollSha=sha;
+    if(wantGampoCentralEdge&&sha)scene.userData.gampoCentralEdgeSHA=sha;
     if(wantBirdpark&&sha)scene.userData.birdparkRoadSHA256=sha;
     if(wantCity)cityMasks.set(scene,prepareLayeredProxyExclusion(scene,__CITY_PROXY_OWNERS__,sha));
     if(wantGampo)gampoMasks.set(scene,prepareLayeredProxyExclusion(scene,__GAMPO_PROXY_OWNERS__,sha));
@@ -852,6 +856,10 @@ const world=createContinuousWorld(cityRoot,
     if(spec.asset===BOMUN_WATER_ASSET)
       map.dataset.bomunWater=bomunWater.mount(mounted.get('gyeongju.glb'),model)?'verified':'fallback';
     if(__ROAD_GROUND_EDGE_HASHES__&&Object.hasOwn(__ROAD_GROUND_EDGE_HASHES__,spec.asset))syncRoadGroundEdges();
+    if(__GAMPO_CENTRAL_EDGE_PROOF__&&(spec.asset===__GAMPO_CENTRAL_EDGE_PROOF__.owner||plantedRoadTiles.includes(spec.asset))){
+      map.dataset.gampoCentralEdges=syncGampoCentralEdge(__GAMPO_CENTRAL_EDGE_PROOF__,mounted,
+        plantedRoadTiles.every(name=>mounted.get(name)?.visible))?'verified':'fallback';
+    }
     map.dataset.worldLayers=[...mounted.keys()].sort().join(' ');
     map.dataset.worldFailures=[...failures.keys()].sort().join(' ');
     const terminalPaint=mounted.get('terminal-crossing-paint.glb');

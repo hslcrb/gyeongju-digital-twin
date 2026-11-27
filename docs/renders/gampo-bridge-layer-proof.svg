@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="t d">
+<title id="t">Gampo: overlapping road layers, not a newly designed bridge</title>
+<desc id="d">Before: the verified local closed pavement at an approximate model height of 8.891 metres is visible, while the fallback regional top at 10.958 is clipped but leaves orphaned edge faces. After: remove only the twelve matching regional triangles if both meshes match; keep the local road and restore regional fallback if needed. Heights are in the model, not a field survey.</desc>
+<style>text{font-family:"DejaVu Sans",sans-serif}.k{font-weight:bold;font-size:15px;letter-spacing:2px;fill:#58c6ba}.title{font-size:34px;font-weight:bold;fill:#fbfdff}.small{font-size:16px;fill:#c9dce8}.card{fill:#193548;stroke:#345469}.label{font-size:18px;font-weight:bold;fill:#fff}.number{font-size:17px;fill:#d6e9ef}.foot{font-size:15px;fill:#b8d2dd}</style>
+<rect width="1100" height="520" rx="28" fill="#0b2030"/>
+<text class="k" x="45" y="52">MODEL COMPOSITION / GAMPO</text>
+<text class="title" x="45" y="99">Why roadside faces were floating</text>
+<text class="small" x="46" y="132">One site · two loaded road representations · measured in model space</text>
+<rect class="card" x="44" y="166" width="488" height="261" rx="18"/>
+<rect class="card" x="568" y="166" width="488" height="261" rx="18"/>
+<text class="label" x="68" y="203">BEFORE / unmatched regional edges</text>
+<text class="label" x="592" y="203">AFTER / guarded local ownership</text>
+<path d="M75 274h377" stroke="#feac87" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M75 272v39M452 272v39" stroke="#feac87" stroke-width="8"/>
+<text class="number" x="92" y="252">10.958 m regional top (already hidden)</text>
+<path d="M75 350h377v15H75zM598 350h377v15H598z" fill="#86d5cb"/>
+<text class="number" x="91" y="394">8.891 m local closed road (retained)</text>
+<text class="number" x="611" y="394">Same local road height and geometry</text>
+<text class="number" x="612" y="254">12 exact regional side triangles omitted</text>
+<text class="small" x="612" y="282">Only while both source hashes match</text>
+<text class="small" x="612" y="307">and the authoritative local road is visible.</text>
+<text class="foot" x="46" y="470">Regional index data returns if the local layer is unavailable. Vertical and horizontal scales are schematic.</text>
+<text class="foot" x="46" y="494">Source: matched runtime GLBs and same-camera Blender proof, not an engineering survey.</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720" role="img" aria-labelledby="title description">
+  <title id="title">Gampo Central Road: dates and evidence</title>
+  <desc id="description">City records report 3.105 kilometres opened in early 2019, an 865 metre planning scope reported in January 2023, and a final 730 metre construction scope in the December 2025 completion account. The last two scopes must not be treated as equivalent. The full corridor is 3.97 kilometres, with 15 metres of project width, not a uniform asphalt width.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#071723"/><stop offset="1" stop-color="#132f42"/>
+    </linearGradient>
+    <style>
+      text { font-family:"DejaVu Sans", sans-serif }
+      .kicker { font-size:16px; font-weight:700; letter-spacing:2px; fill:#83dace }
+      .title { font-size:42px; font-weight:700; fill:#f6fcff }
+      .sub { font-size:21px; fill:#b9ced9 }
+      .date { font-size:17px; font-weight:700; fill:#8be0d2 }
+      .number { font-size:31px; font-weight:700; fill:#fff }
+      .body { font-size:18px; fill:#d0e0e9 }
+      .label { font-size:16px; font-weight:700; letter-spacing:1px; fill:#153649 }
+      .footer { font-size:16px; fill:#bad1df }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1240" height="720" rx="36" fill="url(#bg)"/>
+  <text class="kicker" x="58" y="70">GYEONGJU DIGITAL TWIN / SOURCE REVIEW</text>
+  <text class="title" x="58" y="126">Gampo Central Road</text>
+  <text class="sub" x="60" y="168">Three dates explain why one width cannot model the entire road.</text>
+  <path d="M88 239H1152" stroke="#6ec9c3" stroke-width="3" opacity=".65"/>
+  <circle cx="86" cy="239" r="9" fill="#8be0d2"/><circle cx="467" cy="239" r="9" fill="#8be0d2"/><circle cx="849" cy="239" r="9" fill="#8be0d2"/>
+  <g fill="#17384b" stroke="#335566">
+    <rect x="55" y="266" width="355" height="212" rx="20"/>
+    <rect x="437" y="266" width="355" height="212" rx="20"/>
+    <rect x="819" y="266" width="366" height="212" rx="20"/>
+  </g>
+  <text class="date" x="80" y="305">EARLY 2019</text><text class="number" x="80" y="352">3.105 km</text>
+  <text class="body" x="80" y="396">Earlier sections opened.</text>
+  <text class="body" x="80" y="425">Reported retrospectively in 2023.</text>
+  <text class="date" x="462" y="305">JANUARY 2023</text><text class="number" x="462" y="352">865 m</text>
+  <text class="body" x="462" y="396">Remaining works as reported then.</text>
+  <text class="body" x="462" y="425">Not the final measurement.</text>
+  <text class="date" x="846" y="305">11 DECEMBER 2025</text><text class="number" x="846" y="352">730 m</text>
+  <text class="body" x="846" y="396">Final construction section reported.</text>
+  <text class="body" x="846" y="425">Songtaegyo and cut slopes included.</text>
+  <rect x="55" y="521" width="1130" height="117" rx="20" fill="#cceae6"/>
+  <text class="label" x="80" y="560">FULL CORRIDOR / 3.97 KM / 15 M PROJECT WIDTH</text>
+  <text x="80" y="599" fill="#17394c" font-size="21">Match photo + map + mesh ownership. Do not use 15 m as asphalt width.</text>
+  <text class="footer" x="57" y="676">Original project diagram · schematic only, not a map or construction section</text>
+</svg>
