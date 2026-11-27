@@ -1,0 +1,30 @@
+[
+  {
+    "id": "hwangridan-pocket-park",
+    "name": "황리단길 쌈지공원 · 포석로1050번길",
+    "group": "황리단길 · 가로 조경",
+    "lon": 129.21285149807025,
+    "lat": 35.83447723427996,
+    "xy": [
+      167.1,
+      275.3
+    ],
+    "elevation": 42.5,
+    "zoom": 16.66,
+    "modelNode": "hwangridan-pocket-focus",
+    "detail": "경주시 조성 사진과 항공사진을 대조한 작은 쉼터 · 개별 화강석 판석, 철망 돌쌓기와 목제 앉음면, 기와담",
+    "frameDirection": [
+      -13.2,
+      2.45,
+      9.9
+    ],
+    "eyeOffsetMetres": [
+      -13.2,
+      2.45,
+      9.9
+    ],
+    "frameFovDegrees": 43,
+    "minHorizontalFovDegrees": 61,
+    "frameNearMetres": 0.12
+  }
+]

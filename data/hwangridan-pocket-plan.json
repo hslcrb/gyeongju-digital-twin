@@ -1,0 +1,85 @@
+{
+  "projectionOrigin": [
+    129.211,
+    35.832
+  ],
+  "publicRoadWays": [
+    42433932,
+    42433933,
+    1576330987
+  ],
+  "frontageWays": [
+    1481581442,
+    1481581446
+  ],
+  "businessControl": 14305745501,
+  "municipalPhoto": "https://www.gyeongju.go.kr/upload/board/board_1335/bod_273854/1CD78B616A1E48B889C73C3AFBB2CBDF.jpeg",
+  "arcgisTilePattern": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/{206177..206178}/{450323..450324}",
+  "aerialMethod": "Visual registration from orthophoto on existing OSM geometry, max ~0.247m per imagery pixel, trimmed to immutable exact rendered road geometry",
+  "footprint": [
+    [
+      161.48,
+      270.24
+    ],
+    [
+      173.94,
+      270.19
+    ],
+    [
+      173.47,
+      278.94
+    ],
+    [
+      161.02,
+      279.04
+    ]
+  ],
+  "planters": [
+    [
+      164.52,
+      276.3,
+      1.28,
+      0.53,
+      "gabion"
+    ],
+    [
+      170.18,
+      276.44,
+      1.46,
+      0.6,
+      "gabion"
+    ],
+    [
+      167.15,
+      274.88,
+      1.3,
+      0.58,
+      "gabion"
+    ],
+    [
+      170.62,
+      272.56,
+      1.34,
+      0.68,
+      "ashlar"
+    ]
+  ],
+  "fourthPlanterConfidence": "Image perspective occludes rear arrangement; four distinct rings corroborated in aerial image, tree species and foliage not inferred, approximate sizes",
+  "boundsMetres": [
+    125,
+    230,
+    225,
+    320
+  ],
+  "revisions": {
+    "gyeongju.glb": "b2e79981c04bf62e4ec4c8206dc733eb985987b83d953fd7ea3ad4bec4c8b880",
+    "city-detail.glb": "73be9a6e635b24e4f1acc643f2f7c348ba4ee74e0863056dfe1132e6f09f6867",
+    "road-network-central.glb": "7f6e98440fdeb6695ec8efd99f39da890936935a577ddef39116c8ea410aec4c",
+    "road-streetscape.glb": "b6dc1c1effafd5e413a681c0eb2d61416b99d59f5ee3a8bba1d3f55e439392dd",
+    "daereungwon-stonewall-city.glb": "1ca535f1e051e647ef47e400d80de824cce93f23314fbec1c453e620b8e34edf",
+    "hwangnam-bread-main-exterior.glb": "8c1457247aaf8daf78636e1fd2d0b3622843f44cdb65e8c58a5c16f77638c637",
+    "hwangridan-streetfronts.glb": "4b5856d7d8d491efa4d19da7d1cb08867726421c2cd8afec313b501ff69bc2b8"
+  },
+  "geometry": "No asphalt replacement, no invented kerb continuity, no reconstructed business models or projector content",
+  "officialArticle": "https://www.gyeongju.go.kr/news/page.do?mnu_uid=1335&parm_bod_uid=273854&step=258"
+}
