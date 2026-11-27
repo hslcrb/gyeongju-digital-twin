@@ -81,8 +81,8 @@ function nearStock(renderer:WebGLRenderer,load:Loader):Promise<Stock>{
 }
 
 const pose=new Object3D(), local=new Matrix4(), color=new Color();
-function put(tree:TreeSample,sampleScale:number,widthScale:number){
-  pose.position.set(tree.x*.001,tree.h*.001,-tree.y*.001);
+function put(tree:TreeSample,sampleScale:number,widthScale:number,baseH=tree.h){
+  pose.position.set(tree.x*.001,baseH*.001,-tree.y*.001);
   pose.rotation.set(0,seed(tree.i,tree.j,4)*Math.PI*2,0);
   pose.scale.set(sampleScale*widthScale,sampleScale,sampleScale*widthScale);
   pose.updateMatrix();
@@ -125,9 +125,15 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
   group.name='Gyeongju · ESA 2021 tree cover';
   group.add(low,mid,understory,near);
   root.add(group);
+  const localGround=new Map<string,{rect:readonly [number,number,number,number];height:(x:number,z:number)=>number}>();
   function transformCrown(t:TreeSample){
     const {height,width}=crownProfile(t);
-    return put(t,height*.001,width);
+    const x=t.x*.001,z=-t.y*.001;
+    let level=t.h;
+    for(const {rect:[minX,minZ,maxX,maxZ],height} of localGround.values()){
+      if(x>minX&&x<maxX&&z>minZ&&z<maxZ){level=height(x,z)*1000;break;}
+    }
+    return put(t,height*.001,width,level);
   }
   const silhouette=()=>new MeshLambertMaterial({map:stock.atlas,side:DoubleSide,alphaTest:.24});
   const lowMat=silhouette(),midMat=silhouette(),underMat=silhouette(),oakLeafMat=silhouette();
@@ -348,6 +354,13 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
   function clearLocalPlantingPolygons(key:string){
     if(localWoodPolygons.delete(key))refreshLocalPlanting();
   }
+  function setLocalGround(key:string,source?:{rect:readonly [number,number,number,number];height:(x:number,z:number)=>number}){
+    if(source){
+      if(localGround.has(key))return;
+      localGround.set(key,source);
+    }else if(!localGround.delete(key))return;
+    refreshLocalPlanting();
+  }
   function refreshLocalPlanting(){
     farTrees=gyerimReady||roadInterior||localPlanting.size||localWoodPolygons.size?allFarTrees.filter(keep):allFarTrees;
     clearInstances(low);silhouettes(low,farTrees,lowMat,'far');stats.far=farTrees.length;
@@ -357,5 +370,5 @@ export async function createGyeongjuForest({root,renderer,load,draw,report}:Inpu
     if(roadInterior===mask)return;
     roadInterior=mask;refreshLocalPlanting();
   }
-  return {update:refresh,decorate,setRoadPlantingMask,setLocalWoodland,setLocalPlanting,setLocalPlantingPolygons,clearLocalPlantingPolygons,coverage:field.coverage,stats};
+  return {update:refresh,decorate,setRoadPlantingMask,setLocalWoodland,setLocalPlanting,setLocalPlantingPolygons,clearLocalPlantingPolygons,setLocalGround,coverage:field.coverage,stats};
 }

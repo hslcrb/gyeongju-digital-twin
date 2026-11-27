@@ -1,0 +1,41 @@
+{
+  "limits": "Pre-correction upper-face projection from exact original assets. Overlap near a true overpass is not automatic evidence of a defect.",
+  "gates": [
+    {
+      "id": "toll",
+      "sampleSpacingM": 2,
+      "windowRadiusM": 56,
+      "roadSamples": 1677,
+      "threeLayers": 288,
+      "coincidentAtMost20cm": 513,
+      "overlappingWithOverOneMHeightGap": 0
+    },
+    {
+      "id": "seo-toll",
+      "sampleSpacingM": 2,
+      "windowRadiusM": 56,
+      "roadSamples": 1103,
+      "threeLayers": 196,
+      "coincidentAtMost20cm": 377,
+      "overlappingWithOverOneMHeightGap": 0
+    },
+    {
+      "id": "dong-toll",
+      "sampleSpacingM": 2,
+      "windowRadiusM": 56,
+      "roadSamples": 979,
+      "threeLayers": 198,
+      "coincidentAtMost20cm": 353,
+      "overlappingWithOverOneMHeightGap": 30
+    },
+    {
+      "id": "nam-toll",
+      "sampleSpacingM": 2,
+      "windowRadiusM": 56,
+      "roadSamples": 892,
+      "threeLayers": 197,
+      "coincidentAtMost20cm": 352,
+      "overlappingWithOverOneMHeightGap": 0
+    }
+  ]
+}

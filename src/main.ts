@@ -1,3 +1,4 @@
+import {DONG_TOLL_ASSET,type DongTollProof} from './dong-toll-approach';
 import {setNogokRailReplacement,type NogokProof} from './nogok-rail-ownership';
 import {createSpatialAA,requestedSpatialAA} from './spatial-aa';
 import {syncTaggedRoadFeatures,TAGGED_ROAD_FEATURE_ASSET,TAGGED_ROAD_CONTEXT} from './tagged-road-features';
@@ -64,6 +65,7 @@ type Place = (typeof regionalPlaces)[number] & {eyeOffsetMetres?:[number,number,
 declare const __MODEL_REVISION__: string;
 declare const __DETAIL_LAYERS__: Record<string, WorldLayer>;
 declare const __EXTRA_PLACES__: Place[];
+declare const __DONG_TOLL_PROOF__:DongTollProof|null;
 declare const __NOGOK_PROOF__:NogokProof|null;
 declare const __BIRDPARK_ROAD_PROOF__:Parameters<typeof syncBirdparkRoadOwnership>[0];
 declare const __ROAD_PLANTING_MASK_REV__:string;
@@ -533,11 +535,13 @@ async function modelData(asset:string,revision:string,rigid=false):Promise<Group
   const wantPaintHost=asset==='road-network-central.glb'||asset==='city-detail.glb';
   const wantCivicHost=Object.hasOwn(__CHEONBUK_ROAD_HOSTS__,asset);
   const wantBirdpark=asset===__BIRDPARK_ROAD_PROOF__?.route||asset===__BIRDPARK_ROAD_PROOF__?.owner;
-  if((wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark)&&globalThis.crypto?.subtle){
+  const wantDongToll=!!__DONG_TOLL_PROOF__&&Object.hasOwn(__DONG_TOLL_PROOF__.assets,asset);
+  if((wantCity||wantGampo||wantPaintHost||wantCivicHost||wantBirdpark||wantDongToll)&&globalThis.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',data).catch(()=>null);
     const sha=digest?[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''):'';
     if(wantPaintHost&&sha)scene.userData.terminalPaintHostSha256=sha;
     if(wantCivicHost&&sha)scene.userData.verifiedCivicRoadSha256=sha;
+    if(wantDongToll&&sha)scene.userData.dongTollSha=sha;
     if(wantBirdpark&&sha)scene.userData.birdparkRoadSHA256=sha;
     if(wantCity)cityMasks.set(scene,prepareLayeredProxyExclusion(scene,__CITY_PROXY_OWNERS__,sha));
     if(wantGampo)gampoMasks.set(scene,prepareLayeredProxyExclusion(scene,__GAMPO_PROXY_OWNERS__,sha));
@@ -557,7 +561,8 @@ const world=createContinuousWorld(cityRoot,
       }
       const groundSource={asset:spec.asset,active:spec.asset==='geunhwa-continuous-grade.glb'
         ?()=>model.visible&&mounted.has('geunhwa-middle-exterior.glb')&&plantedRoadTiles.every(name=>mounted.get(name)?.visible)
-        :spec.asset==='cheoksa-north-rock.glb'?()=>mounted.has('gampo.glb')&&model.visible:undefined};
+        :spec.asset==='cheoksa-north-rock.glb'?()=>mounted.has('gampo.glb')&&model.visible
+        :spec.asset===DONG_TOLL_ASSET?()=>model.visible:undefined};
       if(flightTerrain.add(model,groundSource)||addedGround){
         redrapeAdministrative();
         flight.sync();
@@ -569,6 +574,12 @@ const world=createContinuousWorld(cityRoot,
           m.polygonOffset=true;
           m.polygonOffsetFactor=0;
           m.polygonOffsetUnits=-12;
+        }
+      });
+      if(spec.asset===DONG_TOLL_ASSET)model.traverse(n=>{
+        if(n instanceof Mesh){
+          if(/DongToll_Closed_Pavement/.test(n.name+' '+n.parent?.name))n.receiveShadow=true;
+          if(/^DongToll_(?:Fixture|Canopy)/.test(n.name))n.castShadow=n.receiveShadow=true;
         }
       });
       if(spec.asset==='hwangridan-streetfronts.glb')dressStreetfront(model);
@@ -701,7 +712,22 @@ const world=createContinuousWorld(cityRoot,
       failures.delete(spec.asset);
       // New GLBs need a first pass. Previously decorated GLBs need another
       // only when the composition clones their material object.
-      const shading=applyWorldComposition(mounted,__SHOP_CUTS__);
+      const shading=applyWorldComposition(mounted,__SHOP_CUTS__,__DONG_TOLL_PROOF__);
+      const dongApproach=mounted.get(DONG_TOLL_ASSET);
+      if(dongApproach&&__DONG_TOLL_PROOF__){
+        const state=dongApproach.visible?'verified':'fallback';
+        if(map.dataset.dongTollApproach!==state){
+          map.dataset.dongTollApproach=state;
+          if(dongApproach.visible){
+            forest?.setLocalPlantingPolygons('dong-toll-approach',__DONG_TOLL_PROOF__.planting);
+            forest?.setLocalGround('dong-toll-approach',{rect:__DONG_TOLL_PROOF__.rect,height:flightTerrain.height});
+          }else{
+            forest?.clearLocalPlantingPolygons('dong-toll-approach');
+            forest?.setLocalGround('dong-toll-approach');
+          }
+          flight.sync();
+        }
+      }
       if(spec.asset==='gampo.glb'||spec.asset==='cheoksa-north-rock.glb')flight.sync();
       shading.add(spec.asset);
       for(const name of shading){
@@ -929,7 +955,7 @@ async function openModel(){
     const regionalModel=await modelData('gyeongju.glb',__MODEL_REVISION__,true);
     cityRoot.add(regionalModel);
     mounted.set('gyeongju.glb',regionalModel);
-    applyWorldComposition(mounted,__SHOP_CUTS__);
+    applyWorldComposition(mounted,__SHOP_CUTS__,__DONG_TOLL_PROOF__);
     eastSea.install(regionalModel);
     exteriorNight.install('gyeongju.glb',regionalModel);
     flightTerrain.add(regionalModel);
@@ -954,6 +980,10 @@ async function openModel(){
           report:status=>{map.dataset.forest=status;},
         });
         forest.setLocalWoodland(mounted.has('gyerim-woodland.glb'));
+        if(mounted.get(DONG_TOLL_ASSET)?.visible&&__DONG_TOLL_PROOF__){
+          forest.setLocalPlantingPolygons('dong-toll-approach',__DONG_TOLL_PROOF__.planting);
+          forest.setLocalGround('dong-toll-approach',{rect:__DONG_TOLL_PROOF__.rect,height:flightTerrain.height});
+        }
         if(mounted.has('bomun-pavilion-exterior.glb'))forest.setLocalPlanting(bomunPavilion);
         if(mounted.has('bomun-woodland.glb')){
           forest.setLocalPlantingPolygons('bomun-west-lakeside',bomunWoodlandForest);

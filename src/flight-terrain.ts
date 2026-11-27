@@ -22,6 +22,7 @@ const priorityFor=(name:string)=>{
 // Wonseong exports eight material primitives from one unnamed Meshopt node.
 // Match only its known grass surface; an ordinary green roof is not ground.
 function authoredGround(mesh:Mesh,asset?:string){
+  if(asset==='dong-toll-approach.glb'&&/^DongToll_(?:DSM_PhysicalInset|Closed_Pavement)/.test(mesh.name))return 3;
   if(asset==='hwarang-village-hall-grade.glb'&&mesh.name.startsWith('Hwarang_Visible_EntryApron'))return 3;
   if(asset==='geunhwa-continuous-grade.glb'&&mesh.name.startsWith('Geunhwa_DSM_ContinuousApproach'))return 2;
   if(asset==='wonseong-tomb.glb'&&!Array.isArray(mesh.material)&&mesh.material.name==='grass')return 5;
@@ -45,7 +46,7 @@ export function createFlightTerrain(){
       // glTF loader preserves a named multi-material terrain node as a group.
       // Its actual render Mesh children may only have generated mesh IDs.
       let priority=Math.max(priorityFor(mesh.name),authoredGround(mesh,source?.asset));
-      for(let p=mesh.parent,depth=0;priority<0&&p&&depth<2;depth++,p=p.parent)priority=priorityFor(p.name);
+      for(let p=mesh.parent,depth=0;priority<0&&p&&depth<2;depth++,p=p.parent)priority=Math.max(priorityFor(p.name),source?.asset==='dong-toll-approach.glb'&&/^DongToll_(?:DSM_PhysicalInset|Closed_Pavement)/.test(p.name)?3:-1);
       const geo=mesh.geometry,pos=geo.getAttribute('position'),index=geo.index;
       if(priority<0||!pos)return;
       seen.add(mesh);
