@@ -1,0 +1,4793 @@
+{
+  "schemaVersion": 1,
+  "commit": "71840825d32bc6441cb9d66c2fe86e755f869ff3",
+  "scope": "Git-tracked data/ regular files only",
+  "guide": "docs/DATA-PROVENANCE.ko.md",
+  "fileCount": 253,
+  "filesWithExplicitFileReferences": 220,
+  "totalBytes": 8181517,
+  "roleCounts": {
+    "authoring-data": 70,
+    "documented-working-data": 36,
+    "osm-attributed-extract": 37,
+    "qa-metrics": 60,
+    "working-data": 50
+  },
+  "sourceStatusCounts": {
+    "documented-family": 41,
+    "file-references-collected": 120,
+    "filename-attribution-hint": 37,
+    "project-output": 55
+  },
+  "files": [
+    {
+      "path": "data/angang-context.json",
+      "gitBlob": "5c32fed2f6f0560fbc6e28cba5810be15a582e93",
+      "bytes": 138813,
+      "sha256": "89cf3422f2bd36732d7f28d711c6d1be032e1a8663eeb3bc93fff6f73adef4ef",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/ANGANG-OFFICE.ko.md",
+        "scripts/build-angang-office.py",
+        "tests/angang-office.test.mjs"
+      ]
+    },
+    {
+      "path": "data/angang-office.json",
+      "gitBlob": "0f1d462c4fea2c07871a6c46773b00649d917215",
+      "bytes": 2129,
+      "sha256": "5e861aeb5999c61195aa7c33ea692e234b2b7ff2b293293d29ce024e666fe1cf",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/ANGANG-OFFICE.ko.md",
+        "scripts/build-angang-office.py",
+        "scripts/inspect-angang-context.mjs",
+        "scripts/prepare-angang-place.py",
+        "tests/angang-office.test.mjs"
+      ]
+    },
+    {
+      "path": "data/birdpark-plan.json",
+      "gitBlob": "17d8d46f81938b62393fafa277ea68e78883cd7b",
+      "bytes": 1131,
+      "sha256": "68c04945f1215b5188776e1612b8bf3223b502ec63afaa3e4403fe7da57483b4",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BIRD-PARK-PUBLIC-FRONTAGE.ko.md",
+        "scripts/sample-birdpark-context.mjs"
+      ]
+    },
+    {
+      "path": "data/bomun-donggungwon-exterior-metrics.json",
+      "gitBlob": "189b2b5e7d55bde9a7d2184551332e4e269593d7",
+      "bytes": 773,
+      "sha256": "af40398d984819612204cd35d3348934c0e1e52e3ed4b1b2569f2489759bef39",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BOMUN-DONGGUNGWON-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/bomun-donggungwon-exterior.json",
+      "gitBlob": "df34765cbb7fc9a4eb4ec0b8ca832c0c17e5bc9f",
+      "bytes": 3343,
+      "sha256": "a54c875d2ca3339a349eff86a4fbc0a6cd214b9b8e0c46960eb1e20a643e2915",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BOMUN-DONGGUNGWON-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/bomun-mulneoul.odbl.json",
+      "gitBlob": "36aace7f8480d9cb0d81dc443b1def58876ad06a",
+      "bytes": 11370,
+      "sha256": "08bf9854cfcbc5e9a8996b211d4d218d0ddafe4656b7912d789402b56232add6",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BOMUN-MULNEOUL.ko.md",
+        "tests/bomun-mulneoul.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bomun-north-metrics.json",
+      "gitBlob": "91854ed3f30db467ab93802c2490dcf74a11faab",
+      "bytes": 2837,
+      "sha256": "dd18831d64a9c741d9b5031ef82cff5b0620c91ed0199d26b19f30cbecd33e16",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-bomun-north.py",
+        "tests/bomun-north.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bomun-north-shore-metrics.json",
+      "gitBlob": "25b1a50795bbb16daad79bbec80ae2264d5118b9",
+      "bytes": 95,
+      "sha256": "8e154f8e928acd7fb231a4a62771327dcdb089cb46d2cc1e00ea8d706dfcb81e",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-bomun-shore.py"
+      ]
+    },
+    {
+      "path": "data/bomun-north-shore-terrain.json",
+      "gitBlob": "d5296d208ea572ab9fb63a0f13aafebc1cff0e4f",
+      "bytes": 6530,
+      "sha256": "0daa9c513da199508e1d12da4b9adc13a33bc96c5f344d11be497f54f47a8ec7",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BOMUN-NORTH-SHORE.ko.md",
+        "scripts/analyze-bomun-shore.py",
+        "scripts/build-bomun-shore.py"
+      ]
+    },
+    {
+      "path": "data/bomun-north-shore.odbl.json",
+      "gitBlob": "56eb0e4ee74d7a07e106b08fcf7d236d6c715258",
+      "bytes": 8653,
+      "sha256": "dd5466fd40ffc4f1b17766c476925c23fe9d47f6eb6a4bf543d1a925fa424b2e",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/analyze-bomun-shore.py",
+        "scripts/build-bomun-shore.py",
+        "tests/bomun-north-shore.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bomun-north.odbl.json",
+      "gitBlob": "05ae26915ecf49360018aaf803401217ad6e97b8",
+      "bytes": 14286,
+      "sha256": "9d6e04641aba569d640dae27bdb3bd5ed96a98dc7366a7150c11e9815095410b",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BOMUN-NORTH-SHORE.ko.md",
+        "docs/BOMUN-NORTH-VERGE.ko.md",
+        "scripts/analyze-bomun-shore.py",
+        "tests/bomun-north.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bomun-pavilion-exterior.json",
+      "gitBlob": "e87309aa6e883908d4ed6f84113552296a37fbb0",
+      "bytes": 2274,
+      "sha256": "ac324b3465fd507b2d67df2462fc146580c7178a41022c1846ed6ea2900f95d3",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-bomun-pavilion.py",
+        "tests/bomun-pavilion-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bomun-stage-exterior.odbl.json",
+      "gitBlob": "8f95ac4d88b0a56f9451ce2c10a62132a3acccc8",
+      "bytes": 4947,
+      "sha256": "6272df866b53b69530e1e9d743e86d343a7bd87515712d42850d07c583dc4ac8",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BOMUN-STAGE-EXTERIOR.ko.md",
+        "tests/bomun-stage-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bomun-two-tower-render-report.json",
+      "gitBlob": "cc8cf78718873a026ac38abb6b2528a945a8c157",
+      "bytes": 4616,
+      "sha256": "4f5904596af3102c4079fd6ba0b342a95edcee67779faffcfe8b25a218daaac9",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BOMUN-TWO-TOWER-EXTERIORS.ko.md",
+        "tests/bomun-two-tower-appearance.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bomun-woodland.odbl.json",
+      "gitBlob": "6c5a7b3821ff62721020ae50c6dd9d870a14e8f4",
+      "bytes": 6292,
+      "sha256": "c3b30b6494232e43fa40648ac01245b50cc6824c4d38977d18d893316dbeaa11",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/bomun-woodland.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bonggil-landward.odbl.json",
+      "gitBlob": "77f2ba8e751f2ec2ae9787782a512390e68872aa",
+      "bytes": 15724,
+      "sha256": "2cb0b7e6a09c8508c663cc51892a1cf7acb538659a4a7cbb4306aaeed07efb26",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BONGGIL-LANDWARD-SANDSCAPE.ko.md",
+        "tests/bonggil-landward.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bonghwangdae-exterior.odbl.json",
+      "gitBlob": "3626bbff0548aed4469276bafd1dff047e2053c1",
+      "bytes": 4608,
+      "sha256": "8539e0e1e9e21eb309896b5b642a389585e6d2fe144669bf71a43c0d8268c4eb",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BONGHWANGDAE-EXTERIOR.ko.md",
+        "tests/bonghwangdae-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bukcheon-flower-verge.odbl.json",
+      "gitBlob": "4a6fe1c655d93c114bdb4dacb9e52804ea85085a",
+      "bytes": 7035,
+      "sha256": "e1a7260d97ee0fd0c5c4b05b409471503f09a0b97e79c26648fb91f46ec94555",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BUKCHEON-FLOWER-VERGE.ko.md",
+        "tests/bukcheon-flower-verge.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bulguk-kindergarten-exterior.json",
+      "gitBlob": "4099d1439784b2bdaa168107a26ba53180288749",
+      "bytes": 1854,
+      "sha256": "b859cb6a7b7f5865db1af513b36120d12210c5e4c728de676a474261953e2b00",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md",
+        "tests/bulguk-kindergarten-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bulguk-kindergarten-metrics.json",
+      "gitBlob": "c673248af32c755ea2997b3d2b02e6659e840436",
+      "bytes": 309,
+      "sha256": "7c052f11babc1c9efd02ba0ecc46020df79fabd9473e31b44eea0e80128a2253",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BULGUK-KINDERGARTEN-EXTERIOR.ko.md",
+        "scripts/build-bulguk-kindergarten-exterior.py",
+        "tests/bulguk-kindergarten-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bulguksa-footprints.odbl.json",
+      "gitBlob": "c28b7320278971617c03a55ac54fd68bd1db07dd",
+      "bytes": 7529,
+      "sha256": "3e39787d679762dfcfce22dc097c57a6f88c557129ed31b90f3e3aa8be3559f4",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BULGUKSA.ko.md",
+        "scripts/assemble-world.blender.py",
+        "scripts/build-bulguksa.py"
+      ]
+    },
+    {
+      "path": "data/bulguksa-seam-cycles-proof.json",
+      "gitBlob": "cc6a00f2164c7a533b4145c8fdb078be766e6b87",
+      "bytes": 236,
+      "sha256": "c77883216e7643d88d50a399b3fee911e9c56a1166892413d9f48897bbca56e0",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/bulguksa-terrain-seam-native-proof.json",
+      "gitBlob": "9daf640b0d3d4faa1325032769e2b46bf0c72e1e",
+      "bytes": 459,
+      "sha256": "53e9e2bf9297e01229109d8f534585ba809006ba49036a149d3e7acd6aaebe0d",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/bulguksa-terrain-seam-proof.json",
+      "gitBlob": "545a9e51dcfe1f8799a7b7f2237fdbc58d59b3dc",
+      "bytes": 17887,
+      "sha256": "cbbe905fc0680148c0987210dfca46b6106e95e2e67b2b59b4717494950ba2c0",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/bulguksa-terrain-seam.json",
+      "gitBlob": "27e3a6bb0cd3499752664d5c8e3133c1a186ee44",
+      "bytes": 863,
+      "sha256": "756ed1b91b436f6eb43ec15356a372ada43c63a60d5efd2283a61796f1571834",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/bulguksa-terrain-seam.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bunhwangsa-exterior.json",
+      "gitBlob": "5db7e7e67d399b7fa3935c8bf0d434700406ecfc",
+      "bytes": 1823,
+      "sha256": "e3b072c66d2874b773a42cba0ac1e3b6031ec03bc9bb1af68fec845bbccf9e6f",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/bunhwangsa.blender.py",
+        "scripts/extract-bunhwangsa-georef.py",
+        "tests/bunhwangsa.test.mjs"
+      ]
+    },
+    {
+      "path": "data/bus-terminal-proxy-source.json",
+      "gitBlob": "0bbbb8f31d6e18fd7ec1273b9eef7190d0f6c771",
+      "bytes": 15946,
+      "sha256": "75b6502469ed2cbb9629343184c721665d8c763f488c91e42527fd9a1e548bfd",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/derive-gyochon-proxy-triangles.mjs"
+      ]
+    },
+    {
+      "path": "data/cafe-neung-plan.json",
+      "gitBlob": "92d828d7aeb5a912bd17bb3c135247aa9124889c",
+      "bytes": 1225,
+      "sha256": "2cea7011ce5844c72eccff6a92f81f3310c7f0b523d394147a546f795ed1ca58",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/CAFE-NEUNG-FRONTAGE.ko.md",
+        "tests/cafe-neung-frontage.test.mjs"
+      ]
+    },
+    {
+      "path": "data/cheoksa-north-rock.odbl.json",
+      "gitBlob": "d112c3d74678dc3436778d2b5ed4d8089e5b2794",
+      "bytes": 24396,
+      "sha256": "d1dc1f2e4205ecfaf25bcaf40da5582f5af0d1a43a98e7d7c0023a7f5e956873",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/CHEOKSA-NORTH-ROCK.ko.md",
+        "tests/cheoksa-north-rock.test.mjs",
+        "tests/flight-authored-coast-and-mound.test.mjs"
+      ]
+    },
+    {
+      "path": "data/cheonbuk-plan.json",
+      "gitBlob": "50944fedbf641df49a484d3dbde839e000944ea8",
+      "bytes": 44898,
+      "sha256": "b4b7dfd327d251fdb752c05f06954465166767151879ef3dac4167317096f327",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/cheonbuk-community.test.mjs"
+      ]
+    },
+    {
+      "path": "data/cheongun-context.json",
+      "gitBlob": "68ac4c3d25378fc4b2b2c8ab2eb0519f9fc91ed5",
+      "bytes": 140118,
+      "sha256": "bead007ae35da1510cd25ac4acb93b1ae808b0ab9d97a75468d21969105fec76",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/CHEONGUN-PAGODAS.ko.md",
+        "scripts/build-cheongun-pagodas.py",
+        "tests/cheongun-pagodas.test.mjs"
+      ]
+    },
+    {
+      "path": "data/cheongun-pagodas.json",
+      "gitBlob": "c7b511caf3b9e7c6a1f696f7c75b3889797c1770",
+      "bytes": 1660,
+      "sha256": "e627789239373165c85de54bda374c79b8f18d67fa59f99714a4b92ae9436407",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/CHEONGUN-PAGODAS.ko.md",
+        "scripts/build-cheongun-pagodas.py",
+        "scripts/inspect-cheongun-context.mjs",
+        "scripts/prepare-cheongun-places.py",
+        "tests/cheongun-pagodas.test.mjs"
+      ]
+    },
+    {
+      "path": "data/cheonmachong-portal-hosts.json",
+      "gitBlob": "caf91e9aefa87b0cbb886404d0fc0431b3d6a6f2",
+      "bytes": 287,
+      "sha256": "9e10ba86886d9c75200364fd6b594e6ea19a5f113b542cab5301f2b38438485a",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "실제 GLB 결합용 경량 식별 정보. 국가유산 원문이나 도면이 아니다.",
+      "evidence": [
+        "docs/CHEONMACHONG-PORTAL.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/cheonmachong-portal-metrics.json",
+      "gitBlob": "7184a09f4ff36bb599d44bfb74ee821780094416",
+      "bytes": 295,
+      "sha256": "5cd0074df85c011d0901839aec9315547f31f5415479b33b4d5edbac26026817",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-cheonmachong-portal.py",
+        "tests/cheonmachong-portal.test.mjs"
+      ]
+    },
+    {
+      "path": "data/cheonmachong-portal.json",
+      "gitBlob": "e263af1736285117c6eded687411723b2ed173e8",
+      "bytes": 974,
+      "sha256": "7d9701edf3c856b4f86ed0427c38f42842f8328f06dc350d1ab5a7d938f908d9",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/CHEONMACHONG-PORTAL.ko.md",
+        "tests/cheonmachong-portal.test.mjs"
+      ]
+    },
+    {
+      "path": "data/city-detail.json.gz",
+      "gitBlob": "c866184ffedfe956f409c7b861fc1333f39b0464",
+      "bytes": 232258,
+      "sha256": "3db3ba7f27c02d6457872cbf296e6357a9709004cf275c09d329e6b9a435081e",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "project-transform"
+      ],
+      "note": "도심용 지도 도로·건물·지형 가공 입력. 전체 시가지를 조사한 자료가 아니다.",
+      "evidence": [
+        "docs/SOURCES.ko.md",
+        "docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md",
+        "docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md",
+        "docs/GYOCHON-CHOI-EXTERIOR.ko.md",
+        "docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md",
+        "docs/MUNHWA-STATIONERY-FRONTAGE.ko.md",
+        "scripts/derive-skunkworks-source.py"
+      ]
+    },
+    {
+      "path": "data/city-metrics.json",
+      "gitBlob": "f611cf8eb029193ff5f0bf668d7778ddb0648eaa",
+      "bytes": 244,
+      "sha256": "ca8385d63958f16e2debf21a7732d3f19ce6e0ee6f3b0ce28cb96260d6ffaade",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/daereungwon-exterior-metrics.json",
+      "gitBlob": "05681cac5a583bc206b12515989fbcff37c95904",
+      "bytes": 3499,
+      "sha256": "c21c074459868fcdb5649bf2ffa55289075da1caa92ddd8cde4374616efb3094",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/DAEREUNGWON-EXTERIOR.ko.md",
+        "scripts/build-daereungwon-exterior.py",
+        "tests/daereungwon-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/daereungwon-exterior.json",
+      "gitBlob": "ffe52c3f96947c8ab639b6e9bea145458b7b9c46",
+      "bytes": 18641,
+      "sha256": "1f6706e17c793082bbaba3799c960be7cf8645c6bd834ede9f6ad6cb65d1a304",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BONGHWANGDAE-EXTERIOR.ko.md",
+        "docs/DAEREUNGWON-EXTERIOR.ko.md",
+        "docs/EAST-HISTORIC-GARDEN.ko.md",
+        "tests/daereungwon-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/daereungwon-stonewall-metrics.json",
+      "gitBlob": "456b579681432c96877132479cca7fa73397d15d",
+      "bytes": 527,
+      "sha256": "91ce2f51405cc61c38e5b9b7c75c9a35e54b06ddecafbd35ec32c4c3747b494c",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-daereungwon-stonewall.py"
+      ]
+    },
+    {
+      "path": "data/daereungwon-stonewall-plan.json",
+      "gitBlob": "29f06ed35ab8d8adb418b1b5984a1567c1336f37",
+      "bytes": 2599,
+      "sha256": "bafd65bda7c1ffd5321a1bc4ea0c0040d31c2db9f311fc7ac78f4e4243dcf87c",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/DAEREUNGWON-STONEWALL.ko.md",
+        "scripts/verify-daereungwon-stonewall.mjs"
+      ]
+    },
+    {
+      "path": "data/daldongnae-ground.json",
+      "gitBlob": "62d9a52cc65122fd682a604a4278833f812a385a",
+      "bytes": 1962,
+      "sha256": "24021643e3d7ebfc38ab2406700bc978860ec58b9b5c5df5c1517bc7ad92773a",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/DALDONGNAE-EXTERIOR.ko.md",
+        "scripts/build-daldongnae-exterior.py"
+      ]
+    },
+    {
+      "path": "data/daldongnae-placement.json",
+      "gitBlob": "d71cdf89e8cff195e437953b299a82ab441b07a7",
+      "bytes": 436,
+      "sha256": "db5e9e7da44fd9eca6c3c95ca38bed602730d373b986e27b5d042510f383ea79",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-daldongnae-exterior.py",
+        "tests/daldongnae-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/danseok-hill.odbl.json",
+      "gitBlob": "8b3d5254d1299bb88a76186c8cd76d809ba58e58",
+      "bytes": 17350,
+      "sha256": "0532d0dc8d081c0315baa35c3cc105f4ea96763a09210de8ea951919982bd8dd",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/DANSEOK-HILL-WOOD.ko.md",
+        "tests/danseok-hill-wood.test.mjs"
+      ]
+    },
+    {
+      "path": "data/dong-toll-approach-context.json",
+      "gitBlob": "dad0fd5e0feafc1ebe552a1a4b705bd1250618f0",
+      "bytes": 39193,
+      "sha256": "a3f54ef3d1d988ffd0f70d68d0a9dc25d53ba9a4e45d87e5c143960b19b4ef54",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "copernicus-dem",
+        "project-transform"
+      ],
+      "note": "OSM 길과 DSM의 실제 비교용 표본. 공사설계 측량 자료 아님.",
+      "evidence": [
+        "docs/DONGGYEONGJU-TOLL-APPROACH.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/dong-toll-approach-proof.json",
+      "gitBlob": "3bff40cbda41503a6dbec1450d42ef9991894d1b",
+      "bytes": 6529,
+      "sha256": "99314bec155108f3e7b52b541722ed0d02574d7dc2cc9026ac5c40e452a67b18",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/dong-toll-approach.test.mjs"
+      ]
+    },
+    {
+      "path": "data/dong-toll-approach-published.json",
+      "gitBlob": "04e079c1e08ec6ddca83e3a7d6fea93d7e5256a9",
+      "bytes": 61068,
+      "sha256": "fc9b3b1c48801e3a9ed76966bb9b2bd4315579f9eacf9a322bae95187de2a3a8",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "검토에 사용한 지형과 도로 산출물 식별자. 공식 도로 시공 도면이 아님.",
+      "evidence": [
+        "docs/DONGGYEONGJU-TOLL-APPROACH.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/donggung-wolji-layout.odbl.json",
+      "gitBlob": "b60adea551c1d92a99c348168691fdee8147379d",
+      "bytes": 6957,
+      "sha256": "d2a6ac07df9947d49bfb24a6fa2c596221f1295e34af7c1830f501542d1f0608",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/DONGGUNG-WOLJI.ko.md",
+        "tests/donggung-wolji.test.mjs"
+      ]
+    },
+    {
+      "path": "data/east-historic-garden.odbl.json",
+      "gitBlob": "049880dade4e06b53eeba724b7515c5c8b379507",
+      "bytes": 31806,
+      "sha256": "a56b6b1c7db5d22ac5ca090591c7a7c7b79ed0fd60631c83476d14007d1ef40a",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/EAST-HISTORIC-GARDEN.ko.md",
+        "tests/east-historic-garden.test.mjs"
+      ]
+    },
+    {
+      "path": "data/eupseong-proxy-source.json",
+      "gitBlob": "635d65f52a51dedd1b6193789f44553096db2721",
+      "bytes": 606,
+      "sha256": "8446b37b4f0257e18271605cac8c51e72213940dd5dbcc369e9677cd076da3f4",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/derive-gyochon-proxy-triangles.mjs"
+      ]
+    },
+    {
+      "path": "data/eupseong-proxy-triangles.json",
+      "gitBlob": "ebb76ae810bb2f1f2ea7888a510b1da869348c6b",
+      "bytes": 4168,
+      "sha256": "75e17353bb3c061c10fd4040ca593a7767d36a156aa5a38ef529b06f40df77e8",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md",
+        "tests/gyeongju-eupseong-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/expressway-sample-views.json",
+      "gitBlob": "fc9431fcb203a8ba27ebd75b31c700269ac2a5b6",
+      "bytes": 780,
+      "sha256": "6ede73c8c01e2573e5a87c5bcd66f61e16e8b5c5926a76984b0e70f8f8071b22",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/EXPRESSWAY-FURNITURE.ko.md"
+      ]
+    },
+    {
+      "path": "data/facility-gallery-report.json",
+      "gitBlob": "e676c36bc81d2c3dd6d7af5fea6b2b0a8d831055",
+      "bytes": 127293,
+      "sha256": "8a0003b422886c28f831f782f4dcfb89215f20154620e17191c552161e1ae873",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/FACILITY-DAY-NIGHT-GALLERY.ko.md",
+        "scripts/compose-facility-gallery.py",
+        "tests/facility-gallery.test.mjs"
+      ]
+    },
+    {
+      "path": "data/facility-gallery.json",
+      "gitBlob": "45793a47ee221337300a67d5d9d27aabe5be4ba8",
+      "bytes": 22890,
+      "sha256": "62b08ac0183c51590f762c0aab6cda43951b12200d0dbccb3f25a00f621dba0b",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/FACILITY-DAY-NIGHT-GALLERY.ko.md",
+        "scripts/compose-facility-gallery.py",
+        "scripts/render-facility-gallery.cjs",
+        "tests/facility-gallery.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gameunsa-pagodas.odbl.json",
+      "gitBlob": "3a86615da154191dc11c9c85e36b078cac3f0e4e",
+      "bytes": 18450,
+      "sha256": "d7d42ff05f3eda192f1de47389c117c4c02d9a8b8ae98424090cde4aa2c1f4f7",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GAMEUNSA-PAGODAS.ko.md",
+        "tests/gameunsa-pagodas.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gampo-barada-frontage-metrics.json",
+      "gitBlob": "b842962b5819774302fc8db9c73db8e603862fd7",
+      "bytes": 2788,
+      "sha256": "96f9b053973f95421aafddb6dfedc7d894cda6b854c91f6d20c67e5e6b22df95",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/gampo-barada-frontage.json",
+      "gitBlob": "801096c52f60491a1994bafc57ac32dfed6c9512",
+      "bytes": 1622,
+      "sha256": "d3c79bd59774d4251c038351a334eb67eaa71045a259aec767051476ced34b79",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "city-public-reference",
+        "orthophoto-reference",
+        "project-transform"
+      ],
+      "note": "시 관광용 핀과 실제 입면 기준점 분리. 사진 추정 치수.",
+      "evidence": [
+        "docs/GAMPO-BARADA-FRONTAGE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/gampo-corridor-dsm.json.gz",
+      "gitBlob": "067d1b19fd77efc091bf107d4a946413ee60f440",
+      "bytes": 17334,
+      "sha256": "6703f512ab2f4eb070f6e20f7eb1b20618fca2367e6dc6ec9b545f0c0ade4ecd",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "copernicus-dem",
+        "project-transform"
+      ],
+      "note": "감포 연결 지역의 DSM 재표본화 자료.",
+      "evidence": [
+        "docs/GAMPO-CORRIDOR.ko.md"
+      ],
+      "references": [
+        "scripts/build-gampo-corridor.py",
+        "scripts/review-birdpark-road-crossfall.py"
+      ]
+    },
+    {
+      "path": "data/gampo-corridor-osm.odbl.json.gz",
+      "gitBlob": "41c0e61d07b6fc39026461fb55f7c85853178dad",
+      "bytes": 11646,
+      "sha256": "37c1182ab34921136a8f9c50d699c4907e4777d564973858cf5d1e321dc7645e",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "project-transform"
+      ],
+      "note": "감포 축을 잇는 공개 지도 선형 파생.",
+      "evidence": [
+        "docs/GAMPO-CORRIDOR.ko.md"
+      ],
+      "references": [
+        "scripts/audit-birdpark-road-ownership.mjs",
+        "scripts/birdpark-road-ownership.mjs",
+        "scripts/build-gampo-corridor.py",
+        "scripts/review-birdpark-road-crossfall.py",
+        "tests/birdpark-road-transition.test.mjs",
+        "tests/gampo-corridor.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gampo-dsm.json.gz",
+      "gitBlob": "d9b259a9dc6312464e379a4d26d624a1e01c9cf1",
+      "bytes": 13467,
+      "sha256": "da0e80bf36ae234cfb83770231c10f4cfc32944bcb174d6e34936cb024a5fc60",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "copernicus-dem",
+        "project-transform"
+      ],
+      "note": "감포용 DSM 표본을 재가공. 원본 GeoTIFF·실측 바닥 아님.",
+      "evidence": [
+        "docs/GAMPO.ko.md"
+      ],
+      "references": [
+        "scripts/geometry-gampo.py",
+        "tests/gampo-asset.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gampo-nature-shore.json.gz",
+      "gitBlob": "4450921e479b4ffb9636f153b70d8467a63a50d0",
+      "bytes": 314777,
+      "sha256": "3fa8dd245adc539b1bc6b1835ccecd23fd095c2a8110c9cceb284bdf91247860",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "copernicus-dem",
+        "city-public-reference",
+        "project-transform"
+      ],
+      "note": "세 자연 해안의 경계와 육지 표고를 결합한 작업 입력. 수심 조사 아님.",
+      "evidence": [
+        "docs/GAMPO-NATURE.ko.md"
+      ],
+      "references": [
+        "docs/GAMPO-NATURE.ko.md",
+        "tests/gampo-nature.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gampo-office-context.json",
+      "gitBlob": "29e14830a2e73d22c0eef27a2b8db92a7aec2243",
+      "bytes": 115453,
+      "sha256": "dc255c15d9ea550e66b08ef0fe0ef5543e21c14937a0b505d032616752ef3abc",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-gampo-office.py",
+        "scripts/inspect-gampo-office.mjs"
+      ]
+    },
+    {
+      "path": "data/gampo-office-footing.json",
+      "gitBlob": "36ea102542e4bf8e7d8bbdbc7a28f29fa14b4cd0",
+      "bytes": 2476,
+      "sha256": "9f5a996e1f15705c7e554ddc31c10175234f3d6316f31b8106de76236dca8d5c",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-gampo-office.py",
+        "scripts/inspect-gampo-office.mjs",
+        "tests/gampo-office.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gampo-osm.odbl.json.gz",
+      "gitBlob": "2f162ffc7774882e703ee3fabb265236b983cae7",
+      "bytes": 38193,
+      "sha256": "18a714677df45324400c5fecda9766038aae82107faf02fd4be027925333f52e",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "project-transform"
+      ],
+      "note": "감포 도로·해안·건물 등에 쓰인 범위 제한 파생 자료.",
+      "evidence": [
+        "docs/GAMPO.ko.md"
+      ],
+      "references": [
+        "scripts/geometry-gampo.py",
+        "scripts/inspect-gampo-office.mjs",
+        "tests/gampo-asset.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gampo-public-market-placement.json",
+      "gitBlob": "e914f4467161c3bb129804b8ece8671bde84d27f",
+      "bytes": 33576,
+      "sha256": "d4eda03d2d41633e76365110dd331ac9031657719587199a28b2f6a33c0641d7",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GAMPO-MARKET-MESH-PRECISION.ko.md",
+        "scripts/build-gampo-public-market.py",
+        "tests/gampo-market-world-precision.test.mjs",
+        "tests/gampo-public-market.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gampo-south-breakwater-lighthouse-placement.json",
+      "gitBlob": "4071bb29bf56b60cbfb0c36971cb2a9b6a9fd038",
+      "bytes": 1104,
+      "sha256": "2d391d7377e300e5c6d0872899cb870fe7e94212e7005dbec24e633fcfcb5370",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-gampo-south-breakwater.py",
+        "scripts/verify-gampo-lighthouse.py"
+      ]
+    },
+    {
+      "path": "data/gampo-yonggul-exterior-placement.json",
+      "gitBlob": "04703e4808c966d148e47bc0ed5fe6b632152c5d",
+      "bytes": 1679,
+      "sha256": "217db2102d70b5a9102501df2bcddb72483196ec012b8c1505b8771f1a39a3ed",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GAMPO-YONGGUL.ko.md",
+        "scripts/build-yonggul.py",
+        "scripts/verify-yonggul.py",
+        "tests/gampo-yonggul.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gampo-yongoreum-plaza.odbl.json",
+      "gitBlob": "89700407463a2ddecbc395e01e8c275f708b012a",
+      "bytes": 10950,
+      "sha256": "6f3d935152a8f8e879163f7ea5df7187be7f4977dfe1c36ef234b5a740b64c30",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GAMPO-YONGOREUM-PLAZA.ko.md",
+        "tests/gampo-yongoreum-plaza.test.mjs"
+      ]
+    },
+    {
+      "path": "data/geumjangdae-pavilion-placement.json",
+      "gitBlob": "0485cd0661d7d39ad52eafbad7d5f8eeecb9b7fe",
+      "bytes": 6692,
+      "sha256": "b71e2cd1c1837b2ecdb42cc5803260521226c04105d0f3663dfd370d7edb7556",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-geumjangdae-pavilion.py",
+        "tests/geumjangdae-pavilion.test.mjs"
+      ]
+    },
+    {
+      "path": "data/geunhwa-earth-field-fit.json",
+      "gitBlob": "d00a7c1314d15065eefa85bc767c08375e8c8413",
+      "bytes": 1638,
+      "sha256": "5f9f2c53b66efe993a7dc3da985170607ea79b4d6d9da778e355f8c9c3106308",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-geunhwa-earth-field.py",
+        "scripts/geunhwa-earth-field-readiness.mjs",
+        "tests/geunhwa-earth-field.test.mjs"
+      ]
+    },
+    {
+      "path": "data/geunhwa-earth-field.json",
+      "gitBlob": "8e8523241fde2821154178bb1e307edb65dc5269",
+      "bytes": 2461,
+      "sha256": "02ea9605e3f821f1584acca34c3498416e8279c509bc4d896d1d7950229bb395",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "orthophoto-reference",
+        "city-public-reference",
+        "project-transform"
+      ],
+      "note": "운동장 북쪽에서 확인된 시각화 바닥 범위. 학교 전체 조사 아님.",
+      "evidence": [
+        "docs/GEUNHWA-EARTH-FIELD.ko.md"
+      ],
+      "references": [
+        "docs/GEUNHWA-EARTH-FIELD.ko.md"
+      ]
+    },
+    {
+      "path": "data/geunhwa-grade-context.odbl.json",
+      "gitBlob": "2ac609ab6e605fd256bc0810f9e6f2b6ce20922f",
+      "bytes": 2933,
+      "sha256": "447c9d7f67502ab3ed4ff742b1531f8de2e43c056450bbb349f6f65e07027584",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GEUNHWA-GRADE.ko.md",
+        "tests/geunhwa-road-grade.test.mjs"
+      ]
+    },
+    {
+      "path": "data/geunhwa-grade-road-proof.json",
+      "gitBlob": "00996f856286625791f0a76c29f5f58a77ec027a",
+      "bytes": 700,
+      "sha256": "aea1e164a4919af1653f4d23469aa918d77bedfe665ecddfae454cb44e310282",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/geunhwa-original-geometry-seal.json",
+      "gitBlob": "ecdb62fccbfea0077d54a17fd58d8a96dc272298",
+      "bytes": 279,
+      "sha256": "be92882552f71858a935cbbad9b9f0de392c5a06963cfd3eab2aac0fae39f4aa",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/geunhwa-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gwanseong-canopy.odbl.json",
+      "gitBlob": "13ebc2f104095f4d3c3b4449079546ca02cf70e8",
+      "bytes": 11904,
+      "sha256": "af7e6ac932a4a5f40242550080b624c002f0b69b8f5e4ff8acedb88dd57a7331",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GWANSEONG-PINE-EDGE.ko.md",
+        "tests/gwanseong-pine-edge.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-admin-20260701.geojson.gz",
+      "gitBlob": "629dd55f3244ea68990b0257084b3ddcc999fa0a",
+      "bytes": 182584,
+      "sha256": "5c138423d9aa3a7cbaf0c03576b6a22dd1b7a4e9733bf0343d8ef657b8ab31a1",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "sgis-admdong",
+        "project-transform"
+      ],
+      "note": "2026-07-01 행정동 가공 배포본에서 경주만 추출. 법정동·지번이 아니다.",
+      "evidence": [
+        "docs/ADMIN-BOUNDARIES.ko.md"
+      ],
+      "references": [
+        "scripts/prepare-gyeongju-admin.py",
+        "scripts/report-building-review.mts"
+      ]
+    },
+    {
+      "path": "data/gyeongju-arts-center-exterior-metrics.json",
+      "gitBlob": "3b5d0e77123b24d5e138fc1e4402a3db3dd4f547",
+      "bytes": 427,
+      "sha256": "605ad9bd0e3516be85df108ad89674a03c90147f89b6cf87b31d2f6a734bbcf8",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/gyeongju-arts-center-exterior.json",
+      "gitBlob": "3edcf3683892743b766d2e817ac2803707d88b13",
+      "bytes": 2130,
+      "sha256": "71f5220605b456fc61b5ca6c22286e8cc76f7dcae164672c20380b31b39487f0",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-ARTS-CENTER-EXTERIOR.ko.md",
+        "docs/HWANGSEONG-PARK-WOODLAND.ko.md"
+      ]
+    },
+    {
+      "path": "data/gyeongju-birdpark-placement.json",
+      "gitBlob": "f978b60366b89730b890e833e656371c093bbb60",
+      "bytes": 89713,
+      "sha256": "0db2177e4641ebe82bd2437894b91947ba8b58d744c6a5a2ce50be411d17e06e",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BIRD-PARK-PUBLIC-FRONTAGE.ko.md",
+        "scripts/build-birdpark.py",
+        "tests/birdpark-exterior.test.mjs",
+        "tests/birdpark-public-frontage.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-building-coverage-audit.odbl.json.gz",
+      "gitBlob": "78db88f950984f1908626cf62faa04a344edbf81",
+      "bytes": 108707,
+      "sha256": "b78db77b26a8e206342188c2ea6255cdc22395b4f4e7a50b816d6151e68d2d4f",
+      "role": "qa-metrics",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm-geofabrik-4503",
+        "city-apartment-workbook",
+        "project-transform"
+      ],
+      "note": "OSM 3개 베이스 대조 후보와 경주시 공동주택 목록 가공 정보. 원 XLSX와 공식 건물 외곽은 미포함.",
+      "evidence": [
+        "docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md",
+        "scripts/report-building-review.mts"
+      ]
+    },
+    {
+      "path": "data/gyeongju-building-coverage-summary.json",
+      "gitBlob": "606686db2e0bbc40a72fc34e34fe751bc8bf2a7f",
+      "bytes": 1028,
+      "sha256": "2ffbc174e3aa45225eb5af303db3441225973c8e6618a4261d2e4e0d6fefd78c",
+      "role": "qa-metrics",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm-geofabrik-4503",
+        "city-apartment-workbook",
+        "project-transform"
+      ],
+      "note": "위 건물 비교 통계. 목록 행과 건물 외곽은 다른 단위.",
+      "evidence": [
+        "docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md"
+      ]
+    },
+    {
+      "path": "data/gyeongju-buildings-20261124.odbl.json.gz",
+      "gitBlob": "04b234181dfc92e2f915d181b44fa25ae1c8a6a2",
+      "bytes": 341229,
+      "sha256": "3ce3f69307ad1b78c493882c97f3640be715614996d23277a06ff6002075c1b8",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm-geofabrik-4503",
+        "project-transform"
+      ],
+      "note": "OSM 건물 후보 외곽 데이터. 건축물대장이나 현재 모든 건물 수가 아니다.",
+      "evidence": [
+        "docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md",
+        "docs/OEDONG-SEONGU-ENVELOPE.ko.md",
+        "tests/oedong-seongu-envelope.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-bus-terminal-context.json",
+      "gitBlob": "a4d8bb87174927edea1c2bd487306dfe1b4a9557",
+      "bytes": 18688,
+      "sha256": "daa506c0102c159768ea1cab903f51f9ecfb87b5351a6ca097257a9c3d6765ed",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md",
+        "scripts/build-gyeongju-bus-terminals.py",
+        "scripts/derive-terminal-proxy-candidates.py",
+        "tests/gyeongju-bus-terminals-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-bus-terminal-proxy-triangles.json",
+      "gitBlob": "ab44021cb9136fefcd966422e21c7cfff52cc2a7",
+      "bytes": 3613,
+      "sha256": "cdeeb953fe06f323e399af58d8066fa81848ed11c736a99c0a058c71fc7ad586",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md",
+        "tests/browser-gyeongju-bus-terminals-exterior.mjs",
+        "tests/gyeongju-bus-terminals-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-bus-terminals-exterior.json",
+      "gitBlob": "bd413e8d7b1e24bc9cb8cd63d0938c12637edb33",
+      "bytes": 3632,
+      "sha256": "c99c909abceeb2f1fced88f79331161aaf04e0137af30ee44677383790351719",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-gyeongju-bus-terminals.py",
+        "scripts/derive-terminal-proxy-triangles.mjs",
+        "scripts/inspect-terminal-context.mjs",
+        "tests/browser-gyeongju-bus-terminals-exterior.mjs",
+        "tests/gyeongju-bus-terminals-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-central-market-placement.json",
+      "gitBlob": "bea2486bc0e4c8e4df88daa15b3dc662f67acb40",
+      "bytes": 1223,
+      "sha256": "e084b40621ad506998bc726ad61c8d7eef0058215ad3b4a07233dbe4cfbfa4fe",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-central-market.py",
+        "tests/central-market-arcade.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-city-library-exterior.json",
+      "gitBlob": "139d94c8691565bda9ffdb6335c44751a7bce731",
+      "bytes": 1430,
+      "sha256": "a70ee5cbecb86c40664466b14b63b9ab5effed646e850793973dd8239fb8c313",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-CITY-LIBRARY-EXTERIOR.ko.md",
+        "scripts/build-gyeongju-city-library.py",
+        "scripts/inspect-city-library-context.mjs",
+        "tests/gyeongju-city-library-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-city-library-ground.json",
+      "gitBlob": "8b5a880468d34ff3a27a537632dc0996a331091a",
+      "bytes": 2567,
+      "sha256": "a9d8ff0a0511fb945939e16239e47b949a69f4431232a59be61cebb2b2243757",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-CITY-LIBRARY-EXTERIOR.ko.md",
+        "scripts/build-gyeongju-city-library.py",
+        "tests/gyeongju-city-library-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-cityhall-exterior.json",
+      "gitBlob": "e75a47d201e615a50e50a384d7f86467c80b5ffe",
+      "bytes": 3121,
+      "sha256": "1e2c2df17bec8fce9bbdb5848682cf7a9586499145c5f001e93cd338e7a6effe",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "orthophoto-reference",
+        "city-public-reference",
+        "project-transform"
+      ],
+      "note": "시청 공개 외관의 사진·위치·형상 근사. 청사 도면 아님.",
+      "evidence": [
+        "docs/GYEONGJU-CITYHALL-CAMPUS.ko.md"
+      ],
+      "references": [
+        "scripts/build-cityhall-public-surroundings.py",
+        "scripts/extract-cityhall-exterior.py",
+        "scripts/gyeongju-cityhall-exterior.blender.py",
+        "tests/gyeongju-cityhall-exterior.test.mjs",
+        "tests/gyeongju-cityhall-public-surroundings.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-cityhall-public-ground.json",
+      "gitBlob": "43cbc7be2685e359c85d99a69c7c5d040526c866",
+      "bytes": 1118,
+      "sha256": "11a688432a421b62666bb734634721d118e7728898f744052e54f4022e28a62c",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md",
+        "scripts/build-cityhall-public-surroundings.py"
+      ]
+    },
+    {
+      "path": "data/gyeongju-cityhall-public-roads.json",
+      "gitBlob": "f4da0c2b45e600051e831c60487c0e9ce2dffecc",
+      "bytes": 5260,
+      "sha256": "5f20c59b36bf632a2a98b35ddfb04b4e044626b3ace0a98e7336c2e85939fedb",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-CITYHALL-PUBLIC-SURROUNDINGS.ko.md",
+        "scripts/build-cityhall-public-surroundings.py"
+      ]
+    },
+    {
+      "path": "data/gyeongju-cityhall-public-surroundings.json",
+      "gitBlob": "b6f054d850aa6b027558d4578c2a9e0d62a42dd9",
+      "bytes": 921,
+      "sha256": "f7b32945cb5f84d354a7419661f9e6ef854be00a8d6d7b20e0decb986b33d170",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-cityhall-public-surroundings.py",
+        "tests/gyeongju-cityhall-public-surroundings.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-civic-stadium-exterior.json",
+      "gitBlob": "b315c99778a89a5b86eade43591123d66c78e763",
+      "bytes": 1712,
+      "sha256": "5ded054eaa44b11dea72e497afa54b2c430fed44ec62f31aa4d303ae6afff911",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HWANGSEONG-PARK-WOODLAND.ko.md",
+        "scripts/extract-gyeongju-civic-stadium.py",
+        "scripts/gyeongju-civic-stadium-exterior.blender.py",
+        "tests/gyeongju-civic-stadium-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-eupseong-exterior-metrics.json",
+      "gitBlob": "2e26979bef10f29f8403baffb70e66f4359b7930",
+      "bytes": 4645,
+      "sha256": "74974764e62791c5afabc60cdee425f9f7d2e8341a34a29e5867f71b1832d9ed",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/gyeongju-eupseong-exterior.json",
+      "gitBlob": "be442706c0d42464bbf205d3cd7fcdbc34841641",
+      "bytes": 1881,
+      "sha256": "bc08fc63bb18f21373d6c6738fcab078c2f3f295480be179fa3e1a6bd76911d4",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "project-transform"
+      ],
+      "note": "공개 지도 성문·벽 외곽과 모델 축. 현장 측정 자료 아님.",
+      "evidence": [
+        "docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/gyeongju-expressway-furniture-proof.json",
+      "gitBlob": "7799be2fcd2d949686720820d657c8b852d4ec53",
+      "bytes": 2510,
+      "sha256": "06f1ad14c00a44e6d9155a71a6d7899602507a4424cb773436fdb8717d92745a",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/EXPRESSWAY-FURNITURE.ko.md",
+        "scripts/build-expressway-furniture.py",
+        "tests/expressway-furniture.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-expressways.odbl.json.gz",
+      "gitBlob": "17de2308b4f8df4f642c311c102af81472259b77",
+      "bytes": 27675,
+      "sha256": "50632d9cfaccffe288f8001798be8cae1b348ec536dc730650d796c0f040c69a",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/EXPRESSWAY-FURNITURE.ko.md",
+        "docs/GYEONGJU-EXPRESSWAYS.ko.md",
+        "tests/gyeongju-expressways.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-forest-coverage.json",
+      "gitBlob": "db0815de21f64c93a96fc73bc001606b55c7c7ed",
+      "bytes": 1539,
+      "sha256": "7bbd3db9f9caade7e4085fce10ee3f93a3fe6b0dcfb2ad8a726d440d3c117950",
+      "role": "qa-metrics",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "분포·범위 검토. 각 나무의 실측 목록·실제 수종 조사 아님.",
+      "evidence": [
+        "docs/GYEONGJU-FORESTS.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-FORESTS.ko.md",
+        "tests/gyeongju-forest.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-hico-context.json",
+      "gitBlob": "89adcfbb0c0286276895fd763dc9034fa60a7176",
+      "bytes": 3788,
+      "sha256": "82beb5893f84d696d9a78889eb980e63d52de9f37542217736c1381cf9c2619b",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-HICO-EXTERIOR.ko.md",
+        "scripts/build-gyeongju-hico-exterior.py",
+        "tests/gyeongju-hico-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-hico-exterior.json",
+      "gitBlob": "04cff9bde3f7b65bd93a6e674a18d06bb3124027",
+      "bytes": 4649,
+      "sha256": "6583377d02606b152b9fe4b80d102e3039d31ceb2fa4a7d202eb361d23e8bd62",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-gyeongju-hico-exterior.py",
+        "scripts/inspect-hico-context.mjs",
+        "tests/gyeongju-hico-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-jungdo-tower-context.json",
+      "gitBlob": "412e51ef694a1a8d833de699ca63cf49352a391f",
+      "bytes": 17847,
+      "sha256": "4d120ff5582566ead0158d800315db9f3f4002246422f4c290141ded327da9ef",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md",
+        "scripts/build-jungdo-tower.py",
+        "scripts/prepare-jungdo-tower-place.py",
+        "tests/gyeongju-jungdo-tower-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-jungdo-tower-exterior.json",
+      "gitBlob": "1fe7ef08eb336d04959ad68654c5a6b31f7848f4",
+      "bytes": 963,
+      "sha256": "013453a158b7d9e55be9ea3742807ae73ba7df0fdd8122deddc0a5d3fe6d2841",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-JUNGDO-TOWER-EXTERIOR.ko.md",
+        "scripts/build-jungdo-tower.py",
+        "scripts/inspect-jungdo-tower-context.mjs",
+        "scripts/prepare-jungdo-tower-place.py",
+        "tests/bomun-two-tower-appearance.test.mjs",
+        "tests/gyeongju-jungdo-tower-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-lifelong-family-placement.json",
+      "gitBlob": "1c3161630261e8994c627b818b3e304296872799",
+      "bytes": 122784,
+      "sha256": "3955c168368c9dc3e2eaaf3289b049b322724ab6781db9c86610c3ae2b1b3043",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-lifelong-exterior.py",
+        "tests/lifelong-model.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-museum-footprints.odbl.json",
+      "gitBlob": "acfd0984d377155e0d80cabff0aff2a48f6b892f",
+      "bytes": 3852,
+      "sha256": "828f3a42914a507a8d4b7db0d68af51b2a423e05cde637f141e5854a3954faea",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-MUSEUM-EXTERIOR.ko.md",
+        "scripts/build-gyeongju-museum.py",
+        "tests/gyeongju-museum-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-oksan-seowon-context.json",
+      "gitBlob": "f80359c91e04eb4241cf3d8ad958a11e357530db",
+      "bytes": 7255,
+      "sha256": "d5ef08899df3051f699da4893c8db514eae6a3693d75f7cbe03afdfee7e6f00a",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md",
+        "scripts/build-oksan-seowon.py",
+        "scripts/prepare-oksan-seowon-places.py",
+        "tests/gyeongju-oksan-seowon-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-oksan-seowon-exterior.json",
+      "gitBlob": "fede744f8ac66c959062f1a5ef1abc3a843555f9",
+      "bytes": 2356,
+      "sha256": "0ea0de2d3a44013188bf4b89fc6e55b219392fe1668c379adabf44895089b954",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-OKSAN-SEOWON-EXTERIOR.ko.md",
+        "scripts/build-oksan-seowon.py",
+        "scripts/inspect-oksan-seowon-context.mjs",
+        "scripts/prepare-oksan-seowon-places.py",
+        "tests/gyeongju-oksan-seowon-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-post-office-context.json",
+      "gitBlob": "c8fe81201cdc363b0556b9e45db436d0f73d749e",
+      "bytes": 4350,
+      "sha256": "99f6cfe2570be160e066bb8e0aad6cb9e0fa1b6f36751cac2c6492000ee897bb",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-POST-OFFICE-EXTERIOR.ko.md",
+        "scripts/build-gyeongju-post-office.py",
+        "scripts/prepare-post-office-place.py",
+        "tests/gyeongju-post-office-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-post-office-exterior.json",
+      "gitBlob": "0753a093f20cf44db77e1e1c438a7b9c3a82e114",
+      "bytes": 7030,
+      "sha256": "d4add58cb83d69b691703450e6cd54521f4d3b5685ad769e483b04a6bc31a442",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-POST-OFFICE-EXTERIOR.ko.md",
+        "scripts/build-gyeongju-post-office.py",
+        "scripts/inspect-post-office-context.mjs",
+        "scripts/prepare-post-office-place.py",
+        "tests/gyeongju-post-office-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-scene.json.gz",
+      "gitBlob": "d651d2b71392979f891d79a1937c0ab23df6e13d",
+      "bytes": 460723,
+      "sha256": "9205a80d8fa65fe9d05994795d5277d243dd7b03f5524c441f9192c698a67ee7",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "ngii-derived-sig",
+        "copernicus-dem",
+        "osm-geofabrik-4502",
+        "project-transform"
+      ],
+      "note": "합성 광역 장면 작업 입력. 전국 PBF·원본 DEM 타일·공식 건물대장이 아니다.",
+      "evidence": [
+        "docs/SOURCES.ko.md"
+      ],
+      "references": [
+        "docs/BOMUN-MULNEOUL.ko.md",
+        "docs/DONGGUNG-WOLJI.ko.md",
+        "docs/GAMEUNSA-PAGODAS.ko.md",
+        "docs/GAMPO-NATURE.ko.md",
+        "docs/GYEONGJU-BUS-TERMINALS-EXTERIOR.ko.md",
+        "docs/GYEONGJU-EUPSEONG-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/gyeongju-sipwonppang-frontage-audit.json",
+      "gitBlob": "dcb00af9dd1608724e2ceae838ac26ec21d0a5ec",
+      "bytes": 2634,
+      "sha256": "c32dac637b93d52443be450295441f7cb2be73ac559fb7bc25130ada312763fd",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/gyeongju-sipwonppang-frontage-audit.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-sipwonppang-frontage.json",
+      "gitBlob": "5f51211b822448fb0e2f106e9872426ae53128f6",
+      "bytes": 1087,
+      "sha256": "97bd25a7364a36ac15771b56f45d15bddc80677e8fe75113c30c07f1730b6776",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "third-party-register-summary",
+        "project-transform"
+      ],
+      "note": "상점 입면·배치의 다양한 참조 중 제3자 요약은 층수 참고에 한정.",
+      "evidence": [
+        "docs/HWANGRIDAN-STREETFRONTS.ko.md",
+        "docs/GYEONGJU-SIPWONPPANG-FRONTAGE.ko.md"
+      ],
+      "references": [
+        "scripts/build-gyeongju-sipwonppang-frontage.py",
+        "tests/gyeongju-sipwonppang-frontage.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-sports-center-placement.json",
+      "gitBlob": "8dedddc1d4da19818d18972243fbc5ad7cd0175e",
+      "bytes": 43561,
+      "sha256": "e622863aac54eb9f2d62494d0d8d776ce02e0d02d6141b30506f79ebe6b446dd",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-sports-exterior.py",
+        "tests/sports-center-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-station-exterior-metrics.json",
+      "gitBlob": "448aa0c6ead0721dafc6215000148db9c01c40f4",
+      "bytes": 6019,
+      "sha256": "ba34ea13107e453b67c17aed10b600a1515e7ff8e736d3ae73b876fe38081885",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-STATION-EXTERIOR.ko.md",
+        "scripts/build-gyeongju-station-exterior.py",
+        "tests/gyeongju-station-exterior.test.mjs",
+        "tests/gyeongju-transport-public-frontage.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-station-exterior.json",
+      "gitBlob": "d65cadc0c01523b1675a399d87a67039b0ef6c66",
+      "bytes": 1028,
+      "sha256": "3efa0e2a6d06421e1c970e35e19a93609c09e78fcd33448adf894b4e49f9f921",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-STATION-EXTERIOR.ko.md",
+        "tests/gyeongju-station-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-sungdeokjeon-context.json",
+      "gitBlob": "f3201fa23f6f4ab1a5544dd24ae8863e8bfaa62b",
+      "bytes": 5411,
+      "sha256": "6c224a7889ff3bb2ffbcff43a184c373c3cc396dac5b5c0905e8c78e0d061f15",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-SUNGDEOKJEON-EXTERIOR.ko.md",
+        "scripts/build-sungdeokjeon.py",
+        "scripts/prepare-sungdeokjeon-place.py",
+        "tests/gyeongju-sungdeokjeon-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-sungdeokjeon-exterior.json",
+      "gitBlob": "2acd8d27daa90c6a0116d14d7b5a0f7e8f0b40bd",
+      "bytes": 1010,
+      "sha256": "b2d9c45c5bb153d705715de3743f6c7b7db5bb13e95b71687b58d3564d157e49",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-SUNGDEOKJEON-EXTERIOR.ko.md",
+        "scripts/build-sungdeokjeon.py",
+        "scripts/inspect-sungdeokjeon-context.mjs",
+        "scripts/prepare-sungdeokjeon-place.py",
+        "tests/gyeongju-sungdeokjeon-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-toll-footprints.json",
+      "gitBlob": "d0ea93001c91747b859590c69884b2eb2265abfa",
+      "bytes": 5562,
+      "sha256": "b50168b7d1b1424f2831e82206025d22dfa2f1f191df231001ca06e1313c8df2",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-TOLLS.ko.md",
+        "scripts/build-dong-toll-approach.py",
+        "tests/gyeongju-tolls.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-toll-metrics.json",
+      "gitBlob": "342b7d01f9cec73b84dda491d15192c0f71e7a1d",
+      "bytes": 1633,
+      "sha256": "ee31b9a74fa4a847c8fccd07826d1221c9c49a98f01677539d65f33eea081421",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-TOLLS.ko.md",
+        "scripts/audit-toll-road-overlap.mts",
+        "scripts/build-gyeongju-tolls.py",
+        "tests/gyeongju-tolls.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-tower-placement.json",
+      "gitBlob": "4b7e080f2934137f64c7b63ad89eb7ea7842b507",
+      "bytes": 5758,
+      "sha256": "2ab695c19185529559f4383e90f47ec5f4736bbe9acade88d9fa17ff2a4266f3",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-TOWER.ko.md",
+        "scripts/build-gyeongju-tower.py",
+        "scripts/verify-tower.py",
+        "tests/bomun-two-tower-appearance.test.mjs",
+        "tests/gyeongju-tower.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-tower-reference-dsm.json",
+      "gitBlob": "a5d96ca989ae670571e1218b0f8d8fbcaa5308e1",
+      "bytes": 1115,
+      "sha256": "af83471acf523bb747b0cef105cf432d9bb39af685749eb81b263c60b4b0b91b",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/BOMUN-TWO-TOWER-EXTERIORS.ko.md"
+      ]
+    },
+    {
+      "path": "data/gyeongju-tree-stock.json",
+      "gitBlob": "6774a5c7449db6401afddbc3c8f48ffb335aa0f6",
+      "bytes": 1691,
+      "sha256": "70d14159b84f54a007f92c396437563723bedc41fd390849c7c4b542b09963dd",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "식생 모델 자산의 출처 인덱스. 묘목 종 분포나 실측 점이 아님.",
+      "evidence": [
+        "docs/GYEONGJU-FORESTS.ko.md"
+      ],
+      "references": [
+        "docs/GYEONGJU-FORESTS.ko.md",
+        "tests/gyeongju-forest.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-world-draken-trace.json",
+      "gitBlob": "ec0b1885d5d210b095976a56d4a1627088973fb6",
+      "bytes": 6266,
+      "sha256": "3fc6a212e91332cddc1942bc8d50d0bbbeb0cc875f5cc775db365a4ae167cac2",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm-geofabrik-4503",
+        "park-public-reference",
+        "project-transform"
+      ],
+      "note": "드라켄 공개 지도 평면 선형과 창작/높이 보간 입력. 시공 및 운영 사양 아님.",
+      "evidence": [
+        "docs/GYEONGJU-WORLD-SOURCES.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/gyeongju-world-park-layout.json",
+      "gitBlob": "e02f4c23c869c39726fcaf3e6123182237cd5196",
+      "bytes": 3719,
+      "sha256": "3172e67a446bb8e0855838dc7e4f610ecbbc010e5e077c581529b7a892bedce4",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/inspect-cheongun-context.mjs",
+        "scripts/inspect-hico-context.mjs",
+        "scripts/inspect-jungdo-tower-context.mjs",
+        "tests/gyeongju-hico-exterior.test.mjs",
+        "tests/gyeongju-jungdo-tower-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyeongju-world-park-metrics.json",
+      "gitBlob": "dc16e48f8e94047591752da2edcd513919274bea",
+      "bytes": 306,
+      "sha256": "7890c9a05919760ee29c8e5ab10fa54f7684e9640a36d1a8ea900f0c23375332",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/gyeongju-world-park-source.json",
+      "gitBlob": "a0dab586741722698f1b02f4c85812673bcf2d47",
+      "bytes": 45076,
+      "sha256": "1f2d286085d25557c50b1ee831e9b0d693d2b361e812f37920244445d516c757",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm-geofabrik-4503",
+        "park-public-reference",
+        "project-transform"
+      ],
+      "note": "공원 공개 지도와 기관 가이드 대조. 시설별 확실성은 자료마다 다름.",
+      "evidence": [
+        "docs/GYEONGJU-WORLD-SOURCES.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/gyerim-woodland.odbl.json",
+      "gitBlob": "fcc1380ca9593385723ac4f34543f949b826e84e",
+      "bytes": 7528,
+      "sha256": "3cd3005817c6e9a946d5969d655f17eeb9e72d66a4dde312cf9d37f954506aee",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/EAST-HISTORIC-GARDEN.ko.md",
+        "docs/GYERIM-WOODLAND.ko.md",
+        "src/gyeongju-forest.ts",
+        "tests/gyerim-woodland.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyochon-choi-context.json",
+      "gitBlob": "7158fbc2c4c74c68cf231ab6cff10ee0a6e0610d",
+      "bytes": 15812,
+      "sha256": "1bd39fe0e36655a024a1fcb1fc59a8933e27b03f5f0d6ee07e87294567f6d9f4",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-gyochon-choi-exterior.py",
+        "scripts/derive-gyochon-proxy-candidates.py",
+        "tests/gyochon-choi-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyochon-choi-exterior.json",
+      "gitBlob": "51ceeef91172388eec63510a46b5c6167bf3c5c6",
+      "bytes": 5791,
+      "sha256": "f38a35ad94d45821ca7de0e80d08680b14a69ede3200447bf153030849665c28",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-gyochon-choi-exterior.py",
+        "scripts/derive-gyochon-proxy-triangles.mjs",
+        "scripts/inspect-gyochon-choi-context.mjs",
+        "tests/browser-gyochon-choi-exterior.mjs",
+        "tests/gyochon-choi-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/gyochon-choi-proxy-triangles.json",
+      "gitBlob": "4b6493133a653d342e0c28fc882b7443feb85b40",
+      "bytes": 5478,
+      "sha256": "b45121cf8c624becc6b3b190bea4e906c96163b4945595bec4af5ab3d779b69d",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYOCHON-CHOI-EXTERIOR.ko.md",
+        "tests/browser-gyochon-choi-exterior.mjs"
+      ]
+    },
+    {
+      "path": "data/gyochon-proxy-source.json",
+      "gitBlob": "42b8f182640a08c96d0ce88a45aa78c947580af8",
+      "bytes": 8195,
+      "sha256": "16423d105f589aa0173780b03aa12c31938c2bef198c2a61c70eda05e3e44f47",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/GYOCHON-CHOI-EXTERIOR.ko.md",
+        "scripts/derive-gyochon-proxy-triangles.mjs"
+      ]
+    },
+    {
+      "path": "data/haseo-jinri-shingle.odbl.json",
+      "gitBlob": "119fe15aecb028d92e80ac1cb93cbf4b960420f7",
+      "bytes": 11945,
+      "sha256": "2e61c9761b4c2ca070769d8a285806e165d43c9d1bb58f9f2f35b0b96120e07b",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/haseo-jinri-shingle.test.mjs"
+      ]
+    },
+    {
+      "path": "data/hwangnam-bread-main-exterior-metrics.json",
+      "gitBlob": "0b2dece7a8f33f2d5052947f084b1c4347f9aefc",
+      "bytes": 878,
+      "sha256": "8f3f416766b2a587736c96508915b9269fa178912f919c8379e0696c6d6fc103",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/hwangnam-bread-main-exterior.json",
+      "gitBlob": "e002944df9ab3b63221fccfade959b9f3bae99b9",
+      "bytes": 452,
+      "sha256": "1f133376e5c4816d1227537f2409a01ce492234e9f428ce5eef1b2372fef7035",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/derive-hwangnam-bread-proxy-source.py"
+      ]
+    },
+    {
+      "path": "data/hwangnam-bread-proxy-source.json",
+      "gitBlob": "42c355f33b185dfc8efbd0a889438dd3599998cf",
+      "bytes": 8791,
+      "sha256": "06d8e88b6f6be18466f66d2eb2bbd4834b149fce65879149ca577949293e864e",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HWANGNAM-BREAD-MAIN-EXTERIOR.ko.md",
+        "scripts/build-hwangnam-bread-main-exterior.py",
+        "scripts/derive-hwangnam-bread-current-proxy.mjs"
+      ]
+    },
+    {
+      "path": "data/hwangnam-civic-placement.json",
+      "gitBlob": "aa5c5e5f9eeccc0a0027e1bd097b0e471326918d",
+      "bytes": 96415,
+      "sha256": "bc36f8548e51f4a67ef29984a338734532b4f72439f753efd702c0ef2dbec726",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-hwangnam-civic.py",
+        "tests/hwangnam-civic.test.mjs"
+      ]
+    },
+    {
+      "path": "data/hwangnam-jjondeugi-sign.json",
+      "gitBlob": "3b03b4f7ed5fd207c4e19d31284497a0ac58931a",
+      "bytes": 1572,
+      "sha256": "35a7107e20ba0204e3b5cd74ba20b9d2810b6b37672858faa8d7a9aa61f4532b",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/assemble-world.blender.py"
+      ]
+    },
+    {
+      "path": "data/hwangnam-sand-storefront-metrics.json",
+      "gitBlob": "73a9506fcfd39993c04fe4d79c71b8d56557d665",
+      "bytes": 1100,
+      "sha256": "12a3249ebe5240200f6c0902c04ef51b1d236447c2b84ad3de090f18a6213171",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HWANGNAM-SAND-STOREFRONT.ko.md"
+      ]
+    },
+    {
+      "path": "data/hwangnam-sand-storefront.json",
+      "gitBlob": "358339e8c7fb47ec7ab3384ef9220e79ee07c7e3",
+      "bytes": 488,
+      "sha256": "a2745d90487a98ffcf881e4fde66ffe408801fd256bc2091371ad32dfeac2c87",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "project-transform"
+      ],
+      "note": "상점 위치점·인접 외곽·작업 기준. 입면 폭·높이는 모델링 근사.",
+      "evidence": [
+        "docs/HWANGNAM-SAND-STOREFRONT.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/hwangnyong-history-center.json",
+      "gitBlob": "32095fc7bb11393359a1790857dc8ee70018f0fe",
+      "bytes": 1384,
+      "sha256": "e26594026a2a78b2cef2587fedd2f6497a77e9fe4584a334428f9cdf3d0ea383",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-hwangnyong-history-center.py",
+        "tests/hwangnyong-history-center.test.mjs"
+      ]
+    },
+    {
+      "path": "data/hwangnyong-ruins-exterior-metrics.json",
+      "gitBlob": "f8e10c342705e3ff0dcc4c4b931a98d574de3674",
+      "bytes": 735,
+      "sha256": "c9e607f7b16c48056dedb462a7fd67a535dcaffdcd722049bdebde03ad378e4e",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/hwangnyong-ruins-exterior.json",
+      "gitBlob": "7d34f6b13fb7a1af37fc8e2718b07f606f5676c6",
+      "bytes": 1390,
+      "sha256": "bfec99a4185a384080e68270c17517ca3bcb748d506d5e74b703d3fd2d9f58a6",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "heritage-public-reference",
+        "project-transform"
+      ],
+      "note": "유적 범위와 시각화 배치. 보이지 않는 옛 건물을 재현한 도면 아님.",
+      "evidence": [
+        "docs/HWANGNYONG-RUINS-EXTERIOR.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/hwangridan-pocket-plan.json",
+      "gitBlob": "4da740b42299ee4ba4192ae7d1d1abb59c7ea8af",
+      "bytes": 2353,
+      "sha256": "a6c7f4da714efd2e9856540204acd5b158bba58134867936f84e36d05f518eb5",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HWANGRIDAN-POCKET-STREETSCAPE.ko.md",
+        "tests/hwangridan-pocket.test.mjs"
+      ]
+    },
+    {
+      "path": "data/hwangseong-exterior.json",
+      "gitBlob": "a01da51d71b999f818946be714a4c2dce4f7a3aa",
+      "bytes": 1358,
+      "sha256": "0572cbf22dba3206786a68556868a0d5531b82e74fa5372b73b0aca8262fe9ef",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/extract-hwangseong-georef.py",
+        "scripts/hwangseong-elementary-exterior.py",
+        "tests/hwangseong-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/hwangseong-hyundai1-host-proof.json",
+      "gitBlob": "bd344c52267d67fbfa1ab23445935ff484a2baa9",
+      "bytes": 1636,
+      "sha256": "b329310e7ddf2cbfec272d634a0e12e2e25294cdb8ddecdf9a78087fc59aa790",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/verify-hwangseong-hyundai-housing.mjs"
+      ]
+    },
+    {
+      "path": "data/hwangseong-hyundai1-metrics.json",
+      "gitBlob": "9f36e6370fc60a6c8959d53d04cb3c4f1530d9ac",
+      "bytes": 1801,
+      "sha256": "631cdd23577e0f1f74db686b8e00a95de5370e717ece74e51fd054c42958fc2d",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-hwangseong-hyundai-housing.py",
+        "scripts/verify-hwangseong-hyundai-housing.mjs"
+      ]
+    },
+    {
+      "path": "data/hwangseong-hyundai1-plan.json",
+      "gitBlob": "ede54566b096b87d142cd90c5273fae1ea4fffdf",
+      "bytes": 2816,
+      "sha256": "f204ff3832b0f9aa6bed45f5d58bece66ee9f66ef6866e741b1e7fb81a127bec",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HWANGSEONG-HYUNDAI1-HOUSING.ko.md",
+        "scripts/verify-hwangseong-hyundai-housing.mjs"
+      ]
+    },
+    {
+      "path": "data/hwangseong-park-woodland.odbl.json",
+      "gitBlob": "71f7e86c34bfeb06abccd7c7784c9ee78b509996",
+      "bytes": 8655,
+      "sha256": "ad57953b0d3d81012d7a1bd1428fd41d22b308afbb738750c3bf38fda85b8fe6",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HWANGSEONG-PARK-WOODLAND.ko.md",
+        "tests/hwangseong-park-woodland.test.mjs"
+      ]
+    },
+    {
+      "path": "data/hwarang-grade-context.odbl.json",
+      "gitBlob": "3c8e1524d8f9cb8dbe38c55fd4002c926f69a8a1",
+      "bytes": 15259,
+      "sha256": "b9455c1a016a87d177318cacaaf47dc39e7c4973e1c1d75cbad8de9cbebd3206",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HWARANG-ROAD-GRADE.ko.md"
+      ]
+    },
+    {
+      "path": "data/hwarang-grade-summary.json",
+      "gitBlob": "40cd3bc11ffaca638b394544c3120b97829f6ba0",
+      "bytes": 755,
+      "sha256": "68d7629924bea76af1a7b49e78a2b637a14d2c145dea114a5eb79c8623e2ae52",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HWARANG-ROAD-GRADE.ko.md",
+        "scripts/regrade-hwarang-village.py",
+        "tests/hwarang-road-grade.test.mjs"
+      ]
+    },
+    {
+      "path": "data/hwarang-village-layout.odbl.json",
+      "gitBlob": "becc0bbb8dddc806fa0e2a62c163577076e9a867",
+      "bytes": 12166,
+      "sha256": "eaf67d6e287582b6943e93fef227f15754ef3ac6d6e6786100d8620e01a2ce31",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HWARANG-ROAD-GRADE.ko.md",
+        "docs/HWARANG-VILLAGE-HALL.ko.md",
+        "tests/hwarang-village.test.mjs"
+      ]
+    },
+    {
+      "path": "data/hyangdan-context.json",
+      "gitBlob": "7f7fcd6c7a95342b1202d8781ed58091757c813a",
+      "bytes": 139547,
+      "sha256": "1b6838515269e31eaf8bb1ef3669c04e9f4a58879f862c1a35d9287e2257727b",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HYANGDAN-GATE.ko.md",
+        "scripts/build-hyangdan-gate.py",
+        "tests/hyangdan-gate.test.mjs"
+      ]
+    },
+    {
+      "path": "data/hyangdan-gate.json",
+      "gitBlob": "b56921c3aba6bac48999e5eaa2c249ac270ccb30",
+      "bytes": 809,
+      "sha256": "30d67220945b20920c000f560a262b36b7a12383e2b7849839383962b1b14abc",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/HYANGDAN-GATE.ko.md",
+        "scripts/build-hyangdan-gate.py",
+        "scripts/inspect-hyangdan-context.mjs",
+        "scripts/prepare-hyangdan-place.py",
+        "tests/hyangdan-gate.test.mjs"
+      ]
+    },
+    {
+      "path": "data/hyanggyo-daeseongjeon-exterior-metrics.json",
+      "gitBlob": "365e32ab0ac17a37274ea0432e9d31ace88357bf",
+      "bytes": 688,
+      "sha256": "c3ae86110ee39fafd137df1c8575f5058f0e50d3cb30cc3af50d8c37fcb162ea",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/hyanggyo-daeseongjeon-exterior.json",
+      "gitBlob": "baaedc920c9e923442c2d4816850b7d618b7980b",
+      "bytes": 905,
+      "sha256": "f8403af70f89fcb02bc721a752da238fd2005a6c845def40e8f78245a208c88e",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "project-transform"
+      ],
+      "note": "대성전 확인 위치, 공개 지도 외곽, 지붕 종류 제작 선택.",
+      "evidence": [
+        "docs/HYANGGYO-DAESEONGJEON-EXTERIOR.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/hyanggyo-proxy-source.json",
+      "gitBlob": "00cfc3b34efa5d5cfc1a83d040ee59eb2a8497f1",
+      "bytes": 22227,
+      "sha256": "3508fb835e2e5ac39864d98e770fa2ef877f59557f1d4d1ddd461df0d01718cd",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/derive-hyanggyo-current-proxy.mjs"
+      ]
+    },
+    {
+      "path": "data/igyeondae-pavilion-placement.json",
+      "gitBlob": "a036db7ce6ea1e485e9d0c18527e6532a077d68e",
+      "bytes": 4906,
+      "sha256": "b69f915291d1743dc58debc9b2f0389d6200da71bd629cc23328f2a52204d4f4",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-igyeondae-pavilion.py",
+        "tests/igyeondae-pavilion.test.mjs"
+      ]
+    },
+    {
+      "path": "data/igyeondae-pavilion-plan.json",
+      "gitBlob": "24baae92b4793f4d1a310bec01c7fcc0ecd3e357",
+      "bytes": 256,
+      "sha256": "9f3096747b5b1bf002095b73a40fee66d2888515e53b5f13c74edc887dcbe261",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/sample-igyeondae-ground.mjs"
+      ]
+    },
+    {
+      "path": "data/janghang-west-context.json",
+      "gitBlob": "f8d0ed8baf4b0f3dbd3f5b43f27fca1ce4029bbe",
+      "bytes": 5718,
+      "sha256": "46a5f430f114de9327de5aa348b813878656810fc1db4ef80c9bf91a0ba3ed13",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/JANGHANG-WEST-PAGODA.ko.md",
+        "scripts/build-janghang-west-pagoda.py",
+        "scripts/prepare-janghang-west-place.py",
+        "tests/janghang-west-pagoda.test.mjs"
+      ]
+    },
+    {
+      "path": "data/janghang-west-pagoda.json",
+      "gitBlob": "8e93689d1d21bd65199add88bcbb762b86c7e506",
+      "bytes": 1101,
+      "sha256": "88032cb5dd21d7f392f29505f363ac5db91603a6de12d96b1a1406664b0dd587",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/JANGHANG-WEST-PAGODA.ko.md",
+        "scripts/build-janghang-west-pagoda.py",
+        "scripts/inspect-janghang-west-context.mjs",
+        "scripts/prepare-janghang-west-place.py",
+        "tests/janghang-west-pagoda.test.mjs"
+      ]
+    },
+    {
+      "path": "data/jeonchon-forest-probes.json",
+      "gitBlob": "6e1fbb9f19026a32ea0fa6b93c154c3a8547cbee",
+      "bytes": 23483,
+      "sha256": "4efdd6f0f8cc1cade1a8b76a1582a41e144ccea584d988eb884255fcd8dd1925",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/jeonchon-pine-grove.test.mjs"
+      ]
+    },
+    {
+      "path": "data/jeonchon-outer-rock.odbl.json",
+      "gitBlob": "99ce8a85cca7c56e9d80ffd8ffe958823256a04f",
+      "bytes": 18986,
+      "sha256": "626c063a2bdbc39fd55acdd1b2d4a12eb9103865a05f93ba19d3c49ce1f1aff1",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/JEONCHON-OUTER-ROCK.ko.md",
+        "tests/jeonchon-outer-rock.test.mjs"
+      ]
+    },
+    {
+      "path": "data/jeonchon-pine-grove-placement.json",
+      "gitBlob": "891bdb7ec09c5dc338f03d712058fff6d8dac741",
+      "bytes": 12104,
+      "sha256": "a14649cba516477409bf6ede644c3e85c02edb64ac104631b807ccafdabe51c7",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-jeonchon-pine-grove.py",
+        "tests/jeonchon-pine-grove.test.mjs"
+      ]
+    },
+    {
+      "path": "data/jeonchon-pine-stand.json",
+      "gitBlob": "b16b97dd6f09c44a7655870446613a6f69d7eba9",
+      "bytes": 5982,
+      "sha256": "63a433c0bf58b6c0cd7e6c68efc0af19c1de76496f253795a85d1efdc095fcb9",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/sample-jeonchon-pine-ground.mjs"
+      ]
+    },
+    {
+      "path": "data/kim-yusin-tomb-exterior-metrics.json",
+      "gitBlob": "38b93b69d19d0d61e0fddeebe59ac6bd940f6b03",
+      "bytes": 1993,
+      "sha256": "a885ca614e6545350bd7f8e8014b4694b21646cbb4e2e0430b35d6880e0b3cad",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/KIM-YUSIN-TOMB-EXTERIOR.ko.md",
+        "scripts/assemble-world.blender.py",
+        "src/continuous-world.ts"
+      ]
+    },
+    {
+      "path": "data/kim-yusin-tomb-exterior.json",
+      "gitBlob": "94b04ae7689bdad024a244b3c15591bc540c45fe",
+      "bytes": 358,
+      "sha256": "9da6200f215e6fdb7ac666309176b008ba56fbf9ea791883a1a2730615c7f131",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "heritage-public-reference",
+        "project-transform"
+      ],
+      "note": "봉분 공개 참고 치수와 시각화 기단·난간을 분리.",
+      "evidence": [
+        "docs/KIM-YUSIN-TOMB-EXTERIOR.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/lifelong-plan.json",
+      "gitBlob": "4e5558beada705a886b2cfa8f5f393aff9d919ed",
+      "bytes": 208,
+      "sha256": "d418fa5db1294f0f99834dc23798825a5eb0e3d4b94b3627dee28a3702d2a741",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/sample-lifelong-context.mjs"
+      ]
+    },
+    {
+      "path": "data/lifelong-proxy-source.json",
+      "gitBlob": "3cfb99ac90b10e2edb2d5247cf51276279624e65",
+      "bytes": 597,
+      "sha256": "2ebd2e3bf0641239bed1203e494c42c2ab29e409af94e4ebeaa6f06849428df2",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/derive-lifelong-current-proxy.mjs"
+      ]
+    },
+    {
+      "path": "data/misil-cafe-frontage-metrics.json",
+      "gitBlob": "2b60e53062ed4156b793fc876010270af908263e",
+      "bytes": 1199,
+      "sha256": "ea73f2e08570c2f1d10c344bf0308521c023f88fdcdbb7f0fccd278f34683453",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/MISIL-CAFE-FRONTAGE.ko.md"
+      ]
+    },
+    {
+      "path": "data/misil-cafe-frontage.json",
+      "gitBlob": "0837447e112a4aa862545fa95aa074612c436b86",
+      "bytes": 361,
+      "sha256": "b299c1f394f76053d1c6d02eaa15e8784a31a4a548d729c416f26e4d6c281faf",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "project-transform"
+      ],
+      "note": "지도 지점·건물과 외부 간판 기준. 확인하지 못한 내부는 제외.",
+      "evidence": [
+        "docs/MISIL-CAFE-FRONTAGE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/munhwa-stationery-frontage-metrics.json",
+      "gitBlob": "3be6d4fa6afa936033c3c1b8c0b67e33efd9957b",
+      "bytes": 1794,
+      "sha256": "af1cb29533d162bc2247f0a1b1cd4b81d2ada1d377a4971223d697796635e23c",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/MUNHWA-STATIONERY-FRONTAGE.ko.md"
+      ]
+    },
+    {
+      "path": "data/munhwa-stationery-frontage.json",
+      "gitBlob": "a9100966104e311fcf4e4cde1aad191417008301",
+      "bytes": 1717,
+      "sha256": "6f9a9e321f8975d1f6a6c3e7685fad7ff384183d40a91b591c967900f35fedf4",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "city-public-reference",
+        "project-transform"
+      ],
+      "note": "도시 외곽과 공공 출처·현장 외관을 교차 확인한 작업 배치.",
+      "evidence": [
+        "docs/MUNHWA-STATIONERY-FRONTAGE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/munmu-daewangam-layout.json",
+      "gitBlob": "793557842aaec5603ad88598371de0020efba487",
+      "bytes": 1503,
+      "sha256": "0ba1061bceb91cd082102baefbb6edb5041a0eeb382377d7f26a5db0513a6617",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/MUNMU-DAEWANGAM.ko.md",
+        "tests/munmu-daewangam.test.mjs"
+      ]
+    },
+    {
+      "path": "data/muyeol-royal-tomb-exterior-metrics.json",
+      "gitBlob": "bc02b85017711ddc9d04d1039c23b7749a4069f7",
+      "bytes": 1727,
+      "sha256": "7e06cca21e1095153c7713b86bedcd2140fad484d4c99faf98ea447fa72ac5a8",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/muyeol-royal-tomb-exterior.json",
+      "gitBlob": "c18ab30e4e66a88570155adfc7a53126a30983ef",
+      "bytes": 777,
+      "sha256": "c81e48986ad79cd51f11a4b56dab5ef5bcdabd374c8e82c8005ab8ad4195e2e1",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "heritage-public-reference",
+        "project-transform"
+      ],
+      "note": "공개 봉분 치수와 화면용 형상 치수가 다른 필드로 기록됨.",
+      "evidence": [
+        "docs/MUYEOL-ROYAL-TOMB-EXTERIOR.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/najeong-camp-info-placement.json",
+      "gitBlob": "ceed4d1e5eb81f883e20e7efede59009f75808b0",
+      "bytes": 6739,
+      "sha256": "c23411d146c6d67cf7b7845ac638d01ea6a69ed75116861f26dfd873a14c80ac",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/NAJEONG-CAMP-INFO.ko.md",
+        "scripts/build-najeong-camp-info.py",
+        "scripts/unpack-world-glbs.mjs",
+        "scripts/verify-najeong-kiosk-registration.mjs",
+        "tests/verify-najeong-info-forest.mjs",
+        "tests/verify-najeong-info.mjs"
+      ]
+    },
+    {
+      "path": "data/najeong-camp-info-preview-places.json",
+      "gitBlob": "d3001b566e568e4f0e4db3c0c8bb4e58fb13d2fd",
+      "bytes": 1465,
+      "sha256": "0aea10ccae4a8b52824f06f8d7881452fdcc8b73859a7a33555d2bca44dcbddc",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/verify-najeong-info.mjs"
+      ]
+    },
+    {
+      "path": "data/najeong-camp-kiosk-road-control.json",
+      "gitBlob": "5b28734f3f5a5a3e8af3ae935774380d90735850",
+      "bytes": 580,
+      "sha256": "6abd1f84c72e2ffbb92f3503bcf409aafb18ac14dd31d7718e80fdd589af1430",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/NAJEONG-CAMP-INFO.ko.md",
+        "scripts/verify-najeong-kiosk-registration.mjs"
+      ]
+    },
+    {
+      "path": "data/najeong-camp-public-osm-context.json",
+      "gitBlob": "5ccb0d800f0ec5969d61bd64414a2da46daa2d45",
+      "bytes": 2446,
+      "sha256": "9f6ccebbdef52ca00ed1056bb03539300cd5d1445c3b6aa4bab4d7382285713f",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/verify-najeong-info.mjs"
+      ]
+    },
+    {
+      "path": "data/najeong-camp-publication.json",
+      "gitBlob": "0fb5a9f1bd9f7a013aeec64a80f39ff28e0ef61b",
+      "bytes": 461,
+      "sha256": "22ad73c08e84b5810d0e97c719da800b87176438a2b6dd0964155da618a78616",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/verify-najeong-info.mjs"
+      ]
+    },
+    {
+      "path": "data/najeong-campgrounds-metrics.json",
+      "gitBlob": "f60a48792bd07c2a0abac0d95f2bba8eed53a613",
+      "bytes": 644,
+      "sha256": "d51b17c60ac43f6c3eea8af55c52203cfb2b4ad070bc111bad049baff9e01aa4",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/NAJEONG-CAMPGROUNDS.ko.md",
+        "scripts/build-najeong-campgrounds.py",
+        "tests/najeong-campgrounds.test.mjs"
+      ]
+    },
+    {
+      "path": "data/najeong-sand-fringe-layout.json",
+      "gitBlob": "fa5339d10ac9d27a38833f9380d339045918e280",
+      "bytes": 66601,
+      "sha256": "bf08c63eebe7dc7ecf7a9f0c951f6d1a997b224257df615c2affe5350e9dea06",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/NAJEONG-SAND-FRINGE.ko.md",
+        "scripts/sample-najeong-sand-fringe.mjs"
+      ]
+    },
+    {
+      "path": "data/najeong-sand-fringe-placement.json",
+      "gitBlob": "ff4a0b064afd27508bd90128ed8585aa237eec45",
+      "bytes": 74747,
+      "sha256": "c258f49cac2914d18077619f47ff5fcee699f951fd75a44158a55ba0f54ae88c",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-najeong-sand-fringe.py",
+        "tests/najeong-sand-fringe.test.mjs"
+      ]
+    },
+    {
+      "path": "data/nawon-five-story-pagoda-metrics.json",
+      "gitBlob": "e176322caee3389913a0a1f4ae940b1099479916",
+      "bytes": 1143,
+      "sha256": "d40bb8a712914d6b561593f79a1686e6ce55545e6da16c39b724989b63f254bb",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/assemble-world.blender.py"
+      ]
+    },
+    {
+      "path": "data/nawon-five-story-pagoda.json",
+      "gitBlob": "873ced290d75075f6929d5fa5ea02dc896136507",
+      "bytes": 1280,
+      "sha256": "4a89dc3b129fed1603bdbdf95c924cf1020a7325f4e3abf2ab86db1047a7f594",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "heritage-public-reference",
+        "orthophoto-reference",
+        "project-transform"
+      ],
+      "note": "지도 점과 국가유산 설명, 참고 높이 차이를 유지한 외관 근사.",
+      "evidence": [
+        "docs/NAWON-FIVE-STORY-PAGODA.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/night-verified-city-layers.txt",
+      "gitBlob": "d916970187fc0848d8aac2781f688603530707fd",
+      "bytes": 924,
+      "sha256": "3b97f10215b2c860ddac1994a7cb3b68abdd1a765effabd1231471251e25b8cf",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/NIGHT-BLENDER-MASTER.ko.md",
+        "scripts/rebuild-verified-blender.mjs"
+      ]
+    },
+    {
+      "path": "data/nogok-rail-bridge-metrics.json",
+      "gitBlob": "ae28e3db7a9b5ae74e42c1055911b844710f952e",
+      "bytes": 4600,
+      "sha256": "9b8150b14ae810e15e030712f4f6ef3c30a59a098ec40f3508bc1c4dfc070e77",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/NOGOK-RAIL-BRIDGE.ko.md",
+        "scripts/build-nogok-rail-bridge.py",
+        "tests/nogok-rail-bridge.test.mjs"
+      ]
+    },
+    {
+      "path": "data/nogok-rail-bridge.odbl.json",
+      "gitBlob": "cbcdfefa540454c386dbe868c7fddee1b5dab4d7",
+      "bytes": 5884,
+      "sha256": "728134dd19b3d027fb32e4c0927e07a6b83521dee00bd7cf7f23afab321e9c42",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/NOGOK-RAIL-BRIDGE.ko.md"
+      ]
+    },
+    {
+      "path": "data/oedong-market-placement.json",
+      "gitBlob": "d4e8c7a0243a0d82cd7bb3b51c4daa96c2bd3f20",
+      "bytes": 12638,
+      "sha256": "f532dedac5f934f197ad8a286ae51ffa333cc0e0358b354226adc1228db7afc3",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-oedong-market.py",
+        "tests/verify-oedong-forest.mjs",
+        "tests/verify-oedong.mjs"
+      ]
+    },
+    {
+      "path": "data/oedong-public-osm-context.json",
+      "gitBlob": "27938e0f56ecc9654a01e3b3194c3b3e36174a96",
+      "bytes": 725,
+      "sha256": "7257294cb9ebae29eb735b421cc1fa03e6fbf8f061dc8260f1c1385da3c4184f",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/verify-oedong.mjs"
+      ]
+    },
+    {
+      "path": "data/oedong-seongu-envelope-fit.json",
+      "gitBlob": "fd2a60209cc3b22e84937f7a5b8e8af29ac792fc",
+      "bytes": 2730,
+      "sha256": "6d3a8d0f6fb50c0f327987ffb8520ec4886f51dd5ea7a764ca14a059653b8a75",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-oedong-envelope.py",
+        "tests/oedong-seongu-envelope.test.mjs"
+      ]
+    },
+    {
+      "path": "data/oedong-seongu-envelope.odbl.json",
+      "gitBlob": "57d29a5622f7172faeaae210f8c5d00bf712c016",
+      "bytes": 3361,
+      "sha256": "3cf71f02f9b8ec8bcd91d2f4864b5a506a8b8d9f9f4cbfb0f66e28d2ee1a8a78",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/OEDONG-SEONGU-ENVELOPE.ko.md",
+        "tests/oedong-seongu-envelope.test.mjs"
+      ]
+    },
+    {
+      "path": "data/old-gyeongju-station-exterior-metrics.json",
+      "gitBlob": "8ff848b8cc80dedddf080767103fffd942a0ecad",
+      "bytes": 235,
+      "sha256": "dc40e54aeff921e559480d8f3befe5b087b0ca0aca525dd3ea412976b4a476af",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/old-gyeongju-station-exterior.json",
+      "gitBlob": "ac93c598a9f1253b12c61984eb32a8029f64e648",
+      "bytes": 2342,
+      "sha256": "0cd2ecc352dcc632ce1476ad7529f2b38192656f560ba91b9785c203e5d611bf",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/OLD-GYEONGJU-STATION-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/oreung-exterior.odbl.json",
+      "gitBlob": "e67f67952ab6275f9f472c1f26392878f423ccea",
+      "bytes": 8766,
+      "sha256": "d6bcb8326f9721f5f3168c6be56fed03c212e7e2d27df5e8ebf39be9af71e9e9",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/OREUNG-EXTERIOR.ko.md",
+        "tests/oreung-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/oryu-pine-stand.json",
+      "gitBlob": "e1206ec2e7c4612db68e5b7d4279eeaf5d4de289",
+      "bytes": 3113,
+      "sha256": "224e4721e6c19d9bd7dc81b20059a197d1c61d2e5add115ad3a86c3d332280ed",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/ORYU-PINE-STRIPS.ko.md",
+        "scripts/sample-oryu-pine-ground.mjs"
+      ]
+    },
+    {
+      "path": "data/oryu-pine-strips-placement.json",
+      "gitBlob": "e2ebf2e18c5f55c201fe23df4bf4787638684895",
+      "bytes": 9416,
+      "sha256": "e18ce57260f98f342af533813f93a465af2bbb6456a7d27597fa6b1062e7c414",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-oryu-pines.py",
+        "tests/oryu-pine-strips.test.mjs"
+      ]
+    },
+    {
+      "path": "data/poseok-lane-markings.json",
+      "gitBlob": "237e20650acdffa6dc153eb5fb6ad9014df3a995",
+      "bytes": 2221,
+      "sha256": "083b89749e3e80656c66a2418225cddd2ed7d8dc7b890e2a18a0905590523f41",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/POSEOK-LANE-MARKINGS.ko.md",
+        "tests/poseok-lane-markings.test.mjs"
+      ]
+    },
+    {
+      "path": "data/premium-dance-building.odbl.json",
+      "gitBlob": "6adf8176691006e00ff42035411423cea88e7a02",
+      "bytes": 3303,
+      "sha256": "f64e1bd61ddccc41a38b25aba4f1d4bed59b6067964f065919bf2ecc911ad065",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "third-party-register-summary",
+        "project-transform"
+      ],
+      "note": "OSM 외곽·공개 사진 및 원본 아닌 대장 재공개 요약. 직접 공식 레코드 확인 아님.",
+      "evidence": [
+        "docs/PREMIUM-DANCE-BUILDING.ko.md"
+      ],
+      "references": [
+        "scripts/build-premium-dance-building.py",
+        "tests/premium-dance-building.test.mjs"
+      ]
+    },
+    {
+      "path": "data/road-detail-metrics.json",
+      "gitBlob": "e55a3085f9fe6c4e1d480c45c4ae6f2212d55ad6",
+      "bytes": 373,
+      "sha256": "1b5e6bceec7d5f89f0f94ef4b7389f086bc57677bef356c21f0f4ab00c9b7e37",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/POSEOK-LANE-MARKINGS.ko.md"
+      ]
+    },
+    {
+      "path": "data/road-detail.osm.odbl.json.gz",
+      "gitBlob": "09c1eb1167d7ea02c0f341d6a3b28b5c3361c19b",
+      "bytes": 2498408,
+      "sha256": "7fcb1db79a439b0108cd0e2529b64b098ae85044ce8b6a2d0c3762aaa01b141b",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm-geofabrik-4503",
+        "project-transform"
+      ],
+      "note": "경주시 영역에 맞춰 좁힌 도로 선형 및 선택 태그.",
+      "evidence": [
+        "docs/ROADS.ko.md"
+      ],
+      "references": [
+        "scripts/birdpark-road-ownership.mjs",
+        "scripts/road-planting-asset.mjs",
+        "tests/birdpark-road-transition.test.mjs",
+        "tests/road-catalogue.test.mjs",
+        "tests/road-planting-mask.test.mjs"
+      ]
+    },
+    {
+      "path": "data/road-mesh-coverage.json",
+      "gitBlob": "dbd2eaa4e528ab77fa038517a68b6584709c4d72",
+      "bytes": 629865,
+      "sha256": "c56628d445063e37b432b6c614bed17aca6bd5ca442e128daca47d62ec009e28",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/birdpark-road-ownership.mjs",
+        "scripts/road-planting-asset.mjs",
+        "tests/birdpark-road-transition.test.mjs"
+      ]
+    },
+    {
+      "path": "data/road-streetscape-metrics.json",
+      "gitBlob": "ba5a5bf929311d4c359ef59113b2a54caada76fd",
+      "bytes": 13844,
+      "sha256": "bfbc0e5a979e76e37bba0f50003c2aed4e94cb26f4b7f75d52d029f35cd1eee0",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/ROAD-STREETSCAPE.ko.md",
+        "tests/road-streetscape.test.mjs"
+      ]
+    },
+    {
+      "path": "data/road-streetscape.osm.odbl.json.gz",
+      "gitBlob": "25f999b9ce0b205f3d8ae4d8902ddf88d70f709e",
+      "bytes": 69987,
+      "sha256": "a889e18b5955dbe9e58ff06a70526a277fbbf95b640ac44d2f7f5f1c3aa13173",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "project-transform"
+      ],
+      "note": "도로 경관 구현용 OSM 가공 경로·지물, 시공 도면 아님.",
+      "evidence": [
+        "docs/ROADS.ko.md"
+      ],
+      "references": [
+        "docs/POSEOK-LANE-MARKINGS.ko.md",
+        "docs/ROAD-STREETSCAPE.ko.md",
+        "tests/poseok-lane-markings.test.mjs",
+        "tests/road-streetscape.test.mjs"
+      ]
+    },
+    {
+      "path": "data/route20-fallback-audit.json",
+      "gitBlob": "a0c8ee18cb012ce59f2974d5c241f48e314f2cdb",
+      "bytes": 1681,
+      "sha256": "4e7ff485b92f05b7960318c80f5de92e9086e35a84908c94667d4c384310fca6",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/ryomi-hanok-front-metrics.json",
+      "gitBlob": "e48df1e00eccb9219b494b870a527765286354b5",
+      "bytes": 1282,
+      "sha256": "c57d2334d2d6c1becc5e9ce1f7a2a32b95c340cfa0be9899ecf9501342b54675",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/RYOMI-HANOK-FRONT.ko.md"
+      ]
+    },
+    {
+      "path": "data/ryomi-hanok-front.json",
+      "gitBlob": "4055565f82facf3ce5fab28c6e01bd7e3350615d",
+      "bytes": 454,
+      "sha256": "e37c2762f0183905622eb51e894ff4d548dabfb6e74706b33bb30cea492d9594",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "city-public-reference",
+        "project-transform"
+      ],
+      "note": "공식 주소 핀과 실제 보이는 외벽, 외형 높이의 작업상 추정.",
+      "evidence": [
+        "docs/RYOMI-HANOK-FRONT.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/samneung-exterior.odbl.json",
+      "gitBlob": "8605514fcb7ac5c285d6c9222b45d351209a6251",
+      "bytes": 22346,
+      "sha256": "0ae62708579124d6b9e203f49ff95d56f4d072dda0715593c55abcfdfad970f6",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SAMNEUNG-EXTERIOR.ko.md",
+        "tests/samneung-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/sannae-context.json",
+      "gitBlob": "505facac1b771dd0b71428ac79bfbf32cd3eac79",
+      "bytes": 138398,
+      "sha256": "151c305edb2d0308c219d10e7e993b7620f38dc48eaa747b9290f1bbaf60e0c1",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SANNAE-OFFICE.ko.md",
+        "scripts/build-sannae-office.py",
+        "tests/sannae-office.test.mjs"
+      ]
+    },
+    {
+      "path": "data/sannae-office.json",
+      "gitBlob": "ea769c367bd299e9735c5159ba28422e1b7f27b7",
+      "bytes": 1269,
+      "sha256": "371169a99e634405b96d70a4a781b32c768e2de26ce4d5509b0ddf0fed5dd8c3",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SANNAE-OFFICE.ko.md",
+        "scripts/build-sannae-office.py",
+        "scripts/inspect-sannae-context.mjs",
+        "scripts/prepare-sannae-place.py",
+        "tests/sannae-office.test.mjs"
+      ]
+    },
+    {
+      "path": "data/seocheon-corridor.odbl.json",
+      "gitBlob": "55fea59493aa17a60e2b2052733513c4d06c59db",
+      "bytes": 6885,
+      "sha256": "fb395f07b2aea0ff794558163bd4b7c9a4ed9a8b88e09247bb23b40760465039",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SEOCHEON-SOUTH-CORRIDOR.ko.md",
+        "tests/seocheon-corridor.test.mjs",
+        "tests/seocheon-left-bank.test.mjs"
+      ]
+    },
+    {
+      "path": "data/seocheon-left-bank.odbl.json",
+      "gitBlob": "d3503dba73e0a0c4617218945a420006c26fcafb",
+      "bytes": 5952,
+      "sha256": "53bb27a14facc77a23a043f222d908f04aa01c50748eb848052a0dcd4c91e841",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SEOCHEON-LEFT-BANK.ko.md",
+        "docs/SEOCHEON-SOUTH-CORRIDOR.ko.md",
+        "tests/seocheon-left-bank.test.mjs"
+      ]
+    },
+    {
+      "path": "data/seokguram-exterior.json",
+      "gitBlob": "e8a20af823f11731ff780f1efb52e74f0929c1c9",
+      "bytes": 1087,
+      "sha256": "67dace0b3ad4552f429b02ff93aa09895bda8504b9e99ad840704d2b97a92ece",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/extract-seokguram-exterior.py",
+        "scripts/seokguram-exterior.blender.py",
+        "tests/browser-seokguram-exterior.mjs",
+        "tests/seokguram-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/seongdong-market-entrance-metrics.json",
+      "gitBlob": "c936b608290533f149ecc1ee837749e27425c2bc",
+      "bytes": 870,
+      "sha256": "d0a4e5a69cbb450dfda4e3040710002732122f63fe0b49676f6b1b3f1b83511f",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SEONGDONG-MARKET-ENTRANCE.ko.md"
+      ]
+    },
+    {
+      "path": "data/seongdong-market-entrance.json",
+      "gitBlob": "7c4174c71897e08239aede6545ef8074357d2ba5",
+      "bytes": 380,
+      "sha256": "1021f4906e89bebb16f5aad25bae3a3088494993892cd20e7b2013f0c008aa44",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "project-transform"
+      ],
+      "note": "출입구 외관 및 옆 주차장 구분. 폭·높이는 추정.",
+      "evidence": [
+        "docs/SEONGDONG-MARKET-ENTRANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/silla-great-bell-placement.json",
+      "gitBlob": "8243c7f5be80a2121da78aed7d5d04edc97b4be2",
+      "bytes": 670,
+      "sha256": "1f1bd2581cd86a6c662e8227b296536fa37bfbc50df6f6bdc6e6518a869b50dd",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/place-silla-bell-in-city.py",
+        "scripts/verify-silla-bell.py",
+        "tests/silla-great-bell.test.mjs"
+      ]
+    },
+    {
+      "path": "data/silla-science-museum-placement.json",
+      "gitBlob": "79b9e3e811382163f1f57a3425af8039e7ae427e",
+      "bytes": 71723,
+      "sha256": "35b56e7668b76612f50a6afe39e7332bf8416023bd47c2db53bed24dcf1c7c3f",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-silla-science-museum.py",
+        "tests/silla-science-museum.test.mjs"
+      ]
+    },
+    {
+      "path": "data/skunkworks-cafe-verification.json",
+      "gitBlob": "a995ab3800df45e40ad41dab632a7b799d22106b",
+      "bytes": 840,
+      "sha256": "e9c724d884741116e2a4444289f7ac292a30e02166f9e4d1f454e78d1427d0a1",
+      "role": "qa-metrics",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "로컬 전후 렌더와 메시, 겹침 회귀를 기록한 검수용 산출물.",
+      "evidence": [
+        "docs/SKUNKWORKS-HANOK-CAFE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/skunkworks-exact-proxy-proof.json",
+      "gitBlob": "538ccd3375af020c65dd58ba69820483e0f4a5ac",
+      "bytes": 4940,
+      "sha256": "35809c14c0fbfecadab551ff2dc67b3b694e2ed7e46d0200e0137676e2b076c8",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/skunkworks-facade-source.json",
+      "gitBlob": "a558d18aacb9512542d320e71c5d77f771691bcb",
+      "bytes": 18175,
+      "sha256": "a2c1f2fec43f2ea747685d42fd2b296113ea9a8b9f20be358f7a77d55c22239b",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SKUNKWORKS-HANOK-CAFE.ko.md",
+        "scripts/derive-skunkworks-current-proxy.mjs"
+      ]
+    },
+    {
+      "path": "data/solgeo-museum-exterior-metrics.json",
+      "gitBlob": "8000b76ec36d7cd02cf7605f669c5c0365a25346",
+      "bytes": 1613,
+      "sha256": "8de0ffccf6a07455e9d0e0668a873e10f40f277072411f03981f307cc131c133",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SOLGEO-MUSEUM-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/solgeo-museum-exterior.json",
+      "gitBlob": "92882f6b7a142a96d0e220210aa49b3586142881",
+      "bytes": 10252,
+      "sha256": "ba256494adb815a9a4dfe4f84e71d80b304731c4a2fb0c7410adbf6877ee90b1",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SOLGEO-MUSEUM-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/songdaemal-lighthouse-exterior-metrics.json",
+      "gitBlob": "db6e3a04662438ac1aed1bd86ae9cf2301c3a1ff",
+      "bytes": 863,
+      "sha256": "7a48232e12c038653b8f4080f7f77d1316547be59416581c980ae3b780aff40a",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/songdaemal-lighthouse-exterior.json",
+      "gitBlob": "aee7292a414399cd393d332975932c3c96d5e145",
+      "bytes": 5523,
+      "sha256": "43abc458ade770b6f8fd78f0b0ec58084d1f7895f789e559fb354096fbc21971",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "orthophoto-reference",
+        "city-public-reference",
+        "project-transform"
+      ],
+      "note": "등대와 암반 기준 추적. 개별 높이·바닥과 등명기 사양은 확인하지 않음.",
+      "evidence": [
+        "docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md",
+        "docs/SONGDAEMAL-INTERTIDAL.ko.md"
+      ],
+      "references": [
+        "docs/SONGDAEMAL-INTERTIDAL.ko.md",
+        "docs/SONGDAEMAL-LIGHTHOUSE-EXTERIOR.ko.md"
+      ]
+    },
+    {
+      "path": "data/songdaemal-rock-shore-metrics.json",
+      "gitBlob": "f2ac45079face16f346fe2d172807a172b646db1",
+      "bytes": 776,
+      "sha256": "a83774d91c1311e37ff825c147b2e77c89603db5bbdc511aecafd7492e0c2d82",
+      "role": "qa-metrics",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "기존 해안 시각화 개선 산출 수치, 관측 조위·수심이 아니다.",
+      "evidence": [
+        "docs/SONGDAEMAL-INTERTIDAL.ko.md"
+      ],
+      "references": [
+        "scripts/build-songdaemal-rock-shore.blender.py"
+      ]
+    },
+    {
+      "path": "data/songhwa-library-placement.json",
+      "gitBlob": "667ca3178d76e4b0d450028cf6fdd8d43ff94b87",
+      "bytes": 48406,
+      "sha256": "f9693cc92adbf7e34d827bbb3595c507cce8dc7316894ec5b653de71d2ce09ba",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-songhwa.py",
+        "tests/verify-songhwa-forest.mjs",
+        "tests/verify-songhwa.mjs"
+      ]
+    },
+    {
+      "path": "data/sorabol-cultural-hall-exterior-metrics.json",
+      "gitBlob": "0001ccc18e79fb43882b5b3b85ad095e1054d564",
+      "bytes": 1022,
+      "sha256": "a724d2bf6d9f0e40598f02926443ff93b3e0ce2571b013f72b06d610479dbf72",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/sorabol-cultural-hall-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/sorabol-cultural-hall-exterior.json",
+      "gitBlob": "22d9da0306521e4a997d361a519b882b593ab52e",
+      "bytes": 876,
+      "sha256": "0e652b23cd6d55e52ee72ec9576390d28794550ea169993c999b7c8e942549f0",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "project-transform"
+      ],
+      "note": "공개 위치점·건물 외곽과 시각화 벽 길이. 실제 등록 치수 아님.",
+      "evidence": [
+        "docs/SORABOL-CULTURAL-HALL-EXTERIOR.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/sorabol-proxy-source.json",
+      "gitBlob": "bff52db5e5af205b37327d8a1f5392a7e43baa21",
+      "bytes": 28222,
+      "sha256": "2981d633a07b933e40aedf6efa8a56499eaa4d4e4c8fde500c92ca62b4e9f30f",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/SORABOL-CULTURAL-HALL-EXTERIOR.ko.md",
+        "scripts/derive-sorabol-current-proxy.mjs"
+      ]
+    },
+    {
+      "path": "data/sports-center-forest-footprint.json",
+      "gitBlob": "f4262c3c7a3eff42d74a1db2e61a3bf0b1324937",
+      "bytes": 399,
+      "sha256": "c33d8ad35e2953df912bd524e84c4c23d82264d6e5f92f53fcf1910c56367630",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/sports-center-forest.test.mjs"
+      ]
+    },
+    {
+      "path": "data/sports-plan.json",
+      "gitBlob": "d81a4ca3375ddd271e874b4de64cfa2a59c437ca",
+      "bytes": 306,
+      "sha256": "c556bf7b8f777fcce3fc9aa7b24bbdddaae8a8f10e651d88e843dace91a08242",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/sample-sports-context.mjs"
+      ]
+    },
+    {
+      "path": "data/tagged-road-features.fit.json",
+      "gitBlob": "453ea8dd516fe0a001110cafed6c1d8587af4a98",
+      "bytes": 171870,
+      "sha256": "f61b1154b05e410b4d2f703c2b3b1c32e426a577c7e1d7bcc3bf70c965b9c19c",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/tagged-road-features.test.mjs"
+      ]
+    },
+    {
+      "path": "data/tagged-road-features.osm.odbl.json",
+      "gitBlob": "be822a4b7c46bafdf2fce580d860682cbfdc63ec",
+      "bytes": 24140,
+      "sha256": "0f9d6aa1e9a867b95deae28f145c42484fd11038bb1be187211aea6b64d81c7d",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/tagged-road-features.test.mjs"
+      ]
+    },
+    {
+      "path": "data/terminal-crossing-paint.odbl.json",
+      "gitBlob": "aa84b629f35e3f80d5c45c30ecbcba8a4adeab5f",
+      "bytes": 9518,
+      "sha256": "c4bd3e59d3cb4f6e28ce0d033e53112f05f3080c47402ecf32731439da0bf444",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/TERMINAL-GANGBYEON-CROSSING.ko.md",
+        "tests/terminal-crossing-paint.test.mjs"
+      ]
+    },
+    {
+      "path": "data/toham-woody-slope.odbl.json",
+      "gitBlob": "afce4c7065f89884bbb172240d70e2de2aadcbf0",
+      "bytes": 12499,
+      "sha256": "822b234fa8fcaa214847eef753f0e582970de4d0f65915b6d8ff0229e7bf8546",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/TOHAM-WOODY-SLOPE.ko.md",
+        "tests/toham-woody-slope.test.mjs"
+      ]
+    },
+    {
+      "path": "data/tongiljeon-exterior-metrics.json",
+      "gitBlob": "914f143d1ed2e96fb43d51b324dec2fed3d7f370",
+      "bytes": 1167,
+      "sha256": "e8f397d606d5c0d57743888d2461a054ce9e6dc168dc104525702b2b31b6b8c8",
+      "role": "qa-metrics",
+      "sourceStatus": "project-output",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "저장소 검수·수치 또는 결과 인덱스. 독립적인 원본이나 정확성 보증 아님.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/assemble-world.blender.py"
+      ]
+    },
+    {
+      "path": "data/tongiljeon-exterior.json",
+      "gitBlob": "7e687b31b9c3e9bef59255e9d8b581d8c334457d",
+      "bytes": 675,
+      "sha256": "1b30e2cdc00ff9804ed5f4b3d96ee8f271e650df6d169226f6e590b7e28b206e",
+      "role": "documented-working-data",
+      "sourceStatus": "documented-family",
+      "sourceKeys": [
+        "osm",
+        "city-public-reference",
+        "orthophoto-reference",
+        "project-transform"
+      ],
+      "note": "공개 지도와 항공영상에서 비교한 전각 외곽과 각도.",
+      "evidence": [
+        "docs/TONGILJEON-EXTERIOR.ko.md"
+      ],
+      "references": []
+    },
+    {
+      "path": "data/wise-centennial-placement.json",
+      "gitBlob": "a70c3d7d5f4fddc36e9e1082836d8f63214b6a0c",
+      "bytes": 45590,
+      "sha256": "46b0cf1ce0c3be15f70e61c52d6a47eeac8cbfa19f5dbf1914a879175e02904f",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-wise-centennial.py",
+        "tests/wise-centennial.test.mjs"
+      ]
+    },
+    {
+      "path": "data/wise-plan.json",
+      "gitBlob": "8119854210d0949787c5bb9acc62fc30c64487dc",
+      "bytes": 776,
+      "sha256": "a039cfbfd611a71669d3c1cbe46522631f6fe08d9b683dd08ebd76a5289cf071",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/sample-wise-context.mjs"
+      ]
+    },
+    {
+      "path": "data/wolseong-seokbinggo-placement.json",
+      "gitBlob": "54307ecea897d7599dcb8ee44085de463e92afdf",
+      "bytes": 1247,
+      "sha256": "1683f1888e7db2189e6fb783ebeeb20f1565d42722238083b0bb8f50b1feb276",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/WOLSEONG-SEOKBINGGO.ko.md",
+        "scripts/build-wolseong-seokbinggo.py",
+        "tests/wolseong-seokbinggo.test.mjs"
+      ]
+    },
+    {
+      "path": "data/wonseong-context.json",
+      "gitBlob": "fe057b0919149508e01f14c3ec90360459ea4774",
+      "bytes": 142914,
+      "sha256": "9b58e24e011b8b4cc864ead564b4f0c3ef628f5549a76f51025fe1fba763991f",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/WONSEONG-TOMB.ko.md",
+        "scripts/build-wonseong-tomb.py",
+        "tests/wonseong-tomb.test.mjs"
+      ]
+    },
+    {
+      "path": "data/wonseong-forest-footprint.json",
+      "gitBlob": "2bb2c0387aea726a79d983dcc2f81a621bdd4737",
+      "bytes": 4270,
+      "sha256": "e46d843ea05bd06ddcfa678a98a6a70887b4b0a89ae6e1fdd9d492c3c64ad3bb",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/wonseong-forest.test.mjs"
+      ]
+    },
+    {
+      "path": "data/wonseong-tomb.json",
+      "gitBlob": "b97b2b18b411439c54d523b4fda33216a837cc18",
+      "bytes": 5179,
+      "sha256": "27008ff5b1582f42cb82fb7d801b88b1887dff08726787abdb8ddb7a14f33c5b",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/WONSEONG-TOMB.ko.md",
+        "scripts/build-wonseong-tomb.py",
+        "scripts/inspect-wonseong-context.mjs",
+        "scripts/prepare-wonseong-place.py",
+        "tests/flight-authored-coast-and-mound.test.mjs",
+        "tests/wonseong-forest.test.mjs"
+      ]
+    },
+    {
+      "path": "data/wooyang-museum-exterior.odbl.json",
+      "gitBlob": "6f9136b4c1f472be5380dd3afcc8a233230ac3b2",
+      "bytes": 9747,
+      "sha256": "2df745d0e11242529e05eea32a6db81b01dc92b05c73e8ccb7a72503535d6e53",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-wooyang-museum-exterior.py",
+        "scripts/extract-wooyang-museum-ground.mjs",
+        "scripts/render-wooyang-museum-exterior.py"
+      ]
+    },
+    {
+      "path": "data/wooyang-museum-ground.json",
+      "gitBlob": "10852e2920578f30836519529acb04df2a230798",
+      "bytes": 2100,
+      "sha256": "b5fb8499f030a4017ef5279939e89c3d43a588b378456aff371b85b5e000a221",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/WOOYANG-MUSEUM-EXTERIOR.ko.md",
+        "scripts/build-wooyang-museum-exterior.py",
+        "scripts/extract-wooyang-museum-ground.mjs",
+        "scripts/render-wooyang-museum-exterior.py",
+        "tests/wooyang-museum-exterior.test.mjs"
+      ]
+    },
+    {
+      "path": "data/yangdong-gwangajeong.odbl.json",
+      "gitBlob": "fa3f834c337958a80e45e1d0b2abee294bd62280",
+      "bytes": 6285,
+      "sha256": "9660eb06b756b31668fb1fb5c232b86be5cc4fd071b91c71758b78c7938887de",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/YANGDONG-GWANGAJEONG.ko.md",
+        "tests/yangdong-gwangajeong.test.mjs"
+      ]
+    },
+    {
+      "path": "data/yangnam-columnar-fan-axes.json.gz",
+      "gitBlob": "c4f439983bd6df63f5ea10ddb2906a6e56760180",
+      "bytes": 29110,
+      "sha256": "4f6951c250d003f6aed60b5b6acb11e8a8ed6c88346b269b32df954889d8c569",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/YANGNAM-COLUMNAR-FAN.ko.md"
+      ]
+    },
+    {
+      "path": "data/yangnam-columnar-fan-placement.json",
+      "gitBlob": "af2433ba4ce1de6fa3b8d3d5ca827dbc0dadb728",
+      "bytes": 1423,
+      "sha256": "aecfdea2dc1f914e80c76a628d9b1a7064e45859e7da60292af4851e6d8bd988",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/YANGNAM-COLUMNAR-FAN.ko.md",
+        "scripts/build-yangnam-fan.py",
+        "scripts/verify-yangnam.py",
+        "tests/yangnam-columnar-fan.test.mjs"
+      ]
+    },
+    {
+      "path": "data/yangnam-hall-public-osm-context.json",
+      "gitBlob": "7d4a0c1fe6cdd798097e429aadd989424154d5f9",
+      "bytes": 5308,
+      "sha256": "a73d1e13cc7a4e0c897a08bb3cf1bc6b2e82f5e3a89881e2c2fa4f534eeedae4",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "tests/verify-yangnam-hall.mjs"
+      ]
+    },
+    {
+      "path": "data/yangnam-outcrop.odbl.json",
+      "gitBlob": "0a821f1c032e9896fcea626716147d5c03177842",
+      "bytes": 5145,
+      "sha256": "1e49bf35de5443bf94af591654391f1acf309b698b0bdb09a4af710bcd2c2086",
+      "role": "osm-attributed-extract",
+      "sourceStatus": "filename-attribution-hint",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "파일명 ODbL 표기. OSM 사용 범위, 추가 사진의 권리와 시점은 연결된 항목 문서로 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/YANGNAM-COLUMNAR-FAN.ko.md"
+      ]
+    },
+    {
+      "path": "data/yangnam-reference-dsm.json",
+      "gitBlob": "831e70c66831c9bbe9208751d8b344fbe2ad09d8",
+      "bytes": 3040,
+      "sha256": "7efd1728df63dcee44d1d0544a6258c169d5f2b94143537a02e9488d40f4bea9",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/YANGNAM-COLUMNAR-FAN.ko.md"
+      ]
+    },
+    {
+      "path": "data/yangnam-residents-hall-placement.json",
+      "gitBlob": "8bec9a3ff7e67a90b71cd7f5c9aad7231b0ffa49",
+      "bytes": 21982,
+      "sha256": "f0477fdeffa96b517d80688ed1044a9c8ab8325ed18c540f2e2ecb82df38476d",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "scripts/build-yangnam-hall.py",
+        "tests/verify-yangnam-hall-forest.mjs",
+        "tests/verify-yangnam-hall.mjs"
+      ]
+    },
+    {
+      "path": "data/yongjang-context.json",
+      "gitBlob": "309f8d41c3cb793bcd426b626e3655949db657bf",
+      "bytes": 148635,
+      "sha256": "5f60912aa72245a63f02c0c0785619d13cd6ad4ec6b96954aeac0c452b424687",
+      "role": "authoring-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [
+        "project-transform"
+      ],
+      "note": "편집용 배치·외곽·기준점·대체 조건. 파일명만으로 원천 데이터와 권리를 단정하지 않음.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/YONGJANG-PAGODA.ko.md",
+        "scripts/build-yongjang-pagoda.py",
+        "tests/yongjang-pagoda.test.mjs"
+      ]
+    },
+    {
+      "path": "data/yongjang-pagoda.json",
+      "gitBlob": "26467a9b796b1e701f1e004b3bbfe9bc1b10f992",
+      "bytes": 1178,
+      "sha256": "45b095d8e2525f6db0bab41a48cc88f14265b4cf9d4ff59fc286b36ac3797f85",
+      "role": "working-data",
+      "sourceStatus": "file-references-collected",
+      "sourceKeys": [],
+      "note": "물리 파일 검증과 출처 검증은 별개. 개별 개발기와 생성 스크립트로 출처를 추가 확인.",
+      "evidence": [
+        "docs/DATA-PROVENANCE.ko.md"
+      ],
+      "references": [
+        "docs/YONGJANG-PAGODA.ko.md",
+        "scripts/build-yongjang-pagoda.py",
+        "scripts/inspect-yongjang-context.mjs",
+        "scripts/prepare-yongjang-place.py",
+        "tests/yongjang-pagoda.test.mjs"
+      ]
+    }
+  ]
+}

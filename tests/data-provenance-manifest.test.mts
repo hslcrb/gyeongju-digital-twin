@@ -1,0 +1,50 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync,spawnSync} from 'node:child_process';
+import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const generator=fileURLToPath(new URL('../scripts/build-data-provenance.mts',import.meta.url));
+type FileProvenance={path:string;bytes:number;gitBlob:string;sha256:string;sourceKeys:string[];note:string};
+type Inventory={commit:string;fileCount:number;totalBytes:number;filesWithExplicitFileReferences:number;files:FileProvenance[]};
+const manifest:Inventory=JSON.parse(readFileSync(new URL('../docs/gyeongju-data-provenance-7184082.json',import.meta.url),'utf8'));
+test('pinned inventory has every unique file, stable count and per-file SHA/content category',()=>{
+ assert.equal(manifest.commit,'71840825d32bc6441cb9d66c2fe86e755f869ff3');
+ assert.equal(manifest.fileCount,253);
+ assert.equal(manifest.files.length,253);
+ assert.equal(manifest.filesWithExplicitFileReferences,220);
+ const names=manifest.files.map(f=>f.path);
+ assert.deepEqual(names,[...new Set(names)].sort());
+ assert.equal(manifest.totalBytes,manifest.files.reduce((n,f)=>n+f.bytes,0));
+ assert.ok(manifest.files.every(f=>/^data\//.test(f.path)&&/^[a-f0-9]{40}$/.test(f.gitBlob)&&/^[a-f0-9]{64}$/.test(f.sha256)));
+ assert.ok(!manifest.files.some(f=>f.path.endsWith('.wire')));
+ const buildings=manifest.files.find(f=>f.path==='data/gyeongju-building-coverage-audit.odbl.json.gz');
+ assert.ok(buildings);
+ assert.deepEqual(buildings.sourceKeys,['osm-geofabrik-4503','city-apartment-workbook','project-transform']);
+ assert.match(buildings.note,/공식 건물 외곽은 미포함/);
+});
+test('pinned Git tree and detached TSV generate byte-identical output; dirty bytes are rejected',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'gj-data-provenance-'));
+ try{
+  const git=(...args:string[])=>execFileSync('git',args,{cwd:dir,stdio:['ignore','pipe','pipe'],encoding:'utf8'}).trim();
+  git('init','--quiet');mkdirSync(join(dir,'data'));
+  const path=join(dir,'data','alpha.json');const body='{"base":true}\n';
+  writeFileSync(path,body);git('add','data/alpha.json');
+  git('-c','user.name=Provenance test','-c','user.email=tests@example.invalid','commit','--quiet','-m','fixture');
+  const ref=git('rev-parse','HEAD'),blob=git('rev-parse','HEAD:data/alpha.json');
+  const listing=join(dir,'tree.tsv');writeFileSync(listing,'data/alpha.json\t'+blob+'\t'+Buffer.byteLength(body)+'\n');
+  writeFileSync(join(dir,'data','extra.wire'),'not tracked');
+  const run=(...args:string[])=>spawnSync(process.execPath,[generator,'--repo',dir,'--ref',ref,...args],{encoding:'utf8'});
+  const pinned=run();assert.equal(pinned.status,0,pinned.stderr);
+  const detached=run('--tree-tsv',listing,'--files',dir);assert.equal(detached.status,0,detached.stderr);
+  assert.equal(detached.stdout,pinned.stdout);
+  const o:Inventory=JSON.parse(pinned.stdout);
+  assert.equal(o.fileCount,1);
+  assert.equal(o.files[0].sha256,createHash('sha256').update(body).digest('hex'));
+  writeFileSync(path,'{"base":false}\n');
+  assert.match(run('--tree-tsv',listing,'--files',dir).stderr,/mismatch/);
+  assert.equal(run().stdout,pinned.stdout);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
