@@ -50,6 +50,11 @@ try {
    assert.equal(sample.mode,'edge',JSON.stringify(sample));
    assert.equal(sample.requestedDevicePixelRatio,dpr);
    assert.equal(sample.extraCalls,1);
+   assert.ok(sample.chromaQuality.changed.changed>40,'isoluminant red/green diagonal is not skipped');
+   assert.ok(sample.chromaQuality.edge.mae<sample.chromaQuality.native.mae*.90,'chromatic edge improves against the oversampled reference');
+   assert.equal(sample.largeMode,'native-budget');
+   assert.ok(sample.largePixels>1850000);
+   assert.equal(sample.resizedMode,'edge');
    assert.ok(sample.nativeMSAASamples>0);
    assert.ok(sample.quality.edge.mae<sample.quality.native.mae*.98, 'the deterministic angled-edge scene improves against its oversampled reference');
    assert.equal(sample.unchanged.detail.changed,0,'axis-aligned fine detail protected');
