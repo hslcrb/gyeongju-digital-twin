@@ -1,0 +1,25 @@
+[
+  {
+    "id": "daldongnae-exterior",
+    "name": "추억의 달동네",
+    "group": "보문·토함산",
+    "lat": 35.80362197258351,
+    "lon": 129.31226004921962,
+    "xy": [
+      9138.845185160211,
+      -3153.706942849809
+    ],
+    "zoom": 30,
+    "elevation": 176.28515686035155,
+    "source": "https://www.gyeongju.go.kr/tour/page.do?area_uid=82&cmd=2&code_uid=1015&listType=&mnu_uid=4717&pageNo=2&sortKwd=&srchKwd=",
+    "detail": "경주시 보불로 216-8 · 공개 사진의 마당·깃발 입면과 장수약국 외관 · 세부 배치는 근사",
+    "eyeOffsetMetres": [
+      -6.2,
+      4.35,
+      28.5
+    ],
+    "frameFovDegrees": 55,
+    "minHorizontalFovDegrees": 69,
+    "frameNearMetres": 0.24
+  }
+]
