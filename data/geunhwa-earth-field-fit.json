@@ -1,0 +1,52 @@
+{
+  "earthenInsetAreaM2": 914.1343433999585,
+  "widerVisibleAuditAreaM2": 4198.136237582047,
+  "buildingOverlapM2": 0.0,
+  "fullObservedOverlapM2": 1458.1042884836302,
+  "roadOverlapM2": 0.0,
+  "insetDistanceToRoadM": 46.353501865842844,
+  "insetDistanceToBuildingM": 7.7186454500215405,
+  "surfaceOffsetM": 0.017,
+  "gradeTriangles": 248,
+  "insetTriangles": 297,
+  "minY": 0.08715127417843783,
+  "maxY": 0.09547977339141704,
+  "assetSeal": [
+    {
+      "name": "gyeongju.glb",
+      "sha": "b2e79981c04bf62e4ec4c8206dc733eb985987b83d953fd7ea3ad4bec4c8b880"
+    },
+    {
+      "name": "geunhwa-middle-exterior.glb",
+      "sha": "98ad6512bd706f925306086591b9c3d350e2ec1d7eff5c3202ddcca2c2291c27"
+    },
+    {
+      "name": "geunhwa-continuous-grade.glb",
+      "sha": "cdc25dff07da4a6bc43ecd788dd8f15063f57f662d317264f34565e07dfe856f"
+    },
+    {
+      "name": "road-network-northeast.glb",
+      "sha": "9663e1fa14e3753f79ddcd7f87b9f9ad77d6d199f97d0bf2f627c9e0e8e5830a"
+    },
+    {
+      "name": "education-exteriors.glb",
+      "sha": "67803bdd00d61f4f1e860a017e2e52a069663a820c25768ed80b236f94642c16"
+    },
+    {
+      "name": "city-detail.glb",
+      "sha": "73be9a6e635b24e4f1acc643f2f7c348ba4ee74e0863056dfe1132e6f09f6867"
+    },
+    {
+      "name": "road-detail.glb",
+      "sha": "8fdae5341143d419696f0a46d41aa7ffc053bbaa84e1e074db1bc0f711362416"
+    },
+    {
+      "name": "road-streetscape.glb",
+      "sha": "b6dc1c1effafd5e413a681c0eb2d61416b99d59f5ee3a8bba1d3f55e439392dd"
+    },
+    {
+      "name": "gyeongju-expressways.glb",
+      "sha": "160af6b9eb1894a47432bfa744ffccc2e9d21786cde2cd4cb50a09acc26a643d"
+    }
+  ]
+}
