@@ -9,6 +9,7 @@
 - [야간에 추가하거나 보강한 101곳·구간](docs/NIGHT-LOCATION-INDEX-20261127.ko.md)
 - [상세 개발기](docs/DEVLOG.ko.md) · [GPU 인스턴싱 검증·전후 렌더](docs/GPU-INSTANCING-PAIRED-FOREST.ko.md) · [작업 계획](docs/PLAN.ko.md) · [출처와 재생성](docs/SOURCES.ko.md)
 - [시설 낮·밤 렌더 갤러리: 122개 모델·구간, 244컷](docs/FACILITY-DAY-NIGHT-GALLERY.ko.md) · [건물/공동주택 대조 자료](docs/GYEONGJU-BUILDINGS-COVERAGE.ko.md)
+- [장소 구현 요청·의견 남기기](https://github.com/hslcrb/gyeongju-digital-twin/issues/new/choose) · [참여 및 유지보수 방법](CONTRIBUTING.md)
 
 [![경주 버드파크 외관의 야간 모델 렌더](docs/renders/facility-portraits/gyeongju-birdpark-exterior-city-night.jpg)](docs/FACILITY-DAY-NIGHT-GALLERY.ko.md)
 
