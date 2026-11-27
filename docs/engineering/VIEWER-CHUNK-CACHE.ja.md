@@ -15,7 +15,7 @@
 
 旧レンダラーのファイル名とSHA-256は一致する。キャッシュに残る場合、文言だけを変える更新で、起動JSの推定再転送量は約**49.7%**減る。初回訪問の通信が半減するわけではなく、本番のLCP、FPS、アクセス経路の実測でもない。Three本体が変われば新しいチェックサムと名前になる。
 
-再現はルートで **node scripts/bench-viewer-chunks.mjs**。出力親フォルダーと **--unsplit** を渡すと分割なしの対照群を別に作る。元のHTML・データを変えないメモリー内注入を用いる。
+再現はルートで **node scripts/bench-viewer-chunks.mts**。出力親フォルダーと **--unsplit** を渡すと分割なしの対照群を別に作る。元のHTML・データを変えないメモリー内注入を用いる。
 
 実Chromiumの回帰検査では、同じVite配備の文武大王陵で「動きを減らす」を解除すると同じキャンバスの二枚のPNGが異なり、再び有効にすると動きが止まる。390pxと1280pxで確認した。並列試験で最初のGPUフレームが遅れるため、メディア設定の反映と新フレームの両方を待つよう変更した。形状を省いたりGPUフレーム負荷が改善したと主張したりはしない。
 
@@ -45,8 +45,8 @@
 1280pxの奉吉里再訪問では起動JSが減っても**LCPは5,204 → 5,716 ms**、3Dレイヤー待ちは**9,887.3 → 11,664.5 ms**だった。転送節約を描画高速化と解釈しない。ソフトウェアWebGLの時間にはばらつきがあり、本番GPU・CDN・認証経路は測っていない。[時間・転送・キャッシュを含む48件の生データ](../data/viewer-cache-browser-20261127.tsv)。
 
 ```sh
-node scripts/bench-viewer-chunks.mjs out/bench-unsplit --unsplit
-node scripts/bench-viewer-chunks.mjs out/bench-split
+node scripts/bench-viewer-chunks.mts out/bench-unsplit --unsplit
+node scripts/bench-viewer-chunks.mts out/bench-split
 # Chromium과 Playwright가 설치된 환경. 별도 실행 파일은 CHROMIUM으로 지정.
 node scripts/bench-viewer-browser.ts out/bench-unsplit/viewer-XXX out/bench-split/viewer-YYY assets > out/measurements.json
 ```

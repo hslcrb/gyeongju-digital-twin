@@ -15,7 +15,7 @@ The same source with a one-line place description change was built with the spli
 
 The prior renderer filename and SHA-256 remain identical. If cached, the estimated startup JS retransmission for a copy-only change falls about **49.7%**. This does not halve first-visit traffic or measure production LCP, FPS or access conditions. Changes to Three core produce a new checksum and filename.
 
-Reproduce with **node scripts/bench-viewer-chunks.mjs** from repository root. Give it an output parent folder and **--unsplit** for a separate no-split control. In-memory injection leaves original HTML and data unchanged.
+Reproduce with **node scripts/bench-viewer-chunks.mts** from repository root. Give it an output parent folder and **--unsplit** for a separate no-split control. In-memory injection leaves original HTML and data unchanged.
 
 In real Chromium regression tests, the same Vite deployment at King Munmu's Tomb produced two different canvas PNGs with reduced motion off and stopped moving when it was re-enabled. This passed at 390px and 1280px. The check now waits for media settings to propagate and for a new frame because the first real GPU frame can be slow during concurrent tests. Geometry was not omitted, nor is GPU frame cost claimed to improve.
 
@@ -45,8 +45,8 @@ Each cell is the median of three samples, in ms, **unsplit → Three split**.
 At 1280px, revisiting Bonggil-ri transferred less startup JS yet had **LCP 5,204 → 5,716 ms** and 3D layer wait **9,887.3 → 11,664.5 ms**. Transfer savings are not rendering-speed gains. Software WebGL timing varies; production GPU, CDN and authentication were not measured. [All 48 raw timing, transfer and cache observations](../data/viewer-cache-browser-20261127.tsv).
 
 ```sh
-node scripts/bench-viewer-chunks.mjs out/bench-unsplit --unsplit
-node scripts/bench-viewer-chunks.mjs out/bench-split
+node scripts/bench-viewer-chunks.mts out/bench-unsplit --unsplit
+node scripts/bench-viewer-chunks.mts out/bench-split
 # Chromium과 Playwright가 설치된 환경. 별도 실행 파일은 CHROMIUM으로 지정.
 node scripts/bench-viewer-browser.ts out/bench-unsplit/viewer-XXX out/bench-split/viewer-YYY assets > out/measurements.json
 ```

@@ -13,7 +13,7 @@
 
 앞 빌드의 렌더러 파일 이름과 SHA-256은 동일하다. 캐시에 그 파일이 남아 있다면, 설명만 바뀌는 유형의 변경에서 시작 JS 재전송 추정치가 약 **49.7%** 줄어든다. 첫 방문의 네트워크 비용이 절반이 된다는 뜻이 아니며, 운영의 LCP·FPS 또는 접근 경로의 실측치도 아니다. Three 본체의 내용이 바뀌면 새 체크섬과 이름을 받는다.
 
-재현: 저장소에서 **node scripts/bench-viewer-chunks.mjs**를 실행한다. 같은 명령 뒤에 출력 상위 폴더와 **--unsplit**을 넘기면 분리만 끈 대조군을 따로 만든다. 원래 HTML·자료를 변경하지 않는 메모리 주입을 쓴다.
+재현: 저장소에서 **node scripts/bench-viewer-chunks.mts**를 실행한다. 같은 명령 뒤에 출력 상위 폴더와 **--unsplit**을 넘기면 분리만 끈 대조군을 따로 만든다. 원래 HTML·자료를 변경하지 않는 메모리 주입을 쓴다.
 
 실제 Chromium 회귀 검사: 캐시 분리와 같은 Vite 배치에서 문무대왕릉에 가면 동작 줄이기를 풀었을 때 같은 캔버스의 두 PNG가 달라지고, 줄이기를 다시 켜면 움직임이 멈춘다. 이 절차를 390px와 1280px에서 각각 확인했다. 병렬 검사 중 첫 실제 GPU 프레임이 늦을 수 있어 미디어 설정 전파와 새 프레임 모두를 기다리도록 판정을 변경했다. 기하를 생략하거나 GPU 프레임 비용이 좋아졌다고 주장하지 않는다.
 
@@ -43,8 +43,8 @@
 1280px 봉길리 재방문은 시작 JS가 줄어도 **LCP 5,204 → 5,716ms**, 이 실험의 3D 레이어 대기 **9,887.3 → 11,664.5ms**였다. 전송 절약을 렌더 속도 개선으로 해석하지 않는다. 소프트웨어 WebGL의 타이밍에는 분산이 있으며 생산 GPU, 실제 CDN 및 인증 경로는 측정되지 않았다. [길이·전송·캐시를 포함한 개별 48개 원시 관측값](../data/viewer-cache-browser-20261127.tsv).
 
 ```sh
-node scripts/bench-viewer-chunks.mjs out/bench-unsplit --unsplit
-node scripts/bench-viewer-chunks.mjs out/bench-split
+node scripts/bench-viewer-chunks.mts out/bench-unsplit --unsplit
+node scripts/bench-viewer-chunks.mts out/bench-split
 # Chromium과 Playwright가 설치된 환경. 별도 실행 파일은 CHROMIUM으로 지정.
 node scripts/bench-viewer-browser.ts out/bench-unsplit/viewer-XXX out/bench-split/viewer-YYY assets > out/measurements.json
 ```

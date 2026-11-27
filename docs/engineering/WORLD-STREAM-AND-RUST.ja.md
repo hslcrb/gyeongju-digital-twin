@@ -33,6 +33,6 @@ Three r180のMeshoptデコーダーはすでにWebAssemblyであり、SIMDとワ
 
 ```sh
 node --test tests/world-stream-priority.test.mts
-PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node scripts/bench-world-stream.cjs BASE_DIST CANDIDATE_DIST
-PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node scripts/bench-meshopt-workers.cjs
+PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node scripts/bench-world-stream.cts BASE_DIST CANDIDATE_DIST
+PLAYWRIGHT_REQUIRE=playwright-core CHROMIUM=chromium node scripts/bench-meshopt-workers.cts
 ```

@@ -43,7 +43,7 @@ Switch only if the original, terrain and added GLB SHA-256s and six models acros
 ```bash
 # author.glb = 기존 Blender 원본의 고속도로 본선/램프/교량/차선 선택 내보내기
 # 이 검증에서는 아래 문서에 기록한 SHA의 기존 제작 단계 원시 GLB 사용
-node scripts/extract-expressway-surface-proof.mjs assets/gyeongju-expressways.glb assets/gyeongju.glb author.glb /tmp/expressways-surface.json
+node scripts/extract-expressway-surface-proof.mts assets/gyeongju-expressways.glb assets/gyeongju.glb author.glb /tmp/expressways-surface.json
 blender -b --python-exit-code 1 --python scripts/build-expressway-furniture.py -- /tmp/expressways-surface.json data/gyeongju-expressways.odbl.json.gz /tmp/expressways-furniture
 npx gltfpack -i /tmp/expressways-furniture/gyeongju-expressway-furniture-raw.glb -o assets/gyeongju-expressway-furniture.glb -cc -vpf -vp 16 -vn 9 -kn -km -ke
 node scripts/finalize-expressway-furniture-proof.mts /tmp/expressways-furniture/gyeongju-expressway-furniture-proof.json assets/gyeongju-expressway-furniture.glb data/gyeongju-expressway-furniture-proof.json

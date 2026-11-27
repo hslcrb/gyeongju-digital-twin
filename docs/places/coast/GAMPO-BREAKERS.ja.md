@@ -20,7 +20,7 @@ Chromiumの五柳コアラ・デスクトップ（960 × 660）と羅井・携�
 
 ```sh
 CHROMIUM=/path/to/chromium GYEONGJU_SMOKE_WIDTH=1280 GYEONGJU_SEA_STILL_PROOF=1 SHOT_DIR=/path/to/frames node tests/browser-smoke.ts
-node scripts/compare-ocean-frames.mjs /path/to/before /path/to/after
+node scripts/compare-ocean-frames.mts /path/to/before /path/to/after
 ```
 
 ![最適化の比較後にキャプチャした慶州全域と遠景の東海](../../renders/sea-lod-regional.png)
