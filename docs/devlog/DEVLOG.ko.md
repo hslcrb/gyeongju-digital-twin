@@ -1170,3 +1170,7 @@ Cloudflare API 재조회에서 프로젝트의 root/build/destination 설정이 
 ### 7. 후속 확인 — 운영 배포 성공
 
 Cloudflare Pages API를 다시 조회한 결과, 재개 커밋 `11284ead8a08b15d14cb50d75e24aa945f9fbc73`의 운영 배포 `ecff6946-80d7-4750-84ce-ba0c8b4a1038`는 2026년 11월 28일 15:35:08 KST에 deploy 단계에 들어가 15:35:15 KST(06:35:15 UTC)에 success로 종료되었으며, 해당 배포가 canonical deployment로 전환되었다. 따라서 위의 active 상태는 당시의 관측 기록으로 보존하고, 운영 배포 성공을 후속 사실로 추가한다. 세 언어 개발기 및 색인을 반영한 문서 전용 main 통합 커밋은 [`6affa5a`](https://github.com/hslcrb/gyeongju-digital-twin/commit/6affa5aea907dda2f2bd0cda8dfb633458b50f1e)이다. 실제 브라우저 조작·GLB 렌더링·언어 전환 등은 이 API 상태와 별개의 검증 항목이다.
+
+### 8. 후속 기록 — GitHub 저장소 공개 복원
+
+2026년 11월 28일, 운영자가 GitHub 저장소를 직접 비공개(Private)에서 공개(Public)로 다시 전환하였다. 운영자의 변경 보고 직후 GitHub API의 저장소 메타데이터를 조회하여 `visibility: public`, 기본 브랜치 `main`을 확인하였다. 정확한 전환 시각은 별도로 확인되지 않았다. 이로써 앞선 재개 작업에서 유지했던 비공개 상태는 당시의 기록으로 남고, 사이트의 운영 재개에 이어 저장소 공개도 복원되었다. 기존 코드, 모델 및 커밋 이력을 삭제하거나 재작성하지 않았다. [공개 저장소](https://github.com/hslcrb/gyeongju-digital-twin)에서 코드와 개발 기록을 다시 열람할 수 있다. 공개 전환은 새로운 일괄적 이용허락이나 외부 PR 접수 정책 변경을 의미하지 않으며, 각 자료의 기존 이용 조건과 기여 안내를 따른다. 이번 후속 작업은 개발기만 갱신하며 별도의 배포 설정 변경이나 실기기 검증을 수행하지 않았다.
