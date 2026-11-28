@@ -1089,3 +1089,80 @@ flowchart TD
 
 ### 재공개 준비
 향후 공개 전에는 헌정 표현과 UI 링크, 기여 안내, 공개 릴리즈·관측기 업데이트 경로 및 접근 정책을 재검토하고, 기존 도시 모델링 자산의 출처와 기술 이력을 유지한 상태로 Vite 빌드·테스트·실기기 검증을 거쳐 운영 배포 경로를 복원할 계획이다. 이는 미완료 작업이며, 이번 변경으로 재공개가 이루어진 것은 아니다.
+
+
+<a id="20261128-reopening"></a>
+
+## 11월 28일 오후: 다시, 따뜻한 마음으로 — 운영 종료 철회와 뷰어 복원
+
+### 1. 11월 27일의 출발점과 28일의 급격한 변화
+
+11월 27일에는 제나의 생일을 축하하고 아름다운 경주를 더 많은 사람에게 소개한다는 취지로 개인 팬 프로젝트를 공개했다. [당일 개발 마감 기록](milestones/CLOSEOUT-20261127.ko.md)에는 도시·지형·도로·해안·조명·보행·모바일 성능 개선 및 20:30:09 KST 운영 배포 성공, 기본 시험 596개 성공·실패 0·선택적 비교 2개 제외가 남아 있다. 같은 날 팬 커뮤니티에 프로젝트 링크를 소개했다. 당시 공유된 화면에는 14:52 게시, 저녁 21:48경 조회 50·공감 4·댓글 3이 표시되어 있었다. 이는 해당 화면의 시점별 집계이며 고유 방문자 수, 뷰어 방문자 수 또는 아티스트 열람 여부를 뜻하지 않는다.
+
+28일에는 무대 실수와 관련한 공개 담론 및 일부 참여자의 대응 방식에 실망하여, 응원과 헌정을 철회하고 사이트를 운영 종료 안내로 전환했다. 위의 종료 기록은 그 시점의 실제 결정과 기술적 상태를 남긴 것이다. 당시에는 경주 자체의 가치를 별개로 보고 모델과 소스는 보존하되 순수 도시 모델링 프로젝트로 재공개하려 했다. 이 판단은 팬덤 전체의 통계적 성향이나 아티스트 개인의 책임이 입증되었다는 의미가 아니었다.
+
+### 2. 종료 안내의 국제화 — 14:18~14:21 KST
+
+기존 종료 개발기를 한·영·일로 기록한 뒤, 검은 바탕·흰 명조체의 안내문을 HTML 템플릿과 세 언어 TXT 원문으로 분리했다. `closure/notice/{ko,en,ja}.txt`는 제목 1개와 본문 23문단씩으로 맞췄고, `root.html`은 브라우저 언어 및 `#ko`, `#en`, `#ja` 해시를 사용했다. 한국어 기본 정적 내용을 먼저 출력하고, 지원 언어를 선택해 해당 TXT를 불러오도록 했다. 요청 순서가 뒤바뀌어 이전 언어가 표시되지 않도록 버전 번호로 오래된 비동기 응답을 무시하며, 로드 실패 시 원문 링크를 제공한다. 출력 시 HTML 특수문자를 이스케이프한다. 이 단계의 완성 문안은 이전 커밋에 그대로 남는다: [KO](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/closure/notice/ko.txt) · [EN](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/closure/notice/en.txt) · [JA](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/closure/notice/ja.txt). [당시 HTML](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/root.html).
+
+Cloudflare의 해당 종료 배포 `98e1be89-781b-4ff3-8bd4-cf99caca5992`는 API상 14:21:47 KST 성공이다. 이때까지 기존 앱의 배포를 새 안내문으로 대신하는 상태였다.
+
+### 3. 창작자의 심경 변화와 결정의 재검토
+
+운영자는 이후 응원 철회가 자신에게도 고통스러운 급격한 변화였다고 직접 밝혔다. 생일을 기다리고, 고향을 모델링하고, 기쁨을 나누려던 처음의 동기까지 부정하고 싶은 것은 아니었다. 논리적으로 문제를 구분하는 일과 그 문제를 계기로 감성 자체를 포기하는 일은 다르다고 보고, 다시 응원하는 방향으로 돌아가기로 했다.
+
+새 방침은 이전에 지적한 문제를 없었던 일로 만드는 것이 아니다. 비판과 응원은 양립할 수 있고, 비판자의 의도를 단정하거나 옹호자의 마음을 일률적으로 재단하지 않는다. 날카로운 표현 뒤에 알지 못하는 걱정이나 상처가 있을 수 있다는 가능성을 인정하되, 그것이 인격 공격을 정당화하지는 않는다. 자신의 표현과 갑작스러운 운영 중단 역시 다른 사람에게 상처나 혼란을 줄 수 있었음을 돌아보고 사과한다. 제나와 리센느 구성원 모두의 건강과 행복, 각자의 속도에 따른 성장을 바라며, 팬들이 서로에게 더 다정한 공간을 만들기를 희망한다. 이는 운영자의 실제 요청과 새 공개 문안에 근거한 기록이며, 아티스트 또는 팬의 내면이나 반응을 추정하지 않는다.
+
+운영 종료 결정을 철회하고 기존 생일 축하의 의미를 인정하면서도 경주와 다른 도시 모델링의 독립적인 기술 가치 및 지속성은 유지한다. 과거 결정이나 문안을 소급 삭제하지 않고 Git 이력에 보존한다. 새로운 입장은 이전 입장을 영구히 고정할 의무가 아니라 재검토할 수 있다는 사실을 보여 준다. 팬 활동 역시 자발적이어야 한다.
+
+### 4. 분홍색 안내 페이지와 세 언어 문안
+
+- `root.html`: 검은 종료 화면을 연분홍색 `#fff2f7` 배경과 부드러운 그라데이션, 흰 반투명 카드, 장밋빛 제목과 하트, 둥근 언어 버튼으로 바꿨다. 카드 최대 폭 820px, 반응형 여백·본문 크기·480px 이하 모바일 조정, 키보드 포커스 표시 및 읽기 쉬운 줄 간격을 적용했다. 텍스트 선택 색은 `#f7c7dd` / `#4b2639`로 바뀌었다. 제목은 “다시, 따뜻한 마음으로.”이다.
+- `closure/notice/ko.txt`, `en.txt`, `ja.txt`: 기존 23문단 종료 성명 대신 제목 1개와 본문 7문단씩의 재개 문안을 작성했다. 시작의 기쁨, 실망과 반성, 건설적 비판과 응원의 공존, 상대에 대한 이해, 팬과 아티스트를 위한 선의, 운영 재개와 기록 보존, 감사가 같은 순서로 담긴다. 새 원문: [KO](https://github.com/hslcrb/gyeongju-digital-twin/blob/11284ead8a08b15d14cb50d75e24aa945f9fbc73/closure/notice/ko.txt) · [EN](https://github.com/hslcrb/gyeongju-digital-twin/blob/11284ead8a08b15d14cb50d75e24aa945f9fbc73/closure/notice/en.txt) · [JA](https://github.com/hslcrb/gyeongju-digital-twin/blob/11284ead8a08b15d14cb50d75e24aa945f9fbc73/closure/notice/ja.txt).
+- 기존 해시 및 브라우저 언어 감지, 원문 TXT 링크, 로드 오류 안내, 안전한 textContent 사용과 오래된 요청 무시를 유지했다. 제목·페이지 언어·날짜·활성 언어 표시·뷰어 CTA를 언어에 맞게 갱신하며, 재개 안내의 CTA는 `/`로 돌아간다. 안내 페이지의 noindex는 유지한다. 이는 인증 설정을 뜻하지 않는다.
+
+### 5. 3D 앱과 안내의 배포 구조 복원
+
+| 항목 | 종료 안내 전용 배포 | 재개 설정 |
+| --- | --- | --- |
+| Cloudflare Pages root directory | `/closure` | `/` |
+| Build command | `node build.mjs` | `npm test && npm run build` |
+| Destination directory | `dist` (closure 기준) | `dist` (저장소 루트 기준) |
+| 공개 진입점 | 종료 안내 index | 기존 Vite 도시 뷰어 index |
+| 별도 안내 | 종료 안내가 전체 진입점 | `/root.html`, `/notice/{ko,en,ja}.txt` |
+| 도메인 | twin.gyeongju.rhee.life | 동일 |
+| GitHub 가시성 | Private | 이번 작업에서는 변경하지 않음 |
+
+`package.json`의 build는 `npm run typecheck && vite build && node closure/build.mjs --viewer`로 바뀌었다. `closure/build.mjs`는 세 원문의 문단 수와 템플릿 표식을 확인하고 이스케이프한 한국어 정적 HTML을 생성한다. `--viewer` 경로에서는 이미 존재하는 `dist/index.html`을 확인한 뒤 `dist/root.html`과 세 TXT만 추가한다. Vite 산출물을 삭제하거나 index를 덮지 않는다. 기존 안내 전용 모드는 분리해 남겼으며, 그 모드의 전체 경로 noindex 헤더가 뷰어에 새로 생성되지 않는다.
+
+기존 `index.html`에는 “다시, 따뜻한 마음으로 · 재개 안내 ♡” 링크 한 줄을 추가했다. 모델·텍스처·Blender·지리 데이터·3D 렌더러와 테스트 소스는 변경하지 않았다. 버전은 0.2.1을 유지했다. [재개 변경 비교](https://github.com/hslcrb/gyeongju-digital-twin/compare/af7e8e379c924496b0b79c005356b9fa80bee2bd...11284ead8a08b15d14cb50d75e24aa945f9fbc73).
+
+```mermaid
+flowchart TD
+  A["main / npm test"] --> B["TypeScript + Vite build"]
+  B --> C["dist/index.html · existing viewer"]
+  B --> D["closure/build.mjs --viewer"]
+  E["root.html + three TXT files"] --> D
+  D --> F["dist/root.html + dist/notice/*"]
+  C --> G["Cloudflare Pages /"]
+  F --> H["/root.html · multilingual notice"]
+  G --> H
+  H --> G
+```
+
+### 6. 커밋 및 검증 장부
+
+앞 절의 13:59:33~14:12:42 아홉 커밋에 이어 아래 네 커밋을 기록한다. 11월 28일 KST 자정 이후부터 재개 통합까지 main에서 확인한 커밋은 총 13개다. 이전 종료 기록을 덮어쓰지 않고 후속 상태를 추가한다.
+
+| KST (UTC+9) | Commit | Change |
+| --- | --- | --- |
+| 14:18:15 | [b1c7893](https://github.com/hslcrb/gyeongju-digital-twin/commit/b1c789349e11c5142379e6de6439c8c0c195ca5f) | Closure history documented in three languages |
+| 14:21:09 | [af7e8e3](https://github.com/hslcrb/gyeongju-digital-twin/commit/af7e8e379c924496b0b79c005356b9fa80bee2bd) | Three plain-text statements and hash-based language routing |
+| 15:28:22 | [95a5c17](https://github.com/hslcrb/gyeongju-digital-twin/commit/95a5c171a2a9dcc2ffb651a61b87aafdf792f62d) | Warm reopening notice and viewer build restoration |
+| 15:29:33 | [11284ea](https://github.com/hslcrb/gyeongju-digital-twin/commit/11284ead8a08b15d14cb50d75e24aa945f9fbc73) | Two-parent integration on main |
+
+재개 작업은 `chatgpt/20261128-warm-reopening` 브랜치에서 7개 파일을 변경한 뒤 2부모 병합 커밋으로 main에 통합했다. 강제 푸시나 이력 재작성을 하지 않았다. 소스 재조회에서 한국어·영어·일본어가 각각 제목 1개와 본문 7문단임을 확인했다.
+
+Cloudflare API 재조회에서 프로젝트의 root/build/destination 설정이 위 표와 일치하고, `11284ead8a08b15d14cb50d75e24aa945f9fbc73`에 대한 운영 배포 `ecff6946-80d7-4750-84ce-ba0c8b4a1038`가 생성된 것을 확인했다. 조회 시점의 build 단계는 15:30:09 KST 시작, 상태 active였다. 당시 canonical deployment는 이전 종료 안내 커밋 `af7e8e379c924496b0b79c005356b9fa80bee2bd`이었다. 따라서 이 기록은 재개 설정 및 배포 시작 확인이지, 운영 URL의 실제 3D 로딩 성공이나 새 회귀시험 통과를 확정하는 것은 아니다. 과거 배포 접근성·실기기 렌더링·세 언어 전환의 실제 HTTP 확인도 별도 검증 대상이다.
+
+재개 이후 확인할 사항은 배포 성공 및 canonical SHA 전환, `/`의 Vite 뷰어, `/root.html`의 세 언어와 TXT 접근, 기존 장소·조작·GLB 로딩, 접근 정책과 기여 안내다. 기록 자체는 확인된 범위에서만 완료로 표시한다.
