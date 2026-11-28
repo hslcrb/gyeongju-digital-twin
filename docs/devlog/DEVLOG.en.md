@@ -1083,3 +1083,80 @@ The notice uses pure black (#000000), white (#FFFFFF), Google Fonts Nanum Myeong
 
 ### Preparation for an independent release
 Before reopening, review dedication references, UI links, contribution guidance, public releases and observer update paths, and access policy. Preserve provenance and engineering history, then restore the viewer deployment only after Vite build, test and device checks. These are planned tasks, not a completed relaunch.
+
+
+<a id="20261128-reopening"></a>
+
+## November 28 afternoon: Once again, with a warmer heart — withdrawing closure and restoring the viewer
+
+### 1. The original purpose and the abrupt change
+
+On November 27, the personal fan project was published to celebrate Jena's birthday and introduce more people to Gyeongju. The [November 27 closeout](milestones/CLOSEOUT-20261127.en.md) records the city, terrain, roads, coast, lighting, walking and mobile improvements; the successful 20:30:09 KST deployment; and 596 passing default tests, zero failures and two optional comparisons excluded. A fan-community post introduced the project. A shared screenshot showed a 14:52 publication time and, around 21:48, 50 views, four reactions and three comments. These are time-specific post counters, not unique visitors, viewer sessions or evidence that any artist read the post.
+
+On November 28, disappointment with public discussion of performance mistakes and some participants' responses led the maintainer to withdraw support and the dedication and replace public operation with a closure notice. The preceding entry documents that decision and technical state as they existed at the time. The maintainer intended to preserve the city assets and reopen as an independent urban-modelling project. That decision did not establish the prevalence of such conduct across the fandom or responsibility of any individual artist.
+
+### 2. Localising the closure notice, 14:18–14:21 KST
+
+After recording the closure in the three development logs, the black-and-white serif notice was separated into an HTML template and three plain-text sources, `closure/notice/{ko,en,ja}.txt`, each containing one heading and 23 paragraphs. `root.html` supported browser-language detection and the `#ko`, `#en`, `#ja` hashes, initially rendering static Korean content and fetching the selected language. A version counter discarded stale asynchronous responses; original text links remained available if loading failed. HTML special characters were escaped during static generation. The historical statements remain available at the pinned commit: [KO](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/closure/notice/ko.txt) · [EN](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/closure/notice/en.txt) · [JA](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/closure/notice/ja.txt). [Historical HTML](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/root.html).
+
+Cloudflare's API confirms that closure deployment `98e1be89-781b-4ff3-8bd4-cf99caca5992` succeeded at 14:21:47 KST. The notice still replaced the viewer at the public entry point.
+
+### 3. Change of heart and reconsideration
+
+The maintainer subsequently described the abrupt transformation as painful and expressed a desire to return. The original joy of anticipating the birthday, modelling the hometown and sharing something beautiful was not something to deny. Recognising and analysing a problem is different from giving up warmth itself. The maintainer decided to return to a supportive stance.
+
+The revised position does not deny the earlier concerns. Constructive criticism and support can coexist. Neither the motives of critics nor the intentions of those who defend an artist should be categorically inferred. Sharp words may sometimes conceal worries or pain unknown to others; that possibility invites understanding without justifying personal attacks. The maintainer also recognises that their own sharp expression and abrupt closure may have caused confusion or hurt, and apologises for this. The new message wishes Jena and every RESCENE member health, happiness and growth at their own pace, and encourages fans to create a kinder space together. This account is based on the maintainer's own request and the revised public message; it does not infer the private feelings or reactions of any artist or fan.
+
+The closure decision was withdrawn. The original birthday dedication is acknowledged, while the independent technical value and continuity of Gyeongju and other city-modelling plans remain intact. Past decisions and statements are preserved in Git, not retroactively erased. A decision can be reconsidered; support must remain voluntary.
+
+### 4. Pink notice and three language versions
+
+- `root.html`: replaced the black closure screen with a light-pink `#fff2f7` background, soft gradients, a translucent white card, rose-coloured heading and heart, rounded language controls, a maximum card width of 820px, responsive padding/type, mobile adjustments below 480px, visible keyboard focus and generous line spacing. Selection colours became `#f7c7dd` / `#4b2639`. The heading reads “Once again, with a warmer heart.”
+- `closure/notice/ko.txt`, `en.txt`, `ja.txt`: replaced the 23-paragraph closure statements with one heading and seven paragraphs each: the original joy, disappointment and reflection, coexistence of constructive criticism and support, understanding others, goodwill toward fans and artists, reopening with historical preservation, and thanks. Current texts: [KO](https://github.com/hslcrb/gyeongju-digital-twin/blob/11284ead8a08b15d14cb50d75e24aa945f9fbc73/closure/notice/ko.txt) · [EN](https://github.com/hslcrb/gyeongju-digital-twin/blob/11284ead8a08b15d14cb50d75e24aa945f9fbc73/closure/notice/en.txt) · [JA](https://github.com/hslcrb/gyeongju-digital-twin/blob/11284ead8a08b15d14cb50d75e24aa945f9fbc73/closure/notice/ja.txt).
+- Browser-language and hash routing, plain-text links, loading errors, safe textContent and stale-response checks remain. The heading, document language, date, selected language indicator and viewer CTA are localised; the CTA returns to `/`. The notice retains noindex, which is not an authentication setting.
+
+### 5. Restoring the viewer deployment
+
+| Setting | Closure-only deployment | Reopening configuration |
+| --- | --- | --- |
+| Pages root directory | `/closure` | `/` |
+| Build command | `node build.mjs` | `npm test && npm run build` |
+| Destination | `dist` under closure | `dist` under repository root |
+| Public entry | Closure index | Existing Vite viewer index |
+| Separate notice | Notice replaces entry | `/root.html`, `/notice/{ko,en,ja}.txt` |
+| Domain | twin.gyeongju.rhee.life | Unchanged |
+| GitHub visibility | Private | Not changed in this work |
+
+The package build is now `npm run typecheck && vite build && node closure/build.mjs --viewer`. The notice builder validates matching paragraph counts and template markers and generates escaped static Korean content. In viewer mode it first checks that `dist/index.html` exists, then adds only `dist/root.html` and the three plain-text files. It neither deletes Vite output nor overwrites the index. The isolated notice mode remains available, without newly emitting its site-wide noindex headers into the viewer build.
+
+The existing `index.html` gains a single link to the warm reopening note. The models, textures, Blender sources, geographic data, renderer and test sources were untouched; version 0.2.1 remains. [Reopening diff](https://github.com/hslcrb/gyeongju-digital-twin/compare/af7e8e379c924496b0b79c005356b9fa80bee2bd...11284ead8a08b15d14cb50d75e24aa945f9fbc73).
+
+```mermaid
+flowchart TD
+  A["main / npm test"] --> B["TypeScript + Vite build"]
+  B --> C["dist/index.html · existing viewer"]
+  B --> D["closure/build.mjs --viewer"]
+  E["root.html + three TXT files"] --> D
+  D --> F["dist/root.html + dist/notice/*"]
+  C --> G["Cloudflare Pages /"]
+  F --> H["/root.html · multilingual notice"]
+  G --> H
+  H --> G
+```
+
+### 6. Commit ledger and verification
+
+The following four commits follow the nine entries from 13:59:33 through 14:12:42 in the preceding section. The main history from midnight KST on November 28 through the reopening integration contains 13 commits. The old decision remains in its historical entry; the new state is appended.
+
+| KST (UTC+9) | Commit | Change |
+| --- | --- | --- |
+| 14:18:15 | [b1c7893](https://github.com/hslcrb/gyeongju-digital-twin/commit/b1c789349e11c5142379e6de6439c8c0c195ca5f) | Closure history documented in three languages |
+| 14:21:09 | [af7e8e3](https://github.com/hslcrb/gyeongju-digital-twin/commit/af7e8e379c924496b0b79c005356b9fa80bee2bd) | Three plain-text statements and hash-based language routing |
+| 15:28:22 | [95a5c17](https://github.com/hslcrb/gyeongju-digital-twin/commit/95a5c171a2a9dcc2ffb651a61b87aafdf792f62d) | Warm reopening notice and viewer build restoration |
+| 15:29:33 | [11284ea](https://github.com/hslcrb/gyeongju-digital-twin/commit/11284ead8a08b15d14cb50d75e24aa945f9fbc73) | Two-parent integration on main |
+
+Seven files changed on `chatgpt/20261128-warm-reopening`, then a two-parent merge integrated them into main without force-pushing or rewriting history. Re-reading the sources confirmed one heading and seven paragraphs in each language.
+
+A subsequent Cloudflare API read confirmed the restored build settings and production deployment `ecff6946-80d7-4750-84ce-ba0c8b4a1038` for `11284ead8a08b15d14cb50d75e24aa945f9fbc73`. At the observation, its build stage had begun at 15:30:09 KST and remained active; the canonical deployment was still the previous closure commit `af7e8e379c924496b0b79c005356b9fa80bee2bd`. This records the restored configuration and build initiation, not a successful live viewer load or a new passing regression suite. Historical deployment access, real-device rendering and live HTTP language switching were not independently verified.
+
+Remaining checks include deployment success and canonical SHA, Vite viewer at `/`, all three languages and text resources at `/root.html`, existing places, controls and GLB loading, access policy and contribution guidance. Only observed results are marked complete.

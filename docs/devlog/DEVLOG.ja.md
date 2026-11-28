@@ -1083,3 +1083,80 @@ flowchart TD
 
 ### 独立プロジェクトとしての再公開準備
 献呈表現、UI リンク、参加案内、公開リリースと観測ツールの更新経路、アクセス方針を再点検し、資料の出典と技術的履歴を維持した上で Vite のビルド・テスト・実機確認を行い、ビューアの公開経路を復元する予定である。これらは今後の作業であり、今回の変更で再公開を完了したわけではない。
+
+
+<a id="20261128-reopening"></a>
+
+## 11月28日午後：もう一度、あたたかな気持ちで — 公開終了の撤回とビューアの復元
+
+### 1. 当初の目的と急激な変化
+
+11月27日、ジェナさんの誕生日を祝い、美しい慶州をより多くの人に知ってもらうため、個人のファンプロジェクトを公開した。[当日の開発締めくくり](milestones/CLOSEOUT-20261127.ja.md)には、市街地、地形、道路、海岸、照明、歩行、モバイル性能の改善、20:30:09 KST の本番デプロイ成功、既定テスト596件成功・失敗0件・選択的比較2件除外が記録されている。同日、ファンコミュニティでリンクを紹介した。共有された画面では14:52の投稿、21:48頃の閲覧50・共感4・コメント3が表示された。これは各時点の投稿カウンターであり、ユニーク訪問者数、ビューア利用者数、アーティストの閲覧を示すものではない。
+
+28日には、ステージ上のミスをめぐる公開の議論や一部参加者の対応への失望から、応援と献呈を撤回し、サイトを公開終了案内へ切り替えた。前節はその時点での実際の判断と技術的状態を記録している。当時は都市資産を保持し、独立した都市モデリングとして再公開する予定だった。この判断は、ファンダム全体の傾向や個々のアーティストの責任が立証されたことを意味しない。
+
+### 2. 公開終了案内の多言語化 — 14:18〜14:21 KST
+
+日英韓の開発記録に終了の経緯を残した後、黒地に白い明朝体の案内を HTML テンプレートと三つの原文 `closure/notice/{ko,en,ja}.txt` に分離した。各原文は題名1件と本文23段落で構成した。`root.html` はブラウザー言語と `#ko`、`#en`、`#ja` のハッシュに対応し、韓国語の静的内容を先に表示した後、選択された言語を取得する。バージョン番号により古い非同期応答を無視し、読み込み失敗時にも原文リンクを提供する。静的生成時は HTML 特殊文字をエスケープする。当時の声明は固定コミットに保存されている：[KO](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/closure/notice/ko.txt) · [EN](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/closure/notice/en.txt) · [JA](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/closure/notice/ja.txt)。[当時の HTML](https://github.com/hslcrb/gyeongju-digital-twin/blob/af7e8e379c924496b0b79c005356b9fa80bee2bd/root.html)。
+
+Cloudflare API では、終了案内のデプロイ `98e1be89-781b-4ff3-8bd4-cf99caca5992` が14:21:47 KST に成功したことを確認した。この時点では案内が公開ビューアに代わって表示されていた。
+
+### 3. 心境の変化と判断の見直し
+
+その後、運営者は急激な変化が自身にとっても苦痛だったと述べ、もう一度応援する方向に戻りたいと希望した。誕生日を待つ楽しさ、故郷をモデル化する喜び、美しいものを分かち合いたかった当初の思いまで否定する必要はない。問題を論理的に認識することと、あたたかな感情そのものを手放すことは異なると考え、応援を再開する判断に至った。
+
+新しい方針は、以前指摘した問題がなかったことにするものではない。建設的な批評と応援は両立し、批評する側の動機も擁護する側の意図も一律には決めつけない。鋭い言葉の奥には知らない心配や痛みがあるかもしれないが、それは人格攻撃を正当化するものではない。運営者自身の鋭い表現や急な公開終了も、誰かを傷つけたり戸惑わせたりした可能性を省みて謝罪する。ジェナさんとRESCENEの全メンバーの健康と幸せ、自分のペースでの成長を願い、ファンが互いに優しい場所を作ることを希望する。この記録は運営者本人の要望と新しい公開文案に基づき、アーティストやファンの内心・反応を推測するものではない。
+
+公開終了の決定を撤回し、当初の誕生日祝いの意味を認めつつ、慶州および他都市のモデリングの独立した技術的価値と継続性は保つ。過去の判断や文案は遡って削除せず Git 履歴に残す。判断は見直すことができ、応援は自発的なものである。
+
+### 4. ピンクの案内と三言語の文案
+
+- `root.html`：黒い終了画面を淡いピンク `#fff2f7` の背景、柔らかなグラデーション、半透明の白いカード、ローズ色の見出しとハート、丸い言語選択ボタンへ変更。カード最大幅820px、レスポンシブ余白・文字サイズ、480px以下の調整、キーボードフォーカス表示と行間を設定した。選択色は `#f7c7dd` / `#4b2639` に変更した。見出しは「もう一度、あたたかな気持ちで。」。
+- `closure/notice/ko.txt`、`en.txt`、`ja.txt`：23段落の終了声明から、題名1件と本文7段落ずつの再開文案へ変更した。当初の喜び、失望と反省、建設的批評と応援の共存、相互理解、ファンとアーティストへの善意、再開と履歴保全、感謝を同じ順序で記した。新しい原文：[KO](https://github.com/hslcrb/gyeongju-digital-twin/blob/11284ead8a08b15d14cb50d75e24aa945f9fbc73/closure/notice/ko.txt) · [EN](https://github.com/hslcrb/gyeongju-digital-twin/blob/11284ead8a08b15d14cb50d75e24aa945f9fbc73/closure/notice/en.txt) · [JA](https://github.com/hslcrb/gyeongju-digital-twin/blob/11284ead8a08b15d14cb50d75e24aa945f9fbc73/closure/notice/ja.txt)。
+- ハッシュとブラウザー言語の選択、TXT原文リンク、読み込みエラー案内、安全な textContent、古い応答の無視を維持する。見出し、文書言語、日付、選択中の言語とビューアへのボタンを翻訳し、ボタンは `/` へ戻る。案内の noindex は維持するが、これは認証設定ではない。
+
+### 5. 3Dアプリの公開ビルドを復元する
+
+| 項目 | 終了案内専用デプロイ | 再開設定 |
+| --- | --- | --- |
+| Pages root directory | `/closure` | `/` |
+| Build command | `node build.mjs` | `npm test && npm run build` |
+| Destination | closure 内の `dist` | リポジトリ直下の `dist` |
+| 公開入口 | 終了案内 index | 既存 Vite ビューア index |
+| 別の案内 | 入口を案内で置換 | `/root.html`、`/notice/{ko,en,ja}.txt` |
+| ドメイン | twin.gyeongju.rhee.life | 変更なし |
+| GitHub 公開範囲 | Private | 今回は変更なし |
+
+`package.json` の build は `npm run typecheck && vite build && node closure/build.mjs --viewer` となった。`closure/build.mjs` は原文の段落数とテンプレートのマーカーを検証し、エスケープした韓国語の静的 HTML を生成する。`--viewer` モードでは `dist/index.html` の存在を確認し、`dist/root.html` と三つの TXT のみを追加する。Vite の成果物を削除せず index を上書きしない。従来の案内専用モードは分離して残し、その全パス向け noindex ヘッダーをビューア用ビルドに新規出力しない。
+
+既存 `index.html` に再開案内へのリンクを1行追加した。モデル、テクスチャ、Blender 原本、地理データ、3D 描画処理、テストソースは変更していない。バージョン0.2.1は維持した。[再開時の差分](https://github.com/hslcrb/gyeongju-digital-twin/compare/af7e8e379c924496b0b79c005356b9fa80bee2bd...11284ead8a08b15d14cb50d75e24aa945f9fbc73)。
+
+```mermaid
+flowchart TD
+  A["main / npm test"] --> B["TypeScript + Vite build"]
+  B --> C["dist/index.html · existing viewer"]
+  B --> D["closure/build.mjs --viewer"]
+  E["root.html + three TXT files"] --> D
+  D --> F["dist/root.html + dist/notice/*"]
+  C --> G["Cloudflare Pages /"]
+  F --> H["/root.html · multilingual notice"]
+  G --> H
+  H --> G
+```
+
+### 6. コミットと確認記録
+
+前節の13:59:33〜14:12:42の9コミットに、次の4コミットが続く。11月28日KSTの0時から再開統合まで、main の履歴で確認したコミットは計13件である。以前の記録を上書きせず、後続状態を追記する。
+
+| KST (UTC+9) | Commit | Change |
+| --- | --- | --- |
+| 14:18:15 | [b1c7893](https://github.com/hslcrb/gyeongju-digital-twin/commit/b1c789349e11c5142379e6de6439c8c0c195ca5f) | Closure history documented in three languages |
+| 14:21:09 | [af7e8e3](https://github.com/hslcrb/gyeongju-digital-twin/commit/af7e8e379c924496b0b79c005356b9fa80bee2bd) | Three plain-text statements and hash-based language routing |
+| 15:28:22 | [95a5c17](https://github.com/hslcrb/gyeongju-digital-twin/commit/95a5c171a2a9dcc2ffb651a61b87aafdf792f62d) | Warm reopening notice and viewer build restoration |
+| 15:29:33 | [11284ea](https://github.com/hslcrb/gyeongju-digital-twin/commit/11284ead8a08b15d14cb50d75e24aa945f9fbc73) | Two-parent integration on main |
+
+`chatgpt/20261128-warm-reopening` で7ファイルを変更し、二つの親を持つマージコミットで main に統合した。強制プッシュや履歴の書き換えは行っていない。原文を再取得し、各言語の題名1件と本文7段落を確認した。
+
+Cloudflare API の再取得では、上表のビルド設定と `11284ead8a08b15d14cb50d75e24aa945f9fbc73` に対応する本番デプロイ `ecff6946-80d7-4750-84ce-ba0c8b4a1038` の作成を確認した。観測時、build は15:30:09 KSTに開始され、active の状態であった。canonical deployment は従来の終了案内コミット `af7e8e379c924496b0b79c005356b9fa80bee2bd` のままだった。したがって、再開設定とビルド開始の確認であり、本番ビューアの読み込み成功や新たな回帰テストの成功を確定したものではない。過去のデプロイへのアクセス、実機描画、言語切替の本番HTTP確認も未検証である。
+
+今後確認する項目は、デプロイ成功と canonical SHA、`/` のViteビューア、`/root.html` の三言語とTXT、既存の場所・操作・GLB読み込み、アクセス方針と参加案内である。実際に確認した範囲だけを完了とする。
