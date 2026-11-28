@@ -1160,3 +1160,7 @@ flowchart TD
 Cloudflare API の再取得では、上表のビルド設定と `11284ead8a08b15d14cb50d75e24aa945f9fbc73` に対応する本番デプロイ `ecff6946-80d7-4750-84ce-ba0c8b4a1038` の作成を確認した。観測時、build は15:30:09 KSTに開始され、active の状態であった。canonical deployment は従来の終了案内コミット `af7e8e379c924496b0b79c005356b9fa80bee2bd` のままだった。したがって、再開設定とビルド開始の確認であり、本番ビューアの読み込み成功や新たな回帰テストの成功を確定したものではない。過去のデプロイへのアクセス、実機描画、言語切替の本番HTTP確認も未検証である。
 
 今後確認する項目は、デプロイ成功と canonical SHA、`/` のViteビューア、`/root.html` の三言語とTXT、既存の場所・操作・GLB読み込み、アクセス方針と参加案内である。実際に確認した範囲だけを完了とする。
+
+### 7. 追確認 — 本番デプロイ成功
+
+Cloudflare Pages API の再取得により、再開コミット `11284ead8a08b15d14cb50d75e24aa945f9fbc73` の本番デプロイ `ecff6946-80d7-4750-84ce-ba0c8b4a1038` が2026年11月28日15:35:08 KSTに deploy 段階へ入り、15:35:15 KST（06:35:15 UTC）に success で終了し、canonical deployment となったことを確認した。前節の active 状態は当時の観測として保存し、成功を後続の事実として追記する。三言語の開発記録と索引を反映した文書のみの main 統合コミットは [`6affa5a`](https://github.com/hslcrb/gyeongju-digital-twin/commit/6affa5aea907dda2f2bd0cda8dfb633458b50f1e) である。実ブラウザー操作、GLB 描画、言語切替等は API の状態とは別の確認項目である。

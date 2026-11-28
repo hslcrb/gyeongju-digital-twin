@@ -1166,3 +1166,7 @@ flowchart TD
 Cloudflare API 재조회에서 프로젝트의 root/build/destination 설정이 위 표와 일치하고, `11284ead8a08b15d14cb50d75e24aa945f9fbc73`에 대한 운영 배포 `ecff6946-80d7-4750-84ce-ba0c8b4a1038`가 생성된 것을 확인했다. 조회 시점의 build 단계는 15:30:09 KST 시작, 상태 active였다. 당시 canonical deployment는 이전 종료 안내 커밋 `af7e8e379c924496b0b79c005356b9fa80bee2bd`이었다. 따라서 이 기록은 재개 설정 및 배포 시작 확인이지, 운영 URL의 실제 3D 로딩 성공이나 새 회귀시험 통과를 확정하는 것은 아니다. 과거 배포 접근성·실기기 렌더링·세 언어 전환의 실제 HTTP 확인도 별도 검증 대상이다.
 
 재개 이후 확인할 사항은 배포 성공 및 canonical SHA 전환, `/`의 Vite 뷰어, `/root.html`의 세 언어와 TXT 접근, 기존 장소·조작·GLB 로딩, 접근 정책과 기여 안내다. 기록 자체는 확인된 범위에서만 완료로 표시한다.
+
+### 7. 후속 확인 — 운영 배포 성공
+
+Cloudflare Pages API를 다시 조회한 결과, 재개 커밋 `11284ead8a08b15d14cb50d75e24aa945f9fbc73`의 운영 배포 `ecff6946-80d7-4750-84ce-ba0c8b4a1038`는 2026년 11월 28일 15:35:08 KST에 deploy 단계에 들어가 15:35:15 KST(06:35:15 UTC)에 success로 종료되었으며, 해당 배포가 canonical deployment로 전환되었다. 따라서 위의 active 상태는 당시의 관측 기록으로 보존하고, 운영 배포 성공을 후속 사실로 추가한다. 세 언어 개발기 및 색인을 반영한 문서 전용 main 통합 커밋은 [`6affa5a`](https://github.com/hslcrb/gyeongju-digital-twin/commit/6affa5aea907dda2f2bd0cda8dfb633458b50f1e)이다. 실제 브라우저 조작·GLB 렌더링·언어 전환 등은 이 API 상태와 별개의 검증 항목이다.
