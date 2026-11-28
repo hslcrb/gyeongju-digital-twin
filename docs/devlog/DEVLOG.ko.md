@@ -2,7 +2,7 @@
 
 한국어 · [English](DEVLOG.en.md) · [日本語](DEVLOG.ja.md) · [기여 안내](../../CONTRIBUTING.md)
 
-2026년 11월 24일 초기 모델부터 이어지는 기록이다. 아래 초기 설명에는 당시의 상태를 그대로 보존했다. 최신 렌더·접합·배포 결과는 끝의 11월 27일★ 검수 기록과 각 날짜의 개별 문서를 기준으로 한다.
+2026년 11월 24일 초기 모델부터 이어지는 기록이다. 아래 초기 설명에는 당시의 상태를 그대로 보존했다. 최신 도시 모델 검수는 11월 27일★ 기록을, 현재 공개 운영 상태는 끝의 11월 28일 기록을 기준으로 한다.
 
 ## 무엇을 먼저 고정했는가
 
@@ -1035,3 +1035,57 @@ DPR 3 Chromium에서 서로 다른 브라우저/장면 수치와 공유 토큰 �
 
 ### 운영 배포의 두 실패를 재현해 바로잡았다
 Cloudflare 빌드 로그에서 확장 알람 추가 이전의 단언, 도로 해시 테스트의 별도 환경변수 강제가 실패했다. 두 오류를 로컬에서 재현한 후 권한 테스트에 정확히 새 알람과 정해진 워커만 명시하고, 도로 해시를 체크아웃한 기본 자산 폴더에서 검증하게 했다. 호스트 권한을 늘리거나 해시를 건너뛰거나 배포 설정을 바꾸지 않았다. 결합 기본 테스트 587개 중 585개 통과, 선택적 구버전 대조 2개는 생략, 실패 0. 구버전 비교는 두 시설에서 별도 실행했다.
+
+## 11월 28일: 헌정 프로젝트 종료, 공개 배포의 분리와 도시 모델링 자산 보존
+
+### 결정의 배경과 범위
+이날은 모델링 기술의 폐기를 결정한 날이 아니라, 리센느에 대한 응원을 계기로 시작한 헌정적 공개 운영을 종료하고 프로젝트의 정체성을 재정립한 날이다. 무대에 관한 공개적 논의 및 일부 참여자의 비판 수용 방식에 대한 운영자의 실망이 계기가 되었다. 댓글의 대표성이나 팬덤 내 실제 비율, 멤버 개인의 책임, 시장 경쟁력에 대한 인과관계는 검증된 사실로 기록하지 않는다. 이는 운영자의 선호 변화와 자발적 헌정 철회에 관한 결정이다. 향후 순수 도시 모델링으로 재공개할 의사를 밝혔으나 시점과 구현 범위는 아직 확정되지 않았다.
+
+### 기존 프로젝트를 덮어쓰지 않는 배포 설계
+기존 Vite 진입점 `index.html`은 그대로 두고 `root.html`을 별도의 안내 페이지로 작성했다. 신규 `closure/build.mjs`는 Node.js 내장 파일 시스템 API로 출력 디렉터리를 생성하고 같은 안내 HTML을 `index.html`과 `404.html`로 복사한다. `_headers`에는 전체 경로 대상 `Cache-Control: no-store`와 `X-Robots-Tag: noindex`를 기록한다. 기존 3D 앱, 메시, 텍스처, Blender 원본, 데이터 및 테스트를 안내 페이지 배포물에 포함시키지 않는 방식이다. noindex는 검색 노출 억제 요청이며 인증이나 기존 배포 삭제를 의미하지 않는다.
+
+| Cloudflare Pages 항목 | 이전 | 변경 후 |
+| --- | --- | --- |
+| Root directory | `/` | `/closure` |
+| Build command | `npm test && npm run build` | `node build.mjs` |
+| Output directory | `dist` | `dist` (closure 기준) |
+| 공개 진입점 | Vite 도시 뷰어 | 안내 HTML |
+| GitHub 가시성 | Public | Private (운영자 직접 변경) |
+
+기존 커스텀 도메인을 유지하고 같은 프로젝트에서 Git 연동 배포를 수행했다. 공개 저장소와 웹 사이트는 서로 별개의 접근 경계를 가지므로 저장소 비공개 전환만으로 과거 배포 URL이나 기존 복제본의 접근이 차단되었다고 간주하지 않는다.
+
+```mermaid
+flowchart TD
+  A["GitHub main (private)"] --> B["closure/build.mjs"]
+  C["root.html"] --> B
+  B --> D["closure/dist/index.html"]
+  B --> E["closure/dist/404.html"]
+  B --> F["closure/dist/_headers"]
+  D --> G["Cloudflare Pages"]
+  E --> G
+  F --> G
+  G --> H["twin.gyeongju.rhee.life"]
+  A --> I["index.html / src / models / assets / data"]
+  I --> J["Preserved; excluded from closure build"]
+```
+
+### 안내 페이지와 문안의 발전
+초기 안내문에서 출발해 배경을 #000000, 본문을 #FFFFFF로 변경하고 Google Fonts 나눔명조 700/800, 중앙 정렬, 반응형 clamp 글자 크기, 모바일 여백과 줄바꿈을 적용했다. 제목은 화면 크기에 따라 약 30–64px, 본문은 18–25px 범위로 조정된다. 문안은 23개 문단으로 확장했고, 통계적 대표성과 노출 파급력, 개별 책임과 종합적 선호를 구별하는 논증을 담았다. 미꾸라지와 온실의 비유는 가능한 파급을 설명하는 은유이지 실증적 인과관계의 증거가 아니다. 존댓말을 평서형 논설문체로 바꾸고 교정했다. 마지막으로 `::selection`과 `::-moz-selection`에 투명 배경 및 #FF0000 글자색을 지정했다.
+
+### 변경 이력과 검증
+| KST (UTC+9) | Commit | Change |
+| --- | --- | --- |
+| 13:59:33 | [e8be680](https://github.com/hslcrb/gyeongju-digital-twin/commit/e8be6804837c0944b41c1d80c7aca12bf2eb414b) | Closure-only build and notice |
+| 14:03:31 | [53d8640](https://github.com/hslcrb/gyeongju-digital-twin/commit/53d86403fda864ca2d5de337f69226ee4e009536) | Monochrome typography |
+| 14:04:19 | [61ffbeb](https://github.com/hslcrb/gyeongju-digital-twin/commit/61ffbeb3be7118e6acbde06c01b688290723d2b4) | Expanded statement |
+| 14:05:37 | [c1f28f5](https://github.com/hslcrb/gyeongju-digital-twin/commit/c1f28f55cf83749557f79451914579f8ceba7ba6) | Explicit withdrawal of support |
+| 14:06:58 | [d2431ac](https://github.com/hslcrb/gyeongju-digital-twin/commit/d2431acefa2633616d241a9745ea0234c615c306) | Argumentation and qualifications |
+| 14:08:20 | [d9161f5](https://github.com/hslcrb/gyeongju-digital-twin/commit/d9161f5222031f01b1a02fa5d2f6a29743adb24c) | Prevalence vs. exposure impact |
+| 14:10:42 | [98d7332](https://github.com/hslcrb/gyeongju-digital-twin/commit/98d7332e6948c28e6c7ca69d79907ed5755869a0) | Declarative prose |
+| 14:10:48 | [474e853](https://github.com/hslcrb/gyeongju-digital-twin/commit/474e8539a77015ee5189feb93ef41df5c54c5107) | Proofreading |
+| 14:12:42 | [ef5e29e](https://github.com/hslcrb/gyeongju-digital-twin/commit/ef5e29ef3fbed5871044628b8e9ddb8973a1eb45) | Red text selection |
+
+[11월 27일 마감 커밋과 비교](https://github.com/hslcrb/gyeongju-digital-twin/compare/43daaf2b8bbf08380624a8647b4729e75af7a09c...ef5e29ef3fbed5871044628b8e9ddb8973a1eb45): main의 9개 커밋에서 추가된 파일은 `root.html`과 `closure/build.mjs`뿐이다. 기존 `index.html` blob SHA는 `65e542ab954c727b5061bfbe129bd94e7e43bded`로 유지되었다. Cloudflare 최초 안내 배포 `6af459f1-5fc4-4a14-843b-32213205815c`는 14:00:15 KST 성공, 최종 선택 효과를 포함한 운영 배포 `46e757c4-1036-4271-862e-ce3b11c48550`는 14:13:44 KST 성공으로 API에서 확인했다. 저장소 가시성 private도 확인했다. 이번 문서 작성에서는 브라우저 실기기 렌더링, 과거 배포 URL 차단 여부, 전체 모델 회귀 테스트를 새로 검증하지 않았다. 기존 테스트를 제거한 것이 아니라 별도 안내 빌드가 도시 앱 빌드를 호출하지 않는 구조로 바뀐 것이다.
+
+### 재공개 준비
+향후 공개 전에는 헌정 표현과 UI 링크, 기여 안내, 공개 릴리즈·관측기 업데이트 경로 및 접근 정책을 재검토하고, 기존 도시 모델링 자산의 출처와 기술 이력을 유지한 상태로 Vite 빌드·테스트·실기기 검증을 거쳐 운영 배포 경로를 복원할 계획이다. 이는 미완료 작업이며, 이번 변경으로 재공개가 이루어진 것은 아니다.

@@ -4,6 +4,7 @@
 
 | 기록 · Record · 記録 | 한국어 · English · 日本語 |
 | --- | --- |
+| 11.28 운영 종료 및 재편 · Closure and transition · 公開終了と再編 | [한국어](DEVLOG.ko.md#11월-28일-헌정-프로젝트-종료-공개-배포의-분리와-도시-모델링-자산-보존) · [English](DEVLOG.en.md#november-28-ending-the-dedication-separating-public-deployment-and-preserving-city-assets) · [日本語](DEVLOG.ja.md#11月28日献呈プロジェクトの終了公開ビルドの分離と都市資産の保全) |
 | 개발기 전체 · Full chronology · 開発記録全文 | [한국어](DEVLOG.ko.md) · [English](DEVLOG.en.md) · [日本語](DEVLOG.ja.md) |
 | [황리단길 포장 개발기](milestones/POSEOK1068-PAVING.ko.md) | [Hwangnidan-gil paving development notes](milestones/POSEOK1068-PAVING.en.md) | [皇理団キルの舗装開発記録](milestones/POSEOK1068-PAVING.ja.md) |
 | 11.27★ 마감 개발기 · Closeout · 一日の締めくくり | [한국어](milestones/CLOSEOUT-20261127.ko.md) · [English](milestones/CLOSEOUT-20261127.en.md) · [日本語](milestones/CLOSEOUT-20261127.ja.md) · [병합 장부 / Ledger](milestones/CLOSEOUT-20261127-LEDGER.md) |

@@ -2,7 +2,7 @@
 
 [한국어](DEVLOG.ko.md) · English · [日本語](DEVLOG.ja.md) · [Contribution guide](../../CONTRIBUTING.md)
 
-The record starts with the first model on November 24, 2026. Early passages describe the project as it stood at the time. For the latest rendering, seam and deployment results, see the November 27★ verification entries at the end and the individual notes for each date.
+The record starts with the first model on November 24, 2026. Early passages describe the project as it stood at the time. For the latest city-model verification, see the November 27★ entries; for the current public deployment policy, see the November 28 entry at the end.
 
 ## What we fixed first
 
@@ -1029,3 +1029,57 @@ We used 380 ray samples across five road layers. The local closed pavement and p
 The city courtyard photo and independently mapped L footprint supported Misil's photographed second wing. Five Blender meshes add the visible roof, eaves, opaque facade and threshold. Sixty old front samples were unchanged; 35 new roof samples and zero asphalt overlap were checked. The 388,468-byte GLB remains below its 390,000-byte cap. Unseen rear walls and interiors remain outside scope.
 
 Cloudflare’s previous builds had two stale assertions, not a deployment policy change: acceptance now pins exactly the new alarm worker and the road test verifies checked-in assets by default. Combined default suite: 585 passed, 2 optional historical comparisons skipped, 0 failed; both historical proofs were also run separately.
+
+## November 28: Ending the dedication, separating public deployment, and preserving city assets
+
+### Decision and scope
+This was a change in the purpose of the project, not a decision to discard its engineering work. The maintainer withdrew support for RESCENE and ended the dedication-based public operation after disappointment with public discussion around performances and the conduct of some participants. The available comments do not establish the prevalence of such views across the fandom, individual artist responsibility, or a causal impact on market performance. The decision concerns personal preference and voluntary dedication. A future independent city-modelling release is intended, with no confirmed date or implementation scope.
+
+### Deployment without overwriting the viewer
+The original Vite entry point, `index.html`, remains intact. A separate `root.html` contains the notice. The new `closure/build.mjs` uses Node.js filesystem APIs to create its output directory, copy the notice to both `index.html` and `404.html`, and emit `_headers` with `Cache-Control: no-store` and `X-Robots-Tag: noindex` for all paths. The viewer, meshes, textures, Blender sources, data and tests are not included in this closure build. Noindex is a search indexing directive, not authentication or deletion of prior deployments.
+
+| Cloudflare Pages setting | Before | After |
+| --- | --- | --- |
+| Root directory | `/` | `/closure` |
+| Build command | `npm test && npm run build` | `node build.mjs` |
+| Output directory | `dist` | `dist` relative to closure |
+| Public entry | Vite city viewer | Notice HTML |
+| GitHub visibility | Public | Private, changed by maintainer |
+
+The existing custom domain and Git integration were retained. Repository privacy and deployed website accessibility are separate boundaries; privatizing a repository does not prove that historical deployment URLs or previously cloned copies are inaccessible.
+
+```mermaid
+flowchart TD
+  A["GitHub main (private)"] --> B["closure/build.mjs"]
+  C["root.html"] --> B
+  B --> D["closure/dist/index.html"]
+  B --> E["closure/dist/404.html"]
+  B --> F["closure/dist/_headers"]
+  D --> G["Cloudflare Pages"]
+  E --> G
+  F --> G
+  G --> H["twin.gyeongju.rhee.life"]
+  A --> I["index.html / src / models / assets / data"]
+  I --> J["Preserved; excluded from closure build"]
+```
+
+### Notice design and editorial revisions
+The notice uses pure black (#000000), white (#FFFFFF), Google Fonts Nanum Myeongjo 700/800, centered typography, responsive clamp sizing and mobile wrapping. The heading is approximately 30–64 px and body text 18–25 px. The statement expanded to 23 paragraphs and distinguishes population prevalence from exposure impact, and individual responsibility from overall personal preference. The loach and greenhouse metaphors illustrate possible effects, not empirical causal findings. The Korean text was revised into declarative prose and proofread. Finally, `::selection` and `::-moz-selection` use a transparent background and red (#FF0000) text.
+
+### Commit ledger and verification
+| KST (UTC+9) | Commit | Change |
+| --- | --- | --- |
+| 13:59:33 | [e8be680](https://github.com/hslcrb/gyeongju-digital-twin/commit/e8be6804837c0944b41c1d80c7aca12bf2eb414b) | Closure-only build and notice |
+| 14:03:31 | [53d8640](https://github.com/hslcrb/gyeongju-digital-twin/commit/53d86403fda864ca2d5de337f69226ee4e009536) | Monochrome typography |
+| 14:04:19 | [61ffbeb](https://github.com/hslcrb/gyeongju-digital-twin/commit/61ffbeb3be7118e6acbde06c01b688290723d2b4) | Expanded statement |
+| 14:05:37 | [c1f28f5](https://github.com/hslcrb/gyeongju-digital-twin/commit/c1f28f55cf83749557f79451914579f8ceba7ba6) | Explicit withdrawal of support |
+| 14:06:58 | [d2431ac](https://github.com/hslcrb/gyeongju-digital-twin/commit/d2431acefa2633616d241a9745ea0234c615c306) | Argumentation and qualifications |
+| 14:08:20 | [d9161f5](https://github.com/hslcrb/gyeongju-digital-twin/commit/d9161f5222031f01b1a02fa5d2f6a29743adb24c) | Prevalence vs. exposure impact |
+| 14:10:42 | [98d7332](https://github.com/hslcrb/gyeongju-digital-twin/commit/98d7332e6948c28e6c7ca69d79907ed5755869a0) | Declarative prose |
+| 14:10:48 | [474e853](https://github.com/hslcrb/gyeongju-digital-twin/commit/474e8539a77015ee5189feb93ef41df5c54c5107) | Proofreading |
+| 14:12:42 | [ef5e29e](https://github.com/hslcrb/gyeongju-digital-twin/commit/ef5e29ef3fbed5871044628b8e9ddb8973a1eb45) | Red text selection |
+
+[Compare against the November 27 closeout](https://github.com/hslcrb/gyeongju-digital-twin/compare/43daaf2b8bbf08380624a8647b4729e75af7a09c...ef5e29ef3fbed5871044628b8e9ddb8973a1eb45): nine main commits add only `root.html` and `closure/build.mjs`. The original `index.html` blob remains `65e542ab954c727b5061bfbe129bd94e7e43bded`. Cloudflare's API confirmed the initial notice deployment `6af459f1-5fc4-4a14-843b-32213205815c` at 14:00:15 KST and the final production deployment `46e757c4-1036-4271-862e-ce3b11c48550` at 14:13:44 KST, both successful. GitHub visibility was verified as private. This documentation pass did not retest real-device rendering, historical deployment URL access, or the full model regression suite. The original test suite remains in the repository; the isolated notice build simply does not invoke it.
+
+### Preparation for an independent release
+Before reopening, review dedication references, UI links, contribution guidance, public releases and observer update paths, and access policy. Preserve provenance and engineering history, then restore the viewer deployment only after Vite build, test and device checks. These are planned tasks, not a completed relaunch.

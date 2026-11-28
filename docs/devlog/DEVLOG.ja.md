@@ -2,7 +2,7 @@
 
 [한국어](DEVLOG.ko.md) · [English](DEVLOG.en.md) · 日本語 · [参加案内](../../CONTRIBUTING.md)
 
-この記録は2026年11月24日の初期モデルから始まります。初期の記述は当時の状態をそのまま残しています。描画、接合部、公開状況の最新の確認結果は、末尾の11月27日★の検証記録と各日付の個別文書を参照してください。
+この記録は2026年11月24日の初期モデルから始まります。初期の記述は当時の状態をそのまま残しています。都市モデルの最新検証は11月27日★の記録、現在の公開運営状況は末尾の11月28日の記録を参照してください。
 
 ## 最初に決めたこと
 
@@ -1029,3 +1029,57 @@ Git のバイトを照合した道路 GLB 19個と慶州市の公開写真・開
 ミシルは市公開の中庭写真とL字外形から、写っている北棟だけを五つの Blender メッシュで作った。正面60点は同じ、屋根35点と道路との重複なしを検証した。GLB は388,468バイトで上限390,000バイト以内。見えない背面や内装は未作成。
 
 Cloudflare の二つのテスト失敗を再現し、アラームワーカーを明記した厳密なテストと、既定のチェックアウトで道路アセットを検証する処理にした。既定の結合テストは585件通過、任意の旧版比較2件は省略、失敗0。旧版比較は別途実行した。
+
+## 11月28日：献呈プロジェクトの終了、公開ビルドの分離と都市資産の保全
+
+### 判断の背景と範囲
+この日はモデリング技術を廃棄した日ではなく、リセンヌ（RESCENE）への応援を契機とした献呈形式の公開運営を終了し、プロジェクトの目的を再整理した日である。舞台をめぐる公開の議論や一部参加者の言動に対する運営者個人の失望が契機となった。コメントからファン全体の比率、メンバー個人の責任、市場競争力への因果関係を確定したとは扱わない。個人の選好と自発的な献呈に関する判断であり、独立した都市モデリングとして再公開する意向はあるが、時期と実装範囲は未確定である。
+
+### ビューアを上書きしない公開構成
+既存の Vite エントリーポイント `index.html` を保持し、案内専用の `root.html` を追加した。新しい `closure/build.mjs` は Node.js のファイルシステム API で出力先を作り、同じ案内 HTML を `index.html` と `404.html` に複製し、全パス向けの `Cache-Control: no-store` と `X-Robots-Tag: noindex` を `_headers` に記録する。ビューア、メッシュ、テクスチャ、Blender 原本、データ、テストは案内用ビルドに含めない。noindex は検索登録への指示であり、認証や過去のデプロイ削除ではない。
+
+| Cloudflare Pages 設定 | 変更前 | 変更後 |
+| --- | --- | --- |
+| ルートディレクトリ | `/` | `/closure` |
+| ビルドコマンド | `npm test && npm run build` | `node build.mjs` |
+| 出力ディレクトリ | `dist` | `dist`（closure 基準） |
+| 公開入口 | Vite 都市ビューア | 案内 HTML |
+| GitHub 公開範囲 | Public | Private（運営者が変更） |
+
+既存カスタムドメインと Git 連携は保持した。リポジトリの公開範囲とウェブサイトのアクセス制御は別であり、非公開化だけで過去のデプロイ URL や取得済みの複製が閲覧不能になったとはみなさない。
+
+```mermaid
+flowchart TD
+  A["GitHub main (private)"] --> B["closure/build.mjs"]
+  C["root.html"] --> B
+  B --> D["closure/dist/index.html"]
+  B --> E["closure/dist/404.html"]
+  B --> F["closure/dist/_headers"]
+  D --> G["Cloudflare Pages"]
+  E --> G
+  F --> G
+  G --> H["twin.gyeongju.rhee.life"]
+  A --> I["index.html / src / models / assets / data"]
+  I --> J["Preserved; excluded from closure build"]
+```
+
+### 案内ページと文章の改訂
+背景 #000000、文字 #FFFFFF、Google Fonts の Nanum Myeongjo 700/800、中央揃え、clamp によるレスポンシブ文字サイズ、モバイルの余白と改行を採用した。見出しは約30〜64px、本文は18〜25px。23段落に拡張した文章では、母集団内の比率と露出による影響、個別の責任と総合的な選好を区別した。ドジョウと温室の比喩は可能性を説明するもので、実証的な因果関係の証明ではない。韓国語の敬体を常体に統一し、校正を行った。最後に `::selection` と `::-moz-selection` の背景を透明、文字色を赤（#FF0000）にした。
+
+### コミット履歴と確認
+| KST (UTC+9) | Commit | Change |
+| --- | --- | --- |
+| 13:59:33 | [e8be680](https://github.com/hslcrb/gyeongju-digital-twin/commit/e8be6804837c0944b41c1d80c7aca12bf2eb414b) | Closure-only build and notice |
+| 14:03:31 | [53d8640](https://github.com/hslcrb/gyeongju-digital-twin/commit/53d86403fda864ca2d5de337f69226ee4e009536) | Monochrome typography |
+| 14:04:19 | [61ffbeb](https://github.com/hslcrb/gyeongju-digital-twin/commit/61ffbeb3be7118e6acbde06c01b688290723d2b4) | Expanded statement |
+| 14:05:37 | [c1f28f5](https://github.com/hslcrb/gyeongju-digital-twin/commit/c1f28f55cf83749557f79451914579f8ceba7ba6) | Explicit withdrawal of support |
+| 14:06:58 | [d2431ac](https://github.com/hslcrb/gyeongju-digital-twin/commit/d2431acefa2633616d241a9745ea0234c615c306) | Argumentation and qualifications |
+| 14:08:20 | [d9161f5](https://github.com/hslcrb/gyeongju-digital-twin/commit/d9161f5222031f01b1a02fa5d2f6a29743adb24c) | Prevalence vs. exposure impact |
+| 14:10:42 | [98d7332](https://github.com/hslcrb/gyeongju-digital-twin/commit/98d7332e6948c28e6c7ca69d79907ed5755869a0) | Declarative prose |
+| 14:10:48 | [474e853](https://github.com/hslcrb/gyeongju-digital-twin/commit/474e8539a77015ee5189feb93ef41df5c54c5107) | Proofreading |
+| 14:12:42 | [ef5e29e](https://github.com/hslcrb/gyeongju-digital-twin/commit/ef5e29ef3fbed5871044628b8e9ddb8973a1eb45) | Red text selection |
+
+[11月27日の締めくくりとの比較](https://github.com/hslcrb/gyeongju-digital-twin/compare/43daaf2b8bbf08380624a8647b4729e75af7a09c...ef5e29ef3fbed5871044628b8e9ddb8973a1eb45)：main の9コミットで追加されたファイルは `root.html` と `closure/build.mjs` のみ。既存 `index.html` の blob SHA は `65e542ab954c727b5061bfbe129bd94e7e43bded` のまま。Cloudflare API で初回案内デプロイ `6af459f1-5fc4-4a14-843b-32213205815c`（14:00:15 KST）と最終本番デプロイ `46e757c4-1036-4271-862e-ce3b11c48550`（14:13:44 KST）の成功を確認した。GitHub の private 状態も確認済み。今回の記録作成では実機描画、過去のデプロイ URL のアクセス可否、モデル全体の回帰テストを新たに確認していない。既存テストを削除したのではなく、案内用ビルドから呼び出さない構成である。
+
+### 独立プロジェクトとしての再公開準備
+献呈表現、UI リンク、参加案内、公開リリースと観測ツールの更新経路、アクセス方針を再点検し、資料の出典と技術的履歴を維持した上で Vite のビルド・テスト・実機確認を行い、ビューアの公開経路を復元する予定である。これらは今後の作業であり、今回の変更で再公開を完了したわけではない。
