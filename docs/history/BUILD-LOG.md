@@ -19,3 +19,15 @@ The viewer uses Vite and Three.js, not React. To avoid introducing a new client 
 ## Next steps
 
 Complete all ref/tag/PR-only ancestry and parent-edge diff coverage, independent semantic review and asset provenance/visual checks. Reproduce locked product build and test suite on authorized environment; test history routes and accessibility; retain existing visibility and closure behavior. This is a draft submission, not an approval to merge or deploy.
+
+## Follow-up: actual single-source document build
+
+Reconstructed the committed Markdown locally and verified `git hash-object docs/history/INTEGRATED-HISTORY.md` = `ef4af0156a27aff3106b7e74d9cdadc8861da2ba`, matching the remote blob. Generator, CSS and tests also match the remote Git blobs recorded above. `P21_TSC=$(command -v tsc) node docs/history/build.mjs` exited 0 with source SHA-256 `43368a8e7e7b0c132ec9cd03fa8a6d1a012d8a856048d1becb595af1f91c250d`. All three actual journal pages emitted:
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| index.html | 6203 | eefeccb43d86b920b9fc364135b86345e4aadffe155a1fa761c9dbc271909e3e |
+| en.html | 6064 | 16b6b5579aad5a36b42602b214b2108d073b7a796fedd22bf836aab9fbb1d385 |
+| ja.html | 6147 | a55da4f4fc519aea28e1889351fbecda5239e067c7c44f7b09bcaac1653ec262 |
+
+BeautifulSoup structural assertions passed for each actual page: correct lang, six sections, three language links, one aria-current, sixteen evidence links and no script elements. Chromium 144.0.7559.96 with Python Playwright was launched, but `page.goto(file:///tmp/p21-history/dist/history/index.html)` returned `net::ERR_BLOCKED_BY_ADMINISTRATOR` (exit 1); no real browser layout, keyboard or navigation pass is claimed. Do not bypass this policy. Local actual document generation is verified, not a locked clean-checkout product build or live deployment.
