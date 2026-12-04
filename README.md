@@ -42,3 +42,7 @@ PC에서는 `G` 보행, `F` 비행, `W/A/S/D` 이동. 모바일에서는 하단 
 현재 외부 풀 리퀘스트(PR)는 받지 않습니다.
 
 리마인(REMINE) 여러분도 환영합니다.
+
+## 통합 개발기 · Integrated history · 統合開発記
+
+[한국어 · English · 日本語 단일 원천](docs/history/INTEGRATED-HISTORY.md) · [빌드 및 검증 기록](docs/history/BUILD-LOG.md)
