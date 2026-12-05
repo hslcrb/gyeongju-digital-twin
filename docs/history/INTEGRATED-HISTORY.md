@@ -106,14 +106,14 @@ The 2026-11-28 reopening commit revises the notice in three languages and adds a
 ### ko
 #### 통합 개발기의 구현과 한계
 
-기존 뷰어의 어두운 녹색·금색 계열을 문서에 적용하고, 단일 Markdown에서 언어별 TSX를 생성하는 독립 빌드를 추가한다. 기존 장문 개발기와 모델은 보존한다. 고정 트리에서 3245개 blob과 276개 3D 계열 파일을 발견했으나 전체 refs·부모별 의미 검토와 실제 3D 렌더 검증은 미완료다.
+기존 뷰어의 어두운 녹색·금색 계열을 문서에 적용하고, 단일 Markdown에서 언어별 TSX를 생성하는 독립 빌드를 추가한다. 기존 장문 개발기와 모델은 보존한다. 고정 트리에서 3245개 blob과 276개 3D 계열 파일을 발견했으나 전체 refs·부모별 의미 검토와 실제 3D 렌더 검증은 미완료다. 배포용 npm run build는 타입 검사, Vite 빌드, closure viewer 빌드, npm run build:history를 &&로 연결한다. 개발기 생성이나 TSX 컴파일이 실패하면 전체 빌드가 실패하므로 이 명령의 성공을 배포 조건으로 삼는 환경에서는 배포가 중단된다. 이는 누락되거나 잘못 생성된 개발기가 제품과 함께 배포되지 않도록 하는 의도적인 실패 차단 정책이다.
 
 ### en
 #### Integrated journal implementation and limits
 
-The documentation adopts the viewer's dark green and gold palette and adds an independent build generating language-specific TSX from one Markdown source. Existing long-form journals and models remain intact. The pinned tree contains 3245 blobs and 276 3D-family files; complete ref and parent-edge semantic review and actual 3D rendering remain incomplete.
+The documentation adopts the viewer's dark green and gold palette and adds an independent build generating language-specific TSX from one Markdown source. Existing long-form journals and models remain intact. The pinned tree contains 3245 blobs and 276 3D-family files; complete ref and parent-edge semantic review and actual 3D rendering remain incomplete. The deployment build, npm run build, chains type checking, the Vite build, the closure viewer build and npm run build:history with &&. If history generation or TSX compilation fails, the overall build fails, blocking deployment wherever successful completion of this command is required. This intentional fail-closed policy prevents missing or invalid history pages from shipping with the product.
 
 ### ja
 #### 統合開発記の実装と限界
 
-既存ビューアの暗緑色・金色を文書に採用し、単一Markdownから言語別TSXを生成する独立ビルドを追加する。既存の長文開発記とモデルを保持する。固定treeで3245個のblobと276個の3D系ファイルを確認したが、全ref・親辺ごとの意味検証と実際の3D描画確認は未完了である。
+既存ビューアの暗緑色・金色を文書に採用し、単一Markdownから言語別TSXを生成する独立ビルドを追加する。既存の長文開発記とモデルを保持する。固定treeで3245個のblobと276個の3D系ファイルを確認したが、全ref・親辺ごとの意味検証と実際の3D描画確認は未完了である。 配信用のnpm run buildは型検査、Viteビルド、closure viewerビルド、npm run build:historyを&&で連結する。開発記の生成またはTSXのコンパイルに失敗するとビルド全体が失敗し、このコマンドの成功を配信条件とする環境では配信が中断される。開発記の欠落や不正な生成物を製品とともに配信しないための意図的な失敗時遮断方針である。

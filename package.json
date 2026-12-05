@@ -6,7 +6,7 @@
   "scripts": {
     "build": "npm run typecheck && vite build && node closure/build.mjs --viewer && npm run build:history",
     "dev": "vite",
-    "test": "node --test --test-reporter=spec tests/*.test.mjs tests/*.test.mts",
+    "test": "node --test --test-reporter=spec tests/*.test.mjs tests/*.test.mts docs/history/test.mjs",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.proofs.json && tsc -p tsconfig.node.json && tsc -p tsconfig.build.json && tsc -p tsconfig.browser.json",
     "build:history": "node docs/history/build.mjs",
     "test:history": "node --test docs/history/test.mjs"
