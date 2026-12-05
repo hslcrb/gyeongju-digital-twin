@@ -1,4 +1,4 @@
-# Gyeongju Digital Twin — integrated history
+# Gyeongju Digital Twin · integrated history
 
 ## E01
 - https://github.com/hslcrb/gyeongju-digital-twin/blob/23f623558a166033759910ed5c29ef67783d71f0/README.md

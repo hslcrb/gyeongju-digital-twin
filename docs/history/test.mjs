@@ -4,7 +4,7 @@ import {mkdtempSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {parse,makeTSX,build} from './build.mjs';
-const fixture=`# Gyeongju Digital Twin — integrated history
+const fixture=`# Gyeongju Digital Twin · integrated history
 ## E01
 - https://github.com/hslcrb/gyeongju-digital-twin/pull/157
 ### ko

@@ -17,7 +17,7 @@ export function parse(md){
   let i=0; const sections=[], ids=new Set();
   const take=()=>lines[i++]??'';
   const prose=line=>{if(!line.trim()||/^[#-]|[<>]|\p{Cc}/u.test(line))throw Error('Invalid plain Markdown text: '+line.slice(0,60));return line;};
-  if(take()!=='# Gyeongju Digital Twin — integrated history')throw Error('Unexpected source heading');
+  if(take()!=='# Gyeongju Digital Twin · integrated history')throw Error('Unexpected source heading');
   while(i<lines.length){
     const id=take().match(/^## (E\d{2})$/)?.[1];
     if(!id||ids.has(id))throw Error('Missing or duplicate evidence ID');ids.add(id);
