@@ -44,7 +44,7 @@ export function build(source,out,compiler=process.env.P21_TSC){
   const tsx=makeTSX(parse(md),digest),tmp=mkdtempSync(join(tmpdir(),'gyeongju-history-'));
   try{
     writeFileSync(join(tmp,'generated.tsx'),tsx);
-    const args=['--strict','--jsx','react','--jsxFactory','h','--module','commonjs','--target','es2022','--outDir',tmp,join(tmp,'generated.tsx')];
+    const args=['--strict','--skipLibCheck','--jsx','react','--jsxFactory','h','--module','commonjs','--target','es2022','--outDir',tmp,join(tmp,'generated.tsx')];
     if(compiler)execFileSync(compiler,args,{stdio:'inherit'});else execFileSync(process.execPath,[fileURLToPath(new URL('../../node_modules/typescript/bin/tsc',import.meta.url)),...args],{stdio:'inherit'});
     const {pages}=createRequire(import.meta.url)(join(tmp,'generated.js'));
     const css=readFileSync(new URL('./history.css',import.meta.url),'utf8');
